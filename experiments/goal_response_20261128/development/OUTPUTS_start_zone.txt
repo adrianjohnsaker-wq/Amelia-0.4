@@ -1,0 +1,23 @@
+DEVELOPMENT OUTPUTS (unregistered; enter no result). The first pilot starts its Numogram in zone 3, inside the absorbing Warp {3,6}.
+
+### start_zone.py (prototype separation by origin; single-step word accuracy by start zone)
+mean pairwise distance between the four words' prototype deltas, by origin (bigger = easier to tell apart); number of exits:
+  origin 0 exits 2   0.0147
+  origin 1 exits 4   0.0283
+  origin 2 exits 4   0.0239
+  origin 3 exits 2   0.0376
+  origin 4 exits 3   0.0142
+  origin 5 exits 3   0.0245
+  origin 6 exits 1   0.0000
+  origin 7 exits 4   0.0261
+  origin 8 exits 3   0.0137
+  origin 9 exits 3   0.0148
+start zone 3: single-step word accuracy 0.577 (chance .25), log-loss 1.082 bits; steps spent in Warp 100%; episodes entering the Warp 80/80
+start zone 1: single-step word accuracy 0.883 (chance .25), log-loss 0.724 bits; steps spent in Warp 19%; episodes entering the Warp 32/80
+start zone 7: single-step word accuracy 0.839 (chance .25), log-loss 0.772 bits; steps spent in Warp 25%; episodes entering the Warp 34/80
+start zone 2: single-step word accuracy 0.798 (chance .25), log-loss 0.830 bits; steps spent in Warp 41%; episodes entering the Warp 47/80
+
+### start_zone_predict.py (soft reader, taught code, by start zone)
+start zone 3 (tau 0.0002): bits/step over steps 2-8: field 0.204 | sampled gates only 2.004 | pilot decoder (hard) 0.471 | habit (same challenge) 1.472 | direct symbols 0.001 | step-2 accuracy of the field reader 0.89
+start zone 1 (tau 0.0002): bits/step over steps 2-8: field 0.103 | sampled gates only 2.006 | pilot decoder (hard) 0.001 | habit (same challenge) 1.470 | direct symbols 0.001 | step-2 accuracy of the field reader 1.00
+start zone 7 (tau 0.0002): bits/step over steps 2-8: field 0.081 | sampled gates only 1.992 | pilot decoder (hard) 0.001 | habit (same challenge) 1.481 | direct symbols 0.001 | step-2 accuracy of the field reader 1.00

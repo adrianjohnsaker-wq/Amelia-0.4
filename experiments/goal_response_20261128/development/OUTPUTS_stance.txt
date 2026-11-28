@@ -1,0 +1,40 @@
+DEVELOPMENT OUTPUTS (unregistered; enter no result). stance_reader.py: can the partner's private stance be read from its zone path (the ceiling for a reader that sees the symbols)?
+
+### python stance_reader.py 1.0 1200 400 12
+4-way stance accuracy, 400 test episodes per stance, kappa_B = 1.00, 12 steps, Warp absorbing; chance 0.25
+reader                                      3 steps   6 steps   9 steps  12 steps
+table (learned from labelled episodes)       0.341    0.369    0.417    0.429
+model, kappa_hat = 1.00 (true)               0.346    0.398    0.434    0.461
+model, kappa_hat = 0.35 (misspecified)       0.347    0.386    0.412    0.436
+confusion (rows true, columns read), model reader, full episode:
+                  attend  complement       avoid indifferent
+      attend         242          45          65          48
+  complement         108         133         125          34
+       avoid          62          35         297           6
+ indifferent         152          66         116          66
+
+### python stance_reader.py 1.0 1200 400 24
+4-way stance accuracy, 400 test episodes per stance, kappa_B = 1.00, 24 steps, Warp absorbing; chance 0.25
+reader                                      3 steps   6 steps   9 steps  12 steps  24 steps
+table (learned from labelled episodes)       0.342    0.381    0.432    0.458    0.559
+model, kappa_hat = 1.00 (true)               0.346    0.398    0.434    0.471    0.564
+model, kappa_hat = 0.35 (misspecified)       0.347    0.386    0.412    0.451    0.514
+confusion (rows true, columns read), model reader, full episode:
+                  attend  complement       avoid indifferent
+      attend         273          27          32          68
+  complement          52         194          94          60
+       avoid          34          24         338           4
+ indifferent         134          87          81          98
+
+### python stance_reader.py 1.0 1200 400 24 rebirth
+4-way stance accuracy, 400 test episodes per stance, kappa_B = 1.00, 24 steps, with rebirth after a Warp entry; chance 0.25
+reader                                      3 steps   6 steps   9 steps  12 steps  24 steps
+table (learned from labelled episodes)       0.383    0.446    0.492    0.533    0.630
+model, kappa_hat = 1.00 (true)               0.359    0.436    0.484    0.537    0.647
+model, kappa_hat = 0.35 (misspecified)       0.361    0.426    0.468    0.505    0.591
+confusion (rows true, columns read), model reader, full episode:
+                  attend  complement       avoid indifferent
+      attend         280          44          12          64
+  complement          51         243          58          48
+       avoid           1          10         383           6
+ indifferent         104          87          79         130

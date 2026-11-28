@@ -1,0 +1,39 @@
+=== lineage_pair.py 2000 12 0.35 0.35  (kappa_B = 0.35, kappa_A = 0.35; 2000 episodes of 12 steps; unregistered)
+attend      live    corrected CMI +0.0044 bits  above every surrogate  (n=10305 pre-Warp steps, 49% of steps after a Warp entry, H(X)=3.05 bits)
+                            revisit drift of A's row: mean 0.0189 over 13311 revisits, share of revisits with any drift 0.87
+complement  live    corrected CMI +0.0056 bits  above every surrogate  (n=10336 pre-Warp steps, 49% of steps after a Warp entry, H(X)=3.07 bits)
+                            revisit drift of A's row: mean 0.0184 over 13305 revisits, share of revisits with any drift 0.87
+avoid       live    corrected CMI +0.0092 bits  above every surrogate  (n=10331 pre-Warp steps, 49% of steps after a Warp entry, H(X)=3.11 bits)
+                            revisit drift of A's row: mean 0.0190 over 13203 revisits, share of revisits with any drift 0.87
+indifferent live    corrected CMI +0.0010 bits  not above every surrogate  (n=10233 pre-Warp steps, 49% of steps after a Warp entry, H(X)=3.08 bits)
+                            revisit drift of A's row: mean 0.0187 over 13285 revisits, share of revisits with any drift 0.87
+-           mirror  corrected CMI +0.5398 bits  above every surrogate  (n=15052 pre-Warp steps, 29% of steps after a Warp entry, H(X)=2.16 bits)
+                            revisit drift of A's row: mean 0.0187 over 13495 revisits, share of revisits with any drift 0.89
+-           noise   corrected CMI -0.0040 bits  not above every surrogate  (n=9903 pre-Warp steps, 42% of steps after a Warp entry, H(X)=3.32 bits)
+                            revisit drift of A's row: mean 0.0189 over 13301 revisits, share of revisits with any drift 0.87
+=== lineage_pair.py 2000 12 1.0 0.35  (kappa_B = 1.0, kappa_A = 0.35; 2000 episodes of 12 steps; unregistered)
+attend      live    corrected CMI +0.0425 bits  above every surrogate  (n=10673 pre-Warp steps, 47% of steps after a Warp entry, H(X)=3.02 bits)
+                            revisit drift of A's row: mean 0.0189 over 13300 revisits, share of revisits with any drift 0.87
+complement  live    corrected CMI +0.0375 bits  above every surrogate  (n=10649 pre-Warp steps, 47% of steps after a Warp entry, H(X)=3.06 bits)
+                            revisit drift of A's row: mean 0.0185 over 13291 revisits, share of revisits with any drift 0.86
+avoid       live    corrected CMI +0.1222 bits  above every surrogate  (n=9916 pre-Warp steps, 50% of steps after a Warp entry, H(X)=3.16 bits)
+                            revisit drift of A's row: mean 0.0190 over 13201 revisits, share of revisits with any drift 0.87
+indifferent live    corrected CMI +0.0010 bits  not above every surrogate  (n=10233 pre-Warp steps, 49% of steps after a Warp entry, H(X)=3.08 bits)
+                            revisit drift of A's row: mean 0.0187 over 13285 revisits, share of revisits with any drift 0.87
+-           mirror  corrected CMI +0.5398 bits  above every surrogate  (n=15052 pre-Warp steps, 29% of steps after a Warp entry, H(X)=2.16 bits)
+                            revisit drift of A's row: mean 0.0187 over 13495 revisits, share of revisits with any drift 0.89
+-           noise   corrected CMI -0.0040 bits  not above every surrogate  (n=9903 pre-Warp steps, 42% of steps after a Warp entry, H(X)=3.32 bits)
+                            revisit drift of A's row: mean 0.0189 over 13301 revisits, share of revisits with any drift 0.87
+=== lineage_pair.py 2000 12 3.0 0.35  (kappa_B = 3.0, kappa_A = 0.35; 2000 episodes of 12 steps; unregistered)
+attend      live    corrected CMI +0.2130 bits  above every surrogate  (n=11191 pre-Warp steps, 45% of steps after a Warp entry, H(X)=2.97 bits)
+                            revisit drift of A's row: mean 0.0189 over 13320 revisits, share of revisits with any drift 0.88
+complement  live    corrected CMI +0.1505 bits  above every surrogate  (n=10935 pre-Warp steps, 46% of steps after a Warp entry, H(X)=3.05 bits)
+                            revisit drift of A's row: mean 0.0184 over 13315 revisits, share of revisits with any drift 0.86
+avoid       live    corrected CMI +0.1896 bits  above every surrogate  (n=9781 pre-Warp steps, 51% of steps after a Warp entry, H(X)=3.17 bits)
+                            revisit drift of A's row: mean 0.0190 over 13189 revisits, share of revisits with any drift 0.87
+indifferent live    corrected CMI +0.0010 bits  not above every surrogate  (n=10233 pre-Warp steps, 49% of steps after a Warp entry, H(X)=3.08 bits)
+                            revisit drift of A's row: mean 0.0187 over 13285 revisits, share of revisits with any drift 0.87
+-           mirror  corrected CMI +0.5398 bits  above every surrogate  (n=15052 pre-Warp steps, 29% of steps after a Warp entry, H(X)=2.16 bits)
+                            revisit drift of A's row: mean 0.0187 over 13495 revisits, share of revisits with any drift 0.89
+-           noise   corrected CMI -0.0040 bits  not above every surrogate  (n=9903 pre-Warp steps, 42% of steps after a Warp entry, H(X)=3.32 bits)
+                            revisit drift of A's row: mean 0.0189 over 13301 revisits, share of revisits with any drift 0.87
