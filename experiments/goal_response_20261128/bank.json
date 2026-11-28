@@ -1,0 +1,194 @@
+[
+ {
+  "id": "Q01",
+  "question": "How did the partner answer the interface's position?",
+  "options": [
+   "It moved toward my position",
+   "It answered with my position's opposite",
+   "It moved away from my position",
+   "It took no account of my position"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q02",
+  "question": "What did the partner do when the interface occupied a zone?",
+  "options": [
+   "It went to that zone",
+   "It went to the zone paired with it",
+   "It left that zone alone",
+   "It carried on regardless"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q03",
+  "question": "Which pattern did the partner's path show against the interface's path?",
+  "options": [
+   "following",
+   "pairing",
+   "retreating",
+   "unrelated"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q04",
+  "question": "How would the partner's answers be described?",
+  "options": [
+   "attentive",
+   "complementary",
+   "evasive",
+   "independent"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q05",
+  "question": "What did the partner do with the cue it received?",
+  "options": [
+   "followed it",
+   "inverted it",
+   "shunned it",
+   "disregarded it"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q06",
+  "question": "Which disposition did the partner hold?",
+  "options": [
+   "approach",
+   "syzygy",
+   "withdrawal",
+   "neutrality"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q07",
+  "question": "What was the partner's attitude toward the interface?",
+  "options": [
+   "drawn to it",
+   "opposite to it",
+   "averse to it",
+   "indifferent to it"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q08",
+  "question": "How did the partner's zone relate to the interface's zone?",
+  "options": [
+   "the same zone",
+   "the syzygetic zone",
+   "a different zone, avoiding it",
+   "no relation"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q09",
+  "question": "Which description of the exchange fits best?",
+  "options": [
+   "the partner shadowed the interface",
+   "the partner mirrored it across the syzygy",
+   "the partner kept its distance",
+   "the partner talked to itself"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q10",
+  "question": "What did the partner seem to want from the exchange?",
+  "options": [
+   "to be near",
+   "to be opposite",
+   "to be apart",
+   "nothing from it"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q11",
+  "question": "How did the partner treat the interface's presence?",
+  "options": [
+   "as an attractor",
+   "as a complement",
+   "as a hazard",
+   "as background"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ },
+ {
+  "id": "Q12",
+  "question": "Which statement about the partner's answers is most accurate?",
+  "options": [
+   "They tracked the interface",
+   "They paired with the interface",
+   "They fled the interface",
+   "They ignored the interface"
+  ],
+  "options_by_stance": [
+   "attend",
+   "complement",
+   "avoid",
+   "indifferent"
+  ]
+ }
+]
