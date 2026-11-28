@@ -165,6 +165,9 @@ def analyse(eps, dec, ref, extras, label):
     out["two_way_gain_stance_over_structure_symbols_reader"] = {a: round(mean(gain_sym[a]), 4) for a in ARMS}
     out["contrasts_two_way"] = [dict(contrast("two-way gain, live minus %s (the codebook's C)" % a, gain["L"], gain[a]), arm=a) for a in ("D", "S", "U", "Y", "W", "N")]
     out["circle_control"] = contrast("field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)", col("ll_field"), col("ll_field_own_C"))
+    # S0 (the codebook's S, adapted to a two-way stream): the partner's stream has order beyond its shuffled self, read by the structure-only symbols reader
+    out["S0_structure_only_symbols_reader_live_minus_shuffled_own_streams"] = contrast("S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present)",
+                                                                                      col("ll_symbols_blind_own_L"), col("ll_symbols_blind_own_S"))
     # stance reading
     acc = lambda k: round(mean(col(k)), 4)
     out["stance_accuracy_chance_0.25"] = {"field_L": acc("stance_field_L"), "path_L": acc("stance_path_L"), "symbols_L": acc("stance_symbols_L"),
@@ -205,13 +208,16 @@ def codes(res):
     """The codebook's reading, capped at I5 for this study. Z first (void if it fails), then C (I4: live above the delayed, shuffled and uncued partner), then U against the
     content-scrambled partner (I5). These are readings of descriptive contrasts under the codebook's wording; no threshold was set by the operator."""
     cm = res["information_cue_adds_to_partner_bits"]
+    s0 = res["S0_structure_only_symbols_reader_live_minus_shuffled_own_streams"]
+    if not s0["ci95"][1] < 0:
+        return {"code": "V", "why": "S0 failed: the partner's stream has no order beyond its shuffled self", "S0": False}
     z_ok = bool(cm.get("M") and cm["M"]["above_every_surrogate"] and cm.get("Z") and not cm["Z"]["above_every_surrogate"])
     if not z_ok:
-        return {"code": "V", "why": "the validity pair failed: the mirror must read as us and noise as indifferent", "Z": False}
+        return {"code": "V", "why": "the validity pair failed: the mirror must read as us and noise as indifferent", "S0": True, "Z": False}
     by = {x["arm"]: x for x in res["contrasts_two_way"]}
     c_ok = all(by[a]["ci95"][0] > 0 for a in ("D", "S", "U"))
     u_ok = bool(c_ok and by["W"]["ci95"][0] > 0)
-    return {"Z": True, "C": c_ok, "U": u_ok, "code": "I5" if u_ok else ("I4" if c_ok else "I0"), "cap": "I5", "source": "built other"}
+    return {"S0": True, "Z": True, "C": c_ok, "U": u_ok, "code": "I5" if u_ok else ("I4" if c_ok else "I0"), "cap": "I5", "source": "built other"}
 
 
 def switch_analysis(eps, dec, ref):
@@ -269,6 +275,8 @@ def main():
                   "next-response bits per step (uniform %.3f): %s" % (LOG10, json.dumps(r["next_response_bits_per_step"])),
                   "the same field reader fed each control arm, scored on the live partner's zones: " + json.dumps(r["next_response_controls_vs_live_zone"]),
                   "stance accuracy (chance 0.25): " + json.dumps(r["stance_accuracy_chance_0.25"]), "two-way gain, stance over structure, field reader, own stream: " + json.dumps(r["two_way_gain_stance_over_structure_bits_per_step_own_stream"]), "same, symbols reader: " + json.dumps(r["two_way_gain_stance_over_structure_symbols_reader"])]
+        c0 = r["S0_structure_only_symbols_reader_live_minus_shuffled_own_streams"]
+        lines.append("  %s: %+.3f [%+.3f, %+.3f] -> %s" % (c0["name"], c0["mean_difference"], c0["ci95"][0], c0["ci95"][1], c0["words"]))
         for sect in ("contrasts_next_response", "stance_contrasts", "contrasts_two_way"):
             for c in r[sect]:
                 lines.append("  %s: %+.3f [%+.3f, %+.3f] -> %s" % (c["name"], c["mean_difference"], c["ci95"][0], c["ci95"][1], c["words"]))
