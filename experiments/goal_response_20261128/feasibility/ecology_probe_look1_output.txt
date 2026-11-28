@@ -1,0 +1,6 @@
+T=120 N=8 delta=1.00 window=3.0  (69 s)
+mean extra intake from the probe, by hidden goal (rows) and probed channel (columns)  [match = diagonal]
+goal 0: k0 +0.340 (sd 0.386)   k1 +0.292 (sd 0.266)   k2 +0.328 (sd 0.290)
+goal 1: k0 +0.468 (sd 0.352)   k1 +0.441 (sd 0.408)   k2 +0.375 (sd 0.288)
+goal 2: k0 +0.405 (sd 0.373)   k1 +0.268 (sd 0.274)   k2 +0.271 (sd 0.340)
+match mean +0.351 (n=72)   non-match mean +0.356 (n=144)
