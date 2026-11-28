@@ -1,0 +1,68 @@
+{
+ "delta": 0.02,
+ "delta_reseat": 0.02,
+ "fit": {
+  "absorbing": {
+   "delta": 0.02,
+   "episodes": 800,
+   "table": {
+    "0.0": {
+     "logloss_bits": 1.1626,
+     "stance_accuracy": 0.5775
+    },
+    "0.02": {
+     "logloss_bits": 1.1843,
+     "stance_accuracy": 0.5775
+    },
+    "0.05": {
+     "logloss_bits": 1.2175,
+     "stance_accuracy": 0.5713
+    },
+    "0.1": {
+     "logloss_bits": 1.2747,
+     "stance_accuracy": 0.5675
+    },
+    "0.2": {
+     "logloss_bits": 1.3967,
+     "stance_accuracy": 0.5687
+    },
+    "0.3": {
+     "logloss_bits": 1.5305,
+     "stance_accuracy": 0.5675
+    }
+   }
+  },
+  "reseat": {
+   "delta": 0.02,
+   "episodes": 800,
+   "table": {
+    "0.0": {
+     "logloss_bits": 1.7982,
+     "stance_accuracy": 0.6275
+    },
+    "0.02": {
+     "logloss_bits": 1.8164,
+     "stance_accuracy": 0.6262
+    },
+    "0.05": {
+     "logloss_bits": 1.8442,
+     "stance_accuracy": 0.6275
+    },
+    "0.1": {
+     "logloss_bits": 1.892,
+     "stance_accuracy": 0.6262
+    },
+    "0.2": {
+     "logloss_bits": 1.993,
+     "stance_accuracy": 0.625
+    },
+    "0.3": {
+     "logloss_bits": 2.1025,
+     "stance_accuracy": 0.6275
+    }
+   }
+  }
+ },
+ "hazard_switch": 0.08,
+ "schema": "GR2_CONSTANTS_V1"
+}
