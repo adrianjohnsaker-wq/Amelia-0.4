@@ -1,0 +1,28 @@
+{
+  "evaluation": {
+    "attempted": 117,
+    "complete": 80,
+    "goal_G0": 9,
+    "goal_G1": 10,
+    "goal_G2": 11,
+    "goal_G3": 9,
+    "goal_G4": 10,
+    "goal_G5": 12,
+    "goal_G6": 10,
+    "goal_G7": 9,
+    "history_steps": 480
+  },
+  "exact_mcnemar_p": 1.0,
+  "excluded_or_incomplete_reasons": {
+    "ValueError: public-geometry response ceiling screen": 37
+  },
+  "final_encounters_admitted": 80,
+  "limitation": "Independent recount of saved records, not an independent experimental replication.",
+  "mesh_gate_score_changes_vs_aq": 452,
+  "mesh_route_changes_vs_aq": 45,
+  "paired_losses": 1,
+  "paired_wins": 0,
+  "source_different_primary_vs_alternative": 55,
+  "source_input_route_changes": 251,
+  "status": "PASS"
+}

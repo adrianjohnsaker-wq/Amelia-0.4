@@ -1,0 +1,8 @@
+{
+  "complete_cases_replayed": 176,
+  "evaluation_forecasts_reconstructed": 80,
+  "history_source_interactions_replayed": 1056,
+  "limitation": "Same source and receiver implementations, re-executed locally; not an independent replication.",
+  "matched_prestate_counterfactuals_reconstructed": 1056,
+  "status": "PASS"
+}
