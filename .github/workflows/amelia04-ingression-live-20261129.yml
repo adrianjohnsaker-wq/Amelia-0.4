@@ -1,0 +1,64 @@
+name: Amelia 0.4 current hydrophone reading
+on:
+  push:
+    branches: [research/amelia04-ingression-20261129]
+    paths: [experiments/amelia04_ingression_20261129/live.trigger]
+permissions:
+  contents: write
+jobs:
+  current-source:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      L: experiments/amelia04_ingression_20261129
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install audio and numerical dependencies
+        run: |
+          python -m pip install numpy==1.26.4
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Capture a current unlabelled hydrophone window
+        run: python "$L/capture_live.py"
+      - name: Pass the captured information through Amelia 0.4
+        run: |
+          python -u "$L/run_ingression.py" --source live_source --out "$L/live_output/reading"
+          python "$L/audit_ingression.py" "$L/live_output/reading" | tee "$L/live_output/reading/AUDIT.json"
+      - name: Replay the same reading
+        run: |
+          python "$L/run_ingression.py" --source live_source --out "$L/live_output/replay" > /dev/null
+          cmp "$L/live_output/reading/encounters.jsonl" "$L/live_output/replay/encounters.jsonl"
+          cmp "$L/live_output/reading/RESULTS.json" "$L/live_output/replay/RESULTS.json"
+          printf '{"status":"PASS","matched":["encounters.jsonl","RESULTS.json"]}\n' > "$L/live_output/reading/REPLAY.json"
+      - name: Preserve captured source and any reading
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amelia04-current-hydrophone
+          path: |
+            live_source/
+            experiments/amelia04_ingression_20261129/live_output/reading/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit available reading evidence
+        if: always()
+        run: |
+          if test -d "$L/live_output/reading"; then
+            mkdir -p "$L/live_results"
+            for f in SOURCE.json SOURCE_ORDER.json RESULTS.json CONTROLS.json AUDIT.json REPLAY.json; do
+              if test -f "$L/live_output/reading/$f"; then cp "$L/live_output/reading/$f" "$L/live_results/$f"; fi
+            done
+            if test -f "$L/live_output/reading/encounters.jsonl"; then gzip -n -c "$L/live_output/reading/encounters.jsonl" > "$L/live_results/encounters.jsonl.gz"; fi
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add "$L/live_results"
+            if ! git diff --cached --quiet; then
+              git commit -m 'Preserve current hydrophone reading evidence'
+              git push origin HEAD:research/amelia04-ingression-20261129
+            fi
+          fi
