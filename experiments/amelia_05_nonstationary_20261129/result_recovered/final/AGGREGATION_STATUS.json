@@ -1,0 +1,67 @@
+{
+  "calibration_audit": {
+    "complete_worlds_checked": 48,
+    "events": 4082,
+    "forecast_turns_checked": 960,
+    "incomplete_attempts": 0,
+    "journal_head_sha256": "3f2ca306853d2cc2af95ad549349d1e739e3c9c686359c1fe8e923825ad242b6",
+    "limitation": "Local consistency and order; not an external timestamp, independent source, or replication.",
+    "local_route_comparisons_checked": 960,
+    "status": "PASS"
+  },
+  "evaluation_worlds": 80,
+  "fitted_sha256": "f2f24cf21da35b6392c0a90ec85927932f30cde67eabe544fc960df1dadd0b8e",
+  "limitation": "Journal order and consistency are locally checked, not independently timestamped.",
+  "manifest_sha256": "81c6fb75628b5a97bd1aa407b0ed499b98e723fa9ed42736408b9f60d0fae68e",
+  "shards_checked": [
+    {
+      "complete_worlds_checked": 20,
+      "events": 1702,
+      "forecast_turns_checked": 400,
+      "incomplete_attempts": 0,
+      "journal_head_sha256": "d30c1b1112aa4ca5ca8c8e86d1f5d47ec39aaab7645de4c5d12c89a9cbeb8db1",
+      "limitation": "Local consistency and order; not an external timestamp, independent source, or replication.",
+      "local_route_comparisons_checked": 400,
+      "n": 20,
+      "name": "ns-eval-0",
+      "status": "PASS"
+    },
+    {
+      "complete_worlds_checked": 20,
+      "events": 1702,
+      "forecast_turns_checked": 400,
+      "incomplete_attempts": 0,
+      "journal_head_sha256": "c9500c3ceda7ca1e0f6eabed68f2368cd47beac348a3e0905b1be30e484ae4d1",
+      "limitation": "Local consistency and order; not an external timestamp, independent source, or replication.",
+      "local_route_comparisons_checked": 400,
+      "n": 20,
+      "name": "ns-eval-1",
+      "status": "PASS"
+    },
+    {
+      "complete_worlds_checked": 20,
+      "events": 1702,
+      "forecast_turns_checked": 400,
+      "incomplete_attempts": 0,
+      "journal_head_sha256": "c0cd611a35575e6c7a13e460b0234b5204cb99558268caefdcb00d726f9849dc",
+      "limitation": "Local consistency and order; not an external timestamp, independent source, or replication.",
+      "local_route_comparisons_checked": 400,
+      "n": 20,
+      "name": "ns-eval-2",
+      "status": "PASS"
+    },
+    {
+      "complete_worlds_checked": 20,
+      "events": 1702,
+      "forecast_turns_checked": 400,
+      "incomplete_attempts": 0,
+      "journal_head_sha256": "2d03f79e8394943ad3f74c08acce53eefbb11198b7f19f6734a4e83f64e90934",
+      "limitation": "Local consistency and order; not an external timestamp, independent source, or replication.",
+      "local_route_comparisons_checked": 400,
+      "n": 20,
+      "name": "ns-eval-3",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

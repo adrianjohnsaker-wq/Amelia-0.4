@@ -1,0 +1,10 @@
+{
+  "complete_worlds_checked": 20,
+  "events": 1702,
+  "forecast_turns_checked": 400,
+  "incomplete_attempts": 0,
+  "journal_head_sha256": "c0cd611a35575e6c7a13e460b0234b5204cb99558268caefdcb00d726f9849dc",
+  "limitation": "Local consistency and order; not an external timestamp, independent source, or replication.",
+  "local_route_comparisons_checked": 400,
+  "status": "PASS"
+}
