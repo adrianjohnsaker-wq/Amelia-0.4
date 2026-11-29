@@ -1,0 +1,72 @@
+name: Amelia real-source observability gate
+on:
+  push:
+    branches: [research/amelia-04-observable-probes-20261129]
+    paths: [experiments/amelia_04_observable_probes_20261129/gate.trigger]
+permissions:
+  contents: write
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  L: experiments/amelia_04_observable_probes_20261129
+  PREV: experiments/jevon_interface_20261129
+jobs:
+  observability:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install the verified numerical runtime
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Verify Jevon checkpoint
+        run: python "$PREV/fetch_jevon_weights.py"
+      - name: Run observer, gain, and probe tests
+        run: |
+          set -euo pipefail
+          python "$L/test_observer.py"
+          python "$L/test_adaptive.py"
+          python "$L/test_probe.py"
+      - name: Check source process and audit on separate smoke worlds
+        run: |
+          set -euo pipefail
+          python -u "$L/pulse_gate.py" --n 2 --seed 942100000 --out "$L/smoke_output"
+          python "$L/audit_pulse_gate.py" "$L/smoke_output" | tee "$L/smoke_output/AUDIT.json"
+      - name: Run the frozen 48-world real-source gate
+        run: python -u "$L/pulse_gate.py" --n 48 --seed 941000000 --out "$L/gate_output"
+      - name: Audit every forecast, intervention and source response
+        run: python "$L/audit_pulse_gate.py" "$L/gate_output" | tee "$L/gate_output/AUDIT.json"
+      - name: Preserve complete or partial records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amelia-real-source-observability-gate
+          path: |
+            experiments/amelia_04_observable_probes_20261129/gate_output/
+            experiments/amelia_04_observable_probes_20261129/smoke_output/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit any available gate records to the research branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -d "$L/gate_output" ]; then exit 0; fi
+          mkdir -p "$L/gate_result"
+          if [ -f "$L/gate_output/journal.jsonl" ]; then gzip -n -c "$L/gate_output/journal.jsonl" > "$L/gate_result/journal.jsonl.gz"; fi
+          for f in SUMMARY.json AUDIT.json; do
+            if [ -f "$L/gate_output/$f" ]; then cp "$L/gate_output/$f" "$L/gate_result/$f"; fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$L/gate_result"
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Preserve real-source observability gate evidence'
+          git push origin HEAD:research/amelia-04-observable-probes-20261129

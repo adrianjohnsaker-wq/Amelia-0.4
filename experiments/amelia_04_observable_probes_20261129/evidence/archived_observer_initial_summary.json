@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "70556d49eae1215ca07b8ff101283675865e8f2fb7090d548419a5240aa3c3da",
+  "cases": 48,
+  "gate_85_percent_on_this_calibration": false,
+  "jevon_batched_inferences": 164,
+  "limitations": [
+    "Retrospective existing action histories, not an active optimal intervention policy.",
+    "Exact conditional posterior only for the known switch family and deterministic source rule.",
+    "A MAP observer is not a universal mathematical upper bound for adaptive policies or a two-consecutive-success objective.",
+    "20-turn recordings do not contain 14 post-switch forecasts for every session."
+  ],
+  "reconstructed_source_mismatch_turns": 0,
+  "recovered_two_consecutive_within_9": 12,
+  "recovery_fraction": 0.25,
+  "remaining_goal_counts": {
+    "4": 48
+  },
+  "scope": "retrospective observer conditioned on the original full-arm intervention trajectories",
+  "source": "pinned real Jevon model plus actual deterministic hysteretic wrapper"
+}

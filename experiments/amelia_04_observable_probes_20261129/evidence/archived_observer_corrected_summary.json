@@ -1,0 +1,11 @@
+{
+  "cases": 48,
+  "correction": "Count possible goals after the ninth observed source response, including the final archived turn; recovery forecasts are unchanged.",
+  "gate_85_percent": false,
+  "remaining_goal_counts_after_nine_responses": {
+    "4": 48
+  },
+  "source_case_results_sha256": "f34b26f4ccea25ae0422faeb678ce6dee33a00959d160bcd4e02bf7584482b5e",
+  "source_replay_mismatch_turns": 0,
+  "two_consecutive_recovered_within_9": 12
+}

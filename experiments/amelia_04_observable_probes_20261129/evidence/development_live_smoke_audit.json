@@ -1,0 +1,11 @@
+{
+  "all_eight_signatures_distinct": 2,
+  "journal_head_sha256": "ad455f2b89e7b3e90f6d5bf6982f49b51991ff8b8bfb0542ebd099c1423a7a7a",
+  "limitation": "Local consistency checks, not independent clock or external mind evidence.",
+  "recovered_14": 2,
+  "recovered_9": 2,
+  "rejected_public_layouts": 0,
+  "sessions": 2,
+  "source_responses_checked": 52,
+  "status": "PASS"
+}

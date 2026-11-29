@@ -1,0 +1,16 @@
+{
+  "all_eight_distinct_signatures": 2,
+  "gate_pass": null,
+  "jevon_oracle_inferences": 24,
+  "journal_head_sha256": "ad455f2b89e7b3e90f6d5bf6982f49b51991ff8b8bfb0542ebd099c1423a7a7a",
+  "n": 2,
+  "public_layout_rejections": 0,
+  "recovered_within_14": 2,
+  "recovered_within_9": 2,
+  "recovery_threshold_85_percent": true,
+  "scope": "Known Jevon, engineered checkpoint relocations; diagnostic observer with privileged source-model knowledge, not an Amelia matched comparison.",
+  "signature_threshold_85_percent": true,
+  "source_model_mismatch_turns": 0,
+  "source_response_count": 52,
+  "status": "complete"
+}

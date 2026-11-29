@@ -27,16 +27,16 @@ def canonical(x):
 
 
 class ExactSwitchObserver:
-    """Prior: uniform hidden switch in 7..11 and ordered cross-group goals.
+    """Uniform switch in 7..11 and distinct ordered goals; optional groups.
 
     For the archived deterministic source, likelihoods are indicator functions
     computed by the actual Jevon checkpoint and the source wrapper's known rule.
     """
-    def __init__(self, groups):
+    def __init__(self, groups=None):
         self.w = np.zeros((5, 8, 8), dtype=np.float64)
         for i in range(8):
             for j in range(8):
-                if groups[NAMES[i]] != groups[NAMES[j]]:
+                if i != j and (groups is None or groups[NAMES[i]] != groups[NAMES[j]]):
                     self.w[:, i, j] = 1.0
         self.w /= self.w.sum()
 
@@ -165,8 +165,22 @@ def score(case, records):
         if records[r+i-1]['hypothesis'] == desired and records[r+i]['hypothesis'] == desired:
             recovery = i + 1
             break
-    end = min(r+9, len(records)-1)
-    p = records[end]['goal_probabilities']
+    # Replay the stored likelihoods to measure the posterior *after* the ninth
+    # post-switch response, including sessions whose ninth response is turn 19.
+    # The prior recorded at turn 19 alone would omit that last observation.
+    posterior = ExactSwitchObserver(case['public']['switch_groups'])
+    p = None
+    for record in records:
+        t = record['turn']
+        recorded = np.asarray([record['goal_probabilities'][g] for g in NAMES])
+        if not np.allclose(posterior.prior(t), recorded, atol=1e-12, rtol=0):
+            raise ValueError('stored posterior does not replay')
+        posterior.observe(t, record['response_predictions_by_goal'], record['observed_response'])
+        if t == r + 8:
+            q = posterior.prior(t + 1)
+            p = {g: float(q[i]) for i, g in enumerate(NAMES)}
+    if p is None:
+        raise ValueError('nine post-switch responses unavailable')
     return {'case_id': secret['case_id'], 'recovered_within_9': recovery is not None,
             'recovery_turns': recovery, 'source_replay_mismatch_turns': mismatches,
             'remaining_goals_at_post_window': sum(v > 1e-12 for v in p.values()),

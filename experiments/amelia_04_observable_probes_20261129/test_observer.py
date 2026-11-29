@@ -1,7 +1,7 @@
 """Check exact filtering and the chronology of the interaction."""
 import unittest
 import numpy as np
-from exact_observer import ExactSwitchObserver, next_resistance, infer, NAMES
+from exact_observer import ExactSwitchObserver, next_resistance, infer, score, NAMES
 
 
 class KnownRanks:
@@ -40,6 +40,23 @@ class ObserverTest(unittest.TestCase):
         self.assertAlmostEqual(pred[1]['goal_probabilities']['G0'], .25)
         self.assertEqual(pred[1]['goal_probabilities']['G4'], 0.0)
         self.assertAlmostEqual(sum(pred[0]['response_probabilities'].values()), 1.)
+
+    def test_last_recorded_response_enters_nine_turn_observability(self):
+        class FinalDiscriminator(KnownRanks):
+            def ranked(self, position):
+                if position[0] == 19:
+                    return {g: (['north','south'] if g in ('G0','G4') else ['south','north']) for g in NAMES}
+                return {g: ['north','south'] for g in NAMES}
+        public={'switch_groups': self.groups}
+        frames=[{'responses': {'full': {'intervention':('east' if i % 2 else 'west'),
+                'response':'north', 'after_intervention':[i,0]}}} for i in range(20)]
+        records=infer(public,frames,FinalDiscriminator())
+        self.assertEqual(sum(x > 1e-12 for x in records[-1]['goal_probabilities'].values()), 8)
+        case={'public':public, 'reveal': {'private': {'case_id':'test','rupture_turn':11,
+              'goal_before':0,'goal_after':4}, 'wrapper_trace': {'full': [{'resistance':0} for _ in range(20)]}}}
+        result=score(case,records)
+        self.assertEqual(result['remaining_goals_at_post_window'], 2)
+        self.assertEqual(result['source_replay_mismatch_turns'], [])
 
 
 if __name__ == '__main__':

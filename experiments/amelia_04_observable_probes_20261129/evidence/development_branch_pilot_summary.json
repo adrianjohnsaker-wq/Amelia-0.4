@@ -1,0 +1,14 @@
+{
+  "all_eight_distinct_signatures": 4,
+  "gate_85_percent": null,
+  "jevon_batches": 48,
+  "limits": [
+    "Diagnostic uses oracle access and precomputed source responses in one process.",
+    "It does not test a live two-way source or a predictive benefit from Amelia."
+  ],
+  "max_probes": 12,
+  "n": 4,
+  "recover_14": 4,
+  "recover_9": 4,
+  "source": "actual Jevon response table, goal-independent geometry-selected relocation pulses; single-process diagnostic simulation"
+}
