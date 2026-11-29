@@ -1,0 +1,24 @@
+name: Amelia 0.4 active source and relay preflight
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/preflight.trigger]
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independently operated source and relay without exposing credentials
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python experiments/amelia04_active_20261129/preflight.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-active-preflight
+          path: preflight_output/
+          if-no-files-found: warn
+          retention-days: 90
