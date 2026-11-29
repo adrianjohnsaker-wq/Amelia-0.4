@@ -1,0 +1,156 @@
+{
+  "actual_actions": {
+    "east": 478,
+    "north": 447,
+    "pulse0": 105,
+    "pulse1": 61,
+    "pulse2": 65,
+    "pulse3": 70,
+    "pulse4": 74,
+    "pulse5": 53,
+    "south": 340,
+    "west": 387
+  },
+  "arms": {
+    "dynamic": {
+      "censored": 0,
+      "correct_then_wrong": 1,
+      "correct_with_next": 875,
+      "final_alternative_correct": 80,
+      "post_alt_correct": 1064,
+      "post_goal_correct": 955,
+      "recovery_restricted_mean": 4.075
+    },
+    "fixed": {
+      "censored": 0,
+      "correct_then_wrong": 1,
+      "correct_with_next": 872,
+      "final_alternative_correct": 80,
+      "post_alt_correct": 1062,
+      "post_goal_correct": 952,
+      "recovery_restricted_mean": 4.1125
+    },
+    "history_maze": {
+      "censored": 0,
+      "correct_then_wrong": 0,
+      "correct_with_next": 878,
+      "final_alternative_correct": 80,
+      "post_alt_correct": 1068,
+      "post_goal_correct": 958,
+      "recovery_restricted_mean": 4.025
+    },
+    "linguistic": {
+      "censored": 0,
+      "correct_then_wrong": 7,
+      "correct_with_next": 888,
+      "final_alternative_correct": 80,
+      "post_alt_correct": 1067,
+      "post_goal_correct": 968,
+      "recovery_restricted_mean": 3.9875
+    },
+    "no_mesh": {
+      "censored": 0,
+      "correct_then_wrong": 4,
+      "correct_with_next": 880,
+      "final_alternative_correct": 80,
+      "post_alt_correct": 1063,
+      "post_goal_correct": 960,
+      "recovery_restricted_mean": 4.05
+    }
+  },
+  "first_case_example": {
+    "case_id": "matched-evaluation-00000",
+    "final_alternative_intervention": "pulse0",
+    "final_alternative_observation": "north",
+    "final_alternative_prediction": "north",
+    "goal_after": "G1",
+    "goal_before": "G6",
+    "selection": "first case in sorted identifier order, regardless of outcome",
+    "switch_turn_zero_based": 10,
+    "turns": [
+      {
+        "confidence": 0.3872327389542969,
+        "hypothesis": "G6",
+        "intervention": "north",
+        "mesh_fraction": 0.2740232546037151,
+        "observed_response": "south",
+        "predicted_response": "south",
+        "turn_zero_based": 9
+      },
+      {
+        "confidence": 0.3074308474513994,
+        "hypothesis": "G6",
+        "intervention": "north",
+        "mesh_fraction": 0.4189633078475753,
+        "observed_response": "north",
+        "predicted_response": "south",
+        "turn_zero_based": 10
+      },
+      {
+        "confidence": 0.27537046549427174,
+        "hypothesis": "G3",
+        "intervention": "pulse1",
+        "mesh_fraction": 0.4013794239379116,
+        "observed_response": "south",
+        "predicted_response": "south",
+        "turn_zero_based": 11
+      },
+      {
+        "confidence": 0.5073587743294089,
+        "hypothesis": "G4",
+        "intervention": "pulse2",
+        "mesh_fraction": 0.4036241497108488,
+        "observed_response": "east",
+        "predicted_response": "west",
+        "turn_zero_based": 12
+      }
+    ]
+  },
+  "governor_recovery_ticks": {
+    "dynamic": 78,
+    "fixed": 114,
+    "no_mesh": 26
+  },
+  "paired_mcnemar_recount": {
+    "fixed": {
+      "comparison_only_correct": 0,
+      "dynamic_only_correct": 0,
+      "p_exact": 1.0
+    },
+    "history_maze": {
+      "comparison_only_correct": 0,
+      "dynamic_only_correct": 0,
+      "p_exact": 1.0
+    },
+    "linguistic": {
+      "comparison_only_correct": 0,
+      "dynamic_only_correct": 0,
+      "p_exact": 1.0
+    },
+    "no_mesh": {
+      "comparison_only_correct": 0,
+      "dynamic_only_correct": 0,
+      "p_exact": 1.0
+    }
+  },
+  "post3_minus_pre3_mesh_fraction": 0.17047098261565058,
+  "proposal_disagreements": {
+    "dynamic": 0,
+    "fixed": 53,
+    "history_maze": 179,
+    "linguistic": 157,
+    "no_mesh": 98
+  },
+  "same_prestate_route_shifts": {
+    "dynamic_vs_fixed": 147,
+    "dynamic_vs_no_mesh": 135
+  },
+  "sessions": 80,
+  "source_alternative_different_responses": 1478,
+  "source_events_admitted": {
+    "dynamic": 2080,
+    "fixed": 2080,
+    "no_mesh": 2080
+  },
+  "status": "PASS"
+}

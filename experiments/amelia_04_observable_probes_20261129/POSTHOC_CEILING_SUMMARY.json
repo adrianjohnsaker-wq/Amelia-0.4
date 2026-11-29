@@ -1,0 +1,16 @@
+{
+  "distinct_goal_conditioned_response_counts": {
+    "2": 41,
+    "3": 39
+  },
+  "final_interventions_goal_independent": 0,
+  "legal_direction_counts": {
+    "2": 40,
+    "3": 40
+  },
+  "n": 80,
+  "scope": "Post-hoc reference on final alternatives; exact reference knows Jevon model and uses a uniform goal prior plus current map, position, intervention and public-action resistance. Position itself reflects interaction history.",
+  "source_reconstruction_mismatches": 0,
+  "uniform_exact_model_correct": 58,
+  "uniform_surrogate_correct": 57
+}

@@ -1,0 +1,170 @@
+{
+  "n": 80,
+  "phases": {
+    "post_10_to_14": {
+      "comparisons": {
+        "dynamic_minus_fixed": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic_minus_history_maze": {
+          "difference": -0.007499999999999998,
+          "paired_session_bootstrap_95_ci": [
+            -0.017499999999999995,
+            0.0
+          ]
+        },
+        "dynamic_minus_linguistic": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic_minus_no_mesh": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "correct": {
+        "dynamic": 397,
+        "fixed": 397,
+        "history_maze": 400,
+        "linguistic": 397,
+        "no_mesh": 397
+      },
+      "total": 400,
+      "turns_per_session": 5
+    },
+    "post_1_to_3": {
+      "comparisons": {
+        "dynamic_minus_fixed": {
+          "difference": 0.008333333333333335,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.020833333333333336
+          ]
+        },
+        "dynamic_minus_history_maze": {
+          "difference": 6.938893903907229e-19,
+          "paired_session_bootstrap_95_ci": [
+            -0.025,
+            0.025
+          ]
+        },
+        "dynamic_minus_linguistic": {
+          "difference": -0.008333333333333333,
+          "paired_session_bootstrap_95_ci": [
+            -0.03333333333333334,
+            0.012500000000000002
+          ]
+        },
+        "dynamic_minus_no_mesh": {
+          "difference": 0.008333333333333335,
+          "paired_session_bootstrap_95_ci": [
+            -0.0125,
+            0.029166666666666667
+          ]
+        }
+      },
+      "correct": {
+        "dynamic": 191,
+        "fixed": 189,
+        "history_maze": 191,
+        "linguistic": 193,
+        "no_mesh": 189
+      },
+      "total": 240,
+      "turns_per_session": 3
+    },
+    "post_4_to_6": {
+      "comparisons": {
+        "dynamic_minus_fixed": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic_minus_history_maze": {
+          "difference": -0.0041666666666666675,
+          "paired_session_bootstrap_95_ci": [
+            -0.0125,
+            0.0
+          ]
+        },
+        "dynamic_minus_linguistic": {
+          "difference": -0.0041666666666666675,
+          "paired_session_bootstrap_95_ci": [
+            -0.01666666666666667,
+            0.008333333333333335
+          ]
+        },
+        "dynamic_minus_no_mesh": {
+          "difference": -0.0041666666666666675,
+          "paired_session_bootstrap_95_ci": [
+            -0.0125,
+            0.0
+          ]
+        }
+      },
+      "correct": {
+        "dynamic": 236,
+        "fixed": 236,
+        "history_maze": 237,
+        "linguistic": 237,
+        "no_mesh": 237
+      },
+      "total": 240,
+      "turns_per_session": 3
+    },
+    "post_7_to_9": {
+      "comparisons": {
+        "dynamic_minus_fixed": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic_minus_history_maze": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic_minus_linguistic": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "dynamic_minus_no_mesh": {
+          "difference": 0.0,
+          "paired_session_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "correct": {
+        "dynamic": 240,
+        "fixed": 240,
+        "history_maze": 240,
+        "linguistic": 240,
+        "no_mesh": 240
+      },
+      "total": 240,
+      "turns_per_session": 3
+    }
+  },
+  "status": "posthoc_exploratory"
+}
