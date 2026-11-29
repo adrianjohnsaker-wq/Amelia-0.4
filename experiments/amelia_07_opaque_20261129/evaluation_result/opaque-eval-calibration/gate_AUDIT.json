@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "ideal_goal_correct": 47,
+    "ideal_response_correct": 48,
+    "ideal_two_consecutive_goal_correct": 39,
+    "short_window_correct": 24
+  },
+  "gate_pass": true,
+  "last_journal_sha256": "8d221ba08a36c4c0b64ceb840bf8b43d057e38082a1d55ed65b08866b5e1e8ab",
+  "n": 48,
+  "status": "PASS",
+  "structural_check": {
+    "PROBE_X": {
+      "3": 70,
+      "4": 505,
+      "5": 334
+    },
+    "PROBE_Z": {
+      "3": 202,
+      "4": 474,
+      "5": 233
+    }
+  }
+}

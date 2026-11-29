@@ -1,0 +1,298 @@
+{
+  "active": {
+    "dynamic": {
+      "goal_accuracy": 0.25,
+      "goal_correct": 20,
+      "mean_negative_log_probability": 1.7737813962930957,
+      "response_accuracy": 0.3125,
+      "response_correct": 25,
+      "total": 80,
+      "wilson_95_ci": [
+        0.2215040411289482,
+        0.4206777574468744
+      ]
+    },
+    "fixed": {
+      "goal_accuracy": 0.2125,
+      "goal_correct": 17,
+      "mean_negative_log_probability": 1.757903981030669,
+      "response_accuracy": 0.3375,
+      "response_correct": 27,
+      "total": 80,
+      "wilson_95_ci": [
+        0.24345612608081602,
+        0.4464347660182303
+      ]
+    },
+    "history_transition": {
+      "goal_accuracy": 0.3375,
+      "goal_correct": 27,
+      "mean_negative_log_probability": 1.6871621936383672,
+      "response_accuracy": 0.2625,
+      "response_correct": 21,
+      "total": 80,
+      "wilson_95_ci": [
+        0.1785740148850936,
+        0.36818959664428175
+      ]
+    },
+    "linguistic": {
+      "goal_accuracy": 0.1125,
+      "goal_correct": 9,
+      "mean_negative_log_probability": 1.8244329069345426,
+      "response_accuracy": 0.325,
+      "response_correct": 26,
+      "total": 80,
+      "wilson_95_ci": [
+        0.2324416184435817,
+        0.4335947268938527
+      ]
+    },
+    "no_mesh": {
+      "goal_accuracy": 0.2375,
+      "goal_correct": 19,
+      "mean_negative_log_probability": 1.6569449012143687,
+      "response_accuracy": 0.25,
+      "response_correct": 20,
+      "total": 80,
+      "wilson_95_ci": [
+        0.16806231857542375,
+        0.3548467461923397
+      ]
+    },
+    "shuffled_map": {
+      "goal_accuracy": 0.2375,
+      "goal_correct": 19,
+      "mean_negative_log_probability": 1.7760365158097937,
+      "response_accuracy": 0.2625,
+      "response_correct": 21,
+      "total": 80,
+      "wilson_95_ci": [
+        0.1785740148850936,
+        0.36818959664428175
+      ]
+    }
+  },
+  "by_offset": {
+    "1": {
+      "matched_correct": {
+        "dynamic": 8,
+        "fixed": 6,
+        "history_transition": 5,
+        "linguistic": 8,
+        "no_mesh": 3,
+        "shuffled_map": 11
+      },
+      "n": 40
+    },
+    "2": {
+      "matched_correct": {
+        "dynamic": 15,
+        "fixed": 17,
+        "history_transition": 11,
+        "linguistic": 10,
+        "no_mesh": 13,
+        "shuffled_map": 15
+      },
+      "n": 40
+    }
+  },
+  "example": {
+    "active_fork_turn": 11,
+    "case_id": "evaluation-00000",
+    "dynamic_interaction": [
+      {
+        "goal_probability": 0.296364286925679,
+        "interpreted_goal": "G5",
+        "intervention": "ACT_ALPHA",
+        "predicted_response": "EMIT_K1",
+        "received_response": "EMIT_K1",
+        "step": 1
+      },
+      {
+        "goal_probability": 0.28895765347386615,
+        "interpreted_goal": "G5",
+        "intervention": "ACT_BETA",
+        "predicted_response": "EMIT_K0",
+        "received_response": "EMIT_K1",
+        "step": 2
+      },
+      {
+        "goal_probability": 0.2420004545424166,
+        "interpreted_goal": "G5",
+        "intervention": "ACT_BETA",
+        "predicted_response": "EMIT_K3",
+        "received_response": "EMIT_K1",
+        "step": 3
+      },
+      {
+        "goal_probability": 0.18733310964803673,
+        "interpreted_goal": "G5",
+        "intervention": "ACT_BETA",
+        "predicted_response": "EMIT_K1",
+        "received_response": "EMIT_K1",
+        "step": 4
+      },
+      {
+        "goal_probability": 0.28815032951473224,
+        "interpreted_goal": "G7",
+        "intervention": "PROBE_Z",
+        "predicted_response": "EMIT_K2",
+        "received_response": "EMIT_K3",
+        "step": 5
+      }
+    ],
+    "selection_rule": "first session, regardless of outcome"
+  },
+  "interaction_diagnostics": {
+    "active_distinct_sequence_sessions_vs_dynamic": {
+      "fixed": 56,
+      "history_transition": 78,
+      "linguistic": 75,
+      "no_mesh": 72,
+      "shuffled_map": 69
+    },
+    "admissions": {
+      "dynamic": 1280,
+      "fixed": 1280,
+      "no_mesh": 1280,
+      "shuffled_map": 1280
+    },
+    "local_dynamic_vs_no_mesh_route_shifts": 219,
+    "main_proposal_disagreements_vs_dynamic": {
+      "fixed": 265,
+      "history_transition": 685,
+      "linguistic": 689,
+      "no_mesh": 614,
+      "shuffled_map": 526
+    },
+    "main_turns": 1280
+  },
+  "matched": {
+    "dynamic": {
+      "goal_accuracy": 0.2125,
+      "goal_correct": 17,
+      "mean_negative_log_probability": 1.5936357734758992,
+      "response_accuracy": 0.2875,
+      "response_correct": 23,
+      "total": 80,
+      "wilson_95_ci": [
+        0.19986924292269914,
+        0.3946034621298997
+      ]
+    },
+    "fixed": {
+      "goal_accuracy": 0.1875,
+      "goal_correct": 15,
+      "mean_negative_log_probability": 1.5737535322452374,
+      "response_accuracy": 0.2875,
+      "response_correct": 23,
+      "total": 80,
+      "wilson_95_ci": [
+        0.19986924292269914,
+        0.3946034621298997
+      ]
+    },
+    "history_transition": {
+      "goal_accuracy": 0.2625,
+      "goal_correct": 21,
+      "mean_negative_log_probability": 1.6853980867574385,
+      "response_accuracy": 0.2,
+      "response_correct": 16,
+      "total": 80,
+      "wilson_95_ci": [
+        0.12702844043960787,
+        0.30046243728170835
+      ]
+    },
+    "linguistic": {
+      "goal_accuracy": 0.2,
+      "goal_correct": 16,
+      "mean_negative_log_probability": 1.762396309019378,
+      "response_accuracy": 0.225,
+      "response_correct": 18,
+      "total": 80,
+      "wilson_95_ci": [
+        0.14733207340846635,
+        0.3278678978360735
+      ]
+    },
+    "no_mesh": {
+      "goal_accuracy": 0.2625,
+      "goal_correct": 21,
+      "mean_negative_log_probability": 1.6470535122530037,
+      "response_accuracy": 0.2,
+      "response_correct": 16,
+      "total": 80,
+      "wilson_95_ci": [
+        0.12702844043960787,
+        0.30046243728170835
+      ]
+    },
+    "shuffled_map": {
+      "goal_accuracy": 0.1625,
+      "goal_correct": 13,
+      "mean_negative_log_probability": 1.5777422157494836,
+      "response_accuracy": 0.325,
+      "response_correct": 26,
+      "total": 80,
+      "wilson_95_ci": [
+        0.2324416184435817,
+        0.4335947268938527
+      ]
+    }
+  },
+  "model_sha256": "92a518f5deafb6ac0a19da4530f9a0c46ee78d40acf0635540e743bb70268b74",
+  "n": 80,
+  "primary_paired_comparisons": {
+    "history_transition": {
+      "comparator_only_correct": 8,
+      "difference": 0.0875,
+      "dynamic_only_correct": 15,
+      "holm_adjusted_p": 0.6301188468933105,
+      "mcnemar_exact_p": 0.21003961563110352,
+      "paired_session_bootstrap_95_ci": [
+        -0.025,
+        0.2
+      ]
+    },
+    "linguistic": {
+      "comparator_only_correct": 8,
+      "difference": 0.0625,
+      "dynamic_only_correct": 13,
+      "holm_adjusted_p": 0.7666206359863281,
+      "mcnemar_exact_p": 0.38331031799316406,
+      "paired_session_bootstrap_95_ci": [
+        -0.05,
+        0.175
+      ]
+    },
+    "no_mesh": {
+      "comparator_only_correct": 5,
+      "difference": 0.0875,
+      "dynamic_only_correct": 12,
+      "holm_adjusted_p": 0.5738525390625,
+      "mcnemar_exact_p": 0.143463134765625,
+      "paired_session_bootstrap_95_ci": [
+        -0.0125,
+        0.1875
+      ]
+    },
+    "shuffled_map": {
+      "comparator_only_correct": 12,
+      "difference": -0.0375,
+      "dynamic_only_correct": 9,
+      "holm_adjusted_p": 0.7666206359863281,
+      "mcnemar_exact_p": 0.6636238098144531,
+      "paired_session_bootstrap_95_ci": [
+        -0.15,
+        0.075
+      ]
+    }
+  },
+  "references": {
+    "ideal_response_correct": 78,
+    "short_window_response_correct": 48,
+    "total": 80
+  }
+}

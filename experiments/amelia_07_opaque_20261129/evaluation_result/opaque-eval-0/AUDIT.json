@@ -1,0 +1,22 @@
+{
+  "active_response_correct": {
+    "dynamic": 7,
+    "fixed": 8,
+    "history_transition": 7,
+    "linguistic": 9,
+    "no_mesh": 7,
+    "shuffled_map": 4
+  },
+  "last_journal_sha256": "3e0861b3dc82d6a5d61e4da5d55c7f13002b1584d537c0398d9c8b06a921ab5b",
+  "matched_response_correct": {
+    "dynamic": 5,
+    "fixed": 6,
+    "history_transition": 5,
+    "linguistic": 4,
+    "no_mesh": 6,
+    "shuffled_map": 9
+  },
+  "model_sha256": "92a518f5deafb6ac0a19da4530f9a0c46ee78d40acf0635540e743bb70268b74",
+  "n": 20,
+  "status": "PASS"
+}
