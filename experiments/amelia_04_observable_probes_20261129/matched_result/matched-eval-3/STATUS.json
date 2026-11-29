@@ -1,0 +1,8 @@
+{
+  "fitted_sha256": "cffe75f13b83ad914c8b57388b8ed4bbd3f0c889ac37ec016acefb5b2356d21b",
+  "journal_head_sha256": "2766d3a9dec29832fedb445348d5ae81358749e43a7b376642949a03af368666",
+  "n": 20,
+  "public_layout_rejections": 0,
+  "scope": "Same-history Amelia 0.4 research port with engineered Jevon checkpoint interventions",
+  "status": "complete"
+}

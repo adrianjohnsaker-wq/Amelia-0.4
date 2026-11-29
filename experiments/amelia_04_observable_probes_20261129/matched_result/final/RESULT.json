@@ -1,0 +1,199 @@
+{
+  "fitted_sha256": "cffe75f13b83ad914c8b57388b8ed4bbd3f0c889ac37ec016acefb5b2356d21b",
+  "journal_heads": {
+    "matched-eval-0": "27c3e28c79a0a08e05f0fbd27245b56afbb46fbc05ab80c3c432cc4c33ed06ce",
+    "matched-eval-1": "8c73564459ae59021090f091d59ee8c90788ec3c6ba85ce8775191413aba48e0",
+    "matched-eval-2": "bdcc6b2d43d4e93c5ce978bb537b777072eb07813fe62729d87e5d648c534155",
+    "matched-eval-3": "2766d3a9dec29832fedb445348d5ae81358749e43a7b376642949a03af368666"
+  },
+  "matched": {
+    "dynamic": {
+      "correct_goal_hypothesis_with_next_forecast": 875,
+      "correct_goal_then_wrong_next_forecast": 1,
+      "final_alternative_correct": 80,
+      "final_alternative_total": 80,
+      "goal_recovery_censored_at_14": 0,
+      "mean_final_alternative_brier_score": 0.00648085924125625,
+      "mean_final_alternative_log_loss": 0.020317497500313246,
+      "post14_alternative_correct": 1064,
+      "post14_alternative_total": 1120,
+      "post14_goal_hypothesis_correct": 955,
+      "post14_goal_hypothesis_total": 1120,
+      "pre_switch_actual_correct": 617,
+      "pre_switch_actual_total": 743,
+      "restricted_mean_goal_recovery_turns": 4.075
+    },
+    "fixed": {
+      "correct_goal_hypothesis_with_next_forecast": 872,
+      "correct_goal_then_wrong_next_forecast": 1,
+      "final_alternative_correct": 80,
+      "final_alternative_total": 80,
+      "goal_recovery_censored_at_14": 0,
+      "mean_final_alternative_brier_score": 0.006480852545897292,
+      "mean_final_alternative_log_loss": 0.02031732896025266,
+      "post14_alternative_correct": 1062,
+      "post14_alternative_total": 1120,
+      "post14_goal_hypothesis_correct": 952,
+      "post14_goal_hypothesis_total": 1120,
+      "pre_switch_actual_correct": 628,
+      "pre_switch_actual_total": 743,
+      "restricted_mean_goal_recovery_turns": 4.1125
+    },
+    "history_maze": {
+      "correct_goal_hypothesis_with_next_forecast": 878,
+      "correct_goal_then_wrong_next_forecast": 0,
+      "final_alternative_correct": 80,
+      "final_alternative_total": 80,
+      "goal_recovery_censored_at_14": 0,
+      "mean_final_alternative_brier_score": 0.0064808623832758785,
+      "mean_final_alternative_log_loss": 0.020317576516173837,
+      "post14_alternative_correct": 1068,
+      "post14_alternative_total": 1120,
+      "post14_goal_hypothesis_correct": 958,
+      "post14_goal_hypothesis_total": 1120,
+      "pre_switch_actual_correct": 642,
+      "pre_switch_actual_total": 743,
+      "restricted_mean_goal_recovery_turns": 4.025
+    },
+    "linguistic": {
+      "correct_goal_hypothesis_with_next_forecast": 888,
+      "correct_goal_then_wrong_next_forecast": 7,
+      "final_alternative_correct": 80,
+      "final_alternative_total": 80,
+      "goal_recovery_censored_at_14": 0,
+      "mean_final_alternative_brier_score": 0.006480851972617692,
+      "mean_final_alternative_log_loss": 0.020317314518896318,
+      "post14_alternative_correct": 1067,
+      "post14_alternative_total": 1120,
+      "post14_goal_hypothesis_correct": 968,
+      "post14_goal_hypothesis_total": 1120,
+      "pre_switch_actual_correct": 616,
+      "pre_switch_actual_total": 743,
+      "restricted_mean_goal_recovery_turns": 3.9875
+    },
+    "no_mesh": {
+      "correct_goal_hypothesis_with_next_forecast": 880,
+      "correct_goal_then_wrong_next_forecast": 4,
+      "final_alternative_correct": 80,
+      "final_alternative_total": 80,
+      "goal_recovery_censored_at_14": 0,
+      "mean_final_alternative_brier_score": 0.006480845133331059,
+      "mean_final_alternative_log_loss": 0.020317142106793137,
+      "post14_alternative_correct": 1063,
+      "post14_alternative_total": 1120,
+      "post14_goal_hypothesis_correct": 960,
+      "post14_goal_hypothesis_total": 1120,
+      "pre_switch_actual_correct": 619,
+      "pre_switch_actual_total": 743,
+      "restricted_mean_goal_recovery_turns": 4.05
+    }
+  },
+  "n": 80,
+  "primary_final_alternative_comparisons": {
+    "dynamic_minus_fixed": {
+      "comparison_only_correct": 0,
+      "difference": 0.0,
+      "dynamic_only_correct": 0,
+      "exact_mcnemar_p_two_sided": 1.0,
+      "holm_adjusted_p_two_sided": 1.0,
+      "paired_session_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "dynamic_minus_history_maze": {
+      "comparison_only_correct": 0,
+      "difference": 0.0,
+      "dynamic_only_correct": 0,
+      "exact_mcnemar_p_two_sided": 1.0,
+      "holm_adjusted_p_two_sided": 1.0,
+      "paired_session_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "dynamic_minus_linguistic": {
+      "comparison_only_correct": 0,
+      "difference": 0.0,
+      "dynamic_only_correct": 0,
+      "exact_mcnemar_p_two_sided": 1.0,
+      "holm_adjusted_p_two_sided": 1.0,
+      "paired_session_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "dynamic_minus_no_mesh": {
+      "comparison_only_correct": 0,
+      "difference": 0.0,
+      "dynamic_only_correct": 0,
+      "exact_mcnemar_p_two_sided": 1.0,
+      "holm_adjusted_p_two_sided": 1.0,
+      "paired_session_bootstrap_95_ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scope": "Known engineered Jevon source; shared interaction histories; Amelia 0.4 research port, not tablet.",
+  "secondary": {
+    "actual_selected_actions": {
+      "east": 478,
+      "north": 447,
+      "pulse0": 105,
+      "pulse1": 61,
+      "pulse2": 65,
+      "pulse3": 70,
+      "pulse4": 74,
+      "pulse5": 53,
+      "south": 340,
+      "west": 387
+    },
+    "admitted_per_arm": {
+      "dynamic": 2080,
+      "fixed": 2080,
+      "no_mesh": 2080
+    },
+    "dynamic_vs_fixed_same_prestate_route_shifts": 147,
+    "dynamic_vs_no_mesh_same_prestate_route_shifts": 135,
+    "governor_recovery_ticks_per_arm": {
+      "dynamic": 78,
+      "fixed": 114,
+      "no_mesh": 26
+    },
+    "mean_dynamic_mesh_fraction": 0.18567751346759623,
+    "mean_response_surprise": 0.20175028978848583,
+    "note": "Proposals are evaluated on the shared Amelia history; separate active-policy outcomes were not run.",
+    "post3_minus_pre3_mesh_fraction": {
+      "mean": 0.17047098261565058,
+      "paired_session_bootstrap_95_ci": [
+        0.15625149760476792,
+        0.18440140383582337
+      ]
+    },
+    "post3_minus_pre3_surprise": {
+      "mean": 0.3353766788491922,
+      "paired_session_bootstrap_95_ci": [
+        0.27789293052845415,
+        0.39193050941579044
+      ]
+    },
+    "proposal_disagreements_vs_dynamic": {
+      "fixed": 53,
+      "history_maze": 179,
+      "linguistic": 157,
+      "no_mesh": 98
+    },
+    "sessions_with_proposal_disagreement": {
+      "fixed": 35,
+      "history_maze": 72,
+      "linguistic": 65,
+      "no_mesh": 56
+    },
+    "source_different_responses": 1478,
+    "source_events_offered_per_numogram_arm": 2080,
+    "source_final_different_responses": 58,
+    "source_paired_interventions": 2080
+  },
+  "status": "complete"
+}

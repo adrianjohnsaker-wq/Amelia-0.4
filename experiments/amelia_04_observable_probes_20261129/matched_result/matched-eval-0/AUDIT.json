@@ -1,0 +1,31 @@
+{
+  "completed": 20,
+  "files_sha256": {
+    "FullNumogram.py": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8",
+    "experiments/amelia_04_observable_probes_20261129/MATCHED_PROTOCOL.md": "fb8ce06526cfd35b7746c9f9adc23fad829abf734b8670597c8556ab9f171d58",
+    "experiments/amelia_04_observable_probes_20261129/adaptive_mesh.py": "f561c777780acc075f1a1042ff1e4dc62b788c2df516ea0f085c997d5ee6cbb2",
+    "experiments/amelia_04_observable_probes_20261129/analyse_matched.py": "ce9eca34f630a92a9b25c643d668f216008833a02f151df8c22dc62593c217fe",
+    "experiments/amelia_04_observable_probes_20261129/audit_matched.py": "9d7c8721c80c0842b55e7d13ff30a2644d9d8a3444354e6bf7a36b82b64b8f60",
+    "experiments/amelia_04_observable_probes_20261129/exact_observer.py": "7c8ce21e3f4ead99597726c7a3533a7f9faf991c55a3c86d887266adadcb011c",
+    "experiments/amelia_04_observable_probes_20261129/fit_readers.py": "4f9188633fdbd2f7a323fcf3a9e58c0fec1d132b73e2a25fe1e07b95ba114549",
+    "experiments/amelia_04_observable_probes_20261129/matched_eval.py": "23be91c1348a30d3870811cadd617b79f62e0bf145a0ec50706f53fd9c5ff8b8",
+    "experiments/amelia_04_observable_probes_20261129/matched_models.py": "f8d0fe4d4442369cd94f98ff668a0ec3cef398aa074e1dc6ad6f4bcda361279f",
+    "experiments/amelia_04_observable_probes_20261129/matched_source_worker.py": "c87059f7daacc16a1a3aca6f76033825132e2343c5035ec2cdd26dd6869ad430",
+    "experiments/amelia_04_observable_probes_20261129/probe_design.py": "a59ff64016e5365bffa13019186d941d44f6cbfaaee37598fdf2368877c38ff4",
+    "experiments/amelia_04_observable_probes_20261129/probe_policy.py": "572c49e4702d9d0617780ba350285b55cb57822f80f1cf95f964cd8209218a26",
+    "experiments/amelia_05_nonstationary_20261129/readers.py": "9a494a31271bb03fb45de073487547c6b71b7d7461da9e75b0a005f6fdabc530",
+    "experiments/jevon_interface_20261129/adapter.py": "1852cf8e846bc45f8f92dde42c1d0906d833e9435dc7602f33baae5c7739a139",
+    "experiments/jevon_interface_20261129/encoding.py": "bf838b8bc2fe469bfe8d96a0e85210945404b662fb8211a4ea32161b604d2b0a",
+    "experiments/jevon_interface_20261129/third_party/jevon/SOURCE_MANIFEST.json": "0067a97f331f4541076d17e65f56dbde9ac4347ea013c5a795d2c144ee1562b3",
+    "experiments/p316/DynamicNumogram.py": "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6"
+  },
+  "fitted_sha256": "cffe75f13b83ad914c8b57388b8ed4bbd3f0c889ac37ec016acefb5b2356d21b",
+  "github_sha": "b9dee4ab27cb9dcff52034f99f94463df54a374f",
+  "journal_head_sha256": "27c3e28c79a0a08e05f0fbd27245b56afbb46fbc05ab80c3c432cc4c33ed06ce",
+  "limitation": "Local ordering and consistency, not an external timestamp or proof of an independent mind.",
+  "matched_turns_checked": 520,
+  "public_layout_rejections": 0,
+  "source_interventions_checked": 1040,
+  "source_model_sha256": "42940a69544849f3e846f3e2119e3b01e769ba10ee1e21e68cd69203cfa4d64f",
+  "status": "PASS"
+}
