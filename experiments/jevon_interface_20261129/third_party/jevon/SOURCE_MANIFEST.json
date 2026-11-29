@@ -1,0 +1,103 @@
+{
+  "files": [
+    {
+      "local_change": null,
+      "packaged_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "path": "LICENSE",
+      "upstream_git_blob_sha1": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "396f07b0f9de450c69f2185e4b9f72a1c515a25cf9f8bd01d415e22db3387b52",
+      "path": "envs/__init__.py",
+      "upstream_git_blob_sha1": "e434529afd11ed7d443710b96809a2c316f051ba"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "6ef45ed69e4a1fed10cfa929c42cfd058a5c388aa26149651f4680690a047a80",
+      "path": "envs/maze.py",
+      "upstream_git_blob_sha1": "a38dc9999e76aae1dabc65616abe6fbe72e7dbc8"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "b8b100c5a097e39c95f5f7837c234c8183fab80a593f36603256d188bbad9cbe",
+      "path": "envs/snake.py",
+      "upstream_git_blob_sha1": "1840cc56a2ab6738aa30229b089b6285fe93f1dd"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "7290a349edf522463e5c137d81ec6d6844f6ea67bb8479866b006a51d5f9393f",
+      "path": "jevon/__init__.py",
+      "upstream_git_blob_sha1": "0192ba3e6ae0597d55d5ee9f62f240c4f4740ab9"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "978d7c23c1639c356b7f6b517719187144325a8d56322c7fcbb34f62b4dcd36c",
+      "path": "jevon/data.py",
+      "upstream_git_blob_sha1": "9c0472ec2dcc7eaf41f087084876829e51e5dddc"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "54f649e58eba122e3ec03b99390fbb56c9b76e42010bc8d270ebfaeab73b60ba",
+      "path": "jevon/grid.py",
+      "upstream_git_blob_sha1": "b131c6f7450cdd86da4ca7e7d5b31a398978a862"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "ba0f979bdcd68be4ec74bb3f859c1b112fd74b19c59cd33d2c2e13d563e0a979",
+      "path": "jevon/hub.py",
+      "upstream_git_blob_sha1": "63040c5c7572aa6ff80a68123adca37b10a05bdc"
+    },
+    {
+      "local_change": "weights_only=True",
+      "packaged_sha256": "2d10390db41628da7d19f886eb28bef3dec9b30c32fda9b6dd37d48f34c83451",
+      "path": "jevon/inference.py",
+      "upstream_git_blob_sha1": "6a8e3a79916366de9b15ddec10c68aab00808c56"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "1db9c22ee3a0d5ec04792883c1c0367790226b8aec2f54a055bd8a6e2d507dd1",
+      "path": "jevon/losses.py",
+      "upstream_git_blob_sha1": "f503281765da35333b8e53a8fae8dc9920a9868a"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "777b4852191ad71b58eb720be974a1e0d8766e3c346579fc72c9ec7c65a888e3",
+      "path": "jevon/modeling.py",
+      "upstream_git_blob_sha1": "e0e0c92248e98f8efd3752843ff724db288a04dc"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "d1a69854ce17c573b7d2ecfbda777c8556d2e5e211d2186f39bddf9cb820b9d5",
+      "path": "jevon/planner.py",
+      "upstream_git_blob_sha1": "183a444e5bcf3737266530d54488bb47a67157a8"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "a3b3f3935ab631e47973f841465b42ff17517d100bb2f048be79cb9e55cebc1a",
+      "path": "jevon/tokenizer.py",
+      "upstream_git_blob_sha1": "a1e56ecbb18c2d4f43e5a34d03de4b31df9a5ae0"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "d4e51d82e4cacd48e348fe2a0f1a37e8eeb12c5d4996da3ec98c6c6b0652ac08",
+      "path": "runs/jevon-final/config.json",
+      "upstream_git_blob_sha1": "0669987c7510c25dd173f58aee87836a332fae04"
+    },
+    {
+      "local_change": null,
+      "packaged_sha256": "393c3dfe95426d5a098ec09ba4c7d9ac5bec7a697f4d22b8464e9e9e55ba92c2",
+      "path": "runs/jevon-final/tokenizer.json",
+      "upstream_git_blob_sha1": "31a43de1da5d7b73475f98167a7a313f160e889e"
+    }
+  ],
+  "license": "AGPL-3.0-or-later",
+  "python": "3.12.14",
+  "pytorch": "2.4.0+cpu",
+  "revision": "97f78c9afc6fc949f5714d5ede85c6c66bf911ff",
+  "source": "https://huggingface.co/lewislululu/jevon",
+  "torch_wheel_sha256": "78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3",
+  "upstream_files_checked": 15,
+  "weights_included": false,
+  "weights_sha256": "42940a69544849f3e846f3e2119e3b01e769ba10ee1e21e68cd69203cfa4d64f"
+}
