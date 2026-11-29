@@ -1,0 +1,30 @@
+name: Amelia 0.4 local linguistic relay
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/relay.trigger]
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install -q torch==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q 'transformers==4.45.2' 'safetensors>=0.4.5' 'numpy==1.26.4'
+      - name: Render the recorded Amelia 0.4 event
+        env: { OMP_NUM_THREADS: '4', OPENBLAS_NUM_THREADS: '1' }
+        run: python -u experiments/amelia04_active_20261129/relay_original_frame.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-local-relay
+          path: relay_output/
+          if-no-files-found: warn
+          retention-days: 90
