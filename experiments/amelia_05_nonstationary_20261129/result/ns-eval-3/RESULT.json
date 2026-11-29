@@ -1,0 +1,283 @@
+{
+  "active_policy": {
+    "full": {
+      "censored_at_9": 17,
+      "post9_response_correct": 127,
+      "post9_response_total": 180,
+      "restricted_mean_recovery_turns": 8.4
+    },
+    "history_full": {
+      "censored_at_9": 16,
+      "post9_response_correct": 125,
+      "post9_response_total": 180,
+      "restricted_mean_recovery_turns": 7.7
+    },
+    "history_recent": {
+      "censored_at_9": 16,
+      "post9_response_correct": 116,
+      "post9_response_total": 180,
+      "restricted_mean_recovery_turns": 8.2
+    },
+    "linguistic": {
+      "censored_at_9": 17,
+      "post9_response_correct": 124,
+      "post9_response_total": 180,
+      "restricted_mean_recovery_turns": 8.05
+    },
+    "no_mesh": {
+      "censored_at_9": 16,
+      "post9_response_correct": 123,
+      "post9_response_total": 180,
+      "restricted_mean_recovery_turns": 7.9
+    }
+  },
+  "active_policy_comparisons": {
+    "full_minus_history_full": {
+      "mean_difference": 0.7,
+      "paired_session_bootstrap_95_ci": [
+        -0.7,
+        2.25
+      ],
+      "paired_sign_flip_p_two_sided": 0.4503274836258187,
+      "permutations": 20000,
+      "seed": 53002
+    },
+    "full_minus_history_recent": {
+      "mean_difference": 0.2,
+      "paired_session_bootstrap_95_ci": [
+        -0.9,
+        1.25
+      ],
+      "paired_sign_flip_p_two_sided": 0.7982100894955252,
+      "permutations": 20000,
+      "seed": 53003
+    },
+    "full_minus_linguistic": {
+      "mean_difference": 0.35,
+      "paired_session_bootstrap_95_ci": [
+        -0.65,
+        1.5
+      ],
+      "paired_sign_flip_p_two_sided": 0.6233188340582971,
+      "permutations": 20000,
+      "seed": 53001
+    },
+    "full_minus_no_mesh": {
+      "mean_difference": 0.5,
+      "paired_session_bootstrap_95_ci": [
+        0.05,
+        1.15
+      ],
+      "paired_sign_flip_p_two_sided": 0.12439378031098446,
+      "permutations": 20000,
+      "seed": 53000
+    },
+    "note": "Secondary, unadjusted comparisons of different interaction trajectories in matched worlds."
+  },
+  "attempted_by_phase": {
+    "evaluation": 20
+  },
+  "calibration_complete": 48,
+  "evaluation_target": 20,
+  "incomplete_reasons": {},
+  "journal_head_sha256": "33d12a9c71458e33aa243bb505ecd7637f6a107d9b79c4403e79fec2e2a3aac1",
+  "matched_input": {
+    "full": {
+      "censored_at_9": 17,
+      "final_alternative_correct": 15,
+      "final_alternative_total": 20,
+      "post9_goal_correct": 17,
+      "post9_goal_total": 180,
+      "post9_response_correct": 127,
+      "post9_response_total": 180,
+      "pre_goal_correct": 39,
+      "pre_goal_total": 176,
+      "pre_response_correct": 100,
+      "pre_response_total": 176,
+      "restricted_mean_recovery_turns": 8.4
+    },
+    "history_full": {
+      "censored_at_9": 16,
+      "final_alternative_correct": 15,
+      "final_alternative_total": 20,
+      "post9_goal_correct": 34,
+      "post9_goal_total": 180,
+      "post9_response_correct": 125,
+      "post9_response_total": 180,
+      "pre_goal_correct": 37,
+      "pre_goal_total": 176,
+      "pre_response_correct": 109,
+      "pre_response_total": 176,
+      "restricted_mean_recovery_turns": 7.7
+    },
+    "history_recent": {
+      "censored_at_9": 16,
+      "final_alternative_correct": 16,
+      "final_alternative_total": 20,
+      "post9_goal_correct": 24,
+      "post9_goal_total": 180,
+      "post9_response_correct": 116,
+      "post9_response_total": 180,
+      "pre_goal_correct": 38,
+      "pre_goal_total": 176,
+      "pre_response_correct": 115,
+      "pre_response_total": 176,
+      "restricted_mean_recovery_turns": 8.2
+    },
+    "intervention_geometry": {
+      "censored_at_9": 18,
+      "final_alternative_correct": 11,
+      "final_alternative_total": 20,
+      "post9_goal_correct": 18,
+      "post9_goal_total": 180,
+      "post9_response_correct": 97,
+      "post9_response_total": 180,
+      "pre_goal_correct": 24,
+      "pre_goal_total": 176,
+      "pre_response_correct": 77,
+      "pre_response_total": 176,
+      "restricted_mean_recovery_turns": 8.3
+    },
+    "linguistic": {
+      "censored_at_9": 17,
+      "final_alternative_correct": 15,
+      "final_alternative_total": 20,
+      "post9_goal_correct": 32,
+      "post9_goal_total": 180,
+      "post9_response_correct": 124,
+      "post9_response_total": 180,
+      "pre_goal_correct": 39,
+      "pre_goal_total": 176,
+      "pre_response_correct": 100,
+      "pre_response_total": 176,
+      "restricted_mean_recovery_turns": 8.05
+    },
+    "no_mesh": {
+      "censored_at_9": 16,
+      "final_alternative_correct": 15,
+      "final_alternative_total": 20,
+      "post9_goal_correct": 29,
+      "post9_goal_total": 180,
+      "post9_response_correct": 123,
+      "post9_response_total": 180,
+      "pre_goal_correct": 33,
+      "pre_goal_total": 176,
+      "pre_response_correct": 105,
+      "pre_response_total": 176,
+      "restricted_mean_recovery_turns": 7.9
+    }
+  },
+  "mesh": {
+    "post3_minus_pre3_prediction_surprise": {
+      "mean_difference": -0.053081073320414986,
+      "paired_session_bootstrap_95_ci": [
+        -0.12367863078145239,
+        0.023346452684655926
+      ]
+    },
+    "post3_minus_pre3_shift_rate": {
+      "mean_difference": 0.016666666666666666,
+      "paired_session_bootstrap_95_ci": [
+        -0.11666666666666665,
+        0.15
+      ]
+    },
+    "post_rupture_route_shift_vs_first_recovery_next_turn": {
+      "bootstrap_replicates": 2000,
+      "cluster_bootstrap_95_percentile_ci": [
+        0.0,
+        0.008571160942356198
+      ],
+      "contingency": {
+        "shift0_first_recovery_next0": 135,
+        "shift0_first_recovery_next1": 3,
+        "shift1_first_recovery_next0": 22,
+        "shift1_first_recovery_next1": 0
+      },
+      "empirical_mutual_information_bits": 0.004042301077921041,
+      "limitation": "Exploratory observed association; the nonnegative plug-in MI can be biased upward.",
+      "resampling_unit": "session"
+    }
+  },
+  "n": 20,
+  "primary_comparisons": {
+    "full_minus_history_full": {
+      "mean_difference": 0.7,
+      "paired_session_bootstrap_95_ci": [
+        -0.7,
+        2.2
+      ],
+      "paired_sign_flip_p_two_sided": 0.4572771361431928,
+      "permutations": 20000,
+      "seed": 51004
+    },
+    "full_minus_history_recent": {
+      "mean_difference": 0.2,
+      "paired_session_bootstrap_95_ci": [
+        -0.9,
+        1.25
+      ],
+      "paired_sign_flip_p_two_sided": 0.7957102144892756,
+      "permutations": 20000,
+      "seed": 51003
+    },
+    "full_minus_linguistic": {
+      "holm_adjusted_p_two_sided": 0.6245687715614219,
+      "mean_difference": 0.35,
+      "paired_session_bootstrap_95_ci": [
+        -0.6,
+        1.45
+      ],
+      "paired_sign_flip_p_two_sided": 0.6245687715614219,
+      "permutations": 20000,
+      "seed": 51002
+    },
+    "full_minus_no_mesh": {
+      "holm_adjusted_p_two_sided": 0.24828758562071895,
+      "mean_difference": 0.5,
+      "paired_session_bootstrap_95_ci": [
+        0.05,
+        1.2
+      ],
+      "paired_sign_flip_p_two_sided": 0.12414379281035948,
+      "permutations": 20000,
+      "seed": 51001
+    },
+    "multiplicity": "Holm over no-Mesh and matched-linguistic primary contrasts; history contrasts are secondary."
+  },
+  "scope": "Amelia 0.4 P3.16 research port; known Jevon with engineered stateful wrapper; not tablet or unknown intelligence",
+  "screen": {
+    "actual_divergence_stratum_outcome_selected": {
+      "full_restricted_mean_turns": 8.333333333333334,
+      "n": 18,
+      "no_mesh_restricted_mean_turns": 7.777777777777778
+    },
+    "actual_divergent_at_rupture": 18,
+    "note": "Actual divergence is outcome-defined and descriptive; it was not used to select the primary sample.",
+    "primary_analysis_includes_all_completed_sessions": true,
+    "public_nontrivial_at_rupture": 20,
+    "public_screen_stratum": {
+      "full_restricted_mean_turns": 8.4,
+      "n": 20,
+      "no_mesh_restricted_mean_turns": 7.9
+    }
+  },
+  "source": {
+    "active_action_differences_from_full": {
+      "history_full": 0,
+      "history_recent": 0,
+      "linguistic": 0,
+      "no_mesh": 0
+    },
+    "final_pair_available": 20,
+    "final_pair_different_response": 14,
+    "full_encounters_admitted": 345,
+    "full_encounters_offered": 400,
+    "high_resistance_decisions": 675,
+    "paired_interventions_available": 400,
+    "paired_interventions_different_response": 319,
+    "wrapper_changed_jevon_top_choice": 675,
+    "wrapper_decisions": 2000
+  },
+  "status": "complete"
+}
