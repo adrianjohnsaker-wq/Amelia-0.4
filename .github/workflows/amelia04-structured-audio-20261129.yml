@@ -1,0 +1,62 @@
+name: Amelia 0.4 structured acoustic readings
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/structured.trigger]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readings:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      L: experiments/amelia04_active_20261129
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install audio analysis dependencies
+        run: |
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: Recover original source
+        uses: actions/download-artifact@v4
+        with:
+          name: amelia04-orcasound-source
+          run-id: 46316305733
+          github-token: ${{ github.token }}
+          path: original_source
+      - name: Recover earlier source excerpt
+        uses: actions/download-artifact@v4
+        with:
+          name: amelia04-orcasound-source
+          run-id: 46316422890
+          github-token: ${{ github.token }}
+          path: source_input
+      - name: Verify source and build held-out adjacent excerpt
+        run: |
+          echo 'df38bd7aa0060d81334eb95872a5d1e6ec1846a8e3a3ff4311bc694238131095  original_source/source.ogg' | sha256sum -c -
+          ffmpeg -v error -ss 320 -i original_source/source.ogg -ac 1 -af 'aresample=32000,atrim=end_sample=3840000' -c:a flac holdout.flac
+          sha256sum holdout.flac > holdout.sha256
+      - name: Verify Subdecadence equivalence and release rule
+        run: python "$L/test_bridge.py"
+      - name: Re-read the development excerpt
+        run: python -u "$L/offline_study.py" --source source_input/orcasound_excerpt.flac --annotations source_input/annotations.txt --offset 200 --out output/archive
+      - name: Read the next contiguous source excerpt
+        run: python -u "$L/offline_study.py" --source holdout.flac --annotations original_source/annotations.txt --offset 320 --out output/holdout
+      - name: Preserve full and partial records
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-structured-audio
+          path: |
+            output/
+            holdout.flac
+            holdout.sha256
+          if-no-files-found: warn
+          retention-days: 90
