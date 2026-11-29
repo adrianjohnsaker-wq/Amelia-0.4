@@ -1,1 +1,1 @@
-Run the source-structured bridge and its prespecified next-segment comparison.
+Run the exploratory ten-band S0 and no-release ablation on both fixed excerpts.
