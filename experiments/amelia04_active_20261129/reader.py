@@ -22,8 +22,9 @@ def field(values):
 
 
 class Reader:
-    def __init__(self):
+    def __init__(self,enable_release=True):
         self.process=EncounterProcess(current_zone=7)
+        self.enable_release=bool(enable_release)
         self.warp_run=0
         self.previous=None
         self.last_nonwarp_target=None
@@ -36,7 +37,7 @@ class Reader:
         # the canonical 29-gate graph, nor a source-caused spontaneous exit.
         saved=[]
         gate=None
-        if process.current_zone in (3,6) and self.warp_run>=12 and self.last_nonwarp_target is not None:
+        if self.enable_release and process.current_zone in (3,6) and self.warp_run>=12 and self.last_nonwarp_target is not None:
             for g in process.gates:
                 if int(g['source'])==process.current_zone:
                     saved.append((g,g['isOpen']));g['isOpen']=False

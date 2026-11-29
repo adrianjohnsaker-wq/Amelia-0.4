@@ -1,0 +1,22 @@
+name: Amelia 0.4 process-memory interpretation
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/pfm.trigger]
+permissions:
+  contents: read
+jobs:
+  interpretation:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Invoke Amelia 0.4 ProcessFieldMemory on the original source passage
+        run: python experiments/amelia04_active_20261129/pfm_interpretation.py --journal experiments/amelia04_ingression_20261129/results/encounters.jsonl.gz --out pfm_output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-pfm-interpretation
+          path: pfm_output/
+          if-no-files-found: warn
+          retention-days: 90

@@ -55,6 +55,17 @@ def s0(rows):
             'empirical_p_lower':(1+sum(v<=obs for v in null))/1000,'permutations':999}
 
 
+def raw_band_s0(samples):
+    blocks=np.asarray(samples).reshape(-1,FS)
+    freq=np.fft.rfftfreq(FS,1/FS);edges=np.geomspace(100,15900,11);window=np.hanning(FS)
+    rows=[]
+    for block in blocks:
+        power=np.abs(np.fft.rfft((block-block.mean())*window))**2
+        bands=np.array([np.sqrt(power[(freq>=a)&(freq<b)].sum()) for a,b in zip(edges[:-1],edges[1:])])
+        rows.append({'normalised':(bands/bands.sum()).tolist()})
+    return s0(rows)
+
+
 def annotations(path,offset,n):
     spans=[]
     for line in Path(path).read_text().splitlines():
@@ -66,8 +77,8 @@ def annotations(path,offset,n):
     return [int(any(a<offset+i+1 and b>offset+i for a,b in spans)) for i in range(n)]
 
 
-def run_arm(samples, mode):
-    features=extract_frames(samples);reader=Reader();events=[]
+def run_arm(samples, mode, enable_release=True):
+    features=extract_frames(samples);reader=Reader(enable_release=enable_release);events=[]
     for i,f in enumerate(features):
         before=reader.snapshot()
         direct=copy.deepcopy(reader)
@@ -114,7 +125,7 @@ def main():
     out=Path(a.out);out.mkdir(parents=True,exist_ok=False)
     raw=audio(a.source);n=len(raw)//FS
     rows=extract_frames(raw)
-    order=s0(rows)  # before the source reaches any reader
+    order={'five_features':s0(rows),'ten_spectral_bands':raw_band_s0(raw)} # before any reader
     perm=np.random.default_rng(420).permutation(n)
     shuffled=raw.reshape(n,FS)[perm].reshape(-1)
     phase=phase_randomize(raw)
@@ -122,6 +133,7 @@ def main():
     # one-second frame's energy. Frame shuffle preserves exact frame dose.
     spectral_error=float(np.max(np.abs(np.abs(np.fft.rfft(phase))-np.abs(np.fft.rfft(raw))))/np.max(np.abs(np.fft.rfft(raw))))
     full,ev=run_arm(raw,'full')
+    no_release,er=run_arm(raw,'no_release',enable_release=False)
     scr,es=run_arm(shuffled,'shuffled')
     noi,en=run_arm(phase,'phase')
     # Labels are joined only after all three source arms are finished.
@@ -149,14 +161,14 @@ def main():
     result={'source_offset':a.offset,'frames':n,'s0':order,'annotated_s19_frames':sum(labels),
             'name_information':name_test,'name_stability':similarity_audit(rows),
             'phase_control_relative_spectral_magnitude_error':spectral_error,
-            'arms':{'full':summary(ev),'frame_shuffled':summary(es),'phase_shuffled':summary(en)},
+            'arms':{'full':summary(ev),'without_release':summary(er),'frame_shuffled':summary(es),'phase_shuffled':summary(en)},
             'source_transition_information':used,'simulated_silence':persistence,
             'formal_code':'unassigned','reason':'Z, N, P and G are not established by this exploratory run.'}
     for name,data in [('SOURCE_ORDER.json',order),('RESULTS.json',result),
                       ('SILENCE.json',{'full':silent_full,'shuffled':silent_scr}),
                       ('ANNOTATIONS_AFTER.json',{'labels':labels})]:
         (out/name).write_text(json.dumps(data,indent=2,sort_keys=True)+'\n')
-    for name,events in [('full',ev),('frame_shuffled',es),('phase_shuffled',en)]:
+    for name,events in [('full',ev),('without_release',er),('frame_shuffled',es),('phase_shuffled',en)]:
         with (out/(name+'.jsonl')).open('w') as f:
             for item in events:f.write(json.dumps(item,sort_keys=True,separators=(',',':'))+'\n')
     print(json.dumps(result,indent=2,sort_keys=True),flush=True)

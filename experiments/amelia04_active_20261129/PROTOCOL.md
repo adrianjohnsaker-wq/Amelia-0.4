@@ -16,6 +16,8 @@ A logged experimental release after 12 consecutive Warp process steps creates a 
 
 An S0 comparison of unlabelled source features is computed before the reader is run. The recorded study performs 1,440 silent **simulated process steps** after input, not a 24-hour elapsed observation; 0.5 retention is the user-supplied hypothetical half-life reference, not an empirically established dose-decay model. The codebook's full Z, N, U, P and G tests cannot be declared passed solely from these comparisons. I7 requires them and a replication.
 
+After inspecting the first recorded-source run, an additional S0 on the original ten spectral-band representation and a no-release ablation were added. These are exploratory follow-up analyses, not pre-registered confirmation; retain the initial five-feature results alongside them.
+
 ## Active source
 
 The separately trained Intelligent Instruments Lab marine-mammal RAVE audio-to-audio model is an explicitly **built surrogate** running in a separate process, not a wild animal or proof of an independent mind. It receives newly synthesized pulses selected from Amelia's state and returns newly computed audio. Preserve the actual audio, requests, responses and the source-model digest. Delayed, shuffled, uncued and mirror controls are yokes, not separate animals. A 1,000-tick delay and dose matching must be checked in the resulting evidence; if either is incomplete, do not award C.
