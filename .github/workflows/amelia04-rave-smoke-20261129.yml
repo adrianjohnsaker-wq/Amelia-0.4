@@ -1,0 +1,36 @@
+name: Amelia 0.4 marine-audio model verification
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/rave-smoke.trigger]
+permissions:
+  contents: read
+jobs:
+  source-check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch source model and verify its published digest
+        run: |
+          mkdir -p model_input output
+          curl -fsSL --retry 2 'https://huggingface.co/Intelligent-Instruments-Lab/rave-models/resolve/5258730/marinemammals_pondbrain_b2048_r48000_z20.ts' -o model_input/source.ts
+          echo '1710653e87e7ec8ca546a59139aa26b99a745ae3347abd4843bffee77dc50d70  model_input/source.ts' | sha256sum -c -
+          chmod 777 output
+      - name: Build isolated CPU runtime
+        run: docker build -t amelia04-rave -f experiments/amelia04_active_20261129/Dockerfile .
+      - name: Verify fresh input and output in an isolated container
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --user 65534:65534 \
+            --tmpfs /tmp -v "$PWD/model_input:/model:ro" -v "$PWD/output:/out" \
+            -v "$PWD/experiments/amelia04_active_20261129:/app:ro" \
+            amelia04-rave python /app/rave_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-rave-model-check
+          path: output/
+          if-no-files-found: warn
+          retention-days: 90
