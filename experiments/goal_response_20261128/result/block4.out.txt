@@ -1,0 +1,1 @@
+GR2_BLOCK={"block":4,"commitments_verified":true,"constants":{"delta":0.02,"hazard":0.0,"kappa_a":0.35,"kappa_b":1.0,"reseat":false,"steps":24},"episodes":12,"lock_sha256":"3522fb56d5bd5bff7f35ac3cdb3fe4966a15d23111aacfdea255165fbd7f0d73","locked_before_reveal":true,"reseat":false,"schema":"GR2_BLOCK_V1","seconds":5.6,"steps":24,"switch":false}
