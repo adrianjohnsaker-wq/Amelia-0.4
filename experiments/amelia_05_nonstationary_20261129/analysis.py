@@ -146,6 +146,7 @@ def analyse(cases):
     public_screen_indices, divergent_indices = [], []
     session_tables, spike_diffs, surprise_diffs = [], [], []
     total_admitted = 0
+    recovery_encounters = recovery_ticks = max_recovery_ticks = 0
     for case_index, case in enumerate(cases):
         secret = case['reveal']['private']
         r = secret['rupture_turn']
@@ -158,6 +159,10 @@ def analyse(cases):
                 source_changed += int(row['model_top'] != row['wrapper_choice'])
         for f in frames:
             total_admitted += int(f['full_transition']['admitted'])
+            ticks = len(f['full_transition']['recovery'])
+            recovery_encounters += int(ticks > 0)
+            recovery_ticks += ticks
+            max_recovery_ticks = max(max_recovery_ticks, ticks)
             for arm in ARMS[1:]:
                 action_differences[arm] += int(f['actions'][arm] != f['actions']['full'])
             alt = f['responses'].get('full_alternative')
@@ -196,6 +201,8 @@ def analyse(cases):
                      'final_pair_available': final_alternate_available,
                      'final_pair_different_response': final_alternate_different,
                      'full_encounters_admitted': total_admitted, 'full_encounters_offered': 20 * n,
+                     'full_encounters_requiring_consolidation': recovery_encounters,
+                     'full_consolidation_ticks': recovery_ticks, 'full_max_consolidation_ticks_per_encounter': max_recovery_ticks,
                      'active_action_differences_from_full': dict(action_differences)}
     out['mesh']['post_rupture_route_shift_vs_first_recovery_next_turn'] = cluster_mi(session_tables, 52001)
     out['mesh']['post3_minus_pre3_shift_rate'] = {'mean_difference': sum(spike_diffs) / n,

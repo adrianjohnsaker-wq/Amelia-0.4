@@ -108,11 +108,28 @@ def step_receiver(process, action, response, arm, case_id, turn):
     event = {'eventId': '%s-%s-%02d' % (case_id, arm, turn),
              'sourceDigest': hashlib.sha256(text.encode()).hexdigest(), 'attentionVector': e['arms'][key]}
     transition = process.step(input_zone=e['aq']['zone'], encounter=event)
+    initial_transition = transition
     decision = [d for d in transition['decisions'] if d['eventId'] == event['eventId']]
     if len(decision) != 1:
         raise ValueError('offered source event was not uniquely recorded')
+    recovery = []
+    while not decision[0]['applied']:
+        if decision[0]['disposition'] != 'DEFER' or len(recovery) >= 40:
+            raise ValueError('source event could not be admitted after bounded governed recovery')
+        before = process.memory.hysteresis_tension
+        process.memory.consolidate_strain()
+        after = process.memory.hysteresis_tension
+        transition = process.step(input_zone=e['aq']['zone'], encounter=None)
+        recovery.append({'memory_tension_before': before, 'memory_tension_after_consolidation': after,
+                         'transition': transition})
+        decision = [d for d in transition['decisions'] if d['eventId'] == event['eventId']]
+        if len(decision) != 1:
+            raise ValueError('recovery lost the queued source event')
+    if transition['queue_length'] != 0:
+        raise ValueError('source queue was not empty after admission')
     return {'event_id': event['eventId'], 'text': text, 'mesh_serial': e['mesh_serial'],
-            'transition': transition, 'admitted': bool(decision[0]['applied'] and decision[0]['disposition'] == 'ATTEND')}
+            'transition': transition, 'admitted': bool(decision[0]['applied'] and decision[0]['disposition'] == 'ATTEND'),
+            'initial_transition': initial_transition if recovery else None, 'recovery': recovery}
 
 
 def context(initial_zone, start, kind, switch_groups):
@@ -367,7 +384,7 @@ def main():
         path = out / 'fitted_readers.json'
         if args.stage != 'evaluation':
             calibration = []
-            for i in range(args.calibration * 4):
+            for i in range(args.offset, args.offset + args.calibration * 4):
                 case = attempt(worker, journal, 'calibration', i, None)
                 if case:
                     calibration.append(case)

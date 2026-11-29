@@ -1,0 +1,140 @@
+name: Amelia nonstationary governed recovery replication
+
+on:
+  push:
+    branches: [research/amelia-05-input-recovery-20261129]
+    paths: [experiments/amelia_05_nonstationary_20261129/recovery.trigger]
+
+permissions:
+  contents: write
+
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  L: experiments/amelia_05_nonstationary_20261129
+  PREV: experiments/jevon_interface_20261129
+
+jobs:
+  calibration:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install the verified research runtime
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Verify source and design
+        run: |
+          set -euo pipefail
+          python "$PREV/fetch_jevon_weights.py"
+          python "$L/preflight.py"
+      - name: Calibrate and freeze readers
+        run: python -u "$L/run.py" --stage calibration --calibration 48 --offset 10000 --out "$L/output/calibration"
+      - name: Audit calibration journal
+        run: python "$L/audit.py" "$L/output/calibration" | tee "$L/output/calibration/AUDIT.json"
+      - name: Preserve calibration and partial records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ns-calibration
+          path: experiments/amelia_05_nonstationary_20261129/output/calibration/
+          if-no-files-found: warn
+          retention-days: 90
+
+  evaluation:
+    needs: calibration
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install the verified research runtime
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Retrieve verified weights and frozen readers
+        run: python "$PREV/fetch_jevon_weights.py"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ns-calibration
+          path: experiments/amelia_05_nonstationary_20261129/input/calibration
+      - name: Run one fixed evaluation shard
+        run: |
+          set -euo pipefail
+          offset=$(( 10000 + ${{ matrix.shard }} * 1000 ))
+          python -u "$L/run.py" --stage evaluation --evaluation 20 --offset "$offset" --fitted "$L/input/calibration/fitted_readers.json" --out "$L/output/eval-${{ matrix.shard }}"
+      - name: Audit this shard
+        run: python "$L/audit.py" "$L/output/eval-${{ matrix.shard }}" | tee "$L/output/eval-${{ matrix.shard }}/AUDIT.json"
+      - name: Preserve this shard and partial records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ns-eval-${{ matrix.shard }}
+          path: experiments/amelia_05_nonstationary_20261129/output/eval-${{ matrix.shard }}/
+          if-no-files-found: warn
+          retention-days: 90
+
+  aggregate:
+    if: always()
+    needs: [calibration, evaluation]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Retrieve completed or partial evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ns-*
+          path: experiments/amelia_05_nonstationary_20261129/gathered
+      - name: Audit and combine all 80 sessions
+        run: |
+          set -euo pipefail
+          python -u "$L/aggregate.py" --calibration "$L/gathered/ns-calibration" --shards "$L/gathered/ns-eval-0" "$L/gathered/ns-eval-1" "$L/gathered/ns-eval-2" "$L/gathered/ns-eval-3" --out "$L/output/final"
+      - name: Preserve aggregate and all available batch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ns-final-and-batches
+          path: |
+            experiments/amelia_05_nonstationary_20261129/gathered/
+            experiments/amelia_05_nonstationary_20261129/output/final/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit all available evidence to the research branch
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$L/result_recovered"
+          for directory in "$L"/gathered/ns-*; do
+            if [ ! -d "$directory" ]; then continue; fi
+            name=$(basename "$directory")
+            mkdir -p "$L/result_recovered/$name"
+            if [ -f "$directory/journal.jsonl" ]; then gzip -n -c "$directory/journal.jsonl" > "$L/result_recovered/$name/journal.jsonl.gz"; fi
+            for file in RESULT.json CALIBRATION_STATUS.json fitted_readers.json AUDIT.json manifest.json; do
+              if [ -f "$directory/$file" ]; then cp "$directory/$file" "$L/result_recovered/$name/$file"; fi
+            done
+          done
+          if [ -d "$L/output/final" ]; then cp -a "$L/output/final" "$L/result_recovered/final"; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$L/result_recovered"
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Preserve governed-recovery replication evidence'
+          git push origin HEAD:research/amelia-05-input-recovery-20261129

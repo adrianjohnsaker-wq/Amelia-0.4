@@ -71,6 +71,17 @@ class Preflight(unittest.TestCase):
         self.assertEqual(da['attentionVector'], e['arms']['aq_mesh'])
         self.assertEqual(db['attentionVector'], e['arms']['aq'])
 
+    def test_governed_recovery_admits_a_deferred_source_event(self):
+        process = EncounterProcess(current_zone=1)
+        process.governor.deformation_tension = .75
+        process.memory.hysteresis_tension = .90
+        trace = step_receiver(process, 'north', 'south', 'full', 'recovery-test', 0)
+        self.assertGreater(len(trace['recovery']), 0)
+        self.assertTrue(trace['admitted'])
+        self.assertEqual(trace['transition']['queue_length'], 0)
+        self.assertEqual(trace['initial_transition']['decisions'][0]['disposition'], 'DEFER')
+        self.assertTrue(any(d['applied'] and d['eventId'] == trace['event_id'] for d in trace['transition']['decisions']))
+
     def test_source_hides_regime_and_requires_a_lock(self):
         worker = Worker()
         try:

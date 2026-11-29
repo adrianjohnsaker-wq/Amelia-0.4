@@ -82,6 +82,32 @@ def audit(folder):
                         raise ValueError('invalid prediction distribution')
             active = processed['full_transition']['transition']['to_zone']
             ablated = processed['local_no_mesh']['transition']['to_zone']
+            for name in ('full_transition', 'local_no_mesh', 'yoked_no_mesh'):
+                receiver = processed[name]
+                if not receiver['admitted'] or receiver['transition']['queue_length'] != 0:
+                    raise ValueError('source encounter was not fully admitted: ' + name)
+                decisions = [d for d in receiver['transition']['decisions'] if d['eventId'] == receiver['event_id']]
+                if len(decisions) != 1 or not decisions[0]['applied']:
+                    raise ValueError('source encounter admission is not recorded')
+                recovery = receiver['recovery']
+                if recovery:
+                    if receiver['initial_transition'] is None or recovery[-1]['transition'] != receiver['transition']:
+                        raise ValueError('governed recovery record is incomplete')
+                    for tick in recovery:
+                        expected_tension = max(.02, round(tick['memory_tension_before'] * .82, 8))
+                        if abs(expected_tension - tick['memory_tension_after_consolidation']) > 1e-8:
+                            raise ValueError('recovery does not match native strain consolidation')
+                elif receiver['initial_transition'] is not None:
+                    raise ValueError('unexpected initial transition')
+            full = processed['full_transition']
+            local = processed['local_no_mesh']
+            if len(full['recovery']) != len(local['recovery']):
+                raise ValueError('local Mesh contrast has unmatched recovery length')
+            if full['recovery']:
+                before_full = [full['initial_transition']] + [x['transition'] for x in full['recovery'][:-1]]
+                before_local = [local['initial_transition']] + [x['transition'] for x in local['recovery'][:-1]]
+                if [(x['from_zone'], x['to_zone']) for x in before_full] != [(x['from_zone'], x['to_zone']) for x in before_local]:
+                    raise ValueError('local Mesh contrast diverged before admission')
             if (active != ablated) != processed['full_mesh_route_shift']:
                 raise ValueError('Mesh route comparison mismatch')
             history.append(response['responses']['full'])
