@@ -1,0 +1,65 @@
+{
+  "annotation_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "captured_utc": "2026-11-29T22:25:44.571834+00:00",
+  "caution": "No species or animal presence has been established. This is passive audio, not a dialogue.",
+  "excerpt_duration_seconds": 60,
+  "excerpt_sha256": "13e999cf71c9349606edf1d771fc079393513304156e755e2337d32c1159f20b",
+  "excerpt_start_seconds": 0,
+  "first_segment_utc": "2026-11-29T14:24:14.940000-08:00",
+  "normalization": "Trimmed final four samples from 60.000125 s to exactly 60 s; no content-based selection.",
+  "original_capture_sha256": "077541b82e58bf2bbf9ac158906c09c9da008df30751353e6b8550d0a3c00f7b",
+  "provenance": "Current, unlabelled Orcasound Lab hydrophone stream; independently originating acoustic environment",
+  "segments": [
+    {
+      "bytes": 176532,
+      "duration": 9.983978,
+      "name": "live5184.ts",
+      "program_time": "2026-11-29T14:24:14.940-0800",
+      "sha256": "b85431bc30fc74959ffc067ca7ef067a29cda25a3a62c38d49b5b4bd1e619a5f"
+    },
+    {
+      "bytes": 176344,
+      "duration": 10.005311,
+      "name": "live5185.ts",
+      "program_time": "2026-11-29T14:24:24.924-0800",
+      "sha256": "814a24e4e9c258079c2fa965a31ffe6e535f70c474715d4894d194e82e65a880"
+    },
+    {
+      "bytes": 176532,
+      "duration": 10.005311,
+      "name": "live5186.ts",
+      "program_time": "2026-11-29T14:24:34.930-0800",
+      "sha256": "297f387e1df482af756ba9ac13f6d8d0becd380f387c38731bf9a791ac4118aa"
+    },
+    {
+      "bytes": 176908,
+      "duration": 10.005311,
+      "name": "live5187.ts",
+      "program_time": "2026-11-29T14:24:44.935-0800",
+      "sha256": "3b6e860a528c1bccd240c0fc8e2c21b0d297f34fdb29cede1e40a3ed7d97dead"
+    },
+    {
+      "bytes": 175968,
+      "duration": 9.983978,
+      "name": "live5188.ts",
+      "program_time": "2026-11-29T14:24:54.940-0800",
+      "sha256": "c7b225289e7cdee112de6908de7ee65383fe1e6e78f9f0b0c3c5a034bc4600ed"
+    },
+    {
+      "bytes": 176156,
+      "duration": 10.005311,
+      "name": "live5189.ts",
+      "program_time": "2026-11-29T14:25:04.924-0800",
+      "sha256": "248bf1e60dcde550cbee815d35192949643c586bf73dc6280349c5a6b3576438"
+    },
+    {
+      "bytes": 176720,
+      "duration": 10.005311,
+      "name": "live5190.ts",
+      "program_time": "2026-11-29T14:25:14.930-0800",
+      "sha256": "a5beb4010d7101b1015014a5f4d05d9a4f1c4a1c2434768f2970689e028cd453"
+    }
+  ],
+  "source_provider": "Orcasound / Orcasound Lab",
+  "source_url": "https://s3-us-west-2.amazonaws.com/audio-orcasound-net/rpi_orcasound_lab/hls/1795939213/live.m3u8"
+}

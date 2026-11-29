@@ -1,0 +1,1170 @@
+{
+  "admitted_events": 60,
+  "after_silent": {
+    "direct": {
+      "activation": [
+        0.23363292,
+        0.14379636,
+        0.43274575,
+        0.80460936,
+        0.4124433,
+        0.22008309,
+        0.45539817,
+        0.46516546,
+        0.50729335,
+        0.25269333
+      ],
+      "deformation": [
+        0.18603397,
+        0.18925009,
+        0.22242764,
+        0.43895672,
+        0.40912775,
+        0.41491496,
+        0.4193371,
+        0.28590024,
+        0.24917742,
+        0.1751839
+      ],
+      "memory_bias": [
+        0.014,
+        0.024,
+        0.0225,
+        0.182,
+        0.0661,
+        0.0718,
+        0.1578,
+        0.0426,
+        0.0307,
+        0.0142
+      ],
+      "memory_depth": 104,
+      "memory_hysteresis": 0.9048,
+      "phase": [
+        6.19681469,
+        4.68219908,
+        2.99366964,
+        1.96161568,
+        0.31673392,
+        5.31277686,
+        4.1058376,
+        2.86260286,
+        1.54473413,
+        0.02049826
+      ],
+      "step_count": 104,
+      "zone": 3
+    },
+    "full": {
+      "activation": [
+        0.26486108,
+        0.15215213,
+        0.44429886,
+        0.80816431,
+        0.321854,
+        0.16110337,
+        0.45404836,
+        0.47748745,
+        0.50546112,
+        0.30528814
+      ],
+      "deformation": [
+        0.23153497,
+        0.20782292,
+        0.23366272,
+        0.45124509,
+        0.34658342,
+        0.36388758,
+        0.42606861,
+        0.28495442,
+        0.23783843,
+        0.189066
+      ],
+      "memory_bias": [
+        0.0331,
+        0.0331,
+        0.0286,
+        0.1925,
+        0.0378,
+        0.0577,
+        0.1646,
+        0.0332,
+        0.027,
+        0.0182
+      ],
+      "memory_depth": 104,
+      "memory_hysteresis": 0.95,
+      "phase": [
+        6.19681469,
+        4.69329128,
+        2.99674416,
+        2.02297375,
+        0.10500598,
+        5.01387432,
+        4.16322967,
+        2.78021775,
+        1.52474049,
+        0.21290084
+      ],
+      "step_count": 104,
+      "zone": 3
+    },
+    "shuffled": {
+      "activation": [
+        0.40355903,
+        0.37069864,
+        0.35149111,
+        0.56826899,
+        0.57851113,
+        0.36464703,
+        0.23683668,
+        0.34965792,
+        0.60597916,
+        0.61526751
+      ],
+      "deformation": [
+        0.22722128,
+        0.43322687,
+        0.24411491,
+        0.26690669,
+        0.4258676,
+        0.42017798,
+        0.29251969,
+        0.27695521,
+        0.35094323,
+        0.26268361
+      ],
+      "memory_bias": [
+        0.0363,
+        0.1843,
+        0.0416,
+        0.0648,
+        0.1217,
+        0.1146,
+        0.0676,
+        0.0798,
+        0.1379,
+        0.1059
+      ],
+      "memory_depth": 106,
+      "memory_hysteresis": 0.95,
+      "phase": [
+        0.15362939,
+        5.06242993,
+        3.40207967,
+        2.30193126,
+        0.79519088,
+        5.81183104,
+        4.5091703,
+        3.57311095,
+        2.60393717,
+        1.19488534
+      ],
+      "step_count": 106,
+      "zone": 9
+    }
+  },
+  "before_silent": {
+    "direct": {
+      "activation": [
+        0.6503459,
+        0.36073161,
+        0.63514626,
+        0.80896134,
+        0.66892996,
+        0.91441931,
+        0.5223957,
+        0.76974115,
+        0.39153918,
+        0.46608773
+      ],
+      "deformation": [
+        0.23324089,
+        0.26056006,
+        0.30402953,
+        0.52656049,
+        0.57928009,
+        0.61524313,
+        0.51130909,
+        0.40807152,
+        0.32334622,
+        0.22379107
+      ],
+      "memory_bias": [
+        0.0892,
+        0.1133,
+        0.1364,
+        0.3417,
+        0.3121,
+        0.3084,
+        0.2843,
+        0.196,
+        0.1475,
+        0.071
+      ],
+      "memory_depth": 72,
+      "memory_hysteresis": 0.4959,
+      "phase": [
+        2.35681469,
+        5.85418224,
+        2.93612951,
+        0.39372209,
+        3.74447246,
+        1.07242743,
+        4.8026757,
+        2.29405521,
+        5.9950371,
+        3.32985536
+      ],
+      "step_count": 72,
+      "zone": 3
+    },
+    "full": {
+      "activation": [
+        0.72478272,
+        0.37388885,
+        0.64073837,
+        0.81888629,
+        0.6102179,
+        0.80815791,
+        0.53266863,
+        0.76302365,
+        0.38200306,
+        0.49137861
+      ],
+      "deformation": [
+        0.30163602,
+        0.28623491,
+        0.31636415,
+        0.56514985,
+        0.50631746,
+        0.49938108,
+        0.51482716,
+        0.38170295,
+        0.30226163,
+        0.27122075
+      ],
+      "memory_bias": [
+        0.1502,
+        0.126,
+        0.1398,
+        0.3318,
+        0.2512,
+        0.2332,
+        0.2919,
+        0.1819,
+        0.1312,
+        0.0876
+      ],
+      "memory_depth": 72,
+      "memory_hysteresis": 0.7217,
+      "phase": [
+        2.35681469,
+        5.85913706,
+        2.93706844,
+        0.44403642,
+        3.65185641,
+        0.94211943,
+        4.84940403,
+        2.25404479,
+        5.99093052,
+        3.40490004
+      ],
+      "step_count": 72,
+      "zone": 3
+    },
+    "shuffled": {
+      "activation": [
+        0.62861567,
+        0.63098004,
+        0.55719007,
+        0.68851873,
+        0.55476237,
+        0.89012778,
+        0.41387615,
+        0.61126264,
+        0.67873797,
+        0.33595014
+      ],
+      "deformation": [
+        0.29877798,
+        0.41842463,
+        0.32461186,
+        0.38531854,
+        0.54139014,
+        0.55873318,
+        0.38307242,
+        0.34775147,
+        0.33141947,
+        0.27388287
+      ],
+      "memory_bias": [
+        0.1328,
+        0.2673,
+        0.1577,
+        0.1946,
+        0.285,
+        0.2776,
+        0.1931,
+        0.1762,
+        0.1807,
+        0.1176
+      ],
+      "memory_depth": 74,
+      "memory_hysteresis": 0.5735,
+      "phase": [
+        2.59681469,
+        6.19257606,
+        3.33667004,
+        0.84301256,
+        4.26955419,
+        1.64823826,
+        5.4228293,
+        3.06056328,
+        0.64845736,
+        4.37162889
+      ],
+      "step_count": 74,
+      "zone": 8
+    }
+  },
+  "different_zones_vs_continuing_direct": 21,
+  "different_zones_vs_shuffled_order": 60,
+  "formal_code": "not assigned",
+  "formal_code_reason": "The mirror/noise instrument validity Z and N/U/P/G checks were not completed; a passive source cannot pass C.",
+  "governor_recovery_ticks": 12,
+  "input_seconds": 60,
+  "interpretation_note": "Names index a documented 45-pair symbolic matrix; they are not identity claims or translations of whale calls.",
+  "local_route_shifts_vs_direct_same_state": 5,
+  "matrix_entries_validated": 45,
+  "numogram_core": "Amelia 0.4 P3.16 process and research-port governed encounter adapter",
+  "passage_names": {
+    "Djynxx": 38,
+    "Katak": 2,
+    "Mombbo": 1,
+    "Mur Mur": 2,
+    "Papatakoo": 2,
+    "Tchattuk": 1,
+    "Tukkamu": 1,
+    "Tutagool": 1,
+    "Ummnu": 1
+  },
+  "scope": "Current, unlabelled Orcasound Lab hydrophone stream; independently originating acoustic environment; no two-way source contact",
+  "silent_transitions": {
+    "direct": [
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      }
+    ],
+    "full": [
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      }
+    ],
+    "shuffled": [
+      {
+        "from_zone": 8,
+        "gate": "ccru-8-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "gate-1-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "ccru-8-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "gate-1-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "gate-8-9",
+        "to_zone": 9
+      },
+      {
+        "from_zone": 9,
+        "gate": "gate-9-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "gate-1-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "gate-8-9",
+        "to_zone": 9
+      },
+      {
+        "from_zone": 9,
+        "gate": "gate-9-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "gate-1-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "gate-8-9",
+        "to_zone": 9
+      },
+      {
+        "from_zone": 9,
+        "gate": "gate-9-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "ccru-1-7",
+        "to_zone": 7
+      },
+      {
+        "from_zone": 7,
+        "gate": "gate-7-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "ccru-8-7",
+        "to_zone": 7
+      },
+      {
+        "from_zone": 7,
+        "gate": "gate-7-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "gate-8-9",
+        "to_zone": 9
+      },
+      {
+        "from_zone": 9,
+        "gate": "gate-9-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "gate-1-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "gate-8-9",
+        "to_zone": 9
+      },
+      {
+        "from_zone": 9,
+        "gate": "gate-9-1",
+        "to_zone": 1
+      },
+      {
+        "from_zone": 1,
+        "gate": "gate-1-8",
+        "to_zone": 8
+      },
+      {
+        "from_zone": 8,
+        "gate": "gate-8-9",
+        "to_zone": 9
+      }
+    ]
+  },
+  "source": {
+    "annotation_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "captured_utc": "2026-11-29T22:25:44.571834+00:00",
+    "caution": "No species or animal presence has been established. This is passive audio, not a dialogue.",
+    "excerpt_duration_seconds": 60,
+    "excerpt_sha256": "13e999cf71c9349606edf1d771fc079393513304156e755e2337d32c1159f20b",
+    "excerpt_start_seconds": 0,
+    "first_segment_utc": "2026-11-29T14:24:14.940000-08:00",
+    "normalization": "Trimmed final four samples from 60.000125 s to exactly 60 s; no content-based selection.",
+    "original_capture_sha256": "077541b82e58bf2bbf9ac158906c09c9da008df30751353e6b8550d0a3c00f7b",
+    "provenance": "Current, unlabelled Orcasound Lab hydrophone stream; independently originating acoustic environment",
+    "segments": [
+      {
+        "bytes": 176532,
+        "duration": 9.983978,
+        "name": "live5184.ts",
+        "program_time": "2026-11-29T14:24:14.940-0800",
+        "sha256": "b85431bc30fc74959ffc067ca7ef067a29cda25a3a62c38d49b5b4bd1e619a5f"
+      },
+      {
+        "bytes": 176344,
+        "duration": 10.005311,
+        "name": "live5185.ts",
+        "program_time": "2026-11-29T14:24:24.924-0800",
+        "sha256": "814a24e4e9c258079c2fa965a31ffe6e535f70c474715d4894d194e82e65a880"
+      },
+      {
+        "bytes": 176532,
+        "duration": 10.005311,
+        "name": "live5186.ts",
+        "program_time": "2026-11-29T14:24:34.930-0800",
+        "sha256": "297f387e1df482af756ba9ac13f6d8d0becd380f387c38731bf9a791ac4118aa"
+      },
+      {
+        "bytes": 176908,
+        "duration": 10.005311,
+        "name": "live5187.ts",
+        "program_time": "2026-11-29T14:24:44.935-0800",
+        "sha256": "3b6e860a528c1bccd240c0fc8e2c21b0d297f34fdb29cede1e40a3ed7d97dead"
+      },
+      {
+        "bytes": 175968,
+        "duration": 9.983978,
+        "name": "live5188.ts",
+        "program_time": "2026-11-29T14:24:54.940-0800",
+        "sha256": "c7b225289e7cdee112de6908de7ee65383fe1e6e78f9f0b0c3c5a034bc4600ed"
+      },
+      {
+        "bytes": 176156,
+        "duration": 10.005311,
+        "name": "live5189.ts",
+        "program_time": "2026-11-29T14:25:04.924-0800",
+        "sha256": "248bf1e60dcde550cbee815d35192949643c586bf73dc6280349c5a6b3576438"
+      },
+      {
+        "bytes": 176720,
+        "duration": 10.005311,
+        "name": "live5190.ts",
+        "program_time": "2026-11-29T14:25:14.930-0800",
+        "sha256": "a5beb4010d7101b1015014a5f4d05d9a4f1c4a1c2434768f2970689e028cd453"
+      }
+    ],
+    "source_provider": "Orcasound / Orcasound Lab",
+    "source_url": "https://s3-us-west-2.amazonaws.com/audio-orcasound-net/rpi_orcasound_lab/hls/1795939213/live.m3u8"
+  },
+  "source_order": {
+    "empirical_one_sided_p": 0.001,
+    "interpretation": "descriptive source-order comparison; no user-unspecified threshold is imposed",
+    "observed": 0.03248956109743008,
+    "shuffled_2_5_97_5_percentiles": [
+      0.03752548691070367,
+      0.041804342862559705
+    ],
+    "shuffled_mean": 0.03972558674901124,
+    "shuffles": 999,
+    "statistic": "mean consecutive Euclidean distance in 10-band input; smaller is smoother"
+  },
+  "source_regions": {
+    "full": {
+      "Plex": 1,
+      "Time-Circuit": 9,
+      "Warp": 50
+    }
+  },
+  "terminal_by_name": {
+    "Ababbatok": {
+      "count": 2,
+      "mesh": "Mesh-25",
+      "same_state_route_changes": 0,
+      "zones": [
+        4,
+        7
+      ]
+    },
+    "Bobobja": {
+      "count": 2,
+      "mesh": "Mesh-27",
+      "same_state_route_changes": 1,
+      "zones": [
+        6,
+        7
+      ]
+    },
+    "Bubbamu": {
+      "count": 1,
+      "mesh": "Mesh-22",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        7
+      ]
+    },
+    "Djuddha": {
+      "count": 1,
+      "mesh": "Mesh-17",
+      "same_state_route_changes": 1,
+      "zones": [
+        2,
+        6
+      ]
+    },
+    "Djynxx": {
+      "count": 4,
+      "mesh": "Mesh-18",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        6
+      ]
+    },
+    "Doogu": {
+      "count": 3,
+      "mesh": "Mesh-02",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        2
+      ]
+    },
+    "Ixidod": {
+      "count": 3,
+      "mesh": "Mesh-05",
+      "same_state_route_changes": 1,
+      "zones": [
+        2,
+        3
+      ]
+    },
+    "Ixigool": {
+      "count": 4,
+      "mesh": "Mesh-04",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        3
+      ]
+    },
+    "Ixix": {
+      "count": 6,
+      "mesh": "Mesh-03",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        3
+      ]
+    },
+    "Katak": {
+      "count": 3,
+      "mesh": "Mesh-14",
+      "same_state_route_changes": 0,
+      "zones": [
+        4,
+        5
+      ]
+    },
+    "Krako": {
+      "count": 6,
+      "mesh": "Mesh-06",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        4
+      ]
+    },
+    "Kuttadid": {
+      "count": 1,
+      "mesh": "Mesh-12",
+      "same_state_route_changes": 1,
+      "zones": [
+        2,
+        5
+      ]
+    },
+    "Oddubb": {
+      "count": 2,
+      "mesh": "Mesh-23",
+      "same_state_route_changes": 0,
+      "zones": [
+        2,
+        7
+      ]
+    },
+    "Pabbakis": {
+      "count": 1,
+      "mesh": "Mesh-24",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        7
+      ]
+    },
+    "Puppo": {
+      "count": 2,
+      "mesh": "Mesh-21",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        7
+      ]
+    },
+    "Skarkix": {
+      "count": 2,
+      "mesh": "Mesh-09",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        4
+      ]
+    },
+    "Skoodu": {
+      "count": 1,
+      "mesh": "Mesh-08",
+      "same_state_route_changes": 0,
+      "zones": [
+        2,
+        4
+      ]
+    },
+    "Sukugool": {
+      "count": 1,
+      "mesh": "Mesh-07",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        4
+      ]
+    },
+    "Tchakki": {
+      "count": 2,
+      "mesh": "Mesh-19",
+      "same_state_route_changes": 0,
+      "zones": [
+        4,
+        6
+      ]
+    },
+    "Tchattuk": {
+      "count": 1,
+      "mesh": "Mesh-20",
+      "same_state_route_changes": 0,
+      "zones": [
+        5,
+        6
+      ]
+    },
+    "Tchu": {
+      "count": 1,
+      "mesh": "Mesh-15",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        6
+      ]
+    },
+    "Tikkitix": {
+      "count": 1,
+      "mesh": "Mesh-13",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        5
+      ]
+    },
+    "Tokhatto": {
+      "count": 2,
+      "mesh": "Mesh-10",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        5
+      ]
+    },
+    "Tukkamu": {
+      "count": 1,
+      "mesh": "Mesh-11",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        5
+      ]
+    }
+  },
+  "terminal_named_events": 53,
+  "terminal_names": {
+    "Ababbatok": 2,
+    "Bobobja": 2,
+    "Bubbamu": 1,
+    "Djuddha": 1,
+    "Djynxx": 4,
+    "Doogu": 3,
+    "Ixidod": 3,
+    "Ixigool": 4,
+    "Ixix": 6,
+    "Katak": 3,
+    "Krako": 6,
+    "Kuttadid": 1,
+    "Oddubb": 2,
+    "Pabbakis": 1,
+    "Puppo": 2,
+    "Skarkix": 2,
+    "Skoodu": 1,
+    "Sukugool": 1,
+    "Tchakki": 2,
+    "Tchattuk": 1,
+    "Tchu": 1,
+    "Tikkitix": 1,
+    "Tokhatto": 2,
+    "Tukkamu": 1
+  }
+}

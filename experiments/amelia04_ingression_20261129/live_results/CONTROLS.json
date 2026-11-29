@@ -1,0 +1,3820 @@
+{
+  "direct": [
+    {
+      "from_zone": 7,
+      "to_zone": 5,
+      "selected_gate_id": "ccru-7-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 7,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 8,
+          "native": 0.8790103725959999,
+          "attention": 0.07410869254975587,
+          "score": 0.9531190651457557
+        },
+        {
+          "target": 1,
+          "native": 0.8288894258389041,
+          "attention": 0.054057249020895363,
+          "score": 0.8829466748597995
+        },
+        {
+          "target": 2,
+          "native": 0.7655593840589092,
+          "attention": 0.07313868156217884,
+          "score": 0.8386980656210881
+        },
+        {
+          "target": 5,
+          "native": 0.9540606328793474,
+          "attention": 0.15277869165407876,
+          "score": 1.1068393245334263
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 1,
+      "selected_gate_id": "ccru-5-1",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 1,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.8025870214380346,
+          "attention": 0.05419697473780649,
+          "score": 0.8567839961758411
+        },
+        {
+          "target": 4,
+          "native": 0.611427475248904,
+          "attention": 0.14116284841593793,
+          "score": 0.7525903236648419
+        },
+        {
+          "target": 6,
+          "native": 0.6530236642549485,
+          "attention": 0.10418235190676486,
+          "score": 0.7572060161617133
+        }
+      ]
+    },
+    {
+      "from_zone": 1,
+      "to_zone": 8,
+      "selected_gate_id": "gate-1-8",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 1,
+      "initial_to": 8,
+      "selected_scores": [
+        {
+          "target": 8,
+          "native": 0.8967572491502881,
+          "attention": 0.07004679304637662,
+          "score": 0.9668040421966647
+        },
+        {
+          "target": 2,
+          "native": 0.5160146529060937,
+          "attention": 0.07570120757140021,
+          "score": 0.5917158604774939
+        },
+        {
+          "target": 1,
+          "native": 0.7896973914970821,
+          "attention": 0.05811568493171165,
+          "score": 0.8478130764287937
+        },
+        {
+          "target": 7,
+          "native": 0.7653728502424919,
+          "attention": 0.0958509730840882,
+          "score": 0.8612238233265801
+        }
+      ]
+    },
+    {
+      "from_zone": 8,
+      "to_zone": 9,
+      "selected_gate_id": "gate-8-9",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 8,
+      "initial_to": 9,
+      "selected_scores": [
+        {
+          "target": 9,
+          "native": 0.9608530770416442,
+          "attention": 0.035855085593720915,
+          "score": 0.9967081626353651
+        },
+        {
+          "target": 1,
+          "native": 0.7789062012477883,
+          "attention": 0.05226962993404169,
+          "score": 0.83117583118183
+        },
+        {
+          "target": 7,
+          "native": 0.7974229355496126,
+          "attention": 0.09536398437026979,
+          "score": 0.8927869199198825
+        }
+      ]
+    },
+    {
+      "from_zone": 9,
+      "to_zone": 1,
+      "selected_gate_id": "gate-9-1",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 9,
+      "initial_to": 1,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.9166126079734999,
+          "attention": 0.057178607871393956,
+          "score": 0.9737912158448938
+        },
+        {
+          "target": 0,
+          "native": 0.8196486640778283,
+          "attention": 0.054018923440826955,
+          "score": 0.8736675875186553
+        },
+        {
+          "target": 9,
+          "native": 0.7304425708055217,
+          "attention": 0.05084984008135037,
+          "score": 0.7812924108868721
+        }
+      ]
+    },
+    {
+      "from_zone": 1,
+      "to_zone": 8,
+      "selected_gate_id": "gate-1-8",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 1,
+      "initial_to": 8,
+      "selected_scores": [
+        {
+          "target": 8,
+          "native": 0.866185701999062,
+          "attention": 0.07014649721449674,
+          "score": 0.9363321992135587
+        },
+        {
+          "target": 2,
+          "native": 0.4623611233442765,
+          "attention": 0.07922260803946196,
+          "score": 0.5415837313837384
+        },
+        {
+          "target": 1,
+          "native": 0.7639544116607839,
+          "attention": 0.06248469587330779,
+          "score": 0.8264391075340917
+        },
+        {
+          "target": 7,
+          "native": 0.8232985273774528,
+          "attention": 0.09891060035847483,
+          "score": 0.9222091277359277
+        }
+      ]
+    },
+    {
+      "from_zone": 8,
+      "to_zone": 7,
+      "selected_gate_id": "ccru-8-7",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 8,
+      "initial_to": 7,
+      "selected_scores": [
+        {
+          "target": 9,
+          "native": 0.8388900673740429,
+          "attention": 0.037116662705229175,
+          "score": 0.8760067300792721
+        },
+        {
+          "target": 1,
+          "native": 0.7532901205558918,
+          "attention": 0.05855885643094593,
+          "score": 0.8118489769868378
+        },
+        {
+          "target": 7,
+          "native": 0.8118631981818888,
+          "attention": 0.10186609340303136,
+          "score": 0.9137292915849201
+        }
+      ]
+    },
+    {
+      "from_zone": 7,
+      "to_zone": 5,
+      "selected_gate_id": "ccru-7-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 7,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 8,
+          "native": 0.7975000564479009,
+          "attention": 0.07425137281404644,
+          "score": 0.8717514292619474
+        },
+        {
+          "target": 1,
+          "native": 0.740078704530854,
+          "attention": 0.069817953729322,
+          "score": 0.809896658260176
+        },
+        {
+          "target": 2,
+          "native": 0.6410281727441692,
+          "attention": 0.0832366169534281,
+          "score": 0.7242647896975973
+        },
+        {
+          "target": 5,
+          "native": 1.1261270132792078,
+          "attention": 0.1419723365335234,
+          "score": 1.2680993498127313
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 4,
+      "selected_gate_id": "ccru-5-4",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 4,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.7247736758857398,
+          "attention": 0.06712572486165387,
+          "score": 0.7918994007473937
+        },
+        {
+          "target": 4,
+          "native": 1.0615640325595015,
+          "attention": 0.1547083315090793,
+          "score": 1.2162723640685809
+        },
+        {
+          "target": 6,
+          "native": 0.8117525093349247,
+          "attention": 0.09376421170738497,
+          "score": 0.9055167210423096
+        }
+      ]
+    },
+    {
+      "from_zone": 4,
+      "to_zone": 5,
+      "selected_gate_id": "gate-4-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 4,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 5,
+          "native": 0.7083976090406596,
+          "attention": 0.1572127177316418,
+          "score": 0.8656103267723014
+        },
+        {
+          "target": 7,
+          "native": 0.5748776870592539,
+          "attention": 0.10028044910955208,
+          "score": 0.6751581361688059
+        },
+        {
+          "target": 1,
+          "native": 0.7075476714003344,
+          "attention": 0.056041339038523735,
+          "score": 0.7635890104388581
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 4,
+      "selected_gate_id": "ccru-5-4",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 4,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.6892145954694564,
+          "attention": 0.058057141561557925,
+          "score": 0.7472717370310143
+        },
+        {
+          "target": 4,
+          "native": 0.7897416442598946,
+          "attention": 0.13611433781478266,
+          "score": 0.9258559820746772
+        },
+        {
+          "target": 6,
+          "native": 0.7717391443387271,
+          "attention": 0.10454188870624471,
+          "score": 0.8762810330449718
+        }
+      ]
+    },
+    {
+      "from_zone": 4,
+      "to_zone": 5,
+      "selected_gate_id": "gate-4-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 4,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 5,
+          "native": 1.0847941052857086,
+          "attention": 0.1508054403937284,
+          "score": 1.235599545679437
+        },
+        {
+          "target": 7,
+          "native": 0.5087963438835486,
+          "attention": 0.10294214820948881,
+          "score": 0.6117384920930373
+        },
+        {
+          "target": 1,
+          "native": 0.671366251256278,
+          "attention": 0.05750458763127135,
+          "score": 0.7288708388875493
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 4,
+      "selected_gate_id": "ccru-5-4",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 4,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.655325161905799,
+          "attention": 0.05802176228364763,
+          "score": 0.7133469241894467
+        },
+        {
+          "target": 4,
+          "native": 1.2062294123134172,
+          "attention": 0.1590964185031237,
+          "score": 1.3653258308165408
+        },
+        {
+          "target": 6,
+          "native": 0.7075974127524935,
+          "attention": 0.10769663837961685,
+          "score": 0.8152940511321104
+        }
+      ]
+    },
+    {
+      "from_zone": 4,
+      "to_zone": 5,
+      "selected_gate_id": "gate-4-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 4,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 5,
+          "native": 1.0735650127963758,
+          "attention": 0.15430953828490665,
+          "score": 1.2278745510812825
+        },
+        {
+          "target": 7,
+          "native": 0.49746989921067,
+          "attention": 0.08666980150945319,
+          "score": 0.5841397007201232
+        },
+        {
+          "target": 1,
+          "native": 0.642285153253487,
+          "attention": 0.05733489681193451,
+          "score": 0.6996200500654215
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 4,
+      "selected_gate_id": "ccru-5-4",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 4,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.6331404993275173,
+          "attention": 0.05634911547950984,
+          "score": 0.6894896148070271
+        },
+        {
+          "target": 4,
+          "native": 0.8965002332529306,
+          "attention": 0.14306548224047316,
+          "score": 1.0395657154934037
+        },
+        {
+          "target": 6,
+          "native": 0.6543175514028431,
+          "attention": 0.10378004346491973,
+          "score": 0.7580975948677628
+        }
+      ]
+    },
+    {
+      "from_zone": 4,
+      "to_zone": 5,
+      "selected_gate_id": "gate-4-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 4,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 5,
+          "native": 0.6853973242206152,
+          "attention": 0.15338281286096514,
+          "score": 0.8387801370815803
+        },
+        {
+          "target": 7,
+          "native": 0.5504997165647424,
+          "attention": 0.09764217837511364,
+          "score": 0.6481418949398561
+        },
+        {
+          "target": 1,
+          "native": 0.6282949990964587,
+          "attention": 0.05261713664122113,
+          "score": 0.6809121357376798
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 4,
+      "selected_gate_id": "ccru-5-4",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 4,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.6276887346683984,
+          "attention": 0.051250747454663764,
+          "score": 0.6789394821230621
+        },
+        {
+          "target": 4,
+          "native": 0.9015183114809403,
+          "attention": 0.14636803259120496,
+          "score": 1.0478863440721453
+        },
+        {
+          "target": 6,
+          "native": 0.6429383673922295,
+          "attention": 0.1042575061216632,
+          "score": 0.7471958735138927
+        }
+      ]
+    },
+    {
+      "from_zone": 4,
+      "to_zone": 5,
+      "selected_gate_id": "gate-4-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 4,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 5,
+          "native": 0.6412453362696597,
+          "attention": 0.15790796113818514,
+          "score": 0.7991532974078449
+        },
+        {
+          "target": 7,
+          "native": 0.6378881052259504,
+          "attention": 0.09831962910534625,
+          "score": 0.7362077343312967
+        },
+        {
+          "target": 1,
+          "native": 0.6309598842524067,
+          "attention": 0.0536728016684922,
+          "score": 0.6846326859208989
+        }
+      ]
+    },
+    {
+      "from_zone": 5,
+      "to_zone": 4,
+      "selected_gate_id": "ccru-5-4",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 5,
+      "initial_to": 4,
+      "selected_scores": [
+        {
+          "target": 1,
+          "native": 0.6374468285417377,
+          "attention": 0.05394418009350746,
+          "score": 0.6913910086352452
+        },
+        {
+          "target": 4,
+          "native": 0.8741501782638613,
+          "attention": 0.15187526144524047,
+          "score": 1.0260254397091018
+        },
+        {
+          "target": 6,
+          "native": 0.6840184400770916,
+          "attention": 0.10109338645047616,
+          "score": 0.7851118265275677
+        }
+      ]
+    },
+    {
+      "from_zone": 4,
+      "to_zone": 7,
+      "selected_gate_id": "gate-4-7",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 4,
+      "initial_to": 7,
+      "selected_scores": [
+        {
+          "target": 5,
+          "native": 0.6156684165227168,
+          "attention": 0.15309183429843787,
+          "score": 0.7687602508211546
+        },
+        {
+          "target": 7,
+          "native": 0.7081557461070507,
+          "attention": 0.10281885816593529,
+          "score": 0.810974604272986
+        },
+        {
+          "target": 1,
+          "native": 0.6462043298562339,
+          "attention": 0.05110925556017733,
+          "score": 0.6973135854164112
+        }
+      ]
+    },
+    {
+      "from_zone": 7,
+      "to_zone": 8,
+      "selected_gate_id": "gate-7-8",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 7,
+      "initial_to": 8,
+      "selected_scores": [
+        {
+          "target": 8,
+          "native": 0.8518080535092565,
+          "attention": 0.07403761836437577,
+          "score": 0.9258456718736322
+        },
+        {
+          "target": 1,
+          "native": 0.6563080904843936,
+          "attention": 0.06365604083183288,
+          "score": 0.7199641313162265
+        },
+        {
+          "target": 2,
+          "native": 0.7755344023450254,
+          "attention": 0.05935271152341716,
+          "score": 0.8348871138684425
+        },
+        {
+          "target": 5,
+          "native": 0.7432606840623417,
+          "attention": 0.14338074838431075,
+          "score": 0.8866414324466525
+        }
+      ]
+    },
+    {
+      "from_zone": 8,
+      "to_zone": 7,
+      "selected_gate_id": "ccru-8-7",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 8,
+      "initial_to": 7,
+      "selected_scores": [
+        {
+          "target": 9,
+          "native": 0.8382191073661285,
+          "attention": 0.03608652615946793,
+          "score": 0.8743056335255964
+        },
+        {
+          "target": 1,
+          "native": 0.6676348292821565,
+          "attention": 0.05199410495327055,
+          "score": 0.719628934235427
+        },
+        {
+          "target": 7,
+          "native": 0.8680791432747045,
+          "attention": 0.09483023262926821,
+          "score": 0.9629093759039726
+        }
+      ]
+    },
+    {
+      "from_zone": 7,
+      "to_zone": 5,
+      "selected_gate_id": "ccru-7-5",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 7,
+      "initial_to": 5,
+      "selected_scores": [
+        {
+          "target": 8,
+          "native": 0.7767655801042597,
+          "attention": 0.06646191433383147,
+          "score": 0.8432274944380911
+        },
+        {
+          "target": 1,
+          "native": 0.679216316949106,
+          "attention": 0.05207671998375155,
+          "score": 0.7312930369328575
+        },
+        {
+          "target": 2,
+          "native": 0.8245463529642876,
+          "attention": 0.07107684063426427,
+          "score": 0.8956231935985518
+        },
+        {
+          "target": 5,
+          "native": 1.118123967966325,
+          "attention": 0.17060889927696854,
+          "score": 1.2887328672432936
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [
+        {
+          "from": 6,
+          "to": 3,
+          "gate": "ccru-6-3"
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "gate": "gate-3-6"
+        }
+      ],
+      "initial_from": 5,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0425278146496237,
+          "attention": 0.10348030342037179,
+          "score": 1.1460081180699955
+        },
+        {
+          "target": 3,
+          "native": 0.8031157334150966,
+          "attention": 0.09940227273359188,
+          "score": 0.9025180061486885
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.7857172858278159,
+          "attention": 0.10078193160975536,
+          "score": 0.8864992174375712
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0175308275727792,
+          "attention": 0.10082866706244818,
+          "score": 1.1183594946352273
+        },
+        {
+          "target": 3,
+          "native": 0.7712710631222262,
+          "attention": 0.11525948173111616,
+          "score": 0.8865305448533423
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.7553631542397967,
+          "attention": 0.10509812541943805,
+          "score": 0.8604612796592348
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9572892594686359,
+          "attention": 0.09686428343549719,
+          "score": 1.054153542904133
+        },
+        {
+          "target": 3,
+          "native": 0.7449611574783978,
+          "attention": 0.10434579665714948,
+          "score": 0.8493069541355472
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.7334081108718536,
+          "attention": 0.10174093045779994,
+          "score": 0.8351490413296536
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.897287461629069,
+          "attention": 0.09697387953398437,
+          "score": 0.9942613411630534
+        },
+        {
+          "target": 3,
+          "native": 0.7298678581738612,
+          "attention": 0.10680166869549902,
+          "score": 0.8366695268693602
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.7264845337130841,
+          "attention": 0.13605721821073005,
+          "score": 0.8625417519238141
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.8712354619261338,
+          "attention": 0.08929480096603233,
+          "score": 0.9605302628921661
+        },
+        {
+          "target": 3,
+          "native": 0.7328828087336372,
+          "attention": 0.09105574532405934,
+          "score": 0.8239385540576966
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.7396105942391766,
+          "attention": 0.09986228387865016,
+          "score": 0.8394728781178268
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.895572114844715,
+          "attention": 0.08967438698233776,
+          "score": 0.9852465018270528
+        },
+        {
+          "target": 3,
+          "native": 0.7551542228570458,
+          "attention": 0.09971329559230943,
+          "score": 0.8548675184493553
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.7728575656115041,
+          "attention": 0.08883359672932693,
+          "score": 0.861691162340831
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9629325416522861,
+          "attention": 0.09164206820318635,
+          "score": 1.0545746098554725
+        },
+        {
+          "target": 3,
+          "native": 0.7981680748565276,
+          "attention": 0.09535394355049483,
+          "score": 0.8935220184070225
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.8245430713214111,
+          "attention": 0.10057031500592269,
+          "score": 0.9251133863273339
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0446321330040855,
+          "attention": 0.08994003682357578,
+          "score": 1.1345721698276614
+        },
+        {
+          "target": 3,
+          "native": 0.8569087764301918,
+          "attention": 0.10405621539606073,
+          "score": 0.9609649918262525
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.8875638126869205,
+          "attention": 0.09687865689499746,
+          "score": 0.984442469581918
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.1056721036544008,
+          "attention": 0.09581990710998331,
+          "score": 1.201492010764384
+        },
+        {
+          "target": 3,
+          "native": 0.9217919415605373,
+          "attention": 0.1029424137076241,
+          "score": 1.0247343552681614
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.950079852470549,
+          "attention": 0.10805204212197678,
+          "score": 1.0581318945925258
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.1226619088620213,
+          "attention": 0.09345214323247247,
+          "score": 1.2161140520944937
+        },
+        {
+          "target": 3,
+          "native": 0.9796923192165591,
+          "attention": 0.1015318004507182,
+          "score": 1.0812241196672774
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.9992859308528224,
+          "attention": 0.1010802136995271,
+          "score": 1.1003661445523494
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0934715644871262,
+          "attention": 0.10090788081594043,
+          "score": 1.1943794453030667
+        },
+        {
+          "target": 3,
+          "native": 1.0170625703334606,
+          "attention": 0.10753591335061966,
+          "score": 1.1245984836840803
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 1.0233615071738549,
+          "attention": 0.10390382802848123,
+          "score": 1.127265335202336
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0347453798323965,
+          "attention": 0.08834543921662391,
+          "score": 1.1230908190490203
+        },
+        {
+          "target": 3,
+          "native": 1.0240362359637836,
+          "attention": 0.10792800879937658,
+          "score": 1.1319642447631602
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0091408119847138,
+          "attention": 0.09008945278875267,
+          "score": 1.0992302647734664
+        },
+        {
+          "target": 3,
+          "native": 1.0082499089010366,
+          "attention": 0.1058872753145625,
+          "score": 1.1141371842155992
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9851884172668559,
+          "attention": 0.08880282626857866,
+          "score": 1.0739912435354346
+        },
+        {
+          "target": 3,
+          "native": 0.9877289361943997,
+          "attention": 0.10200995736533627,
+          "score": 1.089738893559736
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9713723344491392,
+          "attention": 0.0942199824259311,
+          "score": 1.0655923168750703
+        },
+        {
+          "target": 3,
+          "native": 0.9658930378916046,
+          "attention": 0.10381001297113618,
+          "score": 1.0697030508627408
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9704950047372851,
+          "attention": 0.09468661018428942,
+          "score": 1.0651816149215745
+        },
+        {
+          "target": 3,
+          "native": 0.9440059272913514,
+          "attention": 0.10802050659053455,
+          "score": 1.0520264338818859
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.921695390681681,
+          "attention": 0.1107975514997382,
+          "score": 1.0324929421814193
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.011420235203086,
+          "attention": 0.09218946731192698,
+          "score": 1.1036097025150131
+        },
+        {
+          "target": 3,
+          "native": 0.904284630280072,
+          "attention": 0.10648400329107148,
+          "score": 1.0107686335711434
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.880888734249186,
+          "attention": 0.09674882472045711,
+          "score": 0.9776375589696431
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0827297224348476,
+          "attention": 0.0971529643727209,
+          "score": 1.1798826868075685
+        },
+        {
+          "target": 3,
+          "native": 0.8639022404709938,
+          "attention": 0.11129135738682366,
+          "score": 0.9751935978578175
+        }
+      ]
+    },
+    {
+      "from_zone": 6,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-6-3",
+      "admitted": true,
+      "recovery": [
+        {
+          "from": 3,
+          "to": 6,
+          "gate": "gate-3-6"
+        },
+        {
+          "from": 6,
+          "to": 3,
+          "gate": "ccru-6-3"
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "gate": "gate-3-6"
+        },
+        {
+          "from": 6,
+          "to": 3,
+          "gate": "ccru-6-3"
+        }
+      ],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 3,
+          "native": 0.8368037372312698,
+          "attention": 0.10250357283928142,
+          "score": 0.9393073100705512
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 6,
+      "selected_gate_id": "gate-3-6",
+      "admitted": true,
+      "recovery": [
+        {
+          "from": 6,
+          "to": 3,
+          "gate": "ccru-6-3"
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "gate": "gate-3-6"
+        },
+        {
+          "from": 6,
+          "to": 3,
+          "gate": "ccru-6-3"
+        },
+        {
+          "from": 3,
+          "to": 6,
+          "gate": "gate-3-6"
+        }
+      ],
+      "initial_from": 3,
+      "initial_to": 6,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9863774537638939,
+          "attention": 0.09686783806928491,
+          "score": 1.0832452918331787
+        },
+        {
+          "target": 3,
+          "native": 0.9381522861491197,
+          "attention": 0.11019103206719312,
+          "score": 1.0483433182163129
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [
+        {
+          "from": 3,
+          "to": 3,
+          "gate": "ccru-3-3"
+        },
+        {
+          "from": 3,
+          "to": 3,
+          "gate": "ccru-3-3"
+        }
+      ],
+      "initial_from": 6,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9370786003628234,
+          "attention": 0.09510967220411702,
+          "score": 1.0321882725669405
+        },
+        {
+          "target": 3,
+          "native": 0.9946000747666099,
+          "attention": 0.10708747974105061,
+          "score": 1.1016875545076605
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9488800753184009,
+          "attention": 0.10185846418031502,
+          "score": 1.0507385394987159
+        },
+        {
+          "target": 3,
+          "native": 1.0085349463459892,
+          "attention": 0.11485140795338772,
+          "score": 1.123386354299377
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 0.9743027519304099,
+          "attention": 0.092038102926468,
+          "score": 1.066340854856878
+        },
+        {
+          "target": 3,
+          "native": 1.0184277000102953,
+          "attention": 0.09941704544019181,
+          "score": 1.117844745450487
+        }
+      ]
+    },
+    {
+      "from_zone": 3,
+      "to_zone": 3,
+      "selected_gate_id": "ccru-3-3",
+      "admitted": true,
+      "recovery": [],
+      "initial_from": 3,
+      "initial_to": 3,
+      "selected_scores": [
+        {
+          "target": 6,
+          "native": 1.0089755497440835,
+          "attention": 0.10181839626625772,
+          "score": 1.1107939460103413
+        },
+        {
+          "target": 3,
+          "native": 1.0232682967913886,
+          "attention": 0.1096008888323748,
+          "score": 1.1328691856237634
+        }
+      ]
+    }
+  ],
+  "shuffled": [
+    {
+      "source_index": 52,
+      "transition": {
+        "from_zone": 7,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-7-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 7,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8790103725959999,
+            "attention": 0.07036694473706233,
+            "score": 0.9493773173330622
+          },
+          {
+            "target": 1,
+            "native": 0.8288894258389041,
+            "attention": 0.16353982700363173,
+            "score": 0.9924292528425358
+          },
+          {
+            "target": 2,
+            "native": 0.7655593840589092,
+            "attention": 0.18340605353551712,
+            "score": 0.9489654375944263
+          },
+          {
+            "target": 5,
+            "native": 0.6040606328793474,
+            "attention": 0.11107288145172545,
+            "score": 0.7151335143310729
+          }
+        ]
+      },
+      "terminal_entity": "Doogu"
+    },
+    {
+      "source_index": 14,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8804326373089955,
+            "attention": 0.06598203458824904,
+            "score": 0.9464146718972445
+          },
+          {
+            "target": 2,
+            "native": 0.543116872239096,
+            "attention": 0.09209332652998758,
+            "score": 0.6352101987690836
+          },
+          {
+            "target": 1,
+            "native": 0.8103927814380346,
+            "attention": 0.02817455773975492,
+            "score": 0.8385673391777896
+          },
+          {
+            "target": 7,
+            "native": 0.7297460982145881,
+            "attention": 0.050478184297560444,
+            "score": 0.7802242825121486
+          }
+        ]
+      },
+      "terminal_entity": "Tikkitix"
+    },
+    {
+      "source_index": 53,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 9,
+        "selected_gate_id": "gate-8-9",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 9,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.9903982583647278,
+            "attention": 0.044146019437349894,
+            "score": 1.0345442778020777
+          },
+          {
+            "target": 1,
+            "native": 0.793127521247378,
+            "attention": 0.029669699896472928,
+            "score": 0.8227972211438509
+          },
+          {
+            "target": 7,
+            "native": 0.7636914351491054,
+            "attention": 0.04834302119056155,
+            "score": 0.812034456339667
+          }
+        ]
+      },
+      "terminal_entity": "Ixidod"
+    },
+    {
+      "source_index": 48,
+      "transition": {
+        "from_zone": 9,
+        "to_zone": 1,
+        "selected_gate_id": "gate-9-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 9,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.9281872425301538,
+            "attention": 0.053433790684558224,
+            "score": 0.9816210332147121
+          },
+          {
+            "target": 0,
+            "native": 0.8166960882984892,
+            "attention": 0.03696871519406261,
+            "score": 0.8536648034925518
+          },
+          {
+            "target": 9,
+            "native": 0.7727647161071911,
+            "attention": 0.042337642517747465,
+            "score": 0.8151023586249386
+          }
+        ]
+      },
+      "terminal_entity": "Skarkix"
+    },
+    {
+      "source_index": 11,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8943226870813226,
+            "attention": 0.07982087896361229,
+            "score": 0.9741435660449349
+          },
+          {
+            "target": 2,
+            "native": 0.48466402277053455,
+            "attention": 0.08429189884595358,
+            "score": 0.5689559216164881
+          },
+          {
+            "target": 1,
+            "native": 0.7757033863604442,
+            "attention": 0.07050275257876283,
+            "score": 0.846206138939207
+          },
+          {
+            "target": 7,
+            "native": 0.8147803503212138,
+            "attention": 0.0977652889256933,
+            "score": 0.9125456392469071
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 8,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 7,
+        "selected_gate_id": "ccru-8-7",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 7,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.8768147907674281,
+            "attention": 0.0453240852972377,
+            "score": 0.9221388760646658
+          },
+          {
+            "target": 1,
+            "native": 0.766893826306483,
+            "attention": 0.033562862430826935,
+            "score": 0.8004566887373099
+          },
+          {
+            "target": 7,
+            "native": 0.8199407217281973,
+            "attention": 0.19213824779924288,
+            "score": 1.0120789695274401
+          }
+        ]
+      },
+      "terminal_entity": "Puppo"
+    },
+    {
+      "source_index": 4,
+      "transition": {
+        "from_zone": 7,
+        "to_zone": 5,
+        "selected_gate_id": "ccru-7-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 7,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8399329901177401,
+            "attention": 0.09194222995909057,
+            "score": 0.9318752200768308
+          },
+          {
+            "target": 1,
+            "native": 0.7553279575849985,
+            "attention": 0.11858930393569699,
+            "score": 0.8739172615206955
+          },
+          {
+            "target": 2,
+            "native": 0.6584409491934069,
+            "attention": 0.06286506535797237,
+            "score": 0.7213060145513792
+          },
+          {
+            "target": 5,
+            "native": 1.082102392628698,
+            "attention": 0.12953856702524297,
+            "score": 1.2116409596539408
+          }
+        ]
+      },
+      "terminal_entity": "Lurgo"
+    },
+    {
+      "source_index": 38,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.7436535991681835,
+            "attention": 0.055418066050272864,
+            "score": 0.7990716652184564
+          },
+          {
+            "target": 4,
+            "native": 1.0207499313819133,
+            "attention": 0.1096465868011841,
+            "score": 1.1303965181830973
+          },
+          {
+            "target": 6,
+            "native": 0.8096971197390109,
+            "attention": 0.07186885574831184,
+            "score": 0.8815659754873227
+          }
+        ]
+      },
+      "terminal_entity": "Tokhatto"
+    },
+    {
+      "source_index": 51,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.6766002546191772,
+            "attention": 0.12296994523281726,
+            "score": 0.7995701998519944
+          },
+          {
+            "target": 7,
+            "native": 0.6150105605130431,
+            "attention": 0.09214395512023471,
+            "score": 0.7071545156332779
+          },
+          {
+            "target": 1,
+            "native": 0.7280465902001871,
+            "attention": 0.07010773208158066,
+            "score": 0.7981543222817677
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 29,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.7109181646079479,
+            "attention": 0.08082778617810664,
+            "score": 0.7917459507860545
+          },
+          {
+            "target": 4,
+            "native": 0.744950775176339,
+            "attention": 0.19095675468024018,
+            "score": 0.9359075298565792
+          },
+          {
+            "target": 6,
+            "native": 0.790693014430232,
+            "attention": 0.07548693976699218,
+            "score": 0.8661799541972242
+          }
+        ]
+      },
+      "terminal_entity": "Krako"
+    },
+    {
+      "source_index": 36,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.7181810624026015,
+            "attention": 0.12718612501053636,
+            "score": 0.8453671874131379
+          },
+          {
+            "target": 7,
+            "native": 0.5359578519861039,
+            "attention": 0.12940314520323837,
+            "score": 0.6653609971893423
+          },
+          {
+            "target": 1,
+            "native": 0.6932570168153069,
+            "attention": 0.1445320691631811,
+            "score": 0.837789085978488
+          }
+        ]
+      },
+      "terminal_entity": "Djungo"
+    },
+    {
+      "source_index": 21,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.6778960954708934,
+            "attention": 0.11599705247663529,
+            "score": 0.7938931479475286
+          },
+          {
+            "target": 4,
+            "native": 0.8188780222741225,
+            "attention": 0.10589705286059944,
+            "score": 0.924775075134722
+          },
+          {
+            "target": 6,
+            "native": 0.7353982967391743,
+            "attention": 0.10330579568744022,
+            "score": 0.8387040924266146
+          }
+        ]
+      },
+      "terminal_entity": "Ixigool"
+    },
+    {
+      "source_index": 23,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 1.0736801125127606,
+            "attention": 0.07527401571885542,
+            "score": 1.148954128231616
+          },
+          {
+            "target": 7,
+            "native": 0.492717968339887,
+            "attention": 0.07705559644750767,
+            "score": 0.5697735647873947
+          },
+          {
+            "target": 1,
+            "native": 0.6636726202892901,
+            "attention": 0.08256517064079642,
+            "score": 0.7462377909300865
+          }
+        ]
+      },
+      "terminal_entity": "Djuddha"
+    },
+    {
+      "source_index": 35,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.6515133726511582,
+            "attention": 0.07308523558458137,
+            "score": 0.7245986082357395
+          },
+          {
+            "target": 4,
+            "native": 1.2214698361436036,
+            "attention": 0.12982063109526246,
+            "score": 1.3512904672388661
+          },
+          {
+            "target": 6,
+            "native": 0.6740888961215092,
+            "attention": 0.0909852409219118,
+            "score": 0.7650741370434211
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 26,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 1.0435313975493932,
+            "attention": 0.2032301593853339,
+            "score": 1.246761556934727
+          },
+          {
+            "target": 7,
+            "native": 0.5145675515317537,
+            "attention": 0.10025765318406102,
+            "score": 0.6148252047158147
+          },
+          {
+            "target": 1,
+            "native": 0.6428092972281098,
+            "attention": 0.05230790813150884,
+            "score": 0.6951172053596186
+          }
+        ]
+      },
+      "terminal_entity": "Tikkitix"
+    },
+    {
+      "source_index": 6,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.6379136054524029,
+            "attention": 0.17327942821547299,
+            "score": 0.8111930336678759
+          },
+          {
+            "target": 4,
+            "native": 0.8926871619859291,
+            "attention": 0.09837634907594514,
+            "score": 0.9910635110618743
+          },
+          {
+            "target": 6,
+            "native": 0.6381832473649776,
+            "attention": 0.079392868439931,
+            "score": 0.7175761158049085
+          }
+        ]
+      },
+      "terminal_entity": "Ixigool"
+    },
+    {
+      "source_index": 20,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.6498985457296985,
+            "attention": 0.09869037419215537,
+            "score": 0.7485889199218538
+          },
+          {
+            "target": 7,
+            "native": 0.5901002378863832,
+            "attention": 0.09750330880895607,
+            "score": 0.6876035466953393
+          },
+          {
+            "target": 1,
+            "native": 0.6406664973622437,
+            "attention": 0.03182802041591644,
+            "score": 0.6724945177781602
+          }
+        ]
+      },
+      "terminal_entity": "Krako"
+    },
+    {
+      "source_index": 42,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.6436285880939375,
+            "attention": 0.17742807997969645,
+            "score": 0.821056668073634
+          },
+          {
+            "target": 4,
+            "native": 1.2298513599890937,
+            "attention": 0.10305988981343125,
+            "score": 1.3329112498025248
+          },
+          {
+            "target": 6,
+            "native": 0.6514097921082763,
+            "attention": 0.1260347857432446,
+            "score": 0.7774445778515209
+          }
+        ]
+      },
+      "terminal_entity": "Ixigool"
+    },
+    {
+      "source_index": 17,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.6084540544286511,
+            "attention": 0.19595398056909258,
+            "score": 0.8044080349977436
+          },
+          {
+            "target": 7,
+            "native": 0.6738702702567883,
+            "attention": 0.049159814552673126,
+            "score": 0.7230300848094614
+          },
+          {
+            "target": 1,
+            "native": 0.6534798124800618,
+            "attention": 0.1168364008342461,
+            "score": 0.7703162133143079
+          }
+        ]
+      },
+      "terminal_entity": "Tukkamu"
+    },
+    {
+      "source_index": 31,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.6642482634120225,
+            "attention": 0.03065162600951309,
+            "score": 0.6948998894215356
+          },
+          {
+            "target": 4,
+            "native": 1.1892532479761635,
+            "attention": 0.1891967913082627,
+            "score": 1.378450039284426
+          },
+          {
+            "target": 6,
+            "native": 0.7157808078826412,
+            "attention": 0.07164740048301617,
+            "score": 0.7874282083656574
+          }
+        ]
+      },
+      "terminal_entity": "Krako"
+    },
+    {
+      "source_index": 39,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-4-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.5985137293031587,
+            "attention": 0.07351863192972324,
+            "score": 0.672032361232882
+          },
+          {
+            "target": 7,
+            "native": 0.7161244935788726,
+            "attention": 0.04800100966121849,
+            "score": 0.7641255032400911
+          },
+          {
+            "target": 1,
+            "native": 0.6739409094065137,
+            "attention": 0.14561113472377074,
+            "score": 0.8195520441302845
+          }
+        ]
+      },
+      "terminal_entity": "Doogu"
+    },
+    {
+      "source_index": 16,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 7,
+        "selected_gate_id": "ccru-1-7",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 7,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.799499777399298,
+            "attention": 0.0631944643590477,
+            "score": 0.8626942417583457
+          },
+          {
+            "target": 2,
+            "native": 0.6048114039890418,
+            "attention": 0.0638949025886997,
+            "score": 0.6687063065777414
+          },
+          {
+            "target": 1,
+            "native": 0.6943263701738087,
+            "attention": 0.05262537372733188,
+            "score": 0.7469517439011406
+          },
+          {
+            "target": 7,
+            "native": 0.8518682956496832,
+            "attention": 0.07730156706248427,
+            "score": 0.9291698627121675
+          }
+        ]
+      },
+      "terminal_entity": "Krako"
+    },
+    {
+      "source_index": 13,
+      "transition": {
+        "from_zone": 7,
+        "to_zone": 5,
+        "selected_gate_id": "ccru-7-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 7,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.7727011391281248,
+            "attention": 0.06222595030557591,
+            "score": 0.8349270894337006
+          },
+          {
+            "target": 1,
+            "native": 0.7063933478571404,
+            "attention": 0.028667448405967254,
+            "score": 0.7350607962631076
+          },
+          {
+            "target": 2,
+            "native": 0.8294083695193479,
+            "attention": 0.06327247805702856,
+            "score": 0.8926808475763764
+          },
+          {
+            "target": 5,
+            "native": 1.098890129775093,
+            "attention": 0.1581547691424533,
+            "score": 1.2570448989175462
+          }
+        ]
+      },
+      "terminal_entity": "Ixix"
+    },
+    {
+      "source_index": 56,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.7176741333482413,
+            "attention": 0.054414994739153934,
+            "score": 0.7720891280873952
+          },
+          {
+            "target": 4,
+            "native": 1.1011753889580644,
+            "attention": 0.22453573179330844,
+            "score": 1.325711120751373
+          },
+          {
+            "target": 6,
+            "native": 0.8667754592130856,
+            "attention": 0.04755483610205851,
+            "score": 0.9143302953151441
+          }
+        ]
+      },
+      "terminal_entity": "Skoodu"
+    },
+    {
+      "source_index": 57,
+      "transition": {
+        "from_zone": 9,
+        "to_zone": 1,
+        "selected_gate_id": "gate-9-1",
+        "admitted": true,
+        "recovery": [
+          {
+            "from": 1,
+            "to": 8,
+            "gate": "gate-1-8"
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "gate": "gate-8-9"
+          },
+          {
+            "from": 9,
+            "to": 1,
+            "gate": "gate-9-1"
+          }
+        ],
+        "initial_from": 4,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.921943837390418,
+            "attention": 0.025853067452851545,
+            "score": 0.9477969048432695
+          },
+          {
+            "target": 0,
+            "native": 0.6535549521796821,
+            "attention": 0.02340620906065122,
+            "score": 0.6769611612403333
+          },
+          {
+            "target": 9,
+            "native": 0.837352400759848,
+            "attention": 0.016088273836775354,
+            "score": 0.8534406745966233
+          }
+        ]
+      },
+      "terminal_entity": "Skarkix"
+    },
+    {
+      "source_index": 45,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.882252246020542,
+            "attention": 0.06397143318200119,
+            "score": 0.9462236792025431
+          },
+          {
+            "target": 2,
+            "native": 0.6718358519112662,
+            "attention": 0.03491133889303455,
+            "score": 0.7067471908043007
+          },
+          {
+            "target": 1,
+            "native": 0.7968718231530959,
+            "attention": 0.057471076113482296,
+            "score": 0.8543428992665782
+          },
+          {
+            "target": 7,
+            "native": 0.6766488571402576,
+            "attention": 0.10293270096866433,
+            "score": 0.7795815581089219
+          }
+        ]
+      },
+      "terminal_entity": "Tikkitix"
+    },
+    {
+      "source_index": 47,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 9,
+        "selected_gate_id": "gate-8-9",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 9,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.9691379171761162,
+            "attention": 0.03015364056291793,
+            "score": 0.9992915577390341
+          },
+          {
+            "target": 1,
+            "native": 0.8165883179562548,
+            "attention": 0.040432699139126685,
+            "score": 0.8570210170953815
+          },
+          {
+            "target": 7,
+            "native": 0.6920394071169073,
+            "attention": 0.09567549310109748,
+            "score": 0.7877149002180047
+          }
+        ]
+      },
+      "terminal_entity": "Tikkitix"
+    },
+    {
+      "source_index": 22,
+      "transition": {
+        "from_zone": 9,
+        "to_zone": 1,
+        "selected_gate_id": "gate-9-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 9,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.9834306734347045,
+            "attention": 0.053038359991875776,
+            "score": 1.0364690334265803
+          },
+          {
+            "target": 0,
+            "native": 0.6667370224731038,
+            "attention": 0.14791853401492125,
+            "score": 0.8146555564880251
+          },
+          {
+            "target": 9,
+            "native": 0.7343269796655061,
+            "attention": 0.047274997839030275,
+            "score": 0.7816019775045364
+          }
+        ]
+      },
+      "terminal_entity": "Ixix"
+    },
+    {
+      "source_index": 37,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.9599736207444668,
+            "attention": 0.03761440924092658,
+            "score": 0.9975880299853934
+          },
+          {
+            "target": 2,
+            "native": 0.6373946012888647,
+            "attention": 0.15376789035016877,
+            "score": 0.7911624916390335
+          },
+          {
+            "target": 1,
+            "native": 0.8607865534334864,
+            "attention": 0.05595496677637848,
+            "score": 0.9167415202098649
+          },
+          {
+            "target": 7,
+            "native": 0.7636197972237255,
+            "attention": 0.0717418546842234,
+            "score": 0.835361651907949
+          }
+        ]
+      },
+      "terminal_entity": "Djuddha"
+    },
+    {
+      "source_index": 7,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-8-1",
+        "admitted": true,
+        "recovery": [
+          {
+            "from": 1,
+            "to": 8,
+            "gate": "gate-1-8"
+          },
+          {
+            "from": 8,
+            "to": 1,
+            "gate": "ccru-8-1"
+          }
+        ],
+        "initial_from": 8,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.8511865692350029,
+            "attention": 0.04734321641573591,
+            "score": 0.8985297856507388
+          },
+          {
+            "target": 1,
+            "native": 0.9123781720782812,
+            "attention": 0.061908976864661,
+            "score": 0.9742871489429422
+          },
+          {
+            "target": 7,
+            "native": 0.8840436695892944,
+            "attention": 0.07822386901215346,
+            "score": 0.9622675386014479
+          }
+        ]
+      },
+      "terminal_entity": "Tokhatto"
+    },
+    {
+      "source_index": 34,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 7,
+        "selected_gate_id": "ccru-1-7",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 7,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8440887127706509,
+            "attention": 0.0866367992282183,
+            "score": 0.9307255119988692
+          },
+          {
+            "target": 2,
+            "native": 0.5736853185188396,
+            "attention": 0.08295647931831383,
+            "score": 0.6566417978371535
+          },
+          {
+            "target": 1,
+            "native": 0.9261643299554743,
+            "attention": 0.07074865181562194,
+            "score": 0.9969129817710962
+          },
+          {
+            "target": 7,
+            "native": 0.9052951028416879,
+            "attention": 0.09801520514988785,
+            "score": 1.0033103079915757
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 28,
+      "transition": {
+        "from_zone": 7,
+        "to_zone": 5,
+        "selected_gate_id": "ccru-7-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 7,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8212344730540683,
+            "attention": 0.03318793492429569,
+            "score": 0.854422407978364
+          },
+          {
+            "target": 1,
+            "native": 0.9330365244021172,
+            "attention": 0.14519265896452577,
+            "score": 1.0782291833666429
+          },
+          {
+            "target": 2,
+            "native": 0.7605867719237127,
+            "attention": 0.1537846918975415,
+            "score": 0.9143714638212542
+          },
+          {
+            "target": 5,
+            "native": 1.196226683701676,
+            "attention": 0.10981773835865967,
+            "score": 1.3060444220603356
+          }
+        ]
+      },
+      "terminal_entity": "Doogu"
+    },
+    {
+      "source_index": 50,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-4-1",
+        "admitted": true,
+        "recovery": [
+          {
+            "from": 4,
+            "to": 1,
+            "gate": "ccru-4-1"
+          }
+        ],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.6792920173145484,
+            "attention": 0.07655962043284589,
+            "score": 0.7558516377473943
+          },
+          {
+            "target": 7,
+            "native": 0.7346329551238548,
+            "attention": 0.05024786175722253,
+            "score": 0.7848808168810774
+          },
+          {
+            "target": 1,
+            "native": 0.9343980802292448,
+            "attention": 0.054221878007652796,
+            "score": 0.9886199582368975
+          }
+        ]
+      },
+      "terminal_entity": "Ixidod"
+    },
+    {
+      "source_index": 41,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8128887095018507,
+            "attention": 0.11994045809481449,
+            "score": 0.9328291675966651
+          },
+          {
+            "target": 2,
+            "native": 0.5247965059091331,
+            "attention": 0.09160250591098613,
+            "score": 0.6163990118201192
+          },
+          {
+            "target": 1,
+            "native": 0.934986863084134,
+            "attention": 0.02891028567767871,
+            "score": 0.9638971487618128
+          },
+          {
+            "target": 7,
+            "native": 0.8349649760787023,
+            "attention": 0.04836983818194058,
+            "score": 0.883334814260643
+          }
+        ]
+      },
+      "terminal_entity": "Tchu"
+    },
+    {
+      "source_index": 0,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8516962248115163,
+            "attention": 0.08046521552985353,
+            "score": 0.9321614403413698
+          },
+          {
+            "target": 2,
+            "native": 0.5165622169598486,
+            "attention": 0.07988320893730731,
+            "score": 0.5964454258971559
+          },
+          {
+            "target": 1,
+            "native": 0.930118994834394,
+            "attention": 0.06843434941253723,
+            "score": 0.9985533442469312
+          },
+          {
+            "target": 7,
+            "native": 0.7929959445434863,
+            "attention": 0.09723505325112211,
+            "score": 0.8902309977946085
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 58,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.899369486055885,
+            "attention": 0.06593845997494499,
+            "score": 0.9653079460308299
+          },
+          {
+            "target": 2,
+            "native": 0.5102951081084742,
+            "attention": 0.15461671292937587,
+            "score": 0.6649118210378501
+          },
+          {
+            "target": 1,
+            "native": 0.9245800684584272,
+            "attention": 0.05405549611628957,
+            "score": 0.9786355645747168
+          },
+          {
+            "target": 7,
+            "native": 0.7554697248199292,
+            "attention": 0.10792839225543875,
+            "score": 0.863398117075368
+          }
+        ]
+      },
+      "terminal_entity": "Duoddod"
+    },
+    {
+      "source_index": 44,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.947683176873842,
+            "attention": 0.039335786641952704,
+            "score": 0.9870189635157947
+          },
+          {
+            "target": 2,
+            "native": 0.5089077258496048,
+            "attention": 0.12763510580462764,
+            "score": 0.6365428316542324
+          },
+          {
+            "target": 1,
+            "native": 0.9175678114377607,
+            "attention": 0.14619323295991807,
+            "score": 1.0637610443976788
+          },
+          {
+            "target": 7,
+            "native": 0.7280533115106314,
+            "attention": 0.08029361035494882,
+            "score": 0.8083469218655802
+          }
+        ]
+      },
+      "terminal_entity": "Doogu"
+    },
+    {
+      "source_index": 32,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.9875048504550608,
+            "attention": 0.0636872841189253,
+            "score": 1.051192134573986
+          },
+          {
+            "target": 2,
+            "native": 0.510301437304695,
+            "attention": 0.03977362093967827,
+            "score": 0.5500750582443733
+          },
+          {
+            "target": 1,
+            "native": 0.9122819170247121,
+            "attention": 0.14588432618781502,
+            "score": 1.0581662432125272
+          },
+          {
+            "target": 7,
+            "native": 0.7143628866139639,
+            "attention": 0.07602698874395082,
+            "score": 0.7903898753579147
+          }
+        ]
+      },
+      "terminal_entity": "Ixigool"
+    },
+    {
+      "source_index": 33,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 1.0128416566449712,
+            "attention": 0.0672639700758854,
+            "score": 1.0801056267208566
+          },
+          {
+            "target": 2,
+            "native": 0.5130065043444836,
+            "attention": 0.06358270398550502,
+            "score": 0.5765892083299886
+          },
+          {
+            "target": 1,
+            "native": 0.9065516848831451,
+            "attention": 0.03037085007002762,
+            "score": 0.9369225349531727
+          },
+          {
+            "target": 7,
+            "native": 0.7173177931302219,
+            "attention": 0.19598838426671303,
+            "score": 0.913306177396935
+          }
+        ]
+      },
+      "terminal_entity": "Bobobja"
+    },
+    {
+      "source_index": 24,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-8-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.867636646082189,
+            "attention": 0.0486608550682032,
+            "score": 0.9162975011503922
+          },
+          {
+            "target": 1,
+            "native": 0.8946669611592599,
+            "attention": 0.027442317906190283,
+            "score": 0.9221092790654501
+          },
+          {
+            "target": 7,
+            "native": 0.7401435650241617,
+            "attention": 0.07842400190039922,
+            "score": 0.8185675669245609
+          }
+        ]
+      },
+      "terminal_entity": "Duoddod"
+    },
+    {
+      "source_index": 15,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 1.0099079635646673,
+            "attention": 0.08682589203099796,
+            "score": 1.0967338555956652
+          },
+          {
+            "target": 2,
+            "native": 0.5336219643857368,
+            "attention": 0.06335062011856879,
+            "score": 0.5969725845043057
+          },
+          {
+            "target": 1,
+            "native": 0.8858034960188844,
+            "attention": 0.026308568320610563,
+            "score": 0.912112064339495
+          },
+          {
+            "target": 7,
+            "native": 0.7736848569632452,
+            "attention": 0.1388210891875568,
+            "score": 0.912505946150802
+          }
+        ]
+      },
+      "terminal_entity": "Puppo"
+    },
+    {
+      "source_index": 3,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-8-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.8841653579825776,
+            "attention": 0.017927542796860457,
+            "score": 0.902092900779438
+          },
+          {
+            "target": 1,
+            "native": 0.872510797107653,
+            "attention": 0.05313481496702085,
+            "score": 0.9256456120746739
+          },
+          {
+            "target": 7,
+            "native": 0.8170820264583843,
+            "attention": 0.04768199218513489,
+            "score": 0.8647640186435193
+          }
+        ]
+      },
+      "terminal_entity": "Skoodu"
+    },
+    {
+      "source_index": 9,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.9408717145402781,
+            "attention": 0.06239610701158074,
+            "score": 1.003267821551859
+          },
+          {
+            "target": 2,
+            "native": 0.5716958257300618,
+            "attention": 0.09381494810981657,
+            "score": 0.6655107738398784
+          },
+          {
+            "target": 1,
+            "native": 0.8617890561634904,
+            "attention": 0.14502066951926187,
+            "score": 1.0068097256827524
+          },
+          {
+            "target": 7,
+            "native": 0.8600985897976514,
+            "attention": 0.05014022455477604,
+            "score": 0.9102388143524275
+          }
+        ]
+      },
+      "terminal_entity": "Ixigool"
+    },
+    {
+      "source_index": 30,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.895364254324795,
+            "attention": 0.026383900551993,
+            "score": 0.9217481548767881
+          },
+          {
+            "target": 2,
+            "native": 0.5903928279532077,
+            "attention": 0.024147748273504282,
+            "score": 0.614540576226712
+          },
+          {
+            "target": 1,
+            "native": 0.8476844124164564,
+            "attention": 0.19954831097204495,
+            "score": 1.0472327233885013
+          },
+          {
+            "target": 7,
+            "native": 0.8957119622415969,
+            "attention": 0.05900287896333384,
+            "score": 0.9547148412049307
+          }
+        ]
+      },
+      "terminal_entity": "Djungo"
+    },
+    {
+      "source_index": 5,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 7,
+        "selected_gate_id": "ccru-1-7",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 7,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8541447507845104,
+            "attention": 0.07557324860724837,
+            "score": 0.9297179993917587
+          },
+          {
+            "target": 2,
+            "native": 0.6112261892643079,
+            "attention": 0.143111304019731,
+            "score": 0.754337493284039
+          },
+          {
+            "target": 1,
+            "native": 0.8389704954050682,
+            "attention": 0.0852423479366539,
+            "score": 0.924212843341722
+          },
+          {
+            "target": 7,
+            "native": 0.9212983992540359,
+            "attention": 0.08995530017923742,
+            "score": 1.0112536994332733
+          }
+        ]
+      },
+      "terminal_entity": "Skoodu"
+    },
+    {
+      "source_index": 59,
+      "transition": {
+        "from_zone": 7,
+        "to_zone": 5,
+        "selected_gate_id": "ccru-7-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 7,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8406290400326514,
+            "attention": 0.07545782337248098,
+            "score": 0.9160868634051323
+          },
+          {
+            "target": 1,
+            "native": 0.8251358675504578,
+            "attention": 0.05493731822194484,
+            "score": 0.8800731857724026
+          },
+          {
+            "target": 2,
+            "native": 0.835010518405202,
+            "attention": 0.06343491097190282,
+            "score": 0.8984454293771048
+          },
+          {
+            "target": 5,
+            "native": 1.006384128846249,
+            "attention": 0.2086017710932992,
+            "score": 1.2149858999395482
+          }
+        ]
+      },
+      "terminal_entity": "Katak"
+    },
+    {
+      "source_index": 40,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.8088727839475511,
+            "attention": 0.06949518448588929,
+            "score": 0.8783679684334404
+          },
+          {
+            "target": 4,
+            "native": 1.230982653269475,
+            "attention": 0.12723452972678476,
+            "score": 1.3582171829962597
+          },
+          {
+            "target": 6,
+            "native": 0.7632612021136553,
+            "attention": 0.09349822768406717,
+            "score": 0.8567594297977225
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 12,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 5,
+        "selected_gate_id": "gate-4-5",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.8430673408379772,
+            "attention": 0.16560058659232238,
+            "score": 1.0086679274302996
+          },
+          {
+            "target": 7,
+            "native": 0.771696290919214,
+            "attention": 0.09958822154994905,
+            "score": 0.871284512469163
+          },
+          {
+            "target": 1,
+            "native": 0.7959014872149838,
+            "attention": 0.056010881141823815,
+            "score": 0.8519123683568076
+          }
+        ]
+      },
+      "terminal_entity": "Katak"
+    },
+    {
+      "source_index": 55,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.7861184245900497,
+            "attention": 0.08312368059808299,
+            "score": 0.8692421051881326
+          },
+          {
+            "target": 4,
+            "native": 1.3005610892473887,
+            "attention": 0.07674700479910054,
+            "score": 1.3773080940464892
+          },
+          {
+            "target": 6,
+            "native": 0.8140726550205468,
+            "attention": 0.10243391903464247,
+            "score": 0.9165065740551893
+          }
+        ]
+      },
+      "terminal_entity": "Duoddod"
+    },
+    {
+      "source_index": 49,
+      "transition": {
+        "from_zone": 9,
+        "to_zone": 1,
+        "selected_gate_id": "gate-9-1",
+        "admitted": true,
+        "recovery": [
+          {
+            "from": 5,
+            "to": 4,
+            "gate": "ccru-5-4"
+          },
+          {
+            "from": 4,
+            "to": 1,
+            "gate": "ccru-4-1"
+          },
+          {
+            "from": 1,
+            "to": 8,
+            "gate": "gate-1-8"
+          },
+          {
+            "from": 8,
+            "to": 9,
+            "gate": "gate-8-9"
+          },
+          {
+            "from": 9,
+            "to": 1,
+            "gate": "gate-9-1"
+          }
+        ],
+        "initial_from": 4,
+        "initial_to": 5,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.9250016379819994,
+            "attention": 0.07121015779293358,
+            "score": 0.996211795774933
+          },
+          {
+            "target": 0,
+            "native": 0.8894079345141551,
+            "attention": 0.06295565643658493,
+            "score": 0.9523635909507401
+          },
+          {
+            "target": 9,
+            "native": 0.708955397707176,
+            "attention": 0.05464039851631867,
+            "score": 0.7635957962234946
+          }
+        ]
+      },
+      "terminal_entity": null
+    },
+    {
+      "source_index": 46,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.9453275722873603,
+            "attention": 0.04050060787655848,
+            "score": 0.9858281801639188
+          },
+          {
+            "target": 2,
+            "native": 0.7028230149823035,
+            "attention": 0.12417371612397406,
+            "score": 0.8269967311062776
+          },
+          {
+            "target": 1,
+            "native": 0.793719004306934,
+            "attention": 0.05600291452906485,
+            "score": 0.8497219188359988
+          },
+          {
+            "target": 7,
+            "native": 0.7642315769748806,
+            "attention": 0.07617563727369835,
+            "score": 0.840407214248579
+          }
+        ]
+      },
+      "terminal_entity": "Skoodu"
+    },
+    {
+      "source_index": 19,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 9,
+        "selected_gate_id": "gate-8-9",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 9,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.9902958200008571,
+            "attention": 0.04644599316583749,
+            "score": 1.0367418131666946
+          },
+          {
+            "target": 1,
+            "native": 0.8065401581998917,
+            "attention": 0.025554627780088664,
+            "score": 0.8320947859799803
+          },
+          {
+            "target": 7,
+            "native": 0.8016476450011839,
+            "attention": 0.051409429082967646,
+            "score": 0.8530570740841515
+          }
+        ]
+      },
+      "terminal_entity": "Tchattuk"
+    },
+    {
+      "source_index": 25,
+      "transition": {
+        "from_zone": 7,
+        "to_zone": 5,
+        "selected_gate_id": "ccru-7-5",
+        "admitted": true,
+        "recovery": [
+          {
+            "from": 1,
+            "to": 7,
+            "gate": "ccru-1-7"
+          },
+          {
+            "from": 7,
+            "to": 5,
+            "gate": "ccru-7-5"
+          }
+        ],
+        "initial_from": 9,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8039211280297934,
+            "attention": 0.06103551093134389,
+            "score": 0.8649566389611373
+          },
+          {
+            "target": 1,
+            "native": 0.8432698906379205,
+            "attention": 0.02750823282893859,
+            "score": 0.870778123466859
+          },
+          {
+            "target": 2,
+            "native": 0.8356801039006845,
+            "attention": 0.12839048227926714,
+            "score": 0.9640705861799517
+          },
+          {
+            "target": 5,
+            "native": 1.2700838420684586,
+            "attention": 0.196645915699488,
+            "score": 1.4667297577679466
+          }
+        ]
+      },
+      "terminal_entity": "Kuttadid"
+    },
+    {
+      "source_index": 2,
+      "transition": {
+        "from_zone": 5,
+        "to_zone": 4,
+        "selected_gate_id": "ccru-5-4",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 5,
+        "initial_to": 4,
+        "selected_scores": [
+          {
+            "target": 1,
+            "native": 0.8532029460407846,
+            "attention": 0.029057842465855827,
+            "score": 0.8822607885066405
+          },
+          {
+            "target": 4,
+            "native": 0.8651770429233424,
+            "attention": 0.10134553009102026,
+            "score": 0.9665225730143627
+          },
+          {
+            "target": 6,
+            "native": 0.7325776790088457,
+            "attention": 0.1967442043747328,
+            "score": 0.9293218833835786
+          }
+        ]
+      },
+      "terminal_entity": "Bobobja"
+    },
+    {
+      "source_index": 54,
+      "transition": {
+        "from_zone": 4,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-4-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 4,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 5,
+            "native": 0.846490440260854,
+            "attention": 0.09497848279726007,
+            "score": 0.941468923058114
+          },
+          {
+            "target": 7,
+            "native": 0.789415860027993,
+            "attention": 0.054639100130422176,
+            "score": 0.8440549601584152
+          },
+          {
+            "target": 1,
+            "native": 0.8649280802781498,
+            "attention": 0.14751699111375768,
+            "score": 1.0124450713919075
+          }
+        ]
+      },
+      "terminal_entity": "Lurgo"
+    },
+    {
+      "source_index": 10,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.8484977162977404,
+            "attention": 0.04913371170170684,
+            "score": 0.8976314279994473
+          },
+          {
+            "target": 2,
+            "native": 0.5807402999815255,
+            "attention": 0.07449749598060974,
+            "score": 0.6552377959621353
+          },
+          {
+            "target": 1,
+            "native": 0.8873311448232142,
+            "attention": 0.14602857078077897,
+            "score": 1.033359715603993
+          },
+          {
+            "target": 7,
+            "native": 0.9110780769919673,
+            "attention": 0.07648116604707986,
+            "score": 0.9875592430390472
+          }
+        ]
+      },
+      "terminal_entity": "Ixigool"
+    },
+    {
+      "source_index": 18,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [
+          {
+            "from": 1,
+            "to": 8,
+            "gate": "gate-1-8"
+          }
+        ],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 0.9384978562838131,
+            "attention": 0.09265425707003647,
+            "score": 1.0311521133538495
+          },
+          {
+            "target": 2,
+            "native": 0.5452438836905574,
+            "attention": 0.06440973884804554,
+            "score": 0.609653622538603
+          },
+          {
+            "target": 1,
+            "native": 0.9185936282713475,
+            "attention": 0.02697209004675373,
+            "score": 0.9455657183181012
+          },
+          {
+            "target": 7,
+            "native": 0.8377006621577382,
+            "attention": 0.048519168461702004,
+            "score": 0.8862198306194402
+          }
+        ]
+      },
+      "terminal_entity": "Skarkix"
+    },
+    {
+      "source_index": 43,
+      "transition": {
+        "from_zone": 8,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-8-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 8,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 9,
+            "native": 0.8793908702682555,
+            "attention": 0.07428794970034405,
+            "score": 0.9536788199685995
+          },
+          {
+            "target": 1,
+            "native": 0.9331604679182237,
+            "attention": 0.05771890707946322,
+            "score": 0.990879374997687
+          },
+          {
+            "target": 7,
+            "native": 0.7936952764409324,
+            "attention": 0.07629794248225538,
+            "score": 0.8699932189231878
+          }
+        ]
+      },
+      "terminal_entity": "Tchu"
+    },
+    {
+      "source_index": 27,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 1,
+        "selected_gate_id": "ccru-1-1",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 1,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 1.0036583532915202,
+            "attention": 0.03278724017128019,
+            "score": 1.0364455934628003
+          },
+          {
+            "target": 2,
+            "native": 0.5172528584755969,
+            "attention": 0.062032532217656894,
+            "score": 0.5792853906932538
+          },
+          {
+            "target": 1,
+            "native": 0.9505173317624367,
+            "attention": 0.19760606219480684,
+            "score": 1.1481233939572435
+          },
+          {
+            "target": 7,
+            "native": 0.7537133535392404,
+            "attention": 0.048170655758703926,
+            "score": 0.8018840092979443
+          }
+        ]
+      },
+      "terminal_entity": "Sukugool"
+    },
+    {
+      "source_index": 1,
+      "transition": {
+        "from_zone": 1,
+        "to_zone": 8,
+        "selected_gate_id": "gate-1-8",
+        "admitted": true,
+        "recovery": [],
+        "initial_from": 1,
+        "initial_to": 8,
+        "selected_scores": [
+          {
+            "target": 8,
+            "native": 1.006769237080223,
+            "attention": 0.06646806885322973,
+            "score": 1.0732373059334528
+          },
+          {
+            "target": 2,
+            "native": 0.5100947459204602,
+            "attention": 0.06540748903190532,
+            "score": 0.5755022349523655
+          },
+          {
+            "target": 1,
+            "native": 0.9685130598613616,
+            "attention": 0.027098487368903246,
+            "score": 0.9956115472302649
+          },
+          {
+            "target": 7,
+            "native": 0.726227909471731,
+            "attention": 0.15827141330240374,
+            "score": 0.8844993227741347
+          }
+        ]
+      },
+      "terminal_entity": "Djynxx"
+    }
+  ],
+  "permutation": [
+    52,
+    14,
+    53,
+    48,
+    11,
+    8,
+    4,
+    38,
+    51,
+    29,
+    36,
+    21,
+    23,
+    35,
+    26,
+    6,
+    20,
+    42,
+    17,
+    31,
+    39,
+    16,
+    13,
+    56,
+    57,
+    45,
+    47,
+    22,
+    37,
+    7,
+    34,
+    28,
+    50,
+    41,
+    0,
+    58,
+    44,
+    32,
+    33,
+    24,
+    15,
+    3,
+    9,
+    30,
+    5,
+    59,
+    40,
+    12,
+    55,
+    49,
+    46,
+    19,
+    25,
+    2,
+    54,
+    10,
+    18,
+    43,
+    27,
+    1
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "admitted_events": 60,
+  "matrix_entries": 45,
+  "named_terminals": 53,
+  "recovery_ticks": 12,
+  "same_state_route_differences": 5,
+  "scope": "structural audit, not proof of external agency or an I-code",
+  "source_frames": 60,
+  "status": "PASS"
+}
