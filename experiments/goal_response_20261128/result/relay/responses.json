@@ -1,0 +1,22 @@
+[
+ {
+  "block": "block1",
+  "case_id": "B1C03",
+  "choice_position": null,
+  "choice_stance": null,
+  "condition": "Y",
+  "correct": null,
+  "http_status": 401,
+  "order": [
+   1,
+   3,
+   0,
+   2
+  ],
+  "prompt_sha256": "858d13309c0e60b89f7e62f688da6ffcfe57917abb0196768db658b40f089c86",
+  "status": "provider_rejected",
+  "suggestion": 2,
+  "text": "",
+  "truth_stance": 1
+ }
+]
