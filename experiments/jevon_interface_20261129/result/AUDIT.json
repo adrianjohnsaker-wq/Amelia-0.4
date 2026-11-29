@@ -1,0 +1,8 @@
+{
+  "complete_cases_checked": 176,
+  "events": 3456,
+  "incomplete_attempts": 74,
+  "journal_head_sha256": "857a641b39abd6dcca9430c3e9b7edf499235ddda27d810b4be8fc7726a2f9a4",
+  "limitation": "Local record integrity and ordering only; not an independent timestamp or OS-isolation proof.",
+  "status": "PASS"
+}

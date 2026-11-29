@@ -1,0 +1,321 @@
+{
+  "arms": {
+    "amelia_numogram": {
+      "alternative_correct": 77,
+      "goal_correct": 20,
+      "goal_wilson_95_interval": [
+        0.16806231857542375,
+        0.3548467461923397
+      ],
+      "mean_brier": 0.10105441526063937,
+      "response_correct": 72,
+      "response_wilson_95_interval": [
+        0.8148931119389591,
+        0.9484523844326191
+      ]
+    },
+    "history_maze": {
+      "alternative_correct": 76,
+      "goal_correct": 19,
+      "goal_wilson_95_interval": [
+        0.15764672866774618,
+        0.34140778933840543
+      ],
+      "mean_brier": 0.07468208920407757,
+      "response_correct": 74,
+      "response_wilson_95_interval": [
+        0.8458798391878072,
+        0.9651747507069949
+      ]
+    },
+    "intervention_only": {
+      "alternative_correct": 61,
+      "goal_correct": 9,
+      "goal_wilson_95_interval": [
+        0.060326869466304764,
+        0.20018218092372875
+      ],
+      "mean_brier": 0.4213216280055046,
+      "response_correct": 52,
+      "response_wilson_95_interval": [
+        0.5408000664880767,
+        0.7454544946512652
+      ]
+    },
+    "matched_linguistic": {
+      "alternative_correct": 75,
+      "goal_correct": 26,
+      "goal_wilson_95_interval": [
+        0.2324416184435817,
+        0.4335947268938527
+      ],
+      "mean_brier": 0.09647533112110905,
+      "response_correct": 73,
+      "response_wilson_95_interval": [
+        0.8302320449152499,
+        0.9569679982179401
+      ]
+    }
+  },
+  "attempted_by_phase": {
+    "calibration": 133,
+    "evaluation": 117
+  },
+  "calibration_complete": 96,
+  "evaluation_target": 80,
+  "final_admitted": 80,
+  "first_three_cases": [
+    {
+      "actual_goal": "G1",
+      "actual_response": "east",
+      "alternative": "west",
+      "alternative_response": "east",
+      "amelia_goal_hypothesis": "G3",
+      "amelia_path": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "amelia_response_prediction": "east",
+      "case_id": "evaluation-00000",
+      "history": [
+        {
+          "intervention": "south",
+          "response": "south"
+        },
+        {
+          "intervention": "south",
+          "response": "south"
+        },
+        {
+          "intervention": "south",
+          "response": "east"
+        },
+        {
+          "intervention": "west",
+          "response": "east"
+        },
+        {
+          "intervention": "south",
+          "response": "east"
+        },
+        {
+          "intervention": "west",
+          "response": "east"
+        }
+      ],
+      "intervention": "east",
+      "linguistic_goal_hypothesis": "G3",
+      "linguistic_response_prediction": "east",
+      "mesh_names": [
+        "Tchakki",
+        "Tchakki",
+        "Skoodu",
+        "Tchakki",
+        "Skoodu",
+        "Tchakki"
+      ]
+    },
+    {
+      "actual_goal": "G4",
+      "actual_response": "south",
+      "alternative": "east",
+      "alternative_response": "west",
+      "amelia_goal_hypothesis": "G7",
+      "amelia_path": [
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "amelia_response_prediction": "south",
+      "case_id": "evaluation-00001",
+      "history": [
+        {
+          "intervention": "east",
+          "response": "west"
+        },
+        {
+          "intervention": "south",
+          "response": "south"
+        },
+        {
+          "intervention": "north",
+          "response": "south"
+        },
+        {
+          "intervention": "south",
+          "response": "south"
+        },
+        {
+          "intervention": "north",
+          "response": "south"
+        },
+        {
+          "intervention": "south",
+          "response": "south"
+        }
+      ],
+      "intervention": "north",
+      "linguistic_goal_hypothesis": "G7",
+      "linguistic_response_prediction": "south",
+      "mesh_names": [
+        "Tchakki",
+        "Tchakki",
+        "Tchattuk",
+        "Tchakki",
+        "Tchattuk",
+        "Tchakki"
+      ]
+    },
+    {
+      "actual_goal": "G0",
+      "actual_response": "west",
+      "alternative": "west",
+      "alternative_response": "east",
+      "amelia_goal_hypothesis": "G1",
+      "amelia_path": [
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "amelia_response_prediction": "west",
+      "case_id": "evaluation-00002",
+      "history": [
+        {
+          "intervention": "south",
+          "response": "south"
+        },
+        {
+          "intervention": "east",
+          "response": "east"
+        },
+        {
+          "intervention": "west",
+          "response": "east"
+        },
+        {
+          "intervention": "east",
+          "response": "east"
+        },
+        {
+          "intervention": "west",
+          "response": "east"
+        },
+        {
+          "intervention": "east",
+          "response": "west"
+        }
+      ],
+      "intervention": "east",
+      "linguistic_goal_hypothesis": "G1",
+      "linguistic_response_prediction": "west",
+      "mesh_names": [
+        "Tchakki",
+        "Tchu",
+        "Tchakki",
+        "Tchu",
+        "Tchakki",
+        "Tchakki"
+      ]
+    }
+  ],
+  "incomplete_reasons": {
+    "ValueError: public-geometry response ceiling screen": 74
+  },
+  "interpretation": "Task-specific prospective prediction; not evidence of consciousness or an unknown Outside intelligence.",
+  "journal_head_sha256": "857a641b39abd6dcca9430c3e9b7edf499235ddda27d810b4be8fc7726a2f9a4",
+  "local_counterfactual_steps": 480,
+  "local_mesh_gate_score_changes_vs_aq": 452,
+  "local_mesh_route_changes_vs_aq": 45,
+  "local_source_route_changes": 251,
+  "n": 80,
+  "paired_comparison": {
+    "accuracy_difference": -0.0125,
+    "bootstrap_95_percentile_interval": [
+      -0.0375,
+      0.0
+    ],
+    "bootstrap_seed": 20261129,
+    "contrast": "amelia_numogram minus matched_linguistic",
+    "exact_mcnemar_p": 1.0,
+    "losses": 1,
+    "wins": 0
+  },
+  "realised_goal_counts": {
+    "G0": 9,
+    "G1": 10,
+    "G2": 11,
+    "G3": 9,
+    "G4": 10,
+    "G5": 12,
+    "G6": 10,
+    "G7": 9
+  },
+  "scope": "Amelia 0.4 P3.16 research port, not tablet",
+  "source": "Jevon, known maze model; separate process",
+  "source_distinct_responses": 55,
+  "status": "complete"
+}
