@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "directional": 81,
+    "fixed_different": 4,
+    "history_maze_different": 8,
+    "linguistic_different": 12,
+    "no_mesh_different": 0,
+    "pulses": 23,
+    "turns": 104
+  },
+  "definition": "At least one pulse and one directional action, plus >=5% proposal disagreement with each of linguistic and history/maze.",
+  "scope": "Development check on shared histories; not comparative active-policy performance.",
+  "status": "PASS"
+}

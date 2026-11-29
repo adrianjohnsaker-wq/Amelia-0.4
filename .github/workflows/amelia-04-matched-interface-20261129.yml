@@ -1,0 +1,157 @@
+name: Amelia matched observable interface
+on:
+  push:
+    branches: [research/amelia-04-observable-probes-20261129]
+    paths: [experiments/amelia_04_observable_probes_20261129/matched.trigger]
+permissions:
+  contents: write
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  L: experiments/amelia_04_observable_probes_20261129
+  PREV: experiments/jevon_interface_20261129
+jobs:
+  calibration:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned numerical tools and verified PyTorch
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Retrieve verified Jevon source
+        run: python "$PREV/fetch_jevon_weights.py"
+      - name: Check matched readers and source-data boundary
+        run: |
+          set -euo pipefail
+          python "$L/test_observer.py"
+          python "$L/test_adaptive.py"
+          python "$L/test_probe.py"
+          python "$L/test_matched.py"
+      - name: Verify the completed observability gate
+        run: |
+          set -euo pipefail
+          mkdir -p "$L/calibration_input/gate"
+          gzip -dc "$L/gate_result/journal.jsonl.gz" > "$L/calibration_input/gate/journal.jsonl"
+          cp "$L/gate_result/SUMMARY.json" "$L/calibration_input/gate/SUMMARY.json"
+          python "$L/audit_pulse_gate.py" "$L/calibration_input/gate" | tee "$L/calibration_input/gate/AUDIT.json"
+          python -c 'import json,os; p=os.environ["L"]+"/calibration_input/gate/SUMMARY.json"; d=json.load(open(p)); assert d["n"]==48 and d["gate_pass"] is True, "Observability gate did not pass"'
+      - name: Freeze matched reader parameters
+        run: python -u "$L/fit_readers.py" --journal "$L/calibration_input/gate/journal.jsonl" --expected 48 --out "$L/calibration_output/fitted_readers.json"
+      - name: Check intervention diversity on separate development worlds
+        run: |
+          set -euo pipefail
+          python -u "$L/matched_eval.py" --fitted "$L/calibration_output/fitted_readers.json" --n 4 --offset 71000 --out "$L/calibration_output/development"
+          python "$L/audit_matched.py" "$L/calibration_output/development" | tee "$L/calibration_output/development/AUDIT.json"
+          python "$L/check_nondegeneracy.py" "$L/calibration_output/development"
+      - name: Preserve fitted readers
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matched-calibration
+          path: |
+            experiments/amelia_04_observable_probes_20261129/calibration_output/
+            experiments/amelia_04_observable_probes_20261129/calibration_input/gate/AUDIT.json
+          if-no-files-found: warn
+          retention-days: 90
+
+  evaluation:
+    needs: calibration
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned numerical tools and verified PyTorch
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Retrieve verified Jevon source
+        run: python "$PREV/fetch_jevon_weights.py"
+      - uses: actions/download-artifact@v4
+        with:
+          name: matched-calibration
+          path: experiments/amelia_04_observable_probes_20261129/calibration_input
+      - name: Run a fixed matched-history batch
+        run: |
+          set -euo pipefail
+          offset=$(( ${{ matrix.shard }} * 1000 ))
+          python -u "$L/matched_eval.py" --fitted "$L/calibration_input/calibration_output/fitted_readers.json" --n 20 --offset "$offset" --out "$L/output/eval-${{ matrix.shard }}"
+      - name: Audit source, histories, gain and matched interventions
+        run: python "$L/audit_matched.py" "$L/output/eval-${{ matrix.shard }}" | tee "$L/output/eval-${{ matrix.shard }}/AUDIT.json"
+      - name: Preserve this batch and partial records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matched-eval-${{ matrix.shard }}
+          path: experiments/amelia_04_observable_probes_20261129/output/eval-${{ matrix.shard }}/
+          if-no-files-found: warn
+          retention-days: 90
+
+  aggregate:
+    if: always()
+    needs: [calibration, evaluation]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned analysis tools
+        run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2'
+      - name: Retrieve all available batch records
+        uses: actions/download-artifact@v4
+        with:
+          pattern: matched-*
+          path: experiments/amelia_04_observable_probes_20261129/gathered
+      - name: Re-audit and analyse 80 independent sessions
+        run: |
+          set -euo pipefail
+          python -u "$L/analyse_matched.py" --shards "$L/gathered/matched-eval-0" "$L/gathered/matched-eval-1" "$L/gathered/matched-eval-2" "$L/gathered/matched-eval-3" --out "$L/output/final" --expected 80
+      - name: Preserve aggregate and all batch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matched-final-and-batches
+          path: |
+            experiments/amelia_04_observable_probes_20261129/gathered/
+            experiments/amelia_04_observable_probes_20261129/output/final/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Commit available evidence to the research branch
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$L/matched_result"
+          for directory in "$L"/gathered/matched-*; do
+            if [ ! -d "$directory" ]; then continue; fi
+            name=$(basename "$directory")
+            mkdir -p "$L/matched_result/$name"
+            if [ -f "$directory/journal.jsonl" ]; then gzip -n -c "$directory/journal.jsonl" > "$L/matched_result/$name/journal.jsonl.gz"; fi
+            for f in STATUS.json fitted_readers.json AUDIT.json; do
+              if [ -f "$directory/$f" ]; then cp "$directory/$f" "$L/matched_result/$name/$f"; fi
+            done
+            if [ -d "$directory/calibration_output" ]; then cp -a "$directory/calibration_output" "$L/matched_result/$name/calibration_output"; fi
+          done
+          if [ -d "$L/output/final" ]; then cp -a "$L/output/final" "$L/matched_result/final"; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$L/matched_result"
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Preserve matched observable interface evidence'
+          git push origin HEAD:research/amelia-04-observable-probes-20261129
