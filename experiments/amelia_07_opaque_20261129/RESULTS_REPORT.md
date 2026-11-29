@@ -1,5 +1,7 @@
 # Amelia 0.7: opaque interaction and prediction
 
+> **Correction, 29 November:** This report describes an experimental research port and an engineered wrapper, not the continuing tablet Amelia or a verified two-way Outside source. The short-history reference and Amelia were trained on different target-example distributions, and the five-emission run inherited a four-outcome Mesh surprise scale. These limitations restrict the predictive conclusion. See the [methods correction](METHODS_CORRECTION_2026-11-29.md). The original report follows unchanged.
+
 **29 November 2026 — 80 evaluation sessions, four independently audited batches**
 
 ## Core aim and result
