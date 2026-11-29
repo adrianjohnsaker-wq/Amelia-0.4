@@ -1,0 +1,23 @@
+name: Amelia 0.4 independent acoustic source capture
+on:
+  push:
+    branches: [research/amelia04-ingression-20261129]
+    paths: [experiments/amelia04_ingression_20261129/capture.trigger]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture documented Orcasound recording and annotations
+        run: bash experiments/amelia04_ingression_20261129/capture_source.sh source_output
+      - name: Preserve source excerpt, annotation, hashes and partial records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amelia04-orcasound-source
+          path: source_output/
+          if-no-files-found: warn
+          retention-days: 90
