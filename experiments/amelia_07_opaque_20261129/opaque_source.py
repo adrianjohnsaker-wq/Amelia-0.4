@@ -70,12 +70,13 @@ class OpaqueCyclicSource:
     momentum:int=0
     history:list=field(default_factory=list)
     jevon_drive:Optional[list]=None
+    emission_offset:int=0
 
     def __post_init__(self):
         self.rng=random.Random(self.seed)
         if self.phase is None:self.phase=self.rng.randrange(9)
         if self.prev_phase is None:self.prev_phase=self.phase
-        if self.active_goal not in GOAL_POLICIES or not 0<=self.phase<9 or not 0<=self.prev_phase<9 or not 0<=self.tension<=100:
+        if self.active_goal not in GOAL_POLICIES or not 0<=self.phase<9 or not 0<=self.prev_phase<9 or not 0<=self.tension<=100 or not 0<=self.emission_offset<5:
             raise ValueError('invalid initial source state')
         if self.jevon_drive is not None and (len(self.jevon_drive)!=8 or any(len(row)!=9 or any(x not in (0,1,2,3) for x in row) for row in self.jevon_drive)):
             raise ValueError('invalid Jevon goal-by-phase drive table')
@@ -90,6 +91,7 @@ class OpaqueCyclicSource:
         if self.jevon_drive is not None:
             drive=self.jevon_drive[GOALS.index(self.active_goal)][self.phase]
             emission=EMISSIONS[(EMISSIONS.index(emission)+drive)%5]
+        emission=EMISSIONS[(EMISSIONS.index(emission)+self.emission_offset)%5]
         self.prev_phase=old;self.turn+=1
         self.history.append((self.turn,action,emission,self.active_goal))
         return emission
@@ -99,5 +101,5 @@ class OpaqueCyclicSource:
 
     def private_snapshot(self):
         return {'phase':self.phase,'prev_phase':self.prev_phase,'tension_hundredths':self.tension,
-                'momentum':self.momentum,'active_goal':self.active_goal,'turn':self.turn,
+                'momentum':self.momentum,'active_goal':self.active_goal,'turn':self.turn,'emission_offset':self.emission_offset,
                 'rng_state':repr(self.rng.getstate())}

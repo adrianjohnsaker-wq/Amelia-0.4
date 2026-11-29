@@ -55,4 +55,13 @@ class SourceTests(unittest.TestCase):
         f=ExactCyclicObserver(jevon_drive=table)
         self.assertAlmostEqual(sum(f.forecast('PROBE_X').values()),1.)
 
+    def test_unknown_token_rotation_is_tracked_not_exposed(self):
+        table=[[((g+2*p)%4) for p in range(9)] for g in range(8)]
+        source=OpaqueCyclicSource(seed=5,active_goal='G3',phase=4,jevon_drive=table,emission_offset=3)
+        f=ExactCyclicObserver(jevon_drive=table,emission_offsets=range(5))
+        for action in ('ACT_ALPHA','PROBE_X','ACT_BETA','PROBE_Z'):
+            emission=source.step(action);self.assertGreater(f.forecast(action)[emission],0);f.observe(action,emission)
+            supported=(f.weights>0)&(f.offset==3)&(f.phase==source.phase)&(f.old==3)
+            self.assertTrue(np.any(supported))
+
 if __name__=='__main__':unittest.main(verbosity=2)

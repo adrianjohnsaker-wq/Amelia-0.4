@@ -1,0 +1,26 @@
+{
+  "hidden_token_rotations": 2,
+  "offsets": {
+    "1": {
+      "baseline_response_accuracy": 0.6,
+      "n": 250,
+      "oracle_goal_accuracy": 0.98,
+      "oracle_response_accuracy": 0.98
+    },
+    "2": {
+      "baseline_response_accuracy": 0.552,
+      "n": 250,
+      "oracle_goal_accuracy": 1.0,
+      "oracle_response_accuracy": 0.996
+    }
+  },
+  "overall": {
+    "baseline_response_accuracy": 0.576,
+    "n": 500,
+    "oracle_goal_accuracy": 0.99,
+    "oracle_response_accuracy": 0.988
+  },
+  "status": "development_only",
+  "test_sessions": 250,
+  "training_sessions": 600
+}

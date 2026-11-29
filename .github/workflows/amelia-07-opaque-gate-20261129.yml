@@ -1,0 +1,64 @@
+name: Amelia 0.7 opaque source preflight
+on:
+  push:
+    branches: [research/amelia-07-opaque-20261129]
+    paths: [experiments/amelia_07_opaque_20261129/gate.trigger]
+permissions:
+  contents: write
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  L: experiments/amelia_07_opaque_20261129
+  PREV: experiments/jevon_interface_20261129
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned numerical dependencies and verified CPU PyTorch
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Retrieve and verify Jevon weights
+        run: python "$PREV/fetch_jevon_weights.py"
+      - name: Verify cloning, transition rules and latent-state filtering
+        run: python "$L/test_source.py"
+      - name: Run 48 fresh source-backed preflight sessions
+        run: python -u "$L/preflight.py" --n 48 --out "$L/gate_output"
+      - name: Independently replay and recount the sealed sessions
+        if: always() && hashFiles('experiments/amelia_07_opaque_20261129/gate_output/SUMMARY.json') != ''
+        run: |
+          set -euo pipefail
+          python "$L/audit_preflight.py" "$L/gate_output" | tee "$L/gate_output/AUDIT.json"
+      - name: Preserve results and any partial journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: amelia-07-opaque-preflight
+          path: experiments/amelia_07_opaque_20261129/gate_output/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Save all available evidence to the research branch
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ ! -d "$L/gate_output" ]; then exit 0; fi
+          mkdir -p "$L/gate_result"
+          if [ -f "$L/gate_output/journal.jsonl" ]; then gzip -n -c "$L/gate_output/journal.jsonl" > "$L/gate_result/journal.jsonl.gz"; fi
+          for file in SUMMARY.json AUDIT.json short_window.json; do
+            if [ -f "$L/gate_output/$file" ]; then cp "$L/gate_output/$file" "$L/gate_result/$file"; fi
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$L/gate_result"
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Preserve opaque-source preflight evidence'
+          git push origin HEAD:research/amelia-07-opaque-20261129
