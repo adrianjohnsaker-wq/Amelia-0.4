@@ -1,0 +1,1143 @@
+{
+  "admitted_events": 120,
+  "after_silent": {
+    "direct": {
+      "activation": [
+        0.52676754,
+        0.31075213,
+        0.30766088,
+        0.77128224,
+        0.60391858,
+        0.60944382,
+        0.55419144,
+        0.61551165,
+        0.33621926,
+        0.2932819
+      ],
+      "deformation": [
+        0.21125277,
+        0.3321148,
+        0.3189505,
+        0.49957821,
+        0.17057906,
+        0.19893491,
+        0.49375984,
+        0.32650927,
+        0.33301434,
+        0.35575275
+      ],
+      "memory_bias": [
+        0.0412,
+        0.1075,
+        0.1029,
+        0.2127,
+        0.0488,
+        0.0519,
+        0.1961,
+        0.0855,
+        0.0933,
+        0.0922
+      ],
+      "memory_depth": 177,
+      "memory_hysteresis": 0.95,
+      "phase": [
+        2.39044408,
+        4.04604789,
+        5.42591708,
+        1.04271894,
+        0.95478176,
+        2.33048396,
+        6.01717227,
+        1.68804853,
+        3.71039964,
+        5.47282998
+      ],
+      "step_count": 177,
+      "zone": 3
+    },
+    "full": {
+      "activation": [
+        0.69685423,
+        0.44011345,
+        0.2193304,
+        0.571046,
+        0.45719523,
+        0.61791325,
+        0.39095832,
+        0.32839337,
+        0.64454708,
+        0.49692795
+      ],
+      "deformation": [
+        0.24775869,
+        0.33909115,
+        0.30356453,
+        0.50050305,
+        0.22680652,
+        0.24013013,
+        0.48510051,
+        0.27175357,
+        0.30399876,
+        0.27239529
+      ],
+      "memory_bias": [
+        0.0665,
+        0.0933,
+        0.1118,
+        0.216,
+        0.0704,
+        0.0602,
+        0.2053,
+        0.0658,
+        0.0797,
+        0.0669
+      ],
+      "memory_depth": 173,
+      "memory_hysteresis": 0.8163,
+      "phase": [
+        1.91044408,
+        3.39062656,
+        4.49988908,
+        0.0795535,
+        0.20079446,
+        1.6092397,
+        4.56366646,
+        6.20246811,
+        1.79327877,
+        3.30194519
+      ],
+      "step_count": 173,
+      "zone": 3
+    },
+    "shuffled": {
+      "activation": [
+        0.54155408,
+        0.31778374,
+        0.28824604,
+        0.76106584,
+        0.68134153,
+        0.56557022,
+        0.54580174,
+        0.60172393,
+        0.3243193,
+        0.27641289
+      ],
+      "deformation": [
+        0.23784921,
+        0.34406168,
+        0.31915148,
+        0.48198448,
+        0.21363244,
+        0.21549953,
+        0.4993936,
+        0.291976,
+        0.27334301,
+        0.29159976
+      ],
+      "memory_bias": [
+        0.0606,
+        0.1106,
+        0.0929,
+        0.2088,
+        0.083,
+        0.0599,
+        0.1967,
+        0.0769,
+        0.0692,
+        0.0782
+      ],
+      "memory_depth": 177,
+      "memory_hysteresis": 0.95,
+      "phase": [
+        2.39044408,
+        4.02849553,
+        5.32617086,
+        1.0493459,
+        1.29607762,
+        2.77136336,
+        5.97543874,
+        1.64512137,
+        3.63143725,
+        5.44417126
+      ],
+      "step_count": 177,
+      "zone": 3
+    }
+  },
+  "before_silent": {
+    "direct": {
+      "activation": [
+        0.26530394,
+        0.38395707,
+        0.35325857,
+        0.55014953,
+        0.17946125,
+        0.18239889,
+        0.7255232,
+        0.68006193,
+        0.75860403,
+        0.7203155
+      ],
+      "deformation": [
+        0.27845734,
+        0.38813192,
+        0.39341437,
+        0.49783709,
+        0.23045937,
+        0.20986317,
+        0.48711928,
+        0.38849422,
+        0.40830314,
+        0.45743995
+      ],
+      "memory_bias": [
+        0.0986,
+        0.186,
+        0.1941,
+        0.2919,
+        0.1086,
+        0.1167,
+        0.2816,
+        0.1923,
+        0.2007,
+        0.2122
+      ],
+      "memory_depth": 145,
+      "memory_hysteresis": 0.5708,
+      "phase": [
+        4.83362939,
+        5.15081418,
+        5.19202735,
+        5.74392355,
+        4.74824825,
+        4.86243059,
+        0.4107869,
+        1.03460817,
+        1.70990444,
+        2.13544052
+      ],
+      "step_count": 145,
+      "zone": 3
+    },
+    "full": {
+      "activation": [
+        0.25558699,
+        0.32447635,
+        0.34935066,
+        0.4978122,
+        0.39893999,
+        0.36732269,
+        0.46769811,
+        0.33925345,
+        0.41714174,
+        0.427898
+      ],
+      "deformation": [
+        0.30977773,
+        0.42246819,
+        0.40311396,
+        0.57361558,
+        0.30619749,
+        0.28268999,
+        0.48731628,
+        0.34984743,
+        0.34312336,
+        0.34015024
+      ],
+      "memory_bias": [
+        0.1515,
+        0.2144,
+        0.2201,
+        0.3451,
+        0.1688,
+        0.1624,
+        0.295,
+        0.1749,
+        0.1753,
+        0.1677
+      ],
+      "memory_depth": 141,
+      "memory_hysteresis": 0.4753,
+      "phase": [
+        4.35362939,
+        4.4951695,
+        4.28965512,
+        4.78079364,
+        3.85088466,
+        3.93856137,
+        5.2396824,
+        5.55055374,
+        6.08542978,
+        6.28113361
+      ],
+      "step_count": 141,
+      "zone": 6
+    },
+    "shuffled": {
+      "activation": [
+        0.29633543,
+        0.40804031,
+        0.38946297,
+        0.56242873,
+        0.22351357,
+        0.22722074,
+        0.72486695,
+        0.65758199,
+        0.70273142,
+        0.66446281
+      ],
+      "deformation": [
+        0.31323689,
+        0.41286658,
+        0.41086482,
+        0.52048273,
+        0.27738821,
+        0.24592887,
+        0.49838671,
+        0.35121554,
+        0.33921053,
+        0.35322934
+      ],
+      "memory_bias": [
+        0.1337,
+        0.2233,
+        0.2317,
+        0.2967,
+        0.1507,
+        0.1329,
+        0.2978,
+        0.1663,
+        0.1472,
+        0.1559
+      ],
+      "memory_depth": 145,
+      "memory_hysteresis": 0.5275,
+      "phase": [
+        4.83362939,
+        5.13228639,
+        5.11411852,
+        5.75089618,
+        4.9615702,
+        5.1495389,
+        0.3691127,
+        0.99622674,
+        1.64227578,
+        2.14843151
+      ],
+      "step_count": 145,
+      "zone": 6
+    }
+  },
+  "different_zones_vs_continuing_direct": 36,
+  "different_zones_vs_shuffled_order": 36,
+  "formal_code": "not assigned",
+  "formal_code_reason": "The mirror/noise instrument validity Z and N/U/P/G checks were not completed; archived source cannot pass C.",
+  "governor_recovery_ticks": 21,
+  "input_seconds": 120,
+  "interpretation_note": "Names index a documented 45-pair symbolic matrix; they are not identity claims or translations of whale calls.",
+  "local_route_shifts_vs_direct_same_state": 9,
+  "matrix_entries_validated": 45,
+  "numogram_core": "Amelia 0.4 P3.16 process and research-port governed encounter adapter",
+  "passage_names": {
+    "Bubbamu": 1,
+    "Djynxx": 81,
+    "Doogu": 2,
+    "Ixidod": 1,
+    "Katak": 1,
+    "Kuttadid": 1,
+    "Mur Mur": 3,
+    "Sukugool": 1,
+    "Tutagool": 1,
+    "Ummnu": 1
+  },
+  "scope": "independent real biological/environmental recording, archived, one-way; annotations are not model input; no two-way source contact",
+  "silent_transitions": {
+    "direct": [
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      }
+    ],
+    "full": [
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      }
+    ],
+    "shuffled": [
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "ccru-3-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      },
+      {
+        "from_zone": 3,
+        "gate": "gate-3-6",
+        "to_zone": 6
+      },
+      {
+        "from_zone": 6,
+        "gate": "ccru-6-3",
+        "to_zone": 3
+      }
+    ]
+  },
+  "source": {
+    "annotation_sha256": "d3f306c8f7ec0fccdb7b787d238d19b9f5781a0fcc845743fc9bcfa6dd78a0a7",
+    "annotation_url": "https://orcasound.net/data/product/biophony/SRKW/bouts/210825_1922-2007_OS_SRKW_L/210825_1922-2007_OS_SRKW_L.txt",
+    "audio_url": "https://orcasound.net/data/product/biophony/SRKW/bouts/210825_1922-2007_OS_SRKW_L/210825_1922-2007_OS_SRKW_L.ogg",
+    "channels": 1,
+    "excerpt_duration_seconds": 120.0,
+    "excerpt_sha256": "e7e6bc2f668f697907ca1177ee55228655c13ec040ca0162efeb60b43cac047b",
+    "excerpt_start_seconds": 200,
+    "license": "CC BY-NC-SA 4.0",
+    "provenance": "independent real biological/environmental recording, archived, one-way; annotations are not model input",
+    "retrieved_utc": "2026-11-29T22:12:25.618955+00:00",
+    "sample_rate_hz": 32000,
+    "source": "Orcasound, Scott Veirs; Southern Resident killer whale acoustic bout, 25 August 2021",
+    "source_duration_seconds": 2784.748146,
+    "source_page": "https://www.orcasound.tech/blog/exciting-s10-l-pod-calls-as-the-sun-sets-over-orcasound-lab",
+    "source_sha256": "df38bd7aa0060d81334eb95872a5d1e6ec1846a8e3a3ff4311bc694238131095"
+  },
+  "source_order": {
+    "empirical_one_sided_p": 0.001,
+    "interpretation": "descriptive source-order comparison; no user-unspecified threshold is imposed",
+    "observed": 0.0494702165477093,
+    "shuffled_2_5_97_5_percentiles": [
+      0.09910745081318699,
+      0.11371281178356175
+    ],
+    "shuffled_mean": 0.10670659979569715,
+    "shuffles": 999,
+    "statistic": "mean consecutive Euclidean distance in 10-band input; smaller is smoother"
+  },
+  "source_regions": {
+    "full": {
+      "Plex": 1,
+      "Time-Circuit": 20,
+      "Warp": 99
+    }
+  },
+  "terminal_by_name": {
+    "Ababbatok": {
+      "count": 2,
+      "mesh": "Mesh-25",
+      "same_state_route_changes": 0,
+      "zones": [
+        4,
+        7
+      ]
+    },
+    "Djuddha": {
+      "count": 1,
+      "mesh": "Mesh-17",
+      "same_state_route_changes": 0,
+      "zones": [
+        2,
+        6
+      ]
+    },
+    "Djungo": {
+      "count": 2,
+      "mesh": "Mesh-16",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        6
+      ]
+    },
+    "Djynxx": {
+      "count": 2,
+      "mesh": "Mesh-18",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        6
+      ]
+    },
+    "Doogu": {
+      "count": 7,
+      "mesh": "Mesh-02",
+      "same_state_route_changes": 1,
+      "zones": [
+        1,
+        2
+      ]
+    },
+    "Duoddod": {
+      "count": 8,
+      "mesh": "Mesh-01",
+      "same_state_route_changes": 1,
+      "zones": [
+        0,
+        2
+      ]
+    },
+    "Ixidod": {
+      "count": 5,
+      "mesh": "Mesh-05",
+      "same_state_route_changes": 0,
+      "zones": [
+        2,
+        3
+      ]
+    },
+    "Ixigool": {
+      "count": 8,
+      "mesh": "Mesh-04",
+      "same_state_route_changes": 1,
+      "zones": [
+        1,
+        3
+      ]
+    },
+    "Ixix": {
+      "count": 9,
+      "mesh": "Mesh-03",
+      "same_state_route_changes": 2,
+      "zones": [
+        0,
+        3
+      ]
+    },
+    "Katak": {
+      "count": 3,
+      "mesh": "Mesh-14",
+      "same_state_route_changes": 0,
+      "zones": [
+        4,
+        5
+      ]
+    },
+    "Krako": {
+      "count": 3,
+      "mesh": "Mesh-06",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        4
+      ]
+    },
+    "Kuttadid": {
+      "count": 2,
+      "mesh": "Mesh-12",
+      "same_state_route_changes": 0,
+      "zones": [
+        2,
+        5
+      ]
+    },
+    "Lurgo": {
+      "count": 4,
+      "mesh": "Mesh-00",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        1
+      ]
+    },
+    "Mur Mur": {
+      "count": 1,
+      "mesh": "Mesh-29",
+      "same_state_route_changes": 0,
+      "zones": [
+        1,
+        8
+      ]
+    },
+    "Oddubb": {
+      "count": 3,
+      "mesh": "Mesh-23",
+      "same_state_route_changes": 0,
+      "zones": [
+        2,
+        7
+      ]
+    },
+    "Papatakoo": {
+      "count": 1,
+      "mesh": "Mesh-26",
+      "same_state_route_changes": 0,
+      "zones": [
+        5,
+        7
+      ]
+    },
+    "Puppo": {
+      "count": 2,
+      "mesh": "Mesh-21",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        7
+      ]
+    },
+    "Skarkix": {
+      "count": 2,
+      "mesh": "Mesh-09",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        4
+      ]
+    },
+    "Skoodu": {
+      "count": 7,
+      "mesh": "Mesh-08",
+      "same_state_route_changes": 1,
+      "zones": [
+        2,
+        4
+      ]
+    },
+    "Sukugool": {
+      "count": 6,
+      "mesh": "Mesh-07",
+      "same_state_route_changes": 1,
+      "zones": [
+        1,
+        4
+      ]
+    },
+    "Tchakki": {
+      "count": 5,
+      "mesh": "Mesh-19",
+      "same_state_route_changes": 0,
+      "zones": [
+        4,
+        6
+      ]
+    },
+    "Tchattuk": {
+      "count": 4,
+      "mesh": "Mesh-20",
+      "same_state_route_changes": 0,
+      "zones": [
+        5,
+        6
+      ]
+    },
+    "Tchu": {
+      "count": 4,
+      "mesh": "Mesh-15",
+      "same_state_route_changes": 1,
+      "zones": [
+        0,
+        6
+      ]
+    },
+    "Tikkitix": {
+      "count": 6,
+      "mesh": "Mesh-13",
+      "same_state_route_changes": 0,
+      "zones": [
+        3,
+        5
+      ]
+    },
+    "Tokhatto": {
+      "count": 4,
+      "mesh": "Mesh-10",
+      "same_state_route_changes": 0,
+      "zones": [
+        0,
+        5
+      ]
+    },
+    "Tukkamu": {
+      "count": 6,
+      "mesh": "Mesh-11",
+      "same_state_route_changes": 1,
+      "zones": [
+        1,
+        5
+      ]
+    }
+  },
+  "terminal_named_events": 107,
+  "terminal_names": {
+    "Ababbatok": 2,
+    "Djuddha": 1,
+    "Djungo": 2,
+    "Djynxx": 2,
+    "Doogu": 7,
+    "Duoddod": 8,
+    "Ixidod": 5,
+    "Ixigool": 8,
+    "Ixix": 9,
+    "Katak": 3,
+    "Krako": 3,
+    "Kuttadid": 2,
+    "Lurgo": 4,
+    "Mur Mur": 1,
+    "Oddubb": 3,
+    "Papatakoo": 1,
+    "Puppo": 2,
+    "Skarkix": 2,
+    "Skoodu": 7,
+    "Sukugool": 6,
+    "Tchakki": 5,
+    "Tchattuk": 4,
+    "Tchu": 4,
+    "Tikkitix": 6,
+    "Tokhatto": 4,
+    "Tukkamu": 6
+  }
+}

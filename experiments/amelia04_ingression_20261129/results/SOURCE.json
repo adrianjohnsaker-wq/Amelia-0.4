@@ -1,0 +1,17 @@
+{
+  "annotation_sha256": "d3f306c8f7ec0fccdb7b787d238d19b9f5781a0fcc845743fc9bcfa6dd78a0a7",
+  "annotation_url": "https://orcasound.net/data/product/biophony/SRKW/bouts/210825_1922-2007_OS_SRKW_L/210825_1922-2007_OS_SRKW_L.txt",
+  "audio_url": "https://orcasound.net/data/product/biophony/SRKW/bouts/210825_1922-2007_OS_SRKW_L/210825_1922-2007_OS_SRKW_L.ogg",
+  "channels": 1,
+  "excerpt_duration_seconds": 120.0,
+  "excerpt_sha256": "e7e6bc2f668f697907ca1177ee55228655c13ec040ca0162efeb60b43cac047b",
+  "excerpt_start_seconds": 200,
+  "license": "CC BY-NC-SA 4.0",
+  "provenance": "independent real biological/environmental recording, archived, one-way; annotations are not model input",
+  "retrieved_utc": "2026-11-29T22:12:25.618955+00:00",
+  "sample_rate_hz": 32000,
+  "source": "Orcasound, Scott Veirs; Southern Resident killer whale acoustic bout, 25 August 2021",
+  "source_duration_seconds": 2784.748146,
+  "source_page": "https://www.orcasound.tech/blog/exciting-s10-l-pod-calls-as-the-sun-sets-over-orcasound-lab",
+  "source_sha256": "df38bd7aa0060d81334eb95872a5d1e6ec1846a8e3a3ff4311bc694238131095"
+}

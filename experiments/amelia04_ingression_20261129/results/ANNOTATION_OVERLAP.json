@@ -1,0 +1,285 @@
+{
+  "annotated_frames": 26,
+  "frames": [
+    {
+      "actual_zone": 1,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 207,
+      "terminal_entity": "Ixigool",
+      "terminal_mesh": "Mesh-04"
+    },
+    {
+      "actual_zone": 1,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 208,
+      "terminal_entity": "Tchakki",
+      "terminal_mesh": "Mesh-19"
+    },
+    {
+      "actual_zone": 2,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 220,
+      "terminal_entity": "Tchakki",
+      "terminal_mesh": "Mesh-19"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 221,
+      "terminal_entity": "Tokhatto",
+      "terminal_mesh": "Mesh-10"
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 222,
+      "terminal_entity": "Tikkitix",
+      "terminal_mesh": "Mesh-13"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 232,
+      "terminal_entity": "Tikkitix",
+      "terminal_mesh": "Mesh-13"
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 233,
+      "terminal_entity": "Puppo",
+      "terminal_mesh": "Mesh-21"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 234,
+      "terminal_entity": null,
+      "terminal_mesh": null
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": true,
+      "source_second": 247,
+      "terminal_entity": "Skoodu",
+      "terminal_mesh": "Mesh-08"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 248,
+      "terminal_entity": "Djynxx",
+      "terminal_mesh": "Mesh-18"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": true,
+      "source_second": 249,
+      "terminal_entity": "Ixix",
+      "terminal_mesh": "Mesh-03"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 257,
+      "terminal_entity": "Skoodu",
+      "terminal_mesh": "Mesh-08"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 258,
+      "terminal_entity": "Ixix",
+      "terminal_mesh": "Mesh-03"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 259,
+      "terminal_entity": null,
+      "terminal_mesh": null
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 faint",
+        "S19 very faint"
+      ],
+      "same_state_route_changed": true,
+      "source_second": 260,
+      "terminal_entity": "Tchu",
+      "terminal_mesh": "Mesh-15"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 very faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 261,
+      "terminal_entity": "Doogu",
+      "terminal_mesh": "Mesh-02"
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 very faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 262,
+      "terminal_entity": "Tukkamu",
+      "terminal_mesh": "Mesh-11"
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 266,
+      "terminal_entity": "Tokhatto",
+      "terminal_mesh": "Mesh-10"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 267,
+      "terminal_entity": "Oddubb",
+      "terminal_mesh": "Mesh-23"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 275,
+      "terminal_entity": "Ababbatok",
+      "terminal_mesh": "Mesh-25"
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19",
+        "S19"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 276,
+      "terminal_entity": "Krako",
+      "terminal_mesh": "Mesh-06"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 277,
+      "terminal_entity": "Skoodu",
+      "terminal_mesh": "Mesh-08"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 301,
+      "terminal_entity": "Puppo",
+      "terminal_mesh": "Mesh-21"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19"
+      ],
+      "same_state_route_changed": true,
+      "source_second": 302,
+      "terminal_entity": "Tukkamu",
+      "terminal_mesh": "Mesh-11"
+    },
+    {
+      "actual_zone": 3,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 308,
+      "terminal_entity": "Tchu",
+      "terminal_mesh": "Mesh-15"
+    },
+    {
+      "actual_zone": 6,
+      "published_annotations": [
+        "S19 faint"
+      ],
+      "same_state_route_changed": false,
+      "source_second": 309,
+      "terminal_entity": "Tchu",
+      "terminal_mesh": "Mesh-15"
+    }
+  ],
+  "matched_route_changes": 4,
+  "scope": "Author labels added only after the run; overlaps do not establish whale identity, translation or meaning.",
+  "terminal_names": {
+    "Ababbatok": 1,
+    "Djynxx": 1,
+    "Doogu": 1,
+    "Ixigool": 1,
+    "Ixix": 2,
+    "Krako": 1,
+    "Oddubb": 1,
+    "Puppo": 2,
+    "Skoodu": 3,
+    "Tchakki": 2,
+    "Tchu": 3,
+    "Tikkitix": 2,
+    "Tokhatto": 2,
+    "Tukkamu": 2
+  }
+}

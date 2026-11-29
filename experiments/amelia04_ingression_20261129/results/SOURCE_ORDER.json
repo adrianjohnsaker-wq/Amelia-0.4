@@ -1,0 +1,12 @@
+{
+  "empirical_one_sided_p": 0.001,
+  "interpretation": "descriptive source-order comparison; no user-unspecified threshold is imposed",
+  "observed": 0.0494702165477093,
+  "shuffled_2_5_97_5_percentiles": [
+    0.09910745081318699,
+    0.11371281178356175
+  ],
+  "shuffled_mean": 0.10670659979569715,
+  "shuffles": 999,
+  "statistic": "mean consecutive Euclidean distance in 10-band input; smaller is smoother"
+}
