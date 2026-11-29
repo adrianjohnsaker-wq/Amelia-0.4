@@ -1,0 +1,22 @@
+{
+  "baseline": "one previous opaque emission + proposed action, with training-majority prediction",
+  "observer": "exact known-source posterior with hidden switch time and hidden phase",
+  "offsets": {
+    "1": {
+      "baseline_response_accuracy": 0.435,
+      "ideal_goal_accuracy": 0.835,
+      "ideal_response_accuracy": 0.885,
+      "n": 200
+    },
+    "2": {
+      "baseline_response_accuracy": 0.255,
+      "ideal_goal_accuracy": 0.97,
+      "ideal_response_accuracy": 0.96,
+      "n": 200
+    }
+  },
+  "source": "literal cyclic dynamics without Jevon",
+  "status": "development_only",
+  "test_sessions": 200,
+  "train": 300
+}

@@ -1,0 +1,102 @@
+{
+  "direction_to_internal_drive": {
+    "east": 1,
+    "north": 0,
+    "south": 2,
+    "west": 3
+  },
+  "drive_by_goal_and_phase": [
+    [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      3,
+      2,
+      3,
+      3,
+      2,
+      3,
+      2
+    ],
+    [
+      1,
+      1,
+      1,
+      2,
+      0,
+      3,
+      2,
+      2,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      2,
+      2,
+      1
+    ],
+    [
+      3,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    [
+      3,
+      1,
+      1,
+      2,
+      2,
+      0,
+      2,
+      2,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      1
+    ]
+  ],
+  "layout_seed": 980000000,
+  "scope": "Real Jevon top-choice table used internally; opaque readers see neither map nor directions.",
+  "source_model_sha256": "42940a69544849f3e846f3e2119e3b01e769ba10ee1e21e68cd69203cfa4d64f",
+  "table_sha256": "1d387662a88d707480ed4792da2c983d0d0d2b379552b305cbd9db09a7ac6986"
+}
