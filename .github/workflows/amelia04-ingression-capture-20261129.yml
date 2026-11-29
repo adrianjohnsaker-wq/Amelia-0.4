@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Install audio decoder
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Capture documented Orcasound recording and annotations
         run: bash experiments/amelia04_ingression_20261129/capture_source.sh source_output
       - name: Preserve source excerpt, annotation, hashes and partial records
