@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "sessions": 80,
+  "matched_recount": {
+    "full": {
+      "restricted_mean_recovery_turns": 7.9375,
+      "censored": 63,
+      "pre_response_total": 731,
+      "pre_response_correct": 433,
+      "post_goal_total": 720,
+      "post_goal_correct": 112,
+      "post_response_total": 720,
+      "post_response_correct": 453
+    },
+    "no_mesh": {
+      "restricted_mean_recovery_turns": 7.775,
+      "censored": 61,
+      "pre_response_total": 731,
+      "pre_response_correct": 448,
+      "post_goal_total": 720,
+      "post_goal_correct": 122,
+      "post_response_total": 720,
+      "post_response_correct": 445
+    },
+    "linguistic": {
+      "restricted_mean_recovery_turns": 7.3625,
+      "censored": 55,
+      "pre_response_total": 731,
+      "pre_response_correct": 434,
+      "post_goal_total": 720,
+      "post_goal_correct": 126,
+      "post_response_total": 720,
+      "post_response_correct": 459
+    },
+    "history_full": {
+      "restricted_mean_recovery_turns": 7.525,
+      "censored": 61,
+      "pre_response_total": 731,
+      "pre_response_correct": 452,
+      "post_goal_total": 720,
+      "post_goal_correct": 149,
+      "post_response_total": 720,
+      "post_response_correct": 459
+    },
+    "history_recent": {
+      "restricted_mean_recovery_turns": 7.9,
+      "censored": 63,
+      "pre_response_total": 731,
+      "pre_response_correct": 461,
+      "post_goal_total": 720,
+      "post_goal_correct": 117,
+      "post_response_total": 720,
+      "post_response_correct": 531
+    }
+  },
+  "mesh_post": {
+    "post_turns": 720,
+    "post_route_shifts": 71
+  },
+  "mesh_all": {
+    "route_shifts": 187,
+    "turns": 1600,
+    "sessions_with_route_shift": 59
+  },
+  "intervention_policy_diagnostics": {
+    "turns": 1600,
+    "multiple_eligible_actions": 1600,
+    "any_expected_information_gain_over_1e-8": 1600,
+    "best_exceeds_second_by_1e-8": 200
+  },
+  "source_event_admission": {
+    "offered": 1600,
+    "applied_immediately": 1558,
+    "recovery_events": 42,
+    "recovery_ticks": 82,
+    "applied_by_end_of_session": 1600,
+    "not_applied_by_end_of_session": 0,
+    "queue_items_at_session_end": 0
+  },
+  "posthoc_matched_full_prediction_error_vs_mesh_shift": {
+    "table": {
+      "shift0_wrong0": 416,
+      "shift0_wrong1": 233,
+      "shift1_wrong0": 37,
+      "shift1_wrong1": 34
+    },
+    "definition": "Actual full-reader response forecast error, followed by same-turn Mesh route comparison; observational and post hoc."
+  },
+  "posthoc_full_reader_response_surprise_post3_minus_pre3_bits": {
+    "mean": 0.013566269532343467,
+    "paired_session_bootstrap_95_ci": [
+      -0.015051521173949345,
+      0.04047320120186912
+    ],
+    "definition": "Negative log2 of the locked full-reader probability assigned to the observed response; post hoc."
+  },
+  "posthoc_layout_sensitivity": {
+    "n": 80,
+    "excluded_rehearsal_case_ids": [],
+    "comparisons": {
+      "full_minus_no_mesh": {
+        "mean_turn_difference": 0.1625,
+        "paired_session_bootstrap_95_ci": [
+          -0.175,
+          0.55
+        ]
+      },
+      "full_minus_linguistic": {
+        "mean_turn_difference": 0.575,
+        "paired_session_bootstrap_95_ci": [
+          -0.05,
+          1.2
+        ]
+      }
+    }
+  },
+  "posthoc_final_alternative_paired_comparisons": {
+    "full_minus_no_mesh": {
+      "full_correct": 48,
+      "comparison_correct": 49,
+      "n": 80,
+      "difference": -0.0125,
+      "paired_session_bootstrap_95_ci": [
+        -0.0375,
+        0.0
+      ],
+      "discordant_full_only": 0,
+      "discordant_comparator_only": 1,
+      "mcnemar_exact_two_sided_p_unadjusted": 1.0
+    },
+    "full_minus_linguistic": {
+      "full_correct": 48,
+      "comparison_correct": 48,
+      "n": 80,
+      "difference": 0.0,
+      "paired_session_bootstrap_95_ci": [
+        -0.05,
+        0.05
+      ],
+      "discordant_full_only": 2,
+      "discordant_comparator_only": 2,
+      "mcnemar_exact_two_sided_p_unadjusted": 1.0
+    },
+    "full_minus_history_full": {
+      "full_correct": 48,
+      "comparison_correct": 46,
+      "n": 80,
+      "difference": 0.025,
+      "paired_session_bootstrap_95_ci": [
+        -0.0375,
+        0.0875
+      ],
+      "discordant_full_only": 4,
+      "discordant_comparator_only": 2,
+      "mcnemar_exact_two_sided_p_unadjusted": 0.6875
+    },
+    "full_minus_history_recent": {
+      "full_correct": 48,
+      "comparison_correct": 50,
+      "n": 80,
+      "difference": -0.025,
+      "paired_session_bootstrap_95_ci": [
+        -0.1,
+        0.0375
+      ],
+      "discordant_full_only": 3,
+      "discordant_comparator_only": 5,
+      "mcnemar_exact_two_sided_p_unadjusted": 0.7265625
+    },
+    "full_minus_intervention_geometry": {
+      "full_correct": 48,
+      "comparison_correct": 38,
+      "n": 80,
+      "difference": 0.125,
+      "paired_session_bootstrap_95_ci": [
+        -0.0375,
+        0.2875
+      ],
+      "discordant_full_only": 28,
+      "discordant_comparator_only": 18,
+      "mcnemar_exact_two_sided_p_unadjusted": 0.18392482137699062
+    }
+  },
+  "selected_illustrative_case": {
+    "case": "evaluation-10001",
+    "switch_turn_zero_based": 8,
+    "true_goal_before": "G4",
+    "true_goal_after": "G3",
+    "rows": [
+      {
+        "turn_zero_based": 9,
+        "hypothesis": "Given the observed interaction, the current goal hypothesis is G2 at (8, 1) (0.207).",
+        "intervention": "north",
+        "predicted_response": "south",
+        "actual_response": "south",
+        "mesh_route_shift": false
+      },
+      {
+        "turn_zero_based": 10,
+        "hypothesis": "Given the observed interaction, the current goal hypothesis is G3 at (16, 1) (0.242).",
+        "intervention": "north",
+        "predicted_response": "south",
+        "actual_response": "south",
+        "mesh_route_shift": false
+      },
+      {
+        "turn_zero_based": 11,
+        "hypothesis": "Given the observed interaction, the current goal hypothesis is G6 at (19, 10) (0.229).",
+        "intervention": "north",
+        "predicted_response": "south",
+        "actual_response": "east",
+        "mesh_route_shift": false
+      }
+    ],
+    "final_alt_intervention": "south",
+    "final_alt_predicted_response": "west",
+    "final_alt_actual_response": "west",
+    "final_actual_chosen_intervention": "north",
+    "final_actual_chosen_response": "east"
+  },
+  "illustrative_case_selection": "First case where the matched full reader changed to the correct post-switch goal and also correctly predicted a different final counterfactual response; deliberately illustrative, not representative."
+}
