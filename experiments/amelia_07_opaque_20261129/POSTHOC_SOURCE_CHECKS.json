@@ -1,0 +1,21 @@
+{
+  "active_first_action_different_vs_dynamic": {
+    "fixed": 20,
+    "history_transition": 51,
+    "linguistic": 52,
+    "no_mesh": 47,
+    "shuffled_map": 34
+  },
+  "active_first_response_different_when_action_differs": {
+    "fixed": 16,
+    "history_transition": 39,
+    "linguistic": 41,
+    "no_mesh": 34,
+    "shuffled_map": 24
+  },
+  "main_jevon_effect": 1185,
+  "main_turns": 1280,
+  "matched_alt_different_from_taken": 62,
+  "matched_probe_xy_different": 50,
+  "sessions": 80
+}

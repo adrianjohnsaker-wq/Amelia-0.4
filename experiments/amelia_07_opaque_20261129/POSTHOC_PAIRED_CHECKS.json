@@ -1,0 +1,54 @@
+{
+  "dynamic_vs_short_window_matched_posthoc": {
+    "difference": -0.3125,
+    "paired_session_bootstrap_95_ci": [
+      -0.4375,
+      -0.1875
+    ],
+    "dynamic_only_correct": 4,
+    "comparator_only_correct": 29,
+    "mcnemar_exact_p": 1.0928604751825333e-05
+  },
+  "dynamic_vs_active": {
+    "linguistic": {
+      "difference": -0.0125,
+      "paired_session_bootstrap_95_ci": [
+        -0.1625,
+        0.125
+      ],
+      "dynamic_only_correct": 17,
+      "comparator_only_correct": 18,
+      "mcnemar_exact_p": 1.0
+    },
+    "history_transition": {
+      "difference": 0.05,
+      "paired_session_bootstrap_95_ci": [
+        -0.0875,
+        0.1875
+      ],
+      "dynamic_only_correct": 17,
+      "comparator_only_correct": 13,
+      "mcnemar_exact_p": 0.5846647117286922
+    },
+    "no_mesh": {
+      "difference": 0.0625,
+      "paired_session_bootstrap_95_ci": [
+        -0.075,
+        0.2
+      ],
+      "dynamic_only_correct": 18,
+      "comparator_only_correct": 13,
+      "mcnemar_exact_p": 0.47312965989112854
+    },
+    "shuffled_map": {
+      "difference": 0.05,
+      "paired_session_bootstrap_95_ci": [
+        -0.075,
+        0.175
+      ],
+      "dynamic_only_correct": 15,
+      "comparator_only_correct": 11,
+      "mcnemar_exact_p": 0.557197093963623
+    }
+  }
+}
