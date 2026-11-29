@@ -1,0 +1,30 @@
+name: Amelia 0.4 grounded local relay
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/relay2.trigger]
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install pinned CPU runtime
+        run: |
+          python -m pip install -q torch==2.4.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q 'transformers==4.45.2' 'safetensors>=0.4.5' 'accelerate==1.1.1' 'numpy==1.26.4'
+      - name: Render the recorded event
+        env: { OMP_NUM_THREADS: '4', OPENBLAS_NUM_THREADS: '1', HF_HUB_DISABLE_XET: '1' }
+        run: python -u experiments/amelia04_active_20261129/relay_stronger.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-grounded-relay
+          path: relay_output/
+          if-no-files-found: warn
+          retention-days: 90
