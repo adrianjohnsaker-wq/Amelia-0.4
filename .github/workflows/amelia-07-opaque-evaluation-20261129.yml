@@ -1,0 +1,142 @@
+name: Amelia 0.7 opaque interaction evaluation
+on:
+  push:
+    branches: [research/amelia-07-opaque-20261129]
+    paths: [experiments/amelia_07_opaque_20261129/evaluation.trigger]
+permissions:
+  contents: write
+env:
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+  L: experiments/amelia_07_opaque_20261129
+  PREV: experiments/jevon_interface_20261129
+jobs:
+  calibration:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned numerical tools
+        run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2'
+      - name: Check matched representations and surprise-gated admission
+        run: python "$L/test_readers07.py"
+      - name: Independently verify the completed preflight
+        run: |
+          set -euo pipefail
+          mkdir -p "$L/gate_verified" "$L/calibration_output"
+          gzip -dc "$L/gate_result/journal.jsonl.gz" > "$L/gate_verified/journal.jsonl"
+          cp "$L/gate_result/SUMMARY.json" "$L/gate_verified/SUMMARY.json"
+          cp "$L/gate_result/short_window.json" "$L/gate_verified/short_window.json"
+          python "$L/audit_preflight.py" "$L/gate_verified" | tee "$L/calibration_output/gate_AUDIT.json"
+          python -c 'import json,os; d=json.load(open(os.environ["L"]+"/calibration_output/gate_AUDIT.json")); assert d["status"]=="PASS" and d["gate_pass"] and d["n"]==48, "Preflight gate did not pass"'
+          cp "$L/gate_verified/short_window.json" "$L/calibration_output/short_window.json"
+      - name: Fit and freeze equally sized reader models on separate worlds
+        run: python -u "$L/fit_readers07.py" --sessions 600 --out "$L/calibration_output/fitted_readers.json"
+      - name: Preserve frozen reader models and calibration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opaque-eval-calibration
+          path: experiments/amelia_07_opaque_20261129/calibration_output/
+          if-no-files-found: warn
+          retention-days: 90
+
+  evaluation:
+    needs: calibration
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned numerical tools and verified CPU PyTorch
+        run: |
+          set -euo pipefail
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2' filelock typing_extensions 'sympy==1.13.3' networkx jinja2 fsspec
+          curl -fLsS --retry 2 'https://download.pytorch.org/whl/cpu/torch-2.4.0%2Bcpu-cp312-cp312-linux_x86_64.whl' -o torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+          echo '78dbf5f2789933a7ea2dabeead4daa44679b1e0d8eb35ddb7071c8ab7b181eb3  torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl' | sha256sum -c -
+          python -m pip install -q --no-deps ./torch-2.4.0+cpu-cp312-cp312-linux_x86_64.whl
+      - name: Retrieve and verify real Jevon weights
+        run: python "$PREV/fetch_jevon_weights.py"
+      - uses: actions/download-artifact@v4
+        with:
+          name: opaque-eval-calibration
+          path: experiments/amelia_07_opaque_20261129/calibration_input
+      - name: Run 20 matched and active interaction sessions
+        run: |
+          set -euo pipefail
+          offset=$(( ${{ matrix.shard }} * 20 ))
+          python -u "$L/evaluate07.py" --models "$L/calibration_input/fitted_readers.json" --baseline "$L/calibration_input/short_window.json" --n 20 --offset "$offset" --out "$L/output/eval-${{ matrix.shard }}"
+      - name: Independently reconstruct every reader and source branch
+        if: always() && hashFiles('experiments/amelia_07_opaque_20261129/output/eval-*/SUMMARY.json') != ''
+        run: |
+          set -euo pipefail
+          python -u "$L/audit_evaluation07.py" "$L/output/eval-${{ matrix.shard }}" --models "$L/calibration_input/fitted_readers.json" --baseline "$L/calibration_input/short_window.json" --expected 20 | tee "$L/output/eval-${{ matrix.shard }}/AUDIT.json"
+      - name: Preserve complete and partial records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opaque-eval-${{ matrix.shard }}
+          path: experiments/amelia_07_opaque_20261129/output/eval-${{ matrix.shard }}/
+          if-no-files-found: warn
+          retention-days: 90
+
+  aggregate:
+    if: always()
+    needs: [calibration, evaluation]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install pinned analysis tools
+        run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1' 'scikit-learn==1.5.2'
+      - name: Gather available evidence
+        uses: actions/download-artifact@v4
+        with:
+          pattern: opaque-eval-*
+          path: experiments/amelia_07_opaque_20261129/gathered
+      - name: Analyse the 80 paired sessions
+        if: needs.calibration.result == 'success' && needs.evaluation.result == 'success'
+        run: |
+          set -euo pipefail
+          python -u "$L/analyse07.py" --shards "$L/gathered/opaque-eval-0" "$L/gathered/opaque-eval-1" "$L/gathered/opaque-eval-2" "$L/gathered/opaque-eval-3" --out "$L/output/final"
+      - name: Preserve aggregate and partial evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opaque-eval-final-and-batches
+          path: |
+            experiments/amelia_07_opaque_20261129/gathered/
+            experiments/amelia_07_opaque_20261129/output/final/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Save available evidence to the research branch
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "$L/evaluation_result"
+          for directory in "$L"/gathered/opaque-eval-*; do
+            if [ ! -d "$directory" ]; then continue; fi
+            name=$(basename "$directory")
+            mkdir -p "$L/evaluation_result/$name"
+            if [ -f "$directory/journal.jsonl" ]; then gzip -n -c "$directory/journal.jsonl" > "$L/evaluation_result/$name/journal.jsonl.gz"; fi
+            for file in SUMMARY.json AUDIT.json fitted_readers.json short_window.json gate_AUDIT.json; do
+              if [ -f "$directory/$file" ]; then cp "$directory/$file" "$L/evaluation_result/$name/$file"; fi
+            done
+          done
+          if [ -d "$L/output/final" ]; then cp -a "$L/output/final" "$L/evaluation_result/final"; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$L/evaluation_result"
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Preserve opaque interaction evaluation evidence'
+          git push origin HEAD:research/amelia-07-opaque-20261129
