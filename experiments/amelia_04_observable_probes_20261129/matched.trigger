@@ -1,0 +1,1 @@
+Run the gated matched 80-session comparison specified in commit 0823e10e29535930447e912301a816d9db0dc765. The workflow must verify the 48-world observability gate and the intervention-diversity development gate before evaluation.
