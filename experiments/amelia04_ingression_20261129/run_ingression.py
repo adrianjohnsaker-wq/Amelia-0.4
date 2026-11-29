@@ -224,7 +224,7 @@ def run(source_dir, out):
               'source_regions': {'full': Counter('Warp' if x in (3,6) else 'Plex' if x in (0,9) else 'Time-Circuit' for x in first)},
               'before_silent': before_silent, 'after_silent': after_silent, 'silent_transitions': silent,
               'formal_code': 'not assigned',
-              'formal_code_reason': 'The mirror/noise instrument validity Z and N/U/P/G checks were not completed; archived source cannot pass C.',
+              'formal_code_reason': 'The mirror/noise instrument validity Z and N/U/P/G checks were not completed; a passive source cannot pass C.',
               'interpretation_note': 'Names index a documented 45-pair symbolic matrix; they are not identity claims or translations of whale calls.'}
     (out / 'CONTROLS.json').write_text(json.dumps({'direct': direct_events, 'shuffled': shuffled_events,
                                                    'permutation': indexes}, indent=2)+'\n')

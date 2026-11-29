@@ -51,7 +51,9 @@ with (OUT/'combined.ts').open('wb') as f:
         entry['sha256'] = hashlib.sha256(data).hexdigest()
         entry['bytes'] = len(data)
         f.write(data)
-subprocess.run(['ffmpeg','-y','-v','error','-i',str(OUT/'combined.ts'),'-t','60','-ac','1','-ar','32000',str(OUT/'orcasound_excerpt.flac')], check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-i',str(OUT/'combined.ts'),'-ac','1',
+                '-af','aresample=32000,atrim=end_sample=1920000','-c:a','flac',
+                str(OUT/'orcasound_excerpt.flac')], check=True)
 (OUT/'annotations.txt').write_text('')
 manifest = {'provenance':'Current, unlabelled Orcasound Lab hydrophone stream; independently originating acoustic environment',
             'source_url':base+'live.m3u8','source_provider':'Orcasound / Orcasound Lab',
