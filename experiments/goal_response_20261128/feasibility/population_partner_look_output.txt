@@ -1,0 +1,5 @@
+FEASIBILITY LOOK (unregistered; enters no result), 30 November 2026, torch 2.15, the vendored engine r7. python population_partner_look.py 100
+(100 episodes of 24 steps per cell; information in bits a step that the interface's zone adds to the partner's next zone beyond its last, minus the mean over 20 circular shifts)
+nourish  dose 1.0  N=100: information the cue adds to the partner: live +0.2761 ABOVE every shift | uncued +0.0168 not above | yoked +0.0048 not above | partner answers in the cued zone 0.36 of steps   (32 s)
+nourish  dose 3.0  N=100: information the cue adds to the partner: live +0.2678 ABOVE every shift | uncued +0.0168 not above | yoked +0.0082 not above | partner answers in the cued zone 0.35 of steps   (30 s)
+corpse   dose 8    N=100: information the cue adds to the partner: live +0.0130 not above | uncued +0.0168 not above | yoked -0.0093 not above | partner answers in the cued zone 0.08 of steps   (32 s)
