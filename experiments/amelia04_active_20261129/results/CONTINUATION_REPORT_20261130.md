@@ -22,7 +22,7 @@ Example: a 1,710 Hz pulse produced a returned sound with centroid about 1,692 Hz
 
 The requested live-versus-controls criterion was not met. For the specified 2→7 or 3→6 crossing measure, the live arm had **7/28 process steps**, delayed **19/44**, shuffled **0/24** and uncued **4/29**. The 1,000-tick delay meant 1,000 audio blocks (42.667 seconds), not 1,000 Amelia steps, and its analysis windows were not sample-aligned with the live windows. All four arms produced numerically nonzero output, which is not a validated vocalization detector. Stronger contingency evidence needs a different, aligned comparison; these figures do not support I4.
 
-Of 20 prospective centroid forecasts from this one session, the full-state regression averaged **132.4 Hz** absolute error, versus **106.5 Hz** for the matched history-and-pulse regression. There was no matched linguistic reader in this acoustic run. This does not establish a predictive advantage for the Numogram.
+Of 20 centroid forecasts from this one session, the full-state regression averaged **132.4 Hz** absolute error, versus **106.5 Hz** for the matched history-and-pulse regression. A small Qwen 2.5 1.5B text reader, given only the saved history prefix and upcoming pulse, averaged **115.2 Hz** on the same 20 cases. The two regressions were recorded before source response; the text reader was added retrospectively. This single-session result does not establish a predictive advantage for the Numogram.
 
 ## 3. Mirror, blocked exit and persistence
 
@@ -38,7 +38,7 @@ Amelia 0.4's session-local ProcessFieldMemory module was fed the recorded transi
 
 > “The transition extends retained process into Z9 while preserving deformation accumulated by earlier events. The strongest current field concentration is Z8 (0.163).”
 
-This is the module's own deterministic, history-conditioned natural-language contribution from a replay of the actual exchange. It is not the running tablet's first-person LLM response. A separate local language relay and an exploratory prefix-only text-reader comparison have been started; their results remain pending.
+This is the module's own deterministic, history-conditioned natural-language contribution from a replay of the actual exchange. It is not the running tablet's first-person LLM response. A separate local language relay generated a first-person draft, but added an unsupported claim about precision and efficiency and omitted the Lurgo label; that draft was retained and rejected. A stricter relay run is pending.
 
 The Anthropic credential configured for the repository returned HTTP 401. The tablet's own LLM was not available. Several local-model outputs have been retained and rejected where they invented facts, made the route ambiguous or were incoherent; they must not be presented as tablet-authored speech.
 
@@ -62,8 +62,8 @@ For the original archived recording at second 260, the process-memory module rep
 - [Matched-state self-echo check](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46328339260)
 - [Elapsed silent-day observation](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46328848598)
 - [Active process-memory reading](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329707476)
-- [Local language relay, pending](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329066255)
-- [Prefix-only text reader, pending](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329635903)
+- [Local language relay, draft rejected](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329066255)
+- [Prefix-only text reader](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329635903)
 - [Previous full report](https://chatgpt.com/library?file_id=libfile_fca5499b98908191affc301e0f4f6e12&account_id=personal)
 - [Waveforms and original evidence package](https://chatgpt.com/library?file_id=libfile_3df1acb4aad48191b7eaf78efb0b7b64&account_id=personal)
 - [Three actual acoustic exchanges](https://chatgpt.com/library?file_id=libfile_9aa6f755fbf081918e20135b8fe2b029&account_id=personal)

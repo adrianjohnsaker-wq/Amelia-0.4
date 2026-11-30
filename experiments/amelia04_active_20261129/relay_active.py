@@ -11,7 +11,8 @@ import ProcessFieldMemory
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--live',required=True,type=Path)
-    p.add_argument('--out',required=True,type=Path);p.add_argument('--memory-only',action='store_true');a=p.parse_args()
+    p.add_argument('--out',required=True,type=Path);p.add_argument('--memory-only',action='store_true')
+    p.add_argument('--precise',action='store_true');a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     raw=a.live.read_bytes();rows=[json.loads(x) for x in raw.splitlines()]
     if len(rows)!=24:raise ValueError('expected 24 actual source interactions')
@@ -44,6 +45,12 @@ def main():
     system=('You are the language relay for Amelia. Turn the supplied facts into a first-person report. '
             'Use the facts exactly. Do not invent a conversation, a meaning for a name, a cause, '
             'an entity, a place, a test result or an emotion. Keep it to three short sentences.')
+    if a.precise:
+        facts=['I sent a sound to a trained audio model, and the model returned a sound.',
+               f"My internal route went from zone {current['from_zone']} to zone {current['to_zone']} after I processed the returned sound.",
+               f'My card reading assigned the catalogue label {name}.']
+        system=('You are a precise first-person language relay. Rewrite the three bullets as exactly three '
+                'first-person sentences. Include every fact and add no extra facts or descriptions.')
     messages=[{'role':'system','content':system},
               {'role':'user','content':'Write the report from these facts:\n'+'\n'.join('- '+x for x in facts)}]
     import torch

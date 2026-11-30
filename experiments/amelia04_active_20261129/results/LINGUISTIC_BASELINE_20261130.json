@@ -1,0 +1,11 @@
+{
+  "scope": "post-hoc local text reader on recorded history prefixes; not prospectively sealed",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "source_sha256": "65f9cfaf588a0eba70b7152273e78bff21ccf0b2959d42572c8ea7a32bfe8be6",
+  "n_requested": 20,
+  "n_scored": 20,
+  "linguistic_mae_hz": 115.20970141832863,
+  "full_mae_same_scored_cases_hz": 132.43526000940216,
+  "history_mae_same_scored_cases_hz": 106.54874553673798
+}

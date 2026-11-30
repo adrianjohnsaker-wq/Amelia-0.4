@@ -1,0 +1,18 @@
+{
+  "provenance": "local read-only language relay; not the running tablet",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "bfloat16",
+  "finite_first_logits": true,
+  "facts": [
+    "I sent a sound pulse to a trained audio model, which returned a sound.",
+    "After I processed the returned sound, my internal route went from zone 8 to zone 9.",
+    "My card reading assigned the catalogue label Lurgo.",
+    "The audio model was a constructed surrogate, not a live animal.",
+    "For my next pulse I used my changed route, from zone 8 to zone 9."
+  ],
+  "system_prompt": "You are the language relay for Amelia. Turn the supplied facts into a first-person report. Use the facts exactly. Do not invent a conversation, a meaning for a name, a cause, an entity, a place, a test result or an emotion. Keep it to three short sentences.",
+  "response": "I initiated a sound transmission to a sophisticated audio model, expecting a response in the form of sound. Upon receiving the feedback, I navigated through my internal routing system, shifting from zone 8 to zone 9. Following this change, I utilized my updated path for the subsequent pulse, ensuring precision and efficiency in my communication with the audio model.",
+  "prompt_sha256": "f7681cf9831a8e4c43e794e11d146571b647008127e8b3e95c40f7460a209429",
+  "live_log_sha256": "65f9cfaf588a0eba70b7152273e78bff21ccf0b2959d42572c8ea7a32bfe8be6"
+}
