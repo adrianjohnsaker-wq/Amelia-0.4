@@ -1,0 +1,800 @@
+name: Amelia 0.4 elapsed silent-day observation
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/silent-day.trigger]
+permissions: {contents: read, actions: read}
+jobs:
+  h00:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h00
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h01:
+    needs: h00
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h00
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h01
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h02:
+    needs: h01
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h01
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h02
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h03:
+    needs: h02
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h02
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h03
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h04:
+    needs: h03
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h03
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h04
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h05:
+    needs: h04
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h04
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h05
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h06:
+    needs: h05
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h05
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h06
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h07:
+    needs: h06
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h07
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h08:
+    needs: h07
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h07
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h08
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h09:
+    needs: h08
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h08
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h09
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h10:
+    needs: h09
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h09
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h10
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h11:
+    needs: h10
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h10
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h11
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h12:
+    needs: h11
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h11
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h12
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h13:
+    needs: h12
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h12
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h13
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h14:
+    needs: h13
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h13
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h14
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h15:
+    needs: h14
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h14
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h15
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h16:
+    needs: h15
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h15
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h16
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h17:
+    needs: h16
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h16
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h17
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h18:
+    needs: h17
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h17
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h18
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h19:
+    needs: h18
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h18
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h19
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h20:
+    needs: h19
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h19
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h20
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h21:
+    needs: h20
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h20
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h21
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h22:
+    needs: h21
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h21
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h22
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h23:
+    needs: h22
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h22
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h23
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
+  h24:
+    needs: h23
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-silentday-h23
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Replay and observe silent process
+        run: python -u experiments/amelia04_active_20261129/silent_day.py --source source_input/output/archive --out checkpoint --previous previous/CHECKPOINT.json --minutes 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-silentday-h24
+          path: checkpoint/
+          if-no-files-found: warn
+          retention-days: 90
