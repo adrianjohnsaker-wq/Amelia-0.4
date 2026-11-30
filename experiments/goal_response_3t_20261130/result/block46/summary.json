@@ -1,0 +1,1 @@
+{"schema":"GR3T_BLOCK_V1","block":46,"reseat":false,"switch":false,"constants":{"delta":0.8,"hazard":0.0,"reseat":false,"kappa_b":1.0,"kappa_a":0.35,"steps":24},"lock_sha256":"ebba9025d2809281719b75bfb3368671f835d381e3c05915cd3197576e39ae79","locked_before_reveal":true,"commitments_verified":true,"steps":24,"episodes":12,"seconds":9.5}
