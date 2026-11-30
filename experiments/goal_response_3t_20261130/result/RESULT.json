@@ -1,0 +1,2490 @@
+{
+ "note": "descriptive with controls; no threshold set; every code reads 'built other'",
+ "primary_absorbing_blocks_1_to_309": {
+  "O1_uncued_twin_order": {
+   "ci95": [
+    0.2217,
+    0.2366
+   ],
+   "episodes": 3708,
+   "pass": true,
+   "point_bits": 0.2291
+  },
+  "O2_cued_order": {
+   "ci95": [
+    0.0847,
+    0.0979
+   ],
+   "episodes": 3708,
+   "pass": true,
+   "point_bits": 0.0913
+  },
+  "S0_structure_only_symbols_reader_live_minus_shuffled_own_streams": {
+   "ci95": [
+    -0.0308,
+    -0.0226
+   ],
+   "mean_difference": -0.0267,
+   "n": 3708,
+   "name": "S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present)",
+   "words": "a difference the study can see"
+  },
+  "accuracy_by_stance_field": {
+   "attend": 0.565,
+   "avoid": 0.71,
+   "complement": 0.331,
+   "indifferent": 0.009
+  },
+  "blocks": [
+   {
+    "block": 1,
+    "lock_sha256": "c0dacbbef5b57a021b11b37e8dfd2b121336b780480ad6b6af17de4688467a81"
+   },
+   {
+    "block": 2,
+    "lock_sha256": "e67ea885fdefd2b3adc8f8b9c1c5b204a2a000c8c1f059fe5f19280be22bec9d"
+   },
+   {
+    "block": 3,
+    "lock_sha256": "dcb32e52b9e26ad51d186ee4aa5e16dea82f4e4c3367d9928dfb50dedf400757"
+   },
+   {
+    "block": 4,
+    "lock_sha256": "a2b5c6e3e81e82bf607fe9f42be21ad2eed1993d576b6a684a3daaad5ba74606"
+   },
+   {
+    "block": 5,
+    "lock_sha256": "bad55997396fc7f1b3e133f92dd5a811364b71e6d96d03b42d724b8e9096a0da"
+   },
+   {
+    "block": 6,
+    "lock_sha256": "da960bb580467e5b23f157b8f6c21d1366584a7f2a24f230a545f8eb3d5b9de9"
+   },
+   {
+    "block": 7,
+    "lock_sha256": "233968758b60a295918316f21eae1be8fa55d6883cceb498df02f69654b8cb46"
+   },
+   {
+    "block": 8,
+    "lock_sha256": "08c3246f4f1a0e45bd7efe0b6d84575903ebde43681ec56c4422113c91d0b3ff"
+   },
+   {
+    "block": 9,
+    "lock_sha256": "0e42e003f714ddbde25cd4b7a41aedd41fea92e1d81981c460daaa8464fab2f6"
+   },
+   {
+    "block": 10,
+    "lock_sha256": "4a5e104b8b0cbbd22895b3bb9824bc46ee63b564b82fc17eb243871cdccfd8df"
+   },
+   {
+    "block": 11,
+    "lock_sha256": "eabd23deccde1b61d5602e99f8e8f981ca6f9e472082a94d581aad182e656f74"
+   },
+   {
+    "block": 12,
+    "lock_sha256": "73de5e4c671fe3a11fa7446fc9bcc84e890df48e3db7ad0181d916c7587aeafe"
+   },
+   {
+    "block": 13,
+    "lock_sha256": "46325fe5c3216bb9d1b45f202205d272c39a833ec43666a9ea30428b7315b4db"
+   },
+   {
+    "block": 14,
+    "lock_sha256": "46bc385c4bce279e82f31f679ef6b95318546d6bf68641d6f05c6f97e2ad84d2"
+   },
+   {
+    "block": 15,
+    "lock_sha256": "42545e9f5c109d19f6237dc7a0fec386cd6b7b7e17eaabb9084b208fd9f6b664"
+   },
+   {
+    "block": 16,
+    "lock_sha256": "aabb375f8f201f1bc3f1f9856f8597ddd2f0dcddc7536ba51e31fb7bf7c44c5c"
+   },
+   {
+    "block": 17,
+    "lock_sha256": "142bb2b7c8077ed3b0bb8a933ff2d0dae202116eede60e96d8007328d93bcc98"
+   },
+   {
+    "block": 18,
+    "lock_sha256": "4686edb121c8b7fab53f822c259df24dba36073dc52509e7913ca3f0bd0aef80"
+   },
+   {
+    "block": 19,
+    "lock_sha256": "de74138c12ef76c57d8e3632fbacd5489c8c4c07e82eac9b4b13a10355755481"
+   },
+   {
+    "block": 20,
+    "lock_sha256": "b7343023239ce84d328918bddfcb2cff4e73924d00c8e6e731fffb5f605b0f26"
+   },
+   {
+    "block": 21,
+    "lock_sha256": "5b5496de42b8847a76ff6f0126b791ecfe512e4d075409f2c5d8c48345f076ff"
+   },
+   {
+    "block": 22,
+    "lock_sha256": "93991c18854f54cd23e8decbf62ee1c257ae032aadcccf99113296420f7d7ed8"
+   },
+   {
+    "block": 23,
+    "lock_sha256": "5f05cf71902a285630d3f9e8ceb8901bc5ab5a7e1796cefe1c857c2c83796e36"
+   },
+   {
+    "block": 24,
+    "lock_sha256": "4825ed9770ea39732159f8fd768b89413f97cd2b98288e0605d31f4e069ba835"
+   },
+   {
+    "block": 25,
+    "lock_sha256": "9d203d6053be854bc4fbb284405dc786f4632b52dff2285655a948b8b8fa3398"
+   },
+   {
+    "block": 26,
+    "lock_sha256": "4f68ff05ca54ad5cf0d0bdef7073e7bfa0c84b1a2d13e74f03c97899e4a93900"
+   },
+   {
+    "block": 27,
+    "lock_sha256": "455955d223021ef08cea0249128cc9e14d2922b08671613fd734b6e68da16971"
+   },
+   {
+    "block": 28,
+    "lock_sha256": "52bdfd8fb06c1f638dab15a7a7041932ebebde12fe2be1b0945b9b8a7c6888c5"
+   },
+   {
+    "block": 29,
+    "lock_sha256": "e9f39420f133b8f0f502457f557f188a5d509341fe09b8fd802ff7eff179a9ca"
+   },
+   {
+    "block": 30,
+    "lock_sha256": "b97951c2099fb8e9ddb3a8edfadd7a4899d57def9b8e0cbd2dde7bc68d908a0a"
+   },
+   {
+    "block": 31,
+    "lock_sha256": "2eb54ae92b880a52352d55c7f24f75d4db37a6d130680cc0760c65470e64abe4"
+   },
+   {
+    "block": 32,
+    "lock_sha256": "2b14d53dcbbac11920e56b7de7ee21c5d1b7554af624b6dbd56d7fee737203b8"
+   },
+   {
+    "block": 33,
+    "lock_sha256": "d7032810116802e20d83d15a8680281d4ad8507e214295fc2beb4ef252db2a3c"
+   },
+   {
+    "block": 34,
+    "lock_sha256": "4c3af46ac96f2dbb5c678598e35ebd8b0cc6023b6039f79972caaef83db95e08"
+   },
+   {
+    "block": 35,
+    "lock_sha256": "91efad6c433e567329a85482bbb304f4d6bbcd612114209860f53d7e96126496"
+   },
+   {
+    "block": 36,
+    "lock_sha256": "9245e74ab5a18294a4b442c51ea423aa05c35edb9491fc2b9ad3079f6c421e8e"
+   },
+   {
+    "block": 37,
+    "lock_sha256": "851b0cb61edd2a972ee55c596144df7b31bfb50aab128bbe878e88de7bd38f11"
+   },
+   {
+    "block": 38,
+    "lock_sha256": "89779b2d64198c28ccf4234348712b9484d3d1431eb0f4f7c5be21fab843b3da"
+   },
+   {
+    "block": 39,
+    "lock_sha256": "7825b54acc3cdc92d3529a8b8c5fa9515414b7df4fbb8505c8ed0d197b88679d"
+   },
+   {
+    "block": 40,
+    "lock_sha256": "bc364c435b3d961b4ecf88b7378fdbc299715e931076b1703abf12c278e220b4"
+   },
+   {
+    "block": 41,
+    "lock_sha256": "3ccdc1a6d3c4d244f597b91984ac53b41f25162320cb54143c02619b6f1c1b53"
+   },
+   {
+    "block": 42,
+    "lock_sha256": "7e354091894d9d72ab85778e5742fe514427269e2ee151499be275c29aa9bb7a"
+   },
+   {
+    "block": 43,
+    "lock_sha256": "4601cb460e200f72e8e4ab7515adedd71576a24656f8387a8777d66605b9e04a"
+   },
+   {
+    "block": 44,
+    "lock_sha256": "1f8dd5ef1620752dd975bad579233fcdf94ebbf9ae6d631f7b7e1739b057beef"
+   },
+   {
+    "block": 45,
+    "lock_sha256": "e108cc53e4dbd66f3d5db583c330ff1f01c0adab54cb5d311efb24d5eeaa1d50"
+   },
+   {
+    "block": 46,
+    "lock_sha256": "a4fc42f5fff85b63f053f56cf587c1ae0c531a0288474782d669175a3218776a"
+   },
+   {
+    "block": 47,
+    "lock_sha256": "13b009aabcf73be10becd6732dc41f269415cc1d1df68df8902ddb586f9fc155"
+   },
+   {
+    "block": 48,
+    "lock_sha256": "3b08199436b9014387659023c5e041c9506c39139c2737b7cb3a5b6b2f47a11c"
+   },
+   {
+    "block": 49,
+    "lock_sha256": "1c911158f209006b13ed06b2c767e2cde10d45a833847c46f4ab6127df60ca77"
+   },
+   {
+    "block": 50,
+    "lock_sha256": "32339627bde5c1f32a9b9e237fe32a26a2b73d142497803d761e17ae472db517"
+   },
+   {
+    "block": 51,
+    "lock_sha256": "3e27fecf5269aa772a5c34bdafc6ba226c125b72aa5549d98346549516a12eb0"
+   },
+   {
+    "block": 52,
+    "lock_sha256": "a40adeb1080eedf80721ccd95435fa4f494969064878e35ff59068340f198386"
+   },
+   {
+    "block": 53,
+    "lock_sha256": "8b39261b676442da560d30756ec20066ed30399c0e00d7661d7099d3d7b66fe0"
+   },
+   {
+    "block": 54,
+    "lock_sha256": "eff833e37dae516236f2255fd166c3c1b1d4ee498635a839a2d495970cecf12a"
+   },
+   {
+    "block": 55,
+    "lock_sha256": "95ff20c31177013bef5630a706b60cc3f59b0751a85639db6bf819d1f56863f9"
+   },
+   {
+    "block": 56,
+    "lock_sha256": "bb04fa1b0998120e4770f1af9dcebbf2d293e44990d41a614c4b9cbcf617942f"
+   },
+   {
+    "block": 57,
+    "lock_sha256": "ab971f174903d9d3c35bf0770f1e0d66e219ca815a28089f85f380d31e5ae5b8"
+   },
+   {
+    "block": 58,
+    "lock_sha256": "0bf792414a0de82fa56ff2656be6a07085cda63ac36b8f9f2998dff075238fba"
+   },
+   {
+    "block": 59,
+    "lock_sha256": "07d5c161151051661088e6a6e243d05d63e66526d60d1f667413cf6abc0182de"
+   },
+   {
+    "block": 60,
+    "lock_sha256": "49dfc0f0b1783c666dabf3ed4f533daec6170c5c95b54b7ea8bf78c43687977f"
+   },
+   {
+    "block": 61,
+    "lock_sha256": "21498f474572b1d45584a506099668e973672f64dba537d41e85edfdf985adb6"
+   },
+   {
+    "block": 62,
+    "lock_sha256": "bcabff4ebc0efbecdfddb469629d208f6760803a74751e9327be7660e829475c"
+   },
+   {
+    "block": 63,
+    "lock_sha256": "5d6ab554c411266cf3f700e8a7781d034493b1874cfb5e4c29f035ae9fd1d8b1"
+   },
+   {
+    "block": 64,
+    "lock_sha256": "adbab29ff194c60239a133d724dafbaa855352f34bd093bdbdff03b443e9067a"
+   },
+   {
+    "block": 65,
+    "lock_sha256": "5a025dfe38a113e434bd7f849b9695bfc4f74d6abe3e3ecdbeae08c1325e974c"
+   },
+   {
+    "block": 66,
+    "lock_sha256": "ddb348a270de4654a48c743d01a9d5f9e94408d4f0bceb8c201fa43f88646433"
+   },
+   {
+    "block": 67,
+    "lock_sha256": "f41575602c1573fe5f8c07a3a1ee83aca8c22421da6e6ceebb3c932a11888e20"
+   },
+   {
+    "block": 68,
+    "lock_sha256": "c9eac492eb00a1d4f2c9a657a34c8395be98732d28e4e4659c05300488b64db1"
+   },
+   {
+    "block": 69,
+    "lock_sha256": "19e8380f3f976677715d8eb24b05396720a6ace0d55fa584f749407545dbc049"
+   },
+   {
+    "block": 70,
+    "lock_sha256": "ffc3d9edce2b870f9bbd903b810116ffc11786d54c5a1d6457b4fe6711b4d202"
+   },
+   {
+    "block": 71,
+    "lock_sha256": "f8ea69f1b46be0c44f8ee3205e5083a94d1f8ec5ba049a831dab3b67869a806f"
+   },
+   {
+    "block": 72,
+    "lock_sha256": "63852bcbe36298727f9e103586b5f521eb82baef73b7a632aa5104470fce5543"
+   },
+   {
+    "block": 73,
+    "lock_sha256": "edb6300552c875afcd658c22ee7bbcb12277530468b199dbe9ee51884dbb3b4e"
+   },
+   {
+    "block": 74,
+    "lock_sha256": "29687bbac34d5f65275f1487e3d6dd8bf865dabcffd8364bb81f5780318cbc9a"
+   },
+   {
+    "block": 75,
+    "lock_sha256": "478c15da4a9b423950896caf290e2eedc31efe2bd8e2fcd764d560c042975d16"
+   },
+   {
+    "block": 76,
+    "lock_sha256": "3365adddfadfe79722aadb981261b2ed538154e529b633629175090996e8346d"
+   },
+   {
+    "block": 77,
+    "lock_sha256": "d8ce1e1fde4b26e12f936595c12d6db64aa69d893f86c45d59fa57109b6ee704"
+   },
+   {
+    "block": 78,
+    "lock_sha256": "a167a30fa3542b078303abdb7ee2bcca57e17ad28e39f01ee0a1b44700e9740d"
+   },
+   {
+    "block": 79,
+    "lock_sha256": "e23a21c07c94decd6de7e3bd611bee25ed2bb0bf7dba473a109448e9b23cade9"
+   },
+   {
+    "block": 80,
+    "lock_sha256": "94c22bcd7536c3c61f417d4f9c9011faee816bd9a36dd123d7aee8f49e3144c8"
+   },
+   {
+    "block": 81,
+    "lock_sha256": "4882433500e69863b5304bf7170eb27a29b63934ff0c440401482d1a1df91f2c"
+   },
+   {
+    "block": 82,
+    "lock_sha256": "6de689e2c54607a13219ade644246bd3c583ca9c514a18f08da14fc026600093"
+   },
+   {
+    "block": 83,
+    "lock_sha256": "18bb7658aaac6ddd2b99fdc0e291cc01f32a835b32624f144847665e1cb816bd"
+   },
+   {
+    "block": 84,
+    "lock_sha256": "9bcd23d736b3963e1439d0f83a8e30de295a3f08589580d1f6271dcc63a2dcdd"
+   },
+   {
+    "block": 85,
+    "lock_sha256": "cfb0f52e81ad8f2f0126ce93a2b0856712533f33f8c2314649aa3d368240f8da"
+   },
+   {
+    "block": 86,
+    "lock_sha256": "f39f94f1b1cd0c84a68a81b9eafcdf099981250f92f0f339598078d7e8837b78"
+   },
+   {
+    "block": 87,
+    "lock_sha256": "d334e53d234effc56d453eca58142c2ce9aa0c9194d8b98d8045e50bfee48fc5"
+   },
+   {
+    "block": 88,
+    "lock_sha256": "1bcf683322a778dcc6e98760c262295eaaea4f52ea1ff56c9329984ef1f69380"
+   },
+   {
+    "block": 89,
+    "lock_sha256": "0a067bc98c134b4c87d05b7e35ebb2218f81e42d6cdab5695c2559a75528cba4"
+   },
+   {
+    "block": 90,
+    "lock_sha256": "77f5020ad18bc810fdeb98744a54da293afd40092ce1c67ac044402c6bcfd605"
+   },
+   {
+    "block": 91,
+    "lock_sha256": "272473ee44361c3bfe29cca2509c244ed8bc5f39579100559d87e1f3a37bec3c"
+   },
+   {
+    "block": 92,
+    "lock_sha256": "774070882b455ddb0aa8b2d5bd38b02b26c0d4aff9c567e0c6b62179723130c0"
+   },
+   {
+    "block": 93,
+    "lock_sha256": "2967b665d5bebcf02e4a760eb91f7d608e1abd1d32268a3cb9f21a11520d68f0"
+   },
+   {
+    "block": 94,
+    "lock_sha256": "b6e9b7afe067ad02b822f8ad5b0c8c2b39bb91ce55bc58ed49ecf819269bb931"
+   },
+   {
+    "block": 95,
+    "lock_sha256": "a6e7b786e0cf5e069637dd782185eabf45ad083c8b7395f9ae170bcc7636579d"
+   },
+   {
+    "block": 96,
+    "lock_sha256": "ad73326fa774e717955f2f384b16c8760ce97b772f5ce79544c40edcda77c3f9"
+   },
+   {
+    "block": 97,
+    "lock_sha256": "f3c11af5d50fda0fbd447d354eb599e5507db135526456b95cd35eaafc827d93"
+   },
+   {
+    "block": 98,
+    "lock_sha256": "e34dfeac2fe3fb15c845340d1b4ac9e6c86a47908b093716f4946de0405f10b9"
+   },
+   {
+    "block": 99,
+    "lock_sha256": "a9b1eccf8580d1cb57ccdf044ef9169268c0ab4ed3b56da38e3a95edce039ecf"
+   },
+   {
+    "block": 100,
+    "lock_sha256": "52b6e3587faadbfb226486084c13b9386c8ab5b451cfa03a79cfa94a77217c15"
+   },
+   {
+    "block": 101,
+    "lock_sha256": "79199c77df7f5413805a665ea5a79d53178151d63d92836e362d300636aabb7a"
+   },
+   {
+    "block": 102,
+    "lock_sha256": "70325619741a7b18422c7f55c705a9d1afefa1e381637800f4226855667bc0f8"
+   },
+   {
+    "block": 103,
+    "lock_sha256": "a6cf8af82974d3b3aab0a264142c430f9e6e678ef22c49372f5b1eb72e1afa70"
+   },
+   {
+    "block": 104,
+    "lock_sha256": "07ea1869893943f8e0ac062e5bc3f8fc768e409e7df85e56bfbe05eac4c4dca1"
+   },
+   {
+    "block": 105,
+    "lock_sha256": "c7ec6441fe2632ed58cc69196587cb098df3572dd1872cccbc8f3b0c807b1b68"
+   },
+   {
+    "block": 106,
+    "lock_sha256": "729a61041864e2a2310b3050a670b79ecc630edccdaa53ddaa251bc52e0a4623"
+   },
+   {
+    "block": 107,
+    "lock_sha256": "0e314ea905a3171c59207065c1be16d17b513e30bf64631d9016d8185dc4330e"
+   },
+   {
+    "block": 108,
+    "lock_sha256": "696657547cd0540a468fe256b44aee02b020a9c3c4260f717c5428d8852c33f7"
+   },
+   {
+    "block": 109,
+    "lock_sha256": "888670b710c50649f6ebe83b4e8b3620e05f1a8df351f6a8e24d4c580e18fed4"
+   },
+   {
+    "block": 110,
+    "lock_sha256": "669384abb215e00a29f59aeff4adbbc97c5a1a156b08d9595139d6da2496801a"
+   },
+   {
+    "block": 111,
+    "lock_sha256": "c744f9702368a11c5a730d8c00f336ef34b9f6713236820b0bfae26801a9654b"
+   },
+   {
+    "block": 112,
+    "lock_sha256": "1a9205b114c6ffa2d85bea5f1513d179dd2bdc47ee291bd53a5ae8db241b0b2a"
+   },
+   {
+    "block": 113,
+    "lock_sha256": "adaa577dd47da3c2fb4ded189e728ffb7058fca85a38305a3c9c9b27a9c740db"
+   },
+   {
+    "block": 114,
+    "lock_sha256": "c9fb6ae9557cd115824282dac42dc439b81f3b1ce3095ad2a46bf7ad83ae6ff4"
+   },
+   {
+    "block": 115,
+    "lock_sha256": "947093061dae5d0c0e1df9ce49a5a47e6e585e27ad62178421f99ab87555274f"
+   },
+   {
+    "block": 116,
+    "lock_sha256": "3af4ef2f5023177adeb643c2612895684441c6b0c3b2eb6fa92c57973e399d77"
+   },
+   {
+    "block": 117,
+    "lock_sha256": "c1871ccc84f87629560897970b7bcabf6d98f1d1906731e403de8a50895bf0b1"
+   },
+   {
+    "block": 118,
+    "lock_sha256": "6f208dc662c65388f5976d53e707cab3ef525570385cf966c46686b2e412023f"
+   },
+   {
+    "block": 119,
+    "lock_sha256": "e445b87d10c7e654e62d2bc9d6d31474751bed3ab38834deeab419e9d33bd6fe"
+   },
+   {
+    "block": 120,
+    "lock_sha256": "a90a64299ca8f1f7150d2498b54fae4ed8f348988a9a27285c601ebad73e51d2"
+   },
+   {
+    "block": 121,
+    "lock_sha256": "1e00f67a6e9541b4aebff8249a82c320c9eccb6bc7f19cd778d4e18d0e427891"
+   },
+   {
+    "block": 122,
+    "lock_sha256": "c2aedaf4958e5f6e9327903bf465c356465b520e2de85fd42e867dd3b2753839"
+   },
+   {
+    "block": 123,
+    "lock_sha256": "715863d86c5d249ebf10e33070c7498f64d8240934a79e58786d412420cc07f2"
+   },
+   {
+    "block": 124,
+    "lock_sha256": "eae8d713e5d97d368e3efa23254b8ebadbbecdfad710891adb858c4371550e12"
+   },
+   {
+    "block": 125,
+    "lock_sha256": "232f8ad077f9814368499b2d754a97fa9b8f5d066421ea2882add0d6894b67c6"
+   },
+   {
+    "block": 126,
+    "lock_sha256": "2a0363e8bfc6fe972438c5ac83208c666d787cb4e34716be3aab657fcfcef291"
+   },
+   {
+    "block": 127,
+    "lock_sha256": "ef842039f179cb31c2d6294f7a40a95863813697503b47e791a249c36ac426f9"
+   },
+   {
+    "block": 128,
+    "lock_sha256": "7850f6ac4ab9adbbe2e4789ccb070440cfc0a7ebd73f30c0f811e6a2a1822312"
+   },
+   {
+    "block": 129,
+    "lock_sha256": "7231772218aa8bb805ec59383839c5c2299598a623221c0af086762f1f961139"
+   },
+   {
+    "block": 130,
+    "lock_sha256": "161a884b539a8e4171cba7f1711693e2084bd8d422536ff801c37fe7056c09bc"
+   },
+   {
+    "block": 131,
+    "lock_sha256": "703b9d9e465f881e7a8f47a7cb669a43e8276acad57ac049602bbe8ab00e6348"
+   },
+   {
+    "block": 132,
+    "lock_sha256": "afa3d80666c36923134209c9daa7c47ca964652dff1a655d245c9521dd6f5709"
+   },
+   {
+    "block": 133,
+    "lock_sha256": "5f4356843d7afe85bf28adc0c16e54bd1096b57f98d22871a0d0d07efaf4e560"
+   },
+   {
+    "block": 134,
+    "lock_sha256": "3ffacbbbedb14187e7fac4951d927511378e1cb2c7c53e2451140ba1ad865048"
+   },
+   {
+    "block": 135,
+    "lock_sha256": "b34956369cca47c3057fef3f379009f678ce6fa85abe6e2d26cee10b0cfc595c"
+   },
+   {
+    "block": 136,
+    "lock_sha256": "4fa401a46a3655cb4615bc582ccca62fcec76198cb266bf2241f64ff60cad3ce"
+   },
+   {
+    "block": 137,
+    "lock_sha256": "342f62950d49936d852c48ef899e13b2e9a6881738cee5fc0aca2e35caa6cc0f"
+   },
+   {
+    "block": 138,
+    "lock_sha256": "22e51ecd29441f2bf49dd59771fcbd762f1f60c311e0983184141e1659579d21"
+   },
+   {
+    "block": 139,
+    "lock_sha256": "e19667d700971d6006da46943612e9584645ac3ad0890da719d821c06fe33a22"
+   },
+   {
+    "block": 140,
+    "lock_sha256": "54f5e74afb4c610d79ba17d3c4abdce3158d7e6bbd77ccbb710bf356f4826189"
+   },
+   {
+    "block": 141,
+    "lock_sha256": "d45c2f2bf0b32ae4b7b7ccb30b4b4ff0a087ff804575d5790d2ff8d585264f40"
+   },
+   {
+    "block": 142,
+    "lock_sha256": "0f48347c267cc856f1af372043ce954e5868825e82a2e3eb658cac0e0a9b15db"
+   },
+   {
+    "block": 143,
+    "lock_sha256": "d77a149208a35f3ebb9f2d1647d86afaaf7f1ef55340368719127e95673f0a1c"
+   },
+   {
+    "block": 144,
+    "lock_sha256": "bd89667fa638b74df5f53b93e3bf68a3a560adaf4b213c04082a715572b59978"
+   },
+   {
+    "block": 145,
+    "lock_sha256": "49d68ce0537c2e2181bdc32b036114a9992e8614e6dcd44a90137fec2068a4a1"
+   },
+   {
+    "block": 146,
+    "lock_sha256": "b66ef75267614cea449030b300532e698d98a6fcf20b32cffe4feb761c2c2eb2"
+   },
+   {
+    "block": 147,
+    "lock_sha256": "c449df66d58b3fad5ff7a14d66a81c64695f56f06faefffe5444834839059984"
+   },
+   {
+    "block": 148,
+    "lock_sha256": "5d2587db61eb2752e35d85429cca71008344652c1f85f863d8c24e53f0b20d9f"
+   },
+   {
+    "block": 149,
+    "lock_sha256": "9854c4bf31c5794017805144ff048ae9055ec91eb985de8193cce844b629b966"
+   },
+   {
+    "block": 150,
+    "lock_sha256": "82015690576fe93e549126c7653ba479fcb32b642bdaa7f20cc37ae3da1093a0"
+   },
+   {
+    "block": 151,
+    "lock_sha256": "b422252297da74895e921423bbdc16ec5b3c7c0ecb5f14e046669a7b4baebe79"
+   },
+   {
+    "block": 152,
+    "lock_sha256": "d0824e9017bd8a4f4aed78faf8eb0d52020377723d9213abf865dd6f9be4e1d9"
+   },
+   {
+    "block": 153,
+    "lock_sha256": "3d8ea78188fc41da4255a391da1dd2e1e63e172cd9918bf7f9624d66a0ed31e5"
+   },
+   {
+    "block": 154,
+    "lock_sha256": "84e1862d338e27225db5f614054d1012be71c717d4254b319b3a8ae62c8b24c1"
+   },
+   {
+    "block": 155,
+    "lock_sha256": "f20a6e8759ddafdab2738bae32b23a4c78781d2f1dae30bf64317e702c804d4e"
+   },
+   {
+    "block": 156,
+    "lock_sha256": "b6f7f87ae92e7106df4f2e44452d4f0d5eb4e041c4abbccc3645565fad01e71f"
+   },
+   {
+    "block": 157,
+    "lock_sha256": "ff0b683d026616655b39f2b598baf2f6ccca2296c7f7792bfb122220441cbce2"
+   },
+   {
+    "block": 158,
+    "lock_sha256": "29b5cba322af465bfbf1eb2ac4c81dda8d469ebf978f68eac4b951f5efd3bfbc"
+   },
+   {
+    "block": 159,
+    "lock_sha256": "ae961c5daf9a06c9281f8ccca7cc05e37de8358f600a8afc707c110428404d59"
+   },
+   {
+    "block": 160,
+    "lock_sha256": "a6762c3a542648446b307b7346c040a5fbe45843a36f39095f8b6c8311649fbf"
+   },
+   {
+    "block": 161,
+    "lock_sha256": "e890b618785ae3da4daa5dc27d3a944d94a19dbb0b2940b455df00791199d360"
+   },
+   {
+    "block": 162,
+    "lock_sha256": "9c3ec7ad75ba7abebcab01a21e844f0e377d391c2e5b71e43fe8a30a7cc0b319"
+   },
+   {
+    "block": 163,
+    "lock_sha256": "8efad5ba2f1ec488832fa2ba66b0bf50a1fb58f85de800294925f5ac0c347531"
+   },
+   {
+    "block": 164,
+    "lock_sha256": "d147fda0bb043cc98b9dd94cd35310a9c8e0357567ffee9de297bccfb42b19f7"
+   },
+   {
+    "block": 165,
+    "lock_sha256": "373ca431549d0b046643b00a20c9274fd798e7973828e8034eb71609fc90b132"
+   },
+   {
+    "block": 166,
+    "lock_sha256": "8c7f7b4f0dbba225620575055cfa77d260eaf79ccfcbb1caa7ee40367f242eaf"
+   },
+   {
+    "block": 167,
+    "lock_sha256": "7904990fbbbf094c25ec8d2b9413aa49f1a9bf76c82c1e1e43823f23d18b1682"
+   },
+   {
+    "block": 168,
+    "lock_sha256": "d1af156eb42677a21a89746defb0924b4bc89689baaf33d6265cb69070b26626"
+   },
+   {
+    "block": 169,
+    "lock_sha256": "8f7daecec3658c90776b21bd7c2eeadd567dbff98a19e53247436636eed0b93f"
+   },
+   {
+    "block": 170,
+    "lock_sha256": "243ae80093155293bc04e8a1bdae663f7235aa7760dccbdb20eca0e0439ee22a"
+   },
+   {
+    "block": 171,
+    "lock_sha256": "f91b06fc870304fc1ea06723e985017247be29b9706aeff2d402ef894b3b7cf2"
+   },
+   {
+    "block": 172,
+    "lock_sha256": "4eef57e94f68119e9eaebdf16ff2b4975596dd661e6509e0389dcc35f3ec44e5"
+   },
+   {
+    "block": 173,
+    "lock_sha256": "58479201f7603dc5ffcc8dd8b3cd4b211442156850580032d3c05c5e84a9e1a8"
+   },
+   {
+    "block": 174,
+    "lock_sha256": "890b6d5b05f7c8f0001bf54f8abb3b0206dbdae71f24d80ebfef3eb52276ded7"
+   },
+   {
+    "block": 175,
+    "lock_sha256": "70289626ff9e894169229010914da87fdbe848e7ee303bc652b5015db84d5555"
+   },
+   {
+    "block": 176,
+    "lock_sha256": "900ba745ce65b91d00c07bc3294a4edd690778b98b7b2e0967a996849af0cdc7"
+   },
+   {
+    "block": 177,
+    "lock_sha256": "2f2a707d43e9dffae307b17797996d0d2916bdadb835c8e7c40704b555ae1781"
+   },
+   {
+    "block": 178,
+    "lock_sha256": "56c03b3552db2d2f904f600a30160380e3b8b0185d972b3f93e0cf14d7d535bd"
+   },
+   {
+    "block": 179,
+    "lock_sha256": "e71066e290cd70ff27ea7e0797040797ce5982cd110dc52cf7445f4ffcec21c4"
+   },
+   {
+    "block": 180,
+    "lock_sha256": "aa05f4ad7c17df4f247ce1f14b8cdbbb685256ef874fc262a36a12567875b751"
+   },
+   {
+    "block": 181,
+    "lock_sha256": "6d5e37f0e84dfb251191e48e2b6b53f66a7c73d48cc9c0934025697e325faea2"
+   },
+   {
+    "block": 182,
+    "lock_sha256": "6b3cb09274ca3704db021b19661210ae87b272b045aff6dd238a34da20902ed4"
+   },
+   {
+    "block": 183,
+    "lock_sha256": "4417b0b4433a11fa97c0e2705465d8b01fd13dd7e4593db47613465c48bf1073"
+   },
+   {
+    "block": 184,
+    "lock_sha256": "7bf746b7eeb369276cc3d6c22233e70606a338e5392110d3b0b70f3a431dd472"
+   },
+   {
+    "block": 185,
+    "lock_sha256": "2b1ce7c0a020baf72f403dd9b789a12ef817bd2249116125d933eea3a4d1d5ec"
+   },
+   {
+    "block": 186,
+    "lock_sha256": "dba30b540e3a8725fb92f48dd0670487cc649efe397b8f4d5f37b763c2abc9ae"
+   },
+   {
+    "block": 187,
+    "lock_sha256": "fc690900f95701d7bcb6b2d00d91c6b6fdb0c0957c39013ce94cea4577edc623"
+   },
+   {
+    "block": 188,
+    "lock_sha256": "6ce294d6422da9db139d4de08cc74cb55c72661805510b900f948ba6b510385f"
+   },
+   {
+    "block": 189,
+    "lock_sha256": "13d084f9fe951293a0b6775e8cede0e1dc9a841a0ccba6044b2bac3321315c18"
+   },
+   {
+    "block": 190,
+    "lock_sha256": "86edba5cf32f4128a72dff9e9096c05ed76221074b2b0b944f397c059e25cb95"
+   },
+   {
+    "block": 191,
+    "lock_sha256": "a6bff869f7b325fdc4075b616a13cfeb2a1c147d7e0fb46456c9079ae44b05b8"
+   },
+   {
+    "block": 192,
+    "lock_sha256": "01d000c7b233481e8889511a0903f249d7e959c6711a3ce6f9f83e3f6af87246"
+   },
+   {
+    "block": 193,
+    "lock_sha256": "05724944e9f51c478dd0df3625a987fcaab7ff9204c64f04261f25575a734a4b"
+   },
+   {
+    "block": 194,
+    "lock_sha256": "77fabee734609845ce50b59b69281aa27e4587bf65256cf631652a173219612e"
+   },
+   {
+    "block": 195,
+    "lock_sha256": "74102e352ba7dec6b75d9d8ead33e3648e71fe827033f177449badb841d3a8b8"
+   },
+   {
+    "block": 196,
+    "lock_sha256": "c95b12d1491f4f8531fc7b736fe8418fe67b7a757de50f04a8d370f91bc0b76f"
+   },
+   {
+    "block": 197,
+    "lock_sha256": "61e95ba9e97ac524274463f9af40e530d4cec47616ffb6ff3f6f487f637facf1"
+   },
+   {
+    "block": 198,
+    "lock_sha256": "8278cc022285032fe15a266c91d57e6784667e6f5b2669f942344fb40bbe14aa"
+   },
+   {
+    "block": 199,
+    "lock_sha256": "6f7f0e5e2415a79d085feca9fe702665396d58980656d5820b32557f4f0f06a5"
+   },
+   {
+    "block": 200,
+    "lock_sha256": "85829e4352372df4a81412cc0bed44b37d7189d62d7e5aa543bb77d29696d6be"
+   },
+   {
+    "block": 201,
+    "lock_sha256": "14fc1d9ac0f320e50d72b910417c90f24666faf11b6bc2978f27b8a563e72e2b"
+   },
+   {
+    "block": 202,
+    "lock_sha256": "91a577190b3a75c699f81892fdfccf32c5a1c8badb8dfc99c7340bb3f13f4a69"
+   },
+   {
+    "block": 203,
+    "lock_sha256": "fc162f701493e9903f642830a8d0b6ae9c8f8dbaecd7182365fbb482ccc2e8a3"
+   },
+   {
+    "block": 204,
+    "lock_sha256": "5f2498138f568edd7bf7111ab879e486043e147556d1c2117a886dc0c15594c0"
+   },
+   {
+    "block": 205,
+    "lock_sha256": "c4d39297ec56274384a6d961cbc50fc2fbd84d8aeac2b5b0509a900d44142423"
+   },
+   {
+    "block": 206,
+    "lock_sha256": "ca3ace32735c50bd1662744d443908847f9a6e5e0c73b1e664949fed17901213"
+   },
+   {
+    "block": 207,
+    "lock_sha256": "a61984bcedcb6ee41bc9fa5802852ef0be63e86edd5aa2ecfb3dfee82f080daf"
+   },
+   {
+    "block": 208,
+    "lock_sha256": "55f31cf4a87c5833a76764c425fa12495f65d302f3bfd4972a622dd45a8fb867"
+   },
+   {
+    "block": 209,
+    "lock_sha256": "d8c9fcbc06ad150ac6a6c24fa34414f7155851f33001e15e33dca46d0d43bcd2"
+   },
+   {
+    "block": 210,
+    "lock_sha256": "c003da70c0aa04373e30c526a85c57aff2dd5c52f833290794025ba5323c8bdc"
+   },
+   {
+    "block": 211,
+    "lock_sha256": "11218f9fa0d69e8bf171bc18db0bf03896111c3777a83f544243b7cfb2b93ed8"
+   },
+   {
+    "block": 212,
+    "lock_sha256": "dcbdbe0071e5bc51d314f50ddd57ef3e35f648ae311ca5e8436931ce38725100"
+   },
+   {
+    "block": 213,
+    "lock_sha256": "07a43f45ea7ac2b0ed54a137ed7d1280ed4c8f1f09b203abfa44ae26fbafe851"
+   },
+   {
+    "block": 214,
+    "lock_sha256": "2a3e073f58f23f14448e5554d508a68fdf910f119e6bbea1c0a068c63ba41a5c"
+   },
+   {
+    "block": 215,
+    "lock_sha256": "c90022c836984d04c0b61fd8412abb55b296fa338137b5d88959302e22533ca9"
+   },
+   {
+    "block": 216,
+    "lock_sha256": "e80bcb7d984e733b6aaf6e16cfe1662a5807dede419c10934903af7d43474cbb"
+   },
+   {
+    "block": 217,
+    "lock_sha256": "c7c18469828c158c95754ffa56219ca96091e2cda7494978c0b7e608a4fd62cb"
+   },
+   {
+    "block": 218,
+    "lock_sha256": "076e9665c1a99de37b7203c75ba011f13fd2a5e8d2dbeba56fac82783e69e699"
+   },
+   {
+    "block": 219,
+    "lock_sha256": "b06635765ce728c1748193aebe7b47892615bbf24824ea5ea77bdf5d94fc9454"
+   },
+   {
+    "block": 220,
+    "lock_sha256": "90bf33443ca0ace2beb8fc5a0dbe830190064dba9d4a4c18b02ac31b236a7da2"
+   },
+   {
+    "block": 221,
+    "lock_sha256": "fc47769d6538308ee4c4dab34e9a6d17819122fc7697bf064cd2868095125e1b"
+   },
+   {
+    "block": 222,
+    "lock_sha256": "c1e2817c9bdee152cf5299728d4b27c484975087924f457b5014a038734d7db6"
+   },
+   {
+    "block": 223,
+    "lock_sha256": "cb5c16af59f59b4283a153f19438723b1041a6a38844185eabcc4af646071994"
+   },
+   {
+    "block": 224,
+    "lock_sha256": "8205b97f512ab35280f23789b83860c863e9ec4086a3b12d0a080995610262a6"
+   },
+   {
+    "block": 225,
+    "lock_sha256": "6c9444ef4181bc6a8fea90283f53fa5346314090c659fa17d2064d0c9a5c21ae"
+   },
+   {
+    "block": 226,
+    "lock_sha256": "4f0ff56114419d53158308e0bab5e01d844df46b0aafeabaaafa72d91215cfc1"
+   },
+   {
+    "block": 227,
+    "lock_sha256": "abb01be5076dd7d3b771612d157e9e2618a188885b19908d79c54c050b2bd547"
+   },
+   {
+    "block": 228,
+    "lock_sha256": "672257e282b03e49ef073c415cb47b11448e426d15e0272b97817aa3a972b2e2"
+   },
+   {
+    "block": 229,
+    "lock_sha256": "8c96ccaa955c9d13f9cbc4ffb6f759301998fa42cc9e9ce4dee3e06ed0200abb"
+   },
+   {
+    "block": 230,
+    "lock_sha256": "ee9e58b40b5cb76d2ed80348d224edb3fa8705f6d0542268a761860645f6fe17"
+   },
+   {
+    "block": 231,
+    "lock_sha256": "df6815f696b804d646f1f3a64f412a9678455fc1ea0c691af524ff006d8a2051"
+   },
+   {
+    "block": 232,
+    "lock_sha256": "c87bf5c2dcd0c6568d85cabcd81c30220a6b67bdf8a75226e2b2f60292605311"
+   },
+   {
+    "block": 233,
+    "lock_sha256": "23fc499600ff9b3be121bcca354643718dc2ab32a01c636633e11f3cb4d5bd57"
+   },
+   {
+    "block": 234,
+    "lock_sha256": "61ea22daacd5bf769d0115d3173f4a669a21bb0f0426fea6eba3c65030c447b3"
+   },
+   {
+    "block": 235,
+    "lock_sha256": "6550144a1715636612c81473fa116f49478a2b04d9b3e18414e604217b29e696"
+   },
+   {
+    "block": 236,
+    "lock_sha256": "dd79aa0f5428e54a8bc76aaf74bfde308f07eeb632ba70106471969b62e58573"
+   },
+   {
+    "block": 237,
+    "lock_sha256": "5db0f35a164a48675f81f6ce94d032b7eda3de92dbb409d8bde192f81cfcaf9b"
+   },
+   {
+    "block": 238,
+    "lock_sha256": "42a3744997aa97c58b0bec5327b7c6af37873eae01143211bcd85743293464a6"
+   },
+   {
+    "block": 239,
+    "lock_sha256": "cef0fdc451f1e6ae99ccab5a511f04b48385f3c0a4e86496ec9a1be60df40cd4"
+   },
+   {
+    "block": 240,
+    "lock_sha256": "d3b6ad775ee6d0577049c5cfceca60e4fffe43bfd23755a1ac4ae7951f210145"
+   },
+   {
+    "block": 241,
+    "lock_sha256": "2aeab943e7952c29a3c17041164868630d24975490881ee6ae1f8cc7048ebd0d"
+   },
+   {
+    "block": 242,
+    "lock_sha256": "1b8424095c0e2f97477af61be561b282b2b1e0074962f0da8915e91fb6fb36fa"
+   },
+   {
+    "block": 243,
+    "lock_sha256": "b91480b212c8b06bd8a3e6d02e459df86d20578a660be8d82981fe5d0caa0c23"
+   },
+   {
+    "block": 244,
+    "lock_sha256": "2ae10ff004edc82ceab6e89b18a4ce032e5d82fcf92bc40f449617ba5f4adf79"
+   },
+   {
+    "block": 245,
+    "lock_sha256": "b20efde58ff1fb7a8be2f9a545cd1b207d73f873daa996ba6ab04dd393c442bd"
+   },
+   {
+    "block": 246,
+    "lock_sha256": "635fc51eab188b3d011481b756bf6a860e2f684e8f0cf9be9187dc946c40acbb"
+   },
+   {
+    "block": 247,
+    "lock_sha256": "9eb7dc12407a2aff66ed7e8fb7aad74cfb28b9e51555da3d84d33f0a6ed52779"
+   },
+   {
+    "block": 248,
+    "lock_sha256": "69cb645a511672735df17c6027cbece8cc85048346d693b70873e9b12ccaff69"
+   },
+   {
+    "block": 249,
+    "lock_sha256": "c1dd25f730e21dbf5bcf24a5a9e9e786ac286ef2c28d38c178959aec2e7b5a9f"
+   },
+   {
+    "block": 250,
+    "lock_sha256": "531f02e38870e5ba94162e4f9f7d2c391d4d44ddabb97e6e488ddbb0f8fe45e5"
+   },
+   {
+    "block": 251,
+    "lock_sha256": "40fc1b3309938ca7462aca430829d582081390a4728a1da42837aa024dc70e1d"
+   },
+   {
+    "block": 252,
+    "lock_sha256": "d8786b0211bdf803e0053dcd03808ca9a31040b12097564f843ef941ece547e0"
+   },
+   {
+    "block": 253,
+    "lock_sha256": "7feed12eebd7d33b01da4f45eb8cceb5dfbb3e09b46b1a5c35fe01892d79e02e"
+   },
+   {
+    "block": 254,
+    "lock_sha256": "b6c1372dc01b2192cc834cd8f579f9a2db2b417afc3e3a47c81a8e53ab7aec37"
+   },
+   {
+    "block": 255,
+    "lock_sha256": "b7f250914970a49cf0ca9a74c7242e316c15ff854766d437970ea5ed30582ec3"
+   },
+   {
+    "block": 256,
+    "lock_sha256": "7b2a56b34788df6333e71de04b6e44b8921774d04a46df5e2d733ed34cf641ec"
+   },
+   {
+    "block": 257,
+    "lock_sha256": "1608ae9c7184ae01c0e140f34deac673be29c720ef245d36531e78312948c83c"
+   },
+   {
+    "block": 258,
+    "lock_sha256": "e7fa84a608986802a1aad3d4ff1d26a4d0c713ac7b85aa70c56a0c88e83bc654"
+   },
+   {
+    "block": 259,
+    "lock_sha256": "bf5452187749eaa0540fcd7803289480d1e0cccf8cc77a8feb5f957470d988d9"
+   },
+   {
+    "block": 260,
+    "lock_sha256": "93e87360f1d2e13f6e701c6277616c25f13118dd5a653edc49f0eefcae8045b1"
+   },
+   {
+    "block": 261,
+    "lock_sha256": "e0d2641aeae29d1eff7a128e9ea98582b6055683659d41517aed09945e2cae46"
+   },
+   {
+    "block": 262,
+    "lock_sha256": "5a5a73fe6feb8824095f930f78d0a6b4002d41d712a57165be7ea7220a0f8b6a"
+   },
+   {
+    "block": 263,
+    "lock_sha256": "42b30cd1dec06e00e1e2bbfc9031052d91a9b8e9910cfee3b2b91602929b5432"
+   },
+   {
+    "block": 264,
+    "lock_sha256": "f8a8aa237ef4a653c7068103aeb10a75d2f3c5a39bec9d6ba92a376c4cf2adb8"
+   },
+   {
+    "block": 265,
+    "lock_sha256": "f9ec13d1c22a14e6146611879c599d8625cf6834a0b83a6ba4379cfb280bdf10"
+   },
+   {
+    "block": 266,
+    "lock_sha256": "1e54eff815fbae267655fd5a5179a1858f3c3366922a15d25e7f4656b95cafad"
+   },
+   {
+    "block": 267,
+    "lock_sha256": "4834ba952cfd23b9be573acd069ed52bdce07d437dc02513c2475cba5e846c0d"
+   },
+   {
+    "block": 268,
+    "lock_sha256": "4ad5791e767cd85750eb48a26dcfc68b6efe6ebbad8f04af6b41450e64ebdb8e"
+   },
+   {
+    "block": 269,
+    "lock_sha256": "119176a47247bc59eee8f0551b9cdb34aed4e450dc7feed0f8dd13fdb00395eb"
+   },
+   {
+    "block": 270,
+    "lock_sha256": "cf73915b1b0d38d9df56aef15777148ec8ea9c902e7f7ceadc4e3df117c72c93"
+   },
+   {
+    "block": 271,
+    "lock_sha256": "5b91ab45931dff4532c9e4f5110c551039465b078c71ec46fb7231bb3993b78e"
+   },
+   {
+    "block": 272,
+    "lock_sha256": "ce3b3469fa416e1875e246eca122cb8f1d33b4f392700b7f89fb62325a92425f"
+   },
+   {
+    "block": 273,
+    "lock_sha256": "3a6108af7a85e775c6aadcd89732091c00b600e8c702168f13733c6e25151b08"
+   },
+   {
+    "block": 274,
+    "lock_sha256": "53b5affaf1b624d186d9692b3391a8d91a3e259700ac21fe0899caee7bd0e48b"
+   },
+   {
+    "block": 275,
+    "lock_sha256": "a25fd2f89e0c1321f29505bf7d910c26f5ff32a669feafaa6a1375770a1264ce"
+   },
+   {
+    "block": 276,
+    "lock_sha256": "e4d96f494b52c18c63cea651f74935e35808e8166e0a3dff9660cc9e281e41ff"
+   },
+   {
+    "block": 277,
+    "lock_sha256": "f03a1d7693fd91ec435186b92f39d130de5b6cb5741e2a10e54d87389598340b"
+   },
+   {
+    "block": 278,
+    "lock_sha256": "2bb5dcf8e6233ca03bb0991536e5c74f19478b07ea1743a436097f9da3579da9"
+   },
+   {
+    "block": 279,
+    "lock_sha256": "febfce02bc35b97bb582f0da925b46ce9d45b4148956fa4c46e6acd13f1407da"
+   },
+   {
+    "block": 280,
+    "lock_sha256": "4fa401098524f0c9d1bbcfe1ff63b2ae455abd48d8c40c90fcc3807563437bf1"
+   },
+   {
+    "block": 281,
+    "lock_sha256": "5d98731e636248c8970fe87ffadcc0a73a0dc6d9564910cd6fa984abb33d37a3"
+   },
+   {
+    "block": 282,
+    "lock_sha256": "0dc5ae8620e84ece12385f3d6045049948ee47a5cb84394c01c600caadb6bccd"
+   },
+   {
+    "block": 283,
+    "lock_sha256": "a21a7e640af101aafe0d5bd6f8a4b99419e5ec510cb4126be23e76cbf0f33ff2"
+   },
+   {
+    "block": 284,
+    "lock_sha256": "af61b86ebd3608303a4af9e9be4254d01b57e41b3fc77b283f880232fc49fc06"
+   },
+   {
+    "block": 285,
+    "lock_sha256": "6d800616c4c6c0b00dfcd10975d1a48f075e686709098e23ba37b1e0a6a3d67f"
+   },
+   {
+    "block": 286,
+    "lock_sha256": "d563b28a293b886bf546aa203885df9ce00991d94c3e0ef4912a2515a5d2ec35"
+   },
+   {
+    "block": 287,
+    "lock_sha256": "a6eb1f2b452fa9aef5227d5a61748e748252024c0d1b84db1d3ee8e8fed74b68"
+   },
+   {
+    "block": 288,
+    "lock_sha256": "2255a0cdb9abbd7ad0bea8277e989febf8e5625968d2a57abebd31af6346e5fc"
+   },
+   {
+    "block": 289,
+    "lock_sha256": "bd0efec7fb0ac3415c9c0ecf13a8166f7edfe477e6d932d063834731036fd47a"
+   },
+   {
+    "block": 290,
+    "lock_sha256": "87dd8d26baa3d69841c8552015d74a2ec0661fc1a3283b4fdbcb9eeb614255e4"
+   },
+   {
+    "block": 291,
+    "lock_sha256": "48254cd7ea79947b17cc18e4ac2697fbde7d4c21e3f71bdc6e424bf5a008a9e5"
+   },
+   {
+    "block": 292,
+    "lock_sha256": "f81b90dc3efb5be2bbc973d6254b16af5bba6ef743cdaa3532a6b4bf2c482ae3"
+   },
+   {
+    "block": 293,
+    "lock_sha256": "845d4b10d9be8447e7eae7fbcd67d1a464dbec1f7b70b1028af5bdc7a3947568"
+   },
+   {
+    "block": 294,
+    "lock_sha256": "51e9069bcc983d6f039cfcc6efda0dd438da060a2ff286154f7840b813f7b810"
+   },
+   {
+    "block": 295,
+    "lock_sha256": "a918af4e22193c1c97ff7305823184c471761065b043a5e9eedf1497a87e307a"
+   },
+   {
+    "block": 296,
+    "lock_sha256": "d259d5ccc0e029b27657780ef858bac558140e19a41be88ce5c3a804ca4302c3"
+   },
+   {
+    "block": 297,
+    "lock_sha256": "5264c542574daaa4be7b1a391b90f3cb9216957bddc8f8515d36e46e42ebdd53"
+   },
+   {
+    "block": 298,
+    "lock_sha256": "cdfa1e9c1740775ed7f02dae910c7d777b1f3c758997ef30953794111863f08e"
+   },
+   {
+    "block": 299,
+    "lock_sha256": "ee8a4f48486c286038df0049ec13840f4098e35c9756ce5d20dd962739f99b37"
+   },
+   {
+    "block": 300,
+    "lock_sha256": "3fafbcea627a4a9d1298f54c7a98d626f8dcdee56669cb856d4d4ea8806fa3e3"
+   },
+   {
+    "block": 301,
+    "lock_sha256": "d4a06c9b6fc019b4b28fd7c6d9c2b94a271ca01c320fdd79309477528c9465ad"
+   },
+   {
+    "block": 302,
+    "lock_sha256": "db251ad3e83090b40e4caf8d3a8be5d6b463352718b402fb255cd284deb77b2e"
+   },
+   {
+    "block": 303,
+    "lock_sha256": "3d3561c9d430ea029d69b4d856593b411b2250855c21fbf20769dffeaf65fab1"
+   },
+   {
+    "block": 304,
+    "lock_sha256": "471986c2d4eacec88a0ad48cdf526b2ed7f724d79c39a8d25b8888b9555a86dd"
+   },
+   {
+    "block": 305,
+    "lock_sha256": "9e18f909e022cfc2a68b483fa1ce653892024e1f1c6cb81207fcf4f14e19fc98"
+   },
+   {
+    "block": 306,
+    "lock_sha256": "ed83650b543e9f255162c1b6a2de958b1543b958cf73ce035b3fb90f83cf0afe"
+   },
+   {
+    "block": 307,
+    "lock_sha256": "1963806da5dd64e7de8861d75e0f2349d57560fc5c19c7ca0c613122baae6146"
+   },
+   {
+    "block": 308,
+    "lock_sha256": "10a64622490d7f9f13f3558a7df6e7eb6f4500e94c4b8c98f84cd28d5601996a"
+   },
+   {
+    "block": 309,
+    "lock_sha256": "6502469ea180a829bbf5a08391c9c69b315144d1510859b2761c4ec8227f3a4c"
+   }
+  ],
+  "circle_control": {
+   "ci95": [
+    -0.001,
+    0.0107
+   ],
+   "mean_difference": 0.0048,
+   "n": 3708,
+   "name": "field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.006"
+  },
+  "code": {
+   "C": true,
+   "S0": true,
+   "U": true,
+   "Z": true,
+   "cap": "I5",
+   "code": "I5",
+   "source": "built other"
+  },
+  "confusion_field_reader": {
+   "attend": {
+    "attend": 524,
+    "avoid": 271,
+    "complement": 115,
+    "indifferent": 17
+   },
+   "avoid": {
+    "attend": 173,
+    "avoid": 658,
+    "complement": 87,
+    "indifferent": 9
+   },
+   "complement": {
+    "attend": 278,
+    "avoid": 336,
+    "complement": 307,
+    "indifferent": 6
+   },
+   "indifferent": {
+    "attend": 288,
+    "avoid": 517,
+    "complement": 114,
+    "indifferent": 8
+   }
+  },
+  "contrasts_next_response": [
+   {
+    "ci95": [
+     1.0979,
+     1.1276
+    ],
+    "mean_difference": 1.1129,
+    "n": 3708,
+    "name": "field reader minus habit (negative = the interface predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0021,
+     -0.0016
+    ],
+    "mean_difference": -0.0018,
+    "n": 3708,
+    "name": "field reader minus the structure-only reader (the interface's own gates, no stance): what reading the partner's stance adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     1.0998,
+     1.1295
+    ],
+    "mean_difference": 1.1147,
+    "n": 3708,
+    "name": "structure-only field reader minus habit: what the interface's own gates give",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0412,
+     -0.03
+    ],
+    "mean_difference": -0.0356,
+    "n": 3708,
+    "name": "field reader minus uniform",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0385,
+     -0.0302
+    ],
+    "mean_difference": -0.0343,
+    "n": 3708,
+    "name": "field reader minus its own path-only reading (virtual against actual)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.0184,
+     0.0304
+    ],
+    "mean_difference": 0.0243,
+    "n": 3708,
+    "name": "field reader minus the reader of the symbols (what the interface's gates lose)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     2.4593,
+     2.4913
+    ],
+    "mean_difference": 2.4754,
+    "n": 3708,
+    "name": "symbols reader minus the partner's own virtual (the organisation not yet acquired)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0666,
+     -0.056
+    ],
+    "mean_difference": -0.0613,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0202,
+     -0.0159
+    ],
+    "mean_difference": -0.018,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0196,
+     -0.0148
+    ],
+    "mean_difference": -0.0172,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0034,
+     -0.0008
+    ],
+    "mean_difference": -0.0021,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0277,
+     -0.0221
+    ],
+    "mean_difference": -0.0249,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0605,
+     -0.0509
+    ],
+    "mean_difference": -0.0556,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0227,
+     -0.0141
+    ],
+    "mean_difference": -0.0184,
+    "n": 3708,
+    "name": "field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   }
+  ],
+  "contrasts_two_way": [
+   {
+    "arm": "D",
+    "ci95": [
+     0.0004,
+     0.0009
+    ],
+    "mean_difference": 0.0007,
+    "n": 3708,
+    "name": "two-way gain, live minus D (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     0.0008,
+     0.0013
+    ],
+    "mean_difference": 0.001,
+    "n": 3708,
+    "name": "two-way gain, live minus S (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     0.0009,
+     0.0014
+    ],
+    "mean_difference": 0.0012,
+    "n": 3708,
+    "name": "two-way gain, live minus U (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     0.0005,
+     0.0012
+    ],
+    "mean_difference": 0.0009,
+    "n": 3708,
+    "name": "two-way gain, live minus Y (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     0.0005,
+     0.0009
+    ],
+    "mean_difference": 0.0007,
+    "n": 3708,
+    "name": "two-way gain, live minus W (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     0.0015,
+     0.002
+    ],
+    "mean_difference": 0.0018,
+    "n": 3708,
+    "name": "two-way gain, live minus N (the codebook's C)",
+    "words": "a difference the study can see"
+   }
+  ],
+  "episodes": 3708,
+  "information_cue_adds_to_partner_bits": {
+   "C": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0186,
+    "pairs": 85284
+   },
+   "D": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0062,
+    "pairs": 85284
+   },
+   "L": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0161,
+    "pairs": 85284
+   },
+   "L:attend": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.1073,
+    "pairs": 21321
+   },
+   "L:avoid": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0452,
+    "pairs": 21321
+   },
+   "L:complement": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.1088,
+    "pairs": 21321
+   },
+   "L:indifferent": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0042,
+    "pairs": 21321
+   },
+   "M": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.3246,
+    "pairs": 85284
+   },
+   "N": null,
+   "S": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0037,
+    "pairs": 85284
+   },
+   "U": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0068,
+    "pairs": 85284
+   },
+   "W": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0112,
+    "pairs": 85284
+   },
+   "Y": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0077,
+    "pairs": 85284
+   },
+   "Z": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0,
+    "pairs": 85284
+   }
+  },
+  "label": "primary_absorbing_blocks_1_to_309",
+  "lemur_layer_descriptive": {
+   "attend": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.243,
+    "steps_naming_a_lemur": 17564,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      7282
+     ],
+     [
+      29,
+      "Mur Mur",
+      1438
+     ],
+     [
+      22,
+      "Bubbamu",
+      1159
+     ],
+     [
+      23,
+      "Oddubb",
+      970
+     ],
+     [
+      36,
+      "Uttunul",
+      951
+     ]
+    ]
+   },
+   "avoid": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.259,
+    "steps_naming_a_lemur": 17891,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      7363
+     ],
+     [
+      29,
+      "Mur Mur",
+      1440
+     ],
+     [
+      22,
+      "Bubbamu",
+      1134
+     ],
+     [
+      23,
+      "Oddubb",
+      985
+     ],
+     [
+      36,
+      "Uttunul",
+      962
+     ]
+    ]
+   },
+   "complement": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.165,
+    "steps_naming_a_lemur": 17897,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      7836
+     ],
+     [
+      29,
+      "Mur Mur",
+      1421
+     ],
+     [
+      22,
+      "Bubbamu",
+      1087
+     ],
+     [
+      23,
+      "Oddubb",
+      944
+     ],
+     [
+      36,
+      "Uttunul",
+      898
+     ]
+    ]
+   },
+   "indifferent": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.251,
+    "steps_naming_a_lemur": 17817,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      7390
+     ],
+     [
+      29,
+      "Mur Mur",
+      1417
+     ],
+     [
+      22,
+      "Bubbamu",
+      1139
+     ],
+     [
+      36,
+      "Uttunul",
+      928
+     ],
+     [
+      23,
+      "Oddubb",
+      928
+     ]
+    ]
+   }
+  },
+  "next_response_bits_per_step": {
+   "ll_field": 3.2863,
+   "ll_field_blind": 3.2882,
+   "ll_habit": 2.1734,
+   "ll_path": 3.3206,
+   "ll_symbols": 3.262,
+   "ll_symbols_blind": 3.2635,
+   "ll_uniform": 3.3219,
+   "ll_virtual": 0.7867
+  },
+  "next_response_controls_vs_live_zone": {
+   "C": 3.3047,
+   "D": 3.3043,
+   "L": 3.2863,
+   "N": 3.342,
+   "S": 3.3035,
+   "U": 3.3112,
+   "W": 3.2884,
+   "Y": 3.3476
+  },
+  "spiral": {
+   "by_stance_L": {
+    "attend": 0.0128,
+    "avoid": 0.0129,
+    "complement": 0.0125,
+    "indifferent": 0.013
+   },
+   "revisit_drift_L_mean": 0.0128,
+   "revisit_drift_circle_mean": 0.0,
+   "revisits_L": 65473,
+   "share_of_revisits_with_drift_L": 0.808
+  },
+  "stance_accuracy_chance_0.25": {
+   "field_L": 0.4037,
+   "field_circle": 0.3959,
+   "field_delayed": 0.2956,
+   "field_no_signal": 0.2489,
+   "field_scrambled": 0.343,
+   "field_shuffled": 0.3247,
+   "field_uncued": 0.2522,
+   "field_yoked": 0.2495,
+   "path_L": 0.2659,
+   "symbols_L": 0.4029
+  },
+  "stance_contrasts": [
+   {
+    "ci95": [
+     0.1359,
+     0.1726
+    ],
+    "mean_difference": 0.1543,
+    "n": 3708,
+    "name": "stance accuracy, field reader on live minus yoked",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.1378,
+     0.1715
+    ],
+    "mean_difference": 0.1548,
+    "n": 3708,
+    "name": "stance accuracy, field reader on live minus no signal",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.1378,
+     0.1694
+    ],
+    "mean_difference": 0.1537,
+    "n": 3708,
+    "name": "stance accuracy, field reader on live minus chance (0.25)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0143,
+     0.0127
+    ],
+    "mean_difference": -0.0008,
+    "n": 3708,
+    "name": "stance accuracy, symbols reader minus field reader (what the gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.013"
+   }
+  ],
+  "transduction": {
+   "share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.3133
+  },
+  "two_way_gain_stance_over_structure_bits_per_step_own_stream": {
+   "C": 0.0129,
+   "D": 0.0011,
+   "L": 0.0018,
+   "N": 0.0001,
+   "S": 0.0008,
+   "U": 0.0006,
+   "W": 0.0012,
+   "Y": 0.0009
+  },
+  "two_way_gain_stance_over_structure_symbols_reader": {
+   "C": 0.0127,
+   "D": 0.0004,
+   "L": 0.0015,
+   "N": 0.0001,
+   "S": 0.0007,
+   "U": 0.0001,
+   "W": 0.0006,
+   "Y": 0.0003
+  },
+  "warp": {
+   "episodes": 3708,
+   "first_passage_interface_mean_step": 8.7,
+   "first_passage_partner_mean_step": 8.83,
+   "interface_entered": 2690,
+   "partner_entered": 2320
+  }
+ },
+ "schema": "GR3T_RESULT_V1",
+ "secondary_reseating": {
+  "O1_uncued_twin_order": {
+   "ci95": [
+    0.1737,
+    0.3063
+   ],
+   "episodes": 48,
+   "pass": true,
+   "point_bits": 0.2391
+  },
+  "O2_cued_order": {
+   "ci95": [
+    0.0598,
+    0.1434
+   ],
+   "episodes": 48,
+   "pass": true,
+   "point_bits": 0.1003
+  },
+  "S0_structure_only_symbols_reader_live_minus_shuffled_own_streams": {
+   "ci95": [
+    -0.0364,
+    0.0245
+   ],
+   "mean_difference": -0.0056,
+   "n": 48,
+   "name": "S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.030"
+  },
+  "accuracy_by_stance_field": {
+   "attend": 0.417,
+   "avoid": 0.75,
+   "complement": 0.417,
+   "indifferent": 0.0
+  },
+  "blocks": [
+   {
+    "block": 1,
+    "lock_sha256": "dd876125a88b011f50a69dc20302feb4322ce94df649eba3b1e5174a70a8c366"
+   },
+   {
+    "block": 2,
+    "lock_sha256": "083e54850d3931d8929b67f37e62419f0f08983cfcaf5cc3fcc9aed0bc1244ab"
+   },
+   {
+    "block": 3,
+    "lock_sha256": "cf5df5ab8bc01a49691f0bf03fec17ba4086447a673e6327f2f96866c7e72b03"
+   },
+   {
+    "block": 4,
+    "lock_sha256": "9c1728a27443f75bbc7564d16f814ec2f25558f0c5d8f7ec3536a1ad6af10717"
+   }
+  ],
+  "circle_control": {
+   "ci95": [
+    -0.0379,
+    0.0519
+   ],
+   "mean_difference": 0.0058,
+   "n": 48,
+   "name": "field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.045"
+  },
+  "code": {
+   "C": false,
+   "S0": true,
+   "U": false,
+   "Z": true,
+   "cap": "I5",
+   "code": "I0",
+   "source": "built other"
+  },
+  "confusion_field_reader": {
+   "attend": {
+    "attend": 5,
+    "avoid": 6,
+    "complement": 0,
+    "indifferent": 1
+   },
+   "avoid": {
+    "attend": 1,
+    "avoid": 9,
+    "complement": 1,
+    "indifferent": 1
+   },
+   "complement": {
+    "attend": 3,
+    "avoid": 4,
+    "complement": 5,
+    "indifferent": 0
+   },
+   "indifferent": {
+    "attend": 4,
+    "avoid": 7,
+    "complement": 1,
+    "indifferent": 0
+   }
+  },
+  "contrasts_next_response": [
+   {
+    "ci95": [
+     1.0062,
+     1.3052
+    ],
+    "mean_difference": 1.1523,
+    "n": 48,
+    "name": "field reader minus habit (negative = the interface predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.004,
+     -0.0005
+    ],
+    "mean_difference": -0.0021,
+    "n": 48,
+    "name": "field reader minus the structure-only reader (the interface's own gates, no stance): what reading the partner's stance adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     1.0084,
+     1.3068
+    ],
+    "mean_difference": 1.1544,
+    "n": 48,
+    "name": "structure-only field reader minus habit: what the interface's own gates give",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0614,
+     0.0347
+    ],
+    "mean_difference": -0.012,
+    "n": 48,
+    "name": "field reader minus uniform",
+    "words": "no difference the study can see, and it could have seen one of at least 0.048"
+   },
+   {
+    "ci95": [
+     -0.0525,
+     0.0211
+    ],
+    "mean_difference": -0.0144,
+    "n": 48,
+    "name": "field reader minus its own path-only reading (virtual against actual)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.037"
+   },
+   {
+    "ci95": [
+     -0.024,
+     0.057
+    ],
+    "mean_difference": 0.0147,
+    "n": 48,
+    "name": "field reader minus the reader of the symbols (what the interface's gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.041"
+   },
+   {
+    "ci95": [
+     2.3161,
+     2.612
+    ],
+    "mean_difference": 2.4619,
+    "n": 48,
+    "name": "symbols reader minus the partner's own virtual (the organisation not yet acquired)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0998,
+     -0.0006
+    ],
+    "mean_difference": -0.0494,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0191,
+     0.0178
+    ],
+    "mean_difference": 0.0,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.018"
+   },
+   {
+    "ci95": [
+     -0.0262,
+     0.0066
+    ],
+    "mean_difference": -0.0091,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.016"
+   },
+   {
+    "ci95": [
+     -0.0237,
+     -0.0045
+    ],
+    "mean_difference": -0.0138,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0188,
+     0.0182
+    ],
+    "mean_difference": -0.0003,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.019"
+   },
+   {
+    "ci95": [
+     -0.0615,
+     0.0049
+    ],
+    "mean_difference": -0.0262,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.033"
+   },
+   {
+    "ci95": [
+     -0.0103,
+     0.0469
+    ],
+    "mean_difference": 0.0181,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.029"
+   }
+  ],
+  "contrasts_two_way": [
+   {
+    "arm": "D",
+    "ci95": [
+     -0.0003,
+     0.0037
+    ],
+    "mean_difference": 0.0016,
+    "n": 48,
+    "name": "two-way gain, live minus D (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     -0.0003,
+     0.0023
+    ],
+    "mean_difference": 0.0009,
+    "n": 48,
+    "name": "two-way gain, live minus S (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.001"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     0.0002,
+     0.0037
+    ],
+    "mean_difference": 0.0018,
+    "n": 48,
+    "name": "two-way gain, live minus U (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     -0.0003,
+     0.0039
+    ],
+    "mean_difference": 0.0017,
+    "n": 48,
+    "name": "two-way gain, live minus Y (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     0.0006,
+     0.0041
+    ],
+    "mean_difference": 0.0022,
+    "n": 48,
+    "name": "two-way gain, live minus W (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     0.0007,
+     0.0044
+    ],
+    "mean_difference": 0.0024,
+    "n": 48,
+    "name": "two-way gain, live minus N (the codebook's C)",
+    "words": "a difference the study can see"
+   }
+  ],
+  "episodes": 48,
+  "information_cue_adds_to_partner_bits": {
+   "C": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0434,
+    "pairs": 1104
+   },
+   "D": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0085,
+    "pairs": 1104
+   },
+   "L": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0117,
+    "pairs": 1104
+   },
+   "L:attend": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0082,
+    "pairs": 276
+   },
+   "L:avoid": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.01,
+    "pairs": 276
+   },
+   "L:complement": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0347,
+    "pairs": 276
+   },
+   "L:indifferent": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0429,
+    "pairs": 276
+   },
+   "M": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.2009,
+    "pairs": 1104
+   },
+   "N": null,
+   "S": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0203,
+    "pairs": 1104
+   },
+   "U": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0062,
+    "pairs": 1104
+   },
+   "W": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.006,
+    "pairs": 1104
+   },
+   "Y": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0006,
+    "pairs": 1104
+   },
+   "Z": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0067,
+    "pairs": 1104
+   }
+  },
+  "label": "secondary_reseating",
+  "lemur_layer_descriptive": {
+   "attend": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.764,
+    "steps_naming_a_lemur": 260,
+    "top": [
+     [
+      14,
+      "Katak",
+      31
+     ],
+     [
+      29,
+      "Mur Mur",
+      31
+     ],
+     [
+      23,
+      "Oddubb",
+      30
+     ],
+     [
+      22,
+      "Bubbamu",
+      28
+     ],
+     [
+      35,
+      "Mombbo",
+      26
+     ]
+    ]
+   },
+   "avoid": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.767,
+    "steps_naming_a_lemur": 245,
+    "top": [
+     [
+      36,
+      "Uttunul",
+      32
+     ],
+     [
+      29,
+      "Mur Mur",
+      29
+     ],
+     [
+      35,
+      "Mombbo",
+      25
+     ],
+     [
+      23,
+      "Oddubb",
+      25
+     ],
+     [
+      14,
+      "Katak",
+      21
+     ]
+    ]
+   },
+   "complement": {
+    "distinct_lemurs": 16,
+    "entropy_bits": 3.749,
+    "steps_naming_a_lemur": 250,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      31
+     ],
+     [
+      22,
+      "Bubbamu",
+      27
+     ],
+     [
+      14,
+      "Katak",
+      27
+     ],
+     [
+      23,
+      "Oddubb",
+      26
+     ],
+     [
+      36,
+      "Uttunul",
+      20
+     ]
+    ]
+   },
+   "indifferent": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.868,
+    "steps_naming_a_lemur": 246,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      30
+     ],
+     [
+      14,
+      "Katak",
+      28
+     ],
+     [
+      22,
+      "Bubbamu",
+      21
+     ],
+     [
+      23,
+      "Oddubb",
+      21
+     ],
+     [
+      35,
+      "Mombbo",
+      20
+     ]
+    ]
+   }
+  },
+  "next_response_bits_per_step": {
+   "ll_field": 3.3099,
+   "ll_field_blind": 3.3121,
+   "ll_habit": 2.1577,
+   "ll_path": 3.3244,
+   "ll_symbols": 3.2953,
+   "ll_symbols_blind": 3.2968,
+   "ll_uniform": 3.3219,
+   "ll_virtual": 0.8334
+  },
+  "next_response_controls_vs_live_zone": {
+   "C": 3.2918,
+   "D": 3.3099,
+   "L": 3.3099,
+   "N": 3.3362,
+   "S": 3.3191,
+   "U": 3.3102,
+   "W": 3.3237,
+   "Y": 3.3594
+  },
+  "spiral": {
+   "by_stance_L": {
+    "attend": 0.0199,
+    "avoid": 0.0193,
+    "complement": 0.0203,
+    "indifferent": 0.0185
+   },
+   "revisit_drift_L_mean": 0.0195,
+   "revisit_drift_circle_mean": 0.0,
+   "revisits_L": 836,
+   "share_of_revisits_with_drift_L": 1.0
+  },
+  "stance_accuracy_chance_0.25": {
+   "field_L": 0.3958,
+   "field_circle": 0.3542,
+   "field_delayed": 0.2708,
+   "field_no_signal": 0.25,
+   "field_scrambled": 0.2083,
+   "field_shuffled": 0.2708,
+   "field_uncued": 0.2708,
+   "field_yoked": 0.25,
+   "path_L": 0.3333,
+   "symbols_L": 0.4583
+  },
+  "stance_contrasts": [
+   {
+    "ci95": [
+     -0.0208,
+     0.3125
+    ],
+    "mean_difference": 0.1458,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus yoked",
+    "words": "no difference the study can see, and it could have seen one of at least 0.167"
+   },
+   {
+    "ci95": [
+     0.0,
+     0.3125
+    ],
+    "mean_difference": 0.1458,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus no signal",
+    "words": "no difference the study can see, and it could have seen one of at least 0.156"
+   },
+   {
+    "ci95": [
+     0.0208,
+     0.2917
+    ],
+    "mean_difference": 0.1458,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus chance (0.25)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0625,
+     0.1875
+    ],
+    "mean_difference": 0.0625,
+    "n": 48,
+    "name": "stance accuracy, symbols reader minus field reader (what the gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.125"
+   }
+  ],
+  "transduction": {
+   "share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.3845
+  },
+  "two_way_gain_stance_over_structure_bits_per_step_own_stream": {
+   "C": 0.0139,
+   "D": 0.0006,
+   "L": 0.0021,
+   "N": -0.0003,
+   "S": 0.0012,
+   "U": 0.0003,
+   "W": -0.0001,
+   "Y": 0.0004
+  },
+  "two_way_gain_stance_over_structure_symbols_reader": {
+   "C": 0.0154,
+   "D": -0.0004,
+   "L": 0.0015,
+   "N": -0.0012,
+   "S": -0.0002,
+   "U": -0.0005,
+   "W": -0.001,
+   "Y": -0.001
+  },
+  "warp": {
+   "episodes": 48,
+   "first_passage_interface_mean_step": null,
+   "first_passage_partner_mean_step": 8.46,
+   "interface_entered": 0,
+   "partner_entered": 24
+  }
+ },
+ "switch_block_5_reported_apart": {
+  "blocks": [
+   {
+    "block": 310,
+    "lock_sha256": "3ae5c79f71aafc167c8a9362abf4653b82cdfb3bb1b34cb47c18177ec644fff5"
+   }
+  ],
+  "episodes": 12,
+  "event": {
+   "episodes": 12,
+   "mean_latency_steps": 0.67,
+   "never_recovered": 9,
+   "post_event_bits_next_four": 3.31,
+   "pre_event_bits": 3.283
+  }
+ }
+}
