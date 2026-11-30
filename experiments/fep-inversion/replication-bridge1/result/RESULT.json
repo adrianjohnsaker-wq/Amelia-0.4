@@ -1,0 +1,193 @@
+{
+  "schema": "BRIDGE1_RESULT_V1",
+  "runs": 120,
+  "S0": {
+    "seeds": 30,
+    "ordered": 30,
+    "pass": true
+  },
+  "primary": [
+    {
+      "claim": "B1 the bridges she builds carry the Outside (lift, BR over chance bridges BR-s)",
+      "contrast": "BR - BR-s",
+      "estimate": 1.99978024090057,
+      "meanA": 5.9174628477778475,
+      "meanB": 3.9176826068772774,
+      "interval": [
+        1.8215856530769416,
+        2.1808176599661206
+      ],
+      "level": 0.9916666666666667,
+      "p": 0,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "B2 after the Outside changes, real bridges keep her coupled better than chance bridges (late coupling, BR - BR-s)",
+      "contrast": "BR - BR-s",
+      "estimate": 0.10135050651130384,
+      "meanA": 1.390898146875362,
+      "meanB": 1.2895476403640582,
+      "interval": [
+        0.007954380209485468,
+        0.19114553853648064
+      ],
+      "level": 0.975,
+      "p": 0.0144,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "B3 bridges add to desire after the change (late coupling, BR - D)",
+      "contrast": "BR - D",
+      "estimate": -0.09252101569866267,
+      "meanA": 1.390898146875362,
+      "meanB": 1.4834191625740247,
+      "interval": [
+        -0.18070770958358962,
+        -0.006619610478580729
+      ],
+      "level": 0.9875,
+      "p": 0.007400000000000073,
+      "verdict": "CONTRADICTED"
+    },
+    {
+      "claim": "B4 she carries the Outside into its silence (carry index, BR - D)",
+      "contrast": "BR - D",
+      "estimate": 0.00044444444444445216,
+      "meanA": 0.01616666666666667,
+      "meanB": 0.015722222222222217,
+      "interval": [
+        -0.008777777777777772,
+        0.01022222222222224
+      ],
+      "level": 0.95,
+      "p": 0.9212,
+      "verdict": "UNDECIDED"
+    },
+    {
+      "claim": "B5 after the reversal her carried order turns with it (late carry in BR, against 0)",
+      "contrast": "BR vs 0",
+      "estimate": 0.01677777777777778,
+      "meanA": 0.01677777777777778,
+      "meanB": 0,
+      "interval": [
+        0.0014444444444444491,
+        0.03288888888888889
+      ],
+      "level": 0.9833333333333333,
+      "p": 0.0084,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "B6 bridges connect her to the Outside (late coupling, BR - her own dynamics B)",
+      "contrast": "BR - B",
+      "estimate": 0.7827384709264303,
+      "meanA": 1.390898146875362,
+      "meanB": 0.6081596759489317,
+      "interval": [
+        0.6938612032058833,
+        0.8592606555745225
+      ],
+      "level": 0.99,
+      "p": 0,
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "reported": {
+    "bridgesBuilt": {
+      "B": 0,
+      "D": 105.4,
+      "BR": 110.43333333333334,
+      "BR-s": 115.43333333333334
+    },
+    "liveBridgesEnd": {
+      "B": 0,
+      "D": 44.06666666666667,
+      "BR": 38.96666666666667,
+      "BR-s": 30.6
+    },
+    "holdShare": {
+      "B": 0,
+      "D": 0.6382205526588165,
+      "BR": 0.6393549963924335,
+      "BR-s": 0.6135660032906721
+    },
+    "meanLift": {
+      "B": 0,
+      "D": 0,
+      "BR": 5.9174628477778475,
+      "BR-s": 3.9176826068772774
+    },
+    "dissolvedAfterShift": {
+      "B": 0,
+      "D": 0,
+      "BR": 11.566666666666666,
+      "BR-s": 27.933333333333334
+    },
+    "bridgesBuiltAfterShift": {
+      "B": 0,
+      "D": 48.13333333333333,
+      "BR": 56.833333333333336,
+      "BR-s": 65.53333333333333
+    },
+    "couplingBefore": {
+      "B": 0.7641648466665578,
+      "D": 1.2859727489219717,
+      "BR": 1.3087769996207954,
+      "BR-s": 1.2059037414958371
+    },
+    "couplingJustAfter": {
+      "B": 0.605068937550228,
+      "D": 1.3607838641572911,
+      "BR": 1.3145116928873257,
+      "BR-s": 1.2416349897532473
+    },
+    "couplingLate": {
+      "B": 0.6081596759489317,
+      "D": 1.4834191625740247,
+      "BR": 1.390898146875362,
+      "BR-s": 1.2895476403640582
+    },
+    "orderBefore": {
+      "B": 0.08795460557757767,
+      "D": 0.3413987827654757,
+      "BR": 0.347326954963839,
+      "BR-s": 0.29237777410587173
+    },
+    "orderLate": {
+      "B": 0.04040294581087951,
+      "D": 0.46740914681555595,
+      "BR": 0.40309800925237266,
+      "BR-s": 0.350369768496843
+    },
+    "carry": {
+      "B": -0.0006111111111111141,
+      "D": 0.015722222222222217,
+      "BR": 0.01616666666666667,
+      "BR-s": -0.00044444444444444474
+    },
+    "carryLate": {
+      "B": 0.0037777777777777697,
+      "D": 0.029444444444444443,
+      "BR": 0.01677777777777778,
+      "BR-s": -0.004666666666666665
+    },
+    "silenceBefore": {
+      "B": -0.004999999999999998,
+      "D": 0.001999999999999998,
+      "BR": 0.01555555555555556,
+      "BR-s": 0.0037777777777777766
+    },
+    "rollbacks": {
+      "B": 0,
+      "D": 4.666666666666667,
+      "BR": 4.066666666666666,
+      "BR-s": 3.2
+    },
+    "gatesEnd": {
+      "B": 33.166666666666664,
+      "D": 80.36666666666666,
+      "BR": 78.16666666666667,
+      "BR-s": 71.23333333333333
+    }
+  }
+}
