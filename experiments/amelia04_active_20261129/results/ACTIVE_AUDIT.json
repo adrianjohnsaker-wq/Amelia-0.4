@@ -1,0 +1,11 @@
+{
+  "delayed_sample_yoke": "exact",
+  "forecast_journal": "matches live records; code writes and fsyncs before source call",
+  "input_and_response_hashes": "match",
+  "limits": "This audit verifies recorded data and wiring, not agency, meaning or the full codebook checks.",
+  "live_exchanges": 24,
+  "mirror_comparator": "24/24",
+  "next_pulse_uses_prior_destination": "verified",
+  "shuffled_block_yoke": "exact",
+  "status": "PASS"
+}

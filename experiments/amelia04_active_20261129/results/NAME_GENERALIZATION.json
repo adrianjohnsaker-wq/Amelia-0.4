@@ -1,0 +1,43 @@
+{
+  "constant_mean_absolute_error": 0.10245937456240303,
+  "constant_mean_absolute_error_by_feature": [
+    0.04329752009797699,
+    0.09366426553465311,
+    0.29906432748538003,
+    0.017299873157078385,
+    0.058970886536926774
+  ],
+  "features": [
+    "snr",
+    "pitch",
+    "rhythm",
+    "spectral_flux",
+    "centroid"
+  ],
+  "fixed_state_hash_mean_absolute_error": 0.10457964864474115,
+  "fixed_state_hash_mean_absolute_error_by_feature": [
+    0.0420792375201383,
+    0.09869261053845198,
+    0.30305883078909396,
+    0.022538178333530206,
+    0.05652938604249129
+  ],
+  "qualification": "Post-hoc exploratory analysis of adjacent segments from one recording. Tests information retained by the designed encoding, not biological meaning, an independent replication, or a codebook ingression.",
+  "structured_mean_absolute_error": 0.09809431583849504,
+  "structured_name_mean_absolute_error_by_feature": [
+    0.044663402646320426,
+    0.0940406509855087,
+    0.2740594383686488,
+    0.018178698771510612,
+    0.05952938842048661
+  ],
+  "test_frames": 120,
+  "test_source_seconds": "320\u2013440",
+  "train_frames": 120,
+  "training_name_circular_shift_mean_error": 0.10749754211871278,
+  "training_name_circular_shift_p_lower": 0.025,
+  "training_name_permutation_mean_error": 0.10746646982924882,
+  "training_name_permutation_p_lower": 0.016,
+  "training_source_seconds": "200\u2013320",
+  "unseen_test_names": 8
+}

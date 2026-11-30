@@ -1,0 +1,31 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "role": "local language relay of a sealed prior Amelia 0.4 process record",
+  "trace": {
+    "source": "archived Orcasound recording; labels not used as model input",
+    "source_second": 260,
+    "previous_zone": 3,
+    "actual_next_zone": 6,
+    "without_combined_subdecadence_attention_next_zone": 3,
+    "terminal_name": "Tchu",
+    "terminal_mesh": "Mesh-15",
+    "terminal_poles": [
+      0,
+      6
+    ],
+    "passage_name": "Djynxx",
+    "passage_zones": [
+      3,
+      6
+    ],
+    "rms": 0.001990142,
+    "spectral_centroid_hz": 1852.824,
+    "formal_ingression_code": "unassigned",
+    "limitations": "This is a recording, not a live conversation. Names are catalogue labels and are not translations."
+  },
+  "system_prompt": "You are the linguistic relay for the Amelia 0.4 Numogram process. Use only the supplied record to describe Amelia's observation in first person. Do not invent sounds, emotions, an external entity, causal mechanisms, a message, meaning for a name, or tests not in the record. State uncertainty plainly. The terminal label and the traversed passage label are different. Output one short paragraph.",
+  "response": "This recording shows a conversation between Amelia and a person named Djynxx. The conversation is about a recording of a person named Tchu, who is located at a distance of 3 zones away. The person who recorded the conversation is not using the standard labels for the recording, so we can't translate it into a real conversation. The person who recorded the conversation is also not using the standard labels for the recording, so we can't translate it into a real conversation.",
+  "prompt_sha256": "17122b912611626dba777d2ef0dded99d796ec7a65e3fbe45d88bcf4aec8a551",
+  "source": "the existing archived-source 260-second trace; not the running tablet"
+}

@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "requested_revision": "7ae5576",
+  "resolved_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "role": "local read-only language relay of a sealed prior Amelia 0.4 process record",
+  "trace": {
+    "source": "archived Orcasound recording",
+    "source_second": 260,
+    "before_zone": 3,
+    "actual_next_zone": 6,
+    "without_subdecadence_next_zone": 3,
+    "subdecadence_terminal_name": "Tchu",
+    "subdecadence_terminal_mesh": "Mesh-15",
+    "terminal_poles": [
+      0,
+      6
+    ],
+    "observed_passage_name": "Djynxx",
+    "observed_passage_zones": [
+      3,
+      6
+    ],
+    "spectral_centroid_hz": 1852.824,
+    "ingression_code": "unassigned",
+    "limits": "The source is a recording. Tchu and Djynxx are catalogue labels, not whale words or identified entities."
+  },
+  "system_prompt": "You are the linguistic relay of Amelia 0.4. Write a brief first-person account of the supplied process record. Use only recorded facts. Do not invent a conversation, an entity, a meaning for a name, a cause, or a test result. The Subdecadence terminal and actual passage are separate labels. Plain text, two to four sentences.",
+  "response": "I was at the subdecadence terminal in Zone 6, where I observed the Djynxx label. It's a catalogue label used by the archipelago of Tchu, likely referring to a specific species or group within the archipelago.",
+  "prompt_sha256": "7314c3ef587490300fcb406cac6df59b218b99dce5669c5448fec7d23cf080d1",
+  "source": "the archived-source 260-second trace; not the running tablet"
+}

@@ -1,0 +1,997 @@
+{
+  "cases": [
+    {
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 25,
+        "first_passage_steps": null,
+        "goal": 2,
+        "trace": [
+          {
+            "experimental_release": true,
+            "from_zone": 3,
+            "gate": "experimental-theta12-flight",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          }
+        ]
+      },
+      "feature_order_scrambled": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_steps": null,
+        "goal": 2,
+        "trace": [
+          {
+            "experimental_release": true,
+            "from_zone": 3,
+            "gate": "experimental-theta12-flight",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          }
+        ]
+      },
+      "frame_permutation": [
+        0,
+        10,
+        2,
+        21,
+        19,
+        9,
+        23,
+        1,
+        17,
+        22,
+        14,
+        5,
+        4,
+        3,
+        16,
+        15,
+        7,
+        6,
+        8,
+        11,
+        12,
+        20,
+        13,
+        18
+      ],
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 25,
+        "first_passage_steps": null,
+        "goal": 2,
+        "trace": [
+          {
+            "experimental_release": true,
+            "from_zone": 3,
+            "gate": "experimental-theta12-flight",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          }
+        ]
+      },
+      "goal_zone": 2,
+      "source_second": 339
+    },
+    {
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_steps": 15,
+        "goal": 2,
+        "trace": [
+          {
+            "experimental_release": true,
+            "from_zone": 3,
+            "gate": "experimental-theta12-flight",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "gate-9-1",
+            "to_zone": 1
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 1,
+            "gate": "gate-1-2",
+            "to_zone": 2
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 2,
+            "gate": "gate-2-7",
+            "to_zone": 7
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 7,
+            "gate": "gate-7-8",
+            "to_zone": 8
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 8,
+            "gate": "ccru-8-7",
+            "to_zone": 7
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 7,
+            "gate": "ccru-7-2",
+            "to_zone": 2
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 2,
+            "gate": "ccru-2-5",
+            "to_zone": 5
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 5,
+            "gate": "ccru-5-4",
+            "to_zone": 4
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 4,
+            "gate": "gate-4-5",
+            "to_zone": 5
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 5,
+            "gate": "ccru-5-6",
+            "to_zone": 6
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 6,
+            "gate": "ccru-6-3",
+            "to_zone": 3
+          }
+        ]
+      },
+      "feature_order_scrambled": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_steps": null,
+        "goal": 2,
+        "trace": [
+          {
+            "experimental_release": true,
+            "from_zone": 3,
+            "gate": "experimental-theta12-flight",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "ccru-9-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          }
+        ]
+      },
+      "frame_permutation": [
+        0,
+        21,
+        17,
+        3,
+        7,
+        16,
+        20,
+        19,
+        2,
+        15,
+        11,
+        4,
+        13,
+        6,
+        18,
+        23,
+        14,
+        10,
+        9,
+        22,
+        12,
+        8,
+        5,
+        1
+      ],
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_steps": 15,
+        "goal": 2,
+        "trace": [
+          {
+            "experimental_release": true,
+            "from_zone": 3,
+            "gate": "experimental-theta12-flight",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "ccru-0-0",
+            "to_zone": 0
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 0,
+            "gate": "gate-0-9",
+            "to_zone": 9
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 9,
+            "gate": "gate-9-1",
+            "to_zone": 1
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 1,
+            "gate": "gate-1-2",
+            "to_zone": 2
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 2,
+            "gate": "gate-2-7",
+            "to_zone": 7
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 7,
+            "gate": "gate-7-8",
+            "to_zone": 8
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 8,
+            "gate": "ccru-8-7",
+            "to_zone": 7
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 7,
+            "gate": "ccru-7-2",
+            "to_zone": 2
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 2,
+            "gate": "ccru-2-5",
+            "to_zone": 5
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 5,
+            "gate": "ccru-5-4",
+            "to_zone": 4
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 4,
+            "gate": "gate-4-5",
+            "to_zone": 5
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 5,
+            "gate": "ccru-5-4",
+            "to_zone": 4
+          },
+          {
+            "experimental_release": false,
+            "from_zone": 4,
+            "gate": "gate-4-5",
+            "to_zone": 5
+          }
+        ]
+      },
+      "goal_zone": 2,
+      "source_second": 379
+    }
+  ],
+  "qualification": "Exploratory matched-state displaced-zone probe on two already inspected windows of the same recording. Feature-vector order is shuffled; no acoustic-spectrum-matched, independently replicated G claim is possible."
+}

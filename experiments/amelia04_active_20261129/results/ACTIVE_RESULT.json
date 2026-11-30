@@ -1,0 +1,491 @@
+{
+  "comparisons": {
+    "delayed_aligned": {
+      "destinations_in_warp": 22,
+      "events": 24,
+      "mean_response_rms": 0.05803667049416161,
+      "nonzero_output_fraction": 1.0,
+      "process_steps": 44,
+      "release_steps": 3,
+      "target_crossing_share": 0.4318181818181818,
+      "target_crossings": 19
+    },
+    "live": {
+      "destinations_in_warp": 16,
+      "events": 24,
+      "mean_response_rms": 0.05865288087212634,
+      "nonzero_output_fraction": 1.0,
+      "process_steps": 28,
+      "release_steps": 1,
+      "target_crossing_share": 0.25,
+      "target_crossings": 7
+    },
+    "mirror": {
+      "destinations_in_warp": 15,
+      "events": 24,
+      "mean_response_rms": 0.06999999999825969,
+      "nonzero_output_fraction": 1.0,
+      "process_steps": 27,
+      "release_steps": 1,
+      "target_crossing_share": 0.25925925925925924,
+      "target_crossings": 7
+    },
+    "shuffled": {
+      "destinations_in_warp": 0,
+      "events": 24,
+      "mean_response_rms": 0.058270270804858144,
+      "nonzero_output_fraction": 1.0,
+      "process_steps": 24,
+      "release_steps": 0,
+      "target_crossing_share": 0.0,
+      "target_crossings": 0
+    },
+    "uncued": {
+      "destinations_in_warp": 7,
+      "events": 24,
+      "mean_response_rms": 1.2622002920928253e-05,
+      "nonzero_output_fraction": 1.0,
+      "process_steps": 29,
+      "release_steps": 0,
+      "target_crossing_share": 0.13793103448275862,
+      "target_crossings": 4
+    }
+  },
+  "delay_alignment": "Evaluation starts at the first complete 1.024 s frame after the 42.667 s delay; this is not sample-aligned with live response frames.",
+  "delay_exact_sample_yoke": true,
+  "delay_seconds": 42.666666666666664,
+  "delay_ticks": 1000,
+  "delayed_initial_silence_seconds": 42.666666666666664,
+  "forecast": {
+    "evaluation": "One sequential session; forecasts recorded before each source call, first four responses used for warm-up; no significance claim.",
+    "events": [
+      {
+        "actual_hz": 1227.9931204181223,
+        "full_error_hz": 401.1806571522577,
+        "index": 4,
+        "matched_history_error_hz": 170.86600340369318,
+        "previous_error_hz": 147.5558001525951
+      },
+      {
+        "actual_hz": 1975.9805907918335,
+        "full_error_hz": 486.3975374028887,
+        "index": 5,
+        "matched_history_error_hz": 493.21634240641833,
+        "previous_error_hz": 747.9874703737112
+      },
+      {
+        "actual_hz": 1372.3628190605184,
+        "full_error_hz": 73.2998257853792,
+        "index": 6,
+        "matched_history_error_hz": 198.85664864194223,
+        "previous_error_hz": 603.6177717313151
+      },
+      {
+        "actual_hz": 721.0915417687812,
+        "full_error_hz": 547.6629421786898,
+        "index": 7,
+        "matched_history_error_hz": 410.61950177899337,
+        "previous_error_hz": 651.2712772917372
+      },
+      {
+        "actual_hz": 1072.5254554342894,
+        "full_error_hz": 49.00799078440855,
+        "index": 8,
+        "matched_history_error_hz": 66.16974577295514,
+        "previous_error_hz": 351.43391366550816
+      },
+      {
+        "actual_hz": 1438.7324933578293,
+        "full_error_hz": 221.3928614519698,
+        "index": 9,
+        "matched_history_error_hz": 97.73577611243854,
+        "previous_error_hz": 366.20703792353993
+      },
+      {
+        "actual_hz": 1264.38862365412,
+        "full_error_hz": 29.226516629071284,
+        "index": 10,
+        "matched_history_error_hz": 31.191455915452025,
+        "previous_error_hz": 174.3438697037093
+      },
+      {
+        "actual_hz": 1254.1320127034026,
+        "full_error_hz": 71.53421054454134,
+        "index": 11,
+        "matched_history_error_hz": 18.645451236490317,
+        "previous_error_hz": 10.256610950717459
+      },
+      {
+        "actual_hz": 1259.7329777648706,
+        "full_error_hz": 20.1748749967835,
+        "index": 12,
+        "matched_history_error_hz": 36.656412101833666,
+        "previous_error_hz": 5.6009650614680595
+      },
+      {
+        "actual_hz": 1252.7844911158916,
+        "full_error_hz": 75.50643139935119,
+        "index": 13,
+        "matched_history_error_hz": 99.58515147137405,
+        "previous_error_hz": 6.948486648979042
+      },
+      {
+        "actual_hz": 1260.0009171634656,
+        "full_error_hz": 4.600760155249645,
+        "index": 14,
+        "matched_history_error_hz": 79.84669799880885,
+        "previous_error_hz": 7.216426047574032
+      },
+      {
+        "actual_hz": 991.7467372669375,
+        "full_error_hz": 213.20390749238413,
+        "index": 15,
+        "matched_history_error_hz": 158.76958832489754,
+        "previous_error_hz": 268.25417989652806
+      },
+      {
+        "actual_hz": 1250.441614047576,
+        "full_error_hz": 27.30823201185808,
+        "index": 16,
+        "matched_history_error_hz": 33.28618559589995,
+        "previous_error_hz": 258.6948767806384
+      },
+      {
+        "actual_hz": 1252.402090265181,
+        "full_error_hz": 38.466888505889756,
+        "index": 17,
+        "matched_history_error_hz": 22.176812325090168,
+        "previous_error_hz": 1.9604762176049917
+      },
+      {
+        "actual_hz": 998.3755435290417,
+        "full_error_hz": 177.54379585283766,
+        "index": 18,
+        "matched_history_error_hz": 94.82002540176143,
+        "previous_error_hz": 254.02654673613927
+      },
+      {
+        "actual_hz": 1252.7563984412195,
+        "full_error_hz": 11.853412729916272,
+        "index": 19,
+        "matched_history_error_hz": 31.003713898245223,
+        "previous_error_hz": 254.38085491217782
+      },
+      {
+        "actual_hz": 1264.2759222346128,
+        "full_error_hz": 31.16785335444638,
+        "index": 20,
+        "matched_history_error_hz": 6.170762968034751,
+        "previous_error_hz": 11.519523793393319
+      },
+      {
+        "actual_hz": 1266.062860092796,
+        "full_error_hz": 53.283264099188045,
+        "index": 21,
+        "matched_history_error_hz": 32.85444347072098,
+        "previous_error_hz": 1.786937858183137
+      },
+      {
+        "actual_hz": 1259.1393874535888,
+        "full_error_hz": 10.52752221890546,
+        "index": 22,
+        "matched_history_error_hz": 24.50093453774616,
+        "previous_error_hz": 6.923472639207148
+      },
+      {
+        "actual_hz": 1259.6201217047042,
+        "full_error_hz": 105.36571544202593,
+        "index": 23,
+        "matched_history_error_hz": 24.003257371963855,
+        "previous_error_hz": 0.4807342511153365
+      }
+    ],
+    "full_mean_absolute_error_hz": 132.43526000940216,
+    "matched_history_mean_absolute_error_hz": 106.54874553673798,
+    "n": 20,
+    "previous_value_mean_absolute_error_hz": 206.52336163179206,
+    "target": "next source response spectral centroid in Hz"
+  },
+  "formal_code": "unassigned; full Z/N/U/P/G and replicated outcomes not established",
+  "global_shuffled_yoke_equal": true,
+  "interpretation": "Fresh audio was generated in response to Amelia-selected audio. Nonzero output is a numerical proxy, not a vocalization detector; one built audio-transform run cannot establish C, a mind, or an ingression.",
+  "live_exchanges": 24,
+  "mirror_echo_check": {
+    "correct": 24,
+    "details": [
+      {
+        "blind_scores": [
+          -0.6071902261765578,
+          1.0000000000000002
+        ],
+        "classified_us_slot": 1,
+        "index": 0,
+        "relative_magnitude_error": 5.742095831390465e-10,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          0.0067144998950506895,
+          1.0000000000000002
+        ],
+        "classified_us_slot": 1,
+        "index": 1,
+        "relative_magnitude_error": 3.745097571816608e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          0.12071676931009295,
+          1.0000000000000002
+        ],
+        "classified_us_slot": 1,
+        "index": 2,
+        "relative_magnitude_error": 4.323545663225093e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          0.012865614926544968,
+          1.0
+        ],
+        "classified_us_slot": 1,
+        "index": 3,
+        "relative_magnitude_error": 1.0898635243324766e-08,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          0.05008065676127945,
+          1.0000000000000002
+        ],
+        "classified_us_slot": 1,
+        "index": 4,
+        "relative_magnitude_error": 1.068199812583557e-08,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0000000000000002,
+          0.08676634712604982
+        ],
+        "classified_us_slot": 0,
+        "index": 5,
+        "relative_magnitude_error": 4.424380548891801e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          -0.017743334678924128,
+          1.0
+        ],
+        "classified_us_slot": 1,
+        "index": 6,
+        "relative_magnitude_error": 1.2056038669335253e-08,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          0.14629960989353524
+        ],
+        "classified_us_slot": 0,
+        "index": 7,
+        "relative_magnitude_error": 4.5910214318459264e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          -0.020840424556897733,
+          1.0000000000000002
+        ],
+        "classified_us_slot": 1,
+        "index": 8,
+        "relative_magnitude_error": 6.522552245114388e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0000000000000002,
+          -0.13325261798049037
+        ],
+        "classified_us_slot": 0,
+        "index": 9,
+        "relative_magnitude_error": 3.8101889434108634e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          0.021077782790811014
+        ],
+        "classified_us_slot": 0,
+        "index": 10,
+        "relative_magnitude_error": 6.845327252587809e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          -0.020024778156025796
+        ],
+        "classified_us_slot": 0,
+        "index": 11,
+        "relative_magnitude_error": 6.73526142897461e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          0.009922629159634802
+        ],
+        "classified_us_slot": 0,
+        "index": 12,
+        "relative_magnitude_error": 6.601056237260127e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          0.04915863053170398
+        ],
+        "classified_us_slot": 0,
+        "index": 13,
+        "relative_magnitude_error": 6.36069890828766e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          -0.0410209826172949
+        ],
+        "classified_us_slot": 0,
+        "index": 14,
+        "relative_magnitude_error": 7.059714808530945e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          -0.03138432255276216,
+          1.0000000000000002
+        ],
+        "classified_us_slot": 1,
+        "index": 15,
+        "relative_magnitude_error": 6.392083934371933e-10,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          0.010135899402427786,
+          1.0
+        ],
+        "classified_us_slot": 1,
+        "index": 16,
+        "relative_magnitude_error": 7.436735358770246e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          -0.005005873201732238,
+          1.0
+        ],
+        "classified_us_slot": 1,
+        "index": 17,
+        "relative_magnitude_error": 7.104935275271598e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0000000000000002,
+          0.6483685181110638
+        ],
+        "classified_us_slot": 0,
+        "index": 18,
+        "relative_magnitude_error": 6.890837706762985e-10,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          0.07025551120649488
+        ],
+        "classified_us_slot": 0,
+        "index": 19,
+        "relative_magnitude_error": 6.6272525331552574e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          -0.02686571608260697
+        ],
+        "classified_us_slot": 0,
+        "index": 20,
+        "relative_magnitude_error": 6.554616096536351e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          0.10605937586576801
+        ],
+        "classified_us_slot": 0,
+        "index": 21,
+        "relative_magnitude_error": 7.851116674790702e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          1.0,
+          -0.07408129630490477
+        ],
+        "classified_us_slot": 0,
+        "index": 22,
+        "relative_magnitude_error": 8.01105473541977e-09,
+        "was_mirror": true
+      },
+      {
+        "blind_scores": [
+          -0.03958820351202418,
+          1.0
+        ],
+        "classified_us_slot": 1,
+        "index": 23,
+        "relative_magnitude_error": 7.006361847802759e-09,
+        "was_mirror": true
+      }
+    ],
+    "pairs": 24,
+    "scope": "Exact digitally generated self-pulse vs phase-randomized twin, judged by a new waveform comparator; this is not the full QUATERMASS semantic Z test."
+  },
+  "sample_rate": 48000,
+  "shuffled_order": [
+    12,
+    13,
+    0,
+    17,
+    10,
+    8,
+    6,
+    9,
+    2,
+    5,
+    16,
+    11,
+    18,
+    15,
+    4,
+    1,
+    21,
+    7,
+    3,
+    19,
+    23,
+    14,
+    20,
+    22
+  ],
+  "source": "Intelligent Instruments Lab RAVE marine-mammal timbre model, separate process; built surrogate",
+  "source_model_sha256": "1710653e87e7ec8ca546a59139aa26b99a745ae3347abd4843bffee77dc50d70",
+  "tick_samples": 2048,
+  "user_strict_contingency_rule_met_in_this_single_run": false
+}

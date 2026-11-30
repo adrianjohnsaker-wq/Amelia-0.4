@@ -1,0 +1,163 @@
+{
+  "annotated_s19_frames": 26,
+  "arms": {
+    "frame_shuffled": {
+      "all_events_admitted": true,
+      "forced_release_events": 0,
+      "frames": 120,
+      "names": {
+        "Doogu": 5,
+        "Ixidod": 12,
+        "Ixigool": 9,
+        "Ixix": 2,
+        "Katak": 1,
+        "Krako": 8,
+        "Kuttadid": 11,
+        "Lurgo": 39,
+        "NO_TERMINAL": 1,
+        "Puppo": 1,
+        "Skarkix": 4,
+        "Skoodu": 5,
+        "Sukugool": 6,
+        "Tchu": 7,
+        "Tokhatto": 7,
+        "Tukkamu": 2
+      },
+      "regions": {
+        "Plex": 115,
+        "Time-Circuit": 5
+      },
+      "route_changes_against_same_state_direct": 5
+    },
+    "full": {
+      "all_events_admitted": true,
+      "forced_release_events": 1,
+      "frames": 120,
+      "names": {
+        "Doogu": 8,
+        "Duoddod": 1,
+        "Ixidod": 16,
+        "Ixigool": 13,
+        "Ixix": 7,
+        "Katak": 1,
+        "Krako": 11,
+        "Kuttadid": 8,
+        "Lurgo": 28,
+        "NO_TERMINAL": 1,
+        "Puppo": 1,
+        "Skarkix": 11,
+        "Skoodu": 6,
+        "Sukugool": 4,
+        "Tokhatto": 4
+      },
+      "regions": {
+        "Plex": 88,
+        "Time-Circuit": 24,
+        "Warp": 8
+      },
+      "route_changes_against_same_state_direct": 12
+    },
+    "phase_shuffled": {
+      "all_events_admitted": true,
+      "forced_release_events": 0,
+      "frames": 120,
+      "names": {
+        "Doogu": 13,
+        "Ixidod": 19,
+        "Ixigool": 13,
+        "Ixix": 6,
+        "Krako": 11,
+        "Kuttadid": 11,
+        "Lurgo": 31,
+        "Skarkix": 4,
+        "Skoodu": 1,
+        "Sukugool": 8,
+        "Tokhatto": 1,
+        "Tukkamu": 2
+      },
+      "regions": {
+        "Plex": 119,
+        "Time-Circuit": 1
+      },
+      "route_changes_against_same_state_direct": 3
+    },
+    "without_release": {
+      "all_events_admitted": true,
+      "forced_release_events": 0,
+      "frames": 120,
+      "names": {
+        "Doogu": 8,
+        "Duoddod": 1,
+        "Ixidod": 16,
+        "Ixigool": 13,
+        "Ixix": 7,
+        "Katak": 1,
+        "Krako": 11,
+        "Kuttadid": 8,
+        "Lurgo": 28,
+        "NO_TERMINAL": 1,
+        "Puppo": 1,
+        "Skarkix": 11,
+        "Skoodu": 6,
+        "Sukugool": 4,
+        "Tokhatto": 4
+      },
+      "regions": {
+        "Plex": 26,
+        "Time-Circuit": 9,
+        "Warp": 85
+      },
+      "route_changes_against_same_state_direct": 9
+    }
+  },
+  "formal_code": "unassigned",
+  "frames": 120,
+  "name_information": {
+    "circular_shift_mean_bits": 0.09538534604886188,
+    "circular_shift_p_upper": 0.14166666666666666,
+    "observed_bits": 0.12937690139473143,
+    "permutation_mean_bits": 0.09446207133554782,
+    "permutation_p_upper": 0.135,
+    "permutations": 999,
+    "warning": "S19-marked versus not marked, not confirmed S19 versus confirmed absence; exploratory."
+  },
+  "name_stability": {
+    "frames": 120,
+    "hash_same_terminal_under_small_feature_perturbation": 4,
+    "qualification": "Stability of this encoding; not proof of intrinsic name semantics.",
+    "sd_per_normalized_feature": 0.001,
+    "structured_same_terminal_under_small_feature_perturbation": 79
+  },
+  "phase_control_relative_spectral_magnitude_error": 1.3703101332724769e-16,
+  "reason": "Z, N, P and G are not established by this exploratory run.",
+  "s0": {
+    "five_features": {
+      "empirical_p_lower": 0.019,
+      "observed_adjacent_distance": 0.38843990709549653,
+      "permutations": 999,
+      "shuffle_mean": 0.43006407159283133
+    },
+    "ten_spectral_bands": {
+      "empirical_p_lower": 0.001,
+      "observed_adjacent_distance": 0.0494702165477093,
+      "permutations": 999,
+      "shuffle_mean": 0.10645756286288689
+    }
+  },
+  "simulated_silence": {
+    "kind": "simulated process steps, not 24 hours of elapsed wall time",
+    "memory_bias_separation_after": 0.0439227731364949,
+    "memory_bias_separation_before": 0.0984491747045144,
+    "qualification": "Illustrative state separation, not a measured dose-decay model or completed Codebook P.",
+    "requested_hypothetical_1440_step_half_life_retention": 0.5,
+    "retained_ratio": 0.4461466870425762,
+    "steps": 1440
+  },
+  "source_offset": 200,
+  "source_transition_information": {
+    "frame_scrambled_bits": 0.09470470698756293,
+    "full_bits": 0.21062574845613313,
+    "phase_scrambled_bits": 0.09161860314291595,
+    "qualification": "Raw plug-in mutual information; no finite-sample correction or inference is claimed."
+  }
+}

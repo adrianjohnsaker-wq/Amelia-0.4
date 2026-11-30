@@ -1,0 +1,55 @@
+{
+  "journal_sha256_uncompressed": "739817a7cb825b6883eaf7f7cd69d88968cd08a85779d374c0deda2bf8bcfb45",
+  "provenance": "Amelia 0.4 ProcessFieldMemory.py, invoked now by replaying recorded process steps; not the tablet instance or an LLM output",
+  "result": {
+    "event_number_in_memory": 73,
+    "memory_interpretation": "The Z3\u2192Z6 path has already occurred 21 time(s) in retained process history. The present event therefore recurs through a previously deformed field; the strongest retained zone after this update is Z3.",
+    "memory_response": {
+      "current_zone_profile": [
+        0.243752,
+        0.320659,
+        0.268619,
+        0.933339,
+        0.254895,
+        0.255529,
+        0.767783,
+        0.244863,
+        0.262569,
+        0.256871
+      ],
+      "dominant_zone": 3,
+      "history_depth": 73,
+      "interpretive_contribution": "The Z3\u2192Z6 path has already occurred 21 time(s) in retained process history. The present event therefore recurs through a previously deformed field; the strongest retained zone after this update is Z3.",
+      "module": "ProcessFieldMemory",
+      "persistence_scope": "python_process_session",
+      "previous_zone_profile": [
+        0.237242,
+        0.317354,
+        0.263145,
+        0.938895,
+        0.248849,
+        0.249509,
+        0.701857,
+        0.238399,
+        0.256843,
+        0.250908
+      ],
+      "prior_same_path_count": 21,
+      "relay_marker": "PFM-073-ac93bf0671fd",
+      "schema": "amelia-p3.11-process-field-memory-v1",
+      "state_digest": "ac93bf0671fda191336050acee301a63d59a8c9124c6c6a0fb80708e3bb752f8",
+      "status": "contribution_ready",
+      "transition": {
+        "event_type": "ACOUSTIC_SOURCE",
+        "from": 3,
+        "to": 6
+      }
+    },
+    "observed_from": 3,
+    "observed_to": 6,
+    "source_only_to": 3,
+    "source_second": 260,
+    "terminal_mesh": "Mesh-15",
+    "terminal_name": "Tchu"
+  }
+}
