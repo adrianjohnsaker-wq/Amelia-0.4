@@ -1,0 +1,1 @@
+ANTHROPIC_KEY_TYPE={"admin_key_tag_sk_ant_admin01": false, "api_key_tag_sk_ant_api03": true, "length": 108, "none_of_these_tags": false, "oauth_token_tag_sk_ant_oat01": false}
