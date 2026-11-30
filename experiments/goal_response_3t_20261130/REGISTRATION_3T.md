@@ -22,7 +22,7 @@ Registered as a document before any sealed block is run. It becomes a sealed reg
 | Tissue response | the most depolarised cell (argmax V) after the step | |
 | Stances and cue effect | attend: +S on cell z; complement: +S on cell 9 − z; avoid: −S on cell z; indifferent: none | |
 | Block | 12 episodes, three of each stance, shuffled by operating-system randomness, committed by SHA-256 before any cue | GR2 protocol |
-| Interface seeds | 63,000,000 + 10,000·block + 100·i (mirror +50, noise +70) | new, outside all development seeds |
+| Interface seeds | 64,000,000 + 10,000·block + 100·i (mirror +50, noise +70) | new; moved from 63,000,000 before sealing (see section 12) |
 | Tissue seed | interface seed + 1 | |
 | Start zone | Time-Circuit {1, 2, 4, 5, 7, 8}, by `random.Random(seed)` | GR2 |
 | Blocks | 1 to 4 primary (48 episodes); block 5 switch (hazard 0.08), reported apart | |
@@ -75,3 +75,14 @@ That the tissue is a mind; that its response is a goal in any sense beyond the s
 2. V3 redefined (paired, noise-matched null), because the first null measured network variation.
 3. Tissue noise is a declared parameter: 0.05 primary, 0.35 secondary, after v1's 0.35 failed V3. The choice of 0.05 was made after seeing V3 at 0.35, on development seeds; it is declared here, and the registered run uses only fresh seeds.
 4. Strength 0.42 fitted on fresh training seeds, not the development seeds used for the first calibration (0.3 to 0.6 at noise 0.35 and 0.05).
+
+## 12. Amendments made before sealing (for the record)
+
+5. **Test seeds moved from 63,000,000 to 64,000,000.** A local smoke run of blocks 1 to 5 and the analysis was executed on the 63,000,000 seeds before sealing, so those seeds are no longer unseen. The local outputs were not committed and are not a result. Their numbers are not used in this registration.
+6. **Start state of the tissue** (not specified in version 1): the resting pattern E plus 1.0 at the start cell, the start cell drawn from the Time-Circuit by the same rule as the interface's start.
+7. **Training grid for the reader's floor extended** from (0.0 to 0.3) to (0.0 to 1.2), because the best value on training episodes was the grid's top (0.3). The fitted value is 0.8 (interior); 1.2 is worse. Fit on training seeds 91,000,000 onward, never on test seeds.
+8. **The readers are GR2's, unchanged.** The field reader's model of its partner is the Numogram cue model that GR2 used. For a tissue partner this is the familiar-form reader. The acquisition readers of design version 1 (R-acquire and R-mix, with the core-aim contrast "R-mix minus R-familiar") are NOT part of this registered run. Any reading of acquired organisation from this run is therefore limited: the run can show what the Numogram's own structure predicts about the tissue and what stance reading adds on that structure, not what the interface learns from exchange. Adding R-acquire is a further amendment, to be registered before sealing if wanted.
+9. **Re-seating (secondary arm) applies to the interface only**, since the tissue has no Warp.
+10. **The virtual ceiling** (the tissue's next-response distribution) is estimated from 512 noise draws on a copy of the state, not computed analytically.
+11. **The decoders' calibration keeps κ_B = 1.0** as a constant of the Numogram cue model, as in GR2. For the tissue it does not describe the partner's strength; the tissue's strength is 0.42 (section 2).
+12. **The language layer is not part of this registration** and remains blocked until a working provider key is in the repository secret.
