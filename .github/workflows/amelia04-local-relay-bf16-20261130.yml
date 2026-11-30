@@ -1,0 +1,26 @@
+name: Amelia 0.4 numerically stable process relay
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/relay-bf16.trigger]
+permissions: {contents: read}
+jobs:
+  relay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env: {OMP_NUM_THREADS: '4', OPENBLAS_NUM_THREADS: '1', HF_HUB_DISABLE_XET: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'torch==2.4.0' --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -q 'transformers==4.45.2' 'accelerate==1.1.1' 'safetensors>=0.4.5' 'numpy==1.26.4'
+      - run: python experiments/amelia04_active_20261129/relay_bf16.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-local-relay-bf16
+          path: relay_bf16_output/
+          if-no-files-found: warn
+          retention-days: 90
