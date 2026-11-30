@@ -1,0 +1,153 @@
+{
+  "blocks": 309,
+  "blocks_primary": 32,
+  "contrast_gates": "C: D,S,U lower bound > 0; U: C and W lower bound > 0",
+  "episodes_per_block": 12,
+  "kappa_a": 0.35,
+  "o2_rule": "point >= 0.05 and lower bound > 0",
+  "order_checks": [
+    "O1 (uncued twin)",
+    "O2 (cued, conditional on the cue)"
+  ],
+  "schema": "GR3T_V1",
+  "sealedAt": "2026-11-30T21:27:34Z",
+  "sourceSHA256": [
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3T_R7_REGISTRATION.md",
+      "sha256": "8218ff960864e6cad155cc9e1489dad90abad7589607f2c4f0660d93711fb23c"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3T_R6_REGISTRATION.md",
+      "sha256": "cb971bc8398435b2eaef52a383943932bd82e546c84b59235cb27280913f15de"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3T_R5_REGISTRATION.md",
+      "sha256": "cf9b7c39b56df1793fd80500d4bf0574ddec5412ad3283366ba355928eddcd42"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3T_R4_REGISTRATION.md",
+      "sha256": "159107079560c7366caf702bd446c83a1fa656cd6305cfecabfdd6d6ad68502a"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3T_R3_REGISTRATION.md",
+      "sha256": "c3bd300fb11ba26cebe1c11335cc4c3d4539c5e0636beb89510a2e98dd6d5495"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3T_R2_AMENDMENT.md",
+      "sha256": "3796c5b099024b28ab716eaa55fdeb978269f1d84fec616ec3b1502ff81f4e11"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/REGISTRATION_3T.md",
+      "sha256": "4df92b414b303f96b38f96d833ed8c160cd068af964fe254664bc836176263ca"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3_DESIGN.md",
+      "sha256": "30270705a901ad9bde737fced3cdb53065c35df739bfaf2f2cb864bc5540c74d"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/GR3_AMENDMENTS.md",
+      "sha256": "67f162d21ce527b5994d81cf5afd0e5fa397cb0c350fde56a7eae902d464db0f"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/CONSTANTS_FITTED.json",
+      "sha256": "68e16bca58b86ce33cf03c176411e845c11802cf40571af457fcfa74dfc965d2"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/bank.json",
+      "sha256": "203496d8358aa5fe2270a5d8b8432a4ace6efdfb867be4e08a325bd687d5eb64"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/analyse_gr3t.py",
+      "sha256": "8174074c69a13ac2a0f791311257f2e355cc8bb63b6b6589670abe0ae697ebe4"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/calib_tissue.py",
+      "sha256": "724e9a17ce96321387549852b204d0ede93fd242d1fd6dd68ecea3ad7da1dc8b"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/decoder.py",
+      "sha256": "3db8450c8954a7e973b3b2e883cf12482a571278950950f3ca457dc20a455cf1"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/fit_drift.py",
+      "sha256": "2e810112b9c5fe231da9025129973eca142cc4b7547933bfd76d16401cc58c8c"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/fit_fresh.py",
+      "sha256": "870160459273b6bccac08e65a654580ba866b868980bc70d52b896a692f84748"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/grlib.py",
+      "sha256": "d640851cdc945b2339b48ef3f948b3792973bafa3a75f9b203f5138486e35b41"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/paired_v3.py",
+      "sha256": "669ed794c12de436cc7b6b30f0da8cb2a995c86b83ff344f67858255d42e6829"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/reference_reader.py",
+      "sha256": "1afe98b0c8ff8f1596c7b890197db79f4ad9c291f0cc7d3db02f61c0bbebcfce"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/relay.py",
+      "sha256": "c84685f35e655872ec410493a6c9b71c912ebe410eef48fce4d513aea303c222"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/run_gr3t.py",
+      "sha256": "112f811055787223f0aebc380c949a5263d7aa3455b9e22a8c6bb756f224ee8f"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/sweep_noise.py",
+      "sha256": "117d7413e60e808f2e5451a7c4a9aa10301b1f3205ecd1a2a97786384d36dd32"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/tissue_look.py",
+      "sha256": "f368087559a4a0f2bd9963d8fde72409f85f9914d0ad24248b6e67756347c5a7"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/tissue_source.py",
+      "sha256": "00a456ccde5b9bb176893694035a6b1061ac97f8454ef78e39986679bfdebc5c"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/verify_tissue2.py",
+      "sha256": "cf39aacc31ec2fb4ae2b11c0a86f0262aaa3e5bd967b0f0e922dda84c4298146"
+    },
+    {
+      "path": "experiments/goal_response_3t_20261130/verify_tissue3.py",
+      "sha256": "7b3df48b20ebc5bdaaf213e1d2b4ee027cf3849ad6f34cabb097976abe5f4399"
+    },
+    {
+      "path": "experiments/pandemonium/pandemonium.py",
+      "sha256": "d1ec52fef68398e1e0421e807dc0bbaacb336fc156f9452a316860a75160c99e"
+    },
+    {
+      "path": "experiments/pandemonium/pandemonium-45.json",
+      "sha256": "741cf541e6eda6973118ecb86018f6d1e69978a01603ac985ff6b4d091b08521"
+    },
+    {
+      "path": "Numogram.py",
+      "sha256": "2e341b4a139095518ba3e7390904ee590659923722f20dd2e741f68d8cdfdf83"
+    },
+    {
+      "path": "FullNumogram.py",
+      "sha256": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8"
+    },
+    {
+      "path": "ProcessFieldMemory.py",
+      "sha256": "bf2bf2139b2babfbfc1079efc1cb735713adfd8c643caa022f024f97a3b5c267"
+    },
+    {
+      "path": "P312AssayCore.py",
+      "sha256": "5621a2a5b0ef0616117ce1423430666429e02f33484ec9f31a06d3d5fa39bc87"
+    },
+    {
+      "path": ".github/workflows/goal-response-3t.yml",
+      "sha256": "ba9cf81ab972da0ebe6db028d49458c8e9069d87954634eb4c423412d7cd16d5"
+    }
+  ],
+  "steps": 24,
+  "test_seed_base": 70000000,
+  "tissue_drift": 0.5,
+  "tissue_noise": 0.05,
+  "tissue_strength": 0.1
+}
