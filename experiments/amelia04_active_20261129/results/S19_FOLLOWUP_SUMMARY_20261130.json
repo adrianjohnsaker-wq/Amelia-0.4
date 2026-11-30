@@ -1,0 +1,952 @@
+{
+  "n": 16,
+  "paired_summary": {
+    "full_vs_direct": {
+      "control_earlier": 1,
+      "control_reached_within_24_events": 6,
+      "full_earlier": 4,
+      "full_reached_within_24_events": 9,
+      "ties": 11
+    },
+    "full_vs_shuffled": {
+      "control_earlier": 5,
+      "control_reached_within_24_events": 10,
+      "full_earlier": 3,
+      "full_reached_within_24_events": 9,
+      "ties": 8
+    }
+  },
+  "qualification": "Follow-up rule fixed after the two-window pilot but before these windows were processed. Same recording, no independent source replication, and forced displacement/release are experimental; this does not by itself establish I7.",
+  "source": "one Orcasound recording; separated annotated S19 windows",
+  "trials": [
+    {
+      "annotated_start_seconds": 444.356232,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 7,
+        "first_passage_steps": 7,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        6,
+        10,
+        9,
+        17,
+        1,
+        13,
+        2,
+        22,
+        4,
+        16,
+        12,
+        21,
+        11,
+        14,
+        3,
+        19,
+        18,
+        20,
+        7,
+        23,
+        15,
+        8,
+        5
+      ],
+      "source_frame_start": 444,
+      "trial": 0
+    },
+    {
+      "annotated_start_seconds": 707.205106,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        19,
+        2,
+        15,
+        6,
+        11,
+        23,
+        10,
+        14,
+        13,
+        12,
+        16,
+        22,
+        4,
+        21,
+        8,
+        7,
+        5,
+        9,
+        18,
+        1,
+        20,
+        17,
+        3
+      ],
+      "source_frame_start": 707,
+      "trial": 1
+    },
+    {
+      "annotated_start_seconds": 750.041574,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 21,
+        "first_passage_steps": 21,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        20,
+        3,
+        15,
+        22,
+        13,
+        16,
+        12,
+        7,
+        1,
+        9,
+        4,
+        23,
+        8,
+        17,
+        5,
+        18,
+        14,
+        6,
+        10,
+        2,
+        21,
+        19,
+        11
+      ],
+      "source_frame_start": 750,
+      "trial": 2
+    },
+    {
+      "annotated_start_seconds": 800.450497,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        11,
+        21,
+        13,
+        20,
+        18,
+        22,
+        9,
+        17,
+        15,
+        7,
+        4,
+        14,
+        10,
+        5,
+        6,
+        1,
+        16,
+        23,
+        3,
+        2,
+        19,
+        12,
+        8
+      ],
+      "source_frame_start": 800,
+      "trial": 3
+    },
+    {
+      "annotated_start_seconds": 929.335051,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        14,
+        9,
+        8,
+        19,
+        20,
+        5,
+        3,
+        23,
+        21,
+        6,
+        4,
+        13,
+        2,
+        18,
+        7,
+        11,
+        12,
+        17,
+        1,
+        16,
+        22,
+        15,
+        10
+      ],
+      "source_frame_start": 929,
+      "trial": 4
+    },
+    {
+      "annotated_start_seconds": 1010.144943,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 27,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 29,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 30,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        17,
+        3,
+        9,
+        18,
+        21,
+        23,
+        2,
+        11,
+        6,
+        20,
+        1,
+        5,
+        22,
+        13,
+        7,
+        4,
+        8,
+        15,
+        19,
+        10,
+        14,
+        12,
+        16
+      ],
+      "source_frame_start": 1010,
+      "trial": 5
+    },
+    {
+      "annotated_start_seconds": 1280.983722,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 2,
+        "censored_at_steps": 25,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 2,
+        "censored_at_steps": null,
+        "first_passage_event": 11,
+        "first_passage_steps": 11,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 6,
+        "first_passage_steps": 6,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        14,
+        6,
+        11,
+        23,
+        3,
+        5,
+        20,
+        15,
+        4,
+        7,
+        12,
+        18,
+        22,
+        9,
+        13,
+        10,
+        16,
+        2,
+        21,
+        19,
+        8,
+        1,
+        17
+      ],
+      "source_frame_start": 1280,
+      "trial": 6
+    },
+    {
+      "annotated_start_seconds": 1525.321905,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 26,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 23,
+        "first_passage_steps": 23,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 10,
+        "first_passage_steps": 10,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        10,
+        5,
+        16,
+        12,
+        23,
+        3,
+        22,
+        9,
+        19,
+        4,
+        20,
+        21,
+        6,
+        17,
+        11,
+        1,
+        7,
+        15,
+        18,
+        14,
+        2,
+        13,
+        8
+      ],
+      "source_frame_start": 1525,
+      "trial": 7
+    },
+    {
+      "annotated_start_seconds": 1573.736979,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 3,
+        "first_passage_steps": 3,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        18,
+        22,
+        13,
+        17,
+        20,
+        2,
+        21,
+        3,
+        9,
+        7,
+        16,
+        8,
+        10,
+        5,
+        4,
+        11,
+        14,
+        23,
+        12,
+        15,
+        6,
+        19,
+        1
+      ],
+      "source_frame_start": 1573,
+      "trial": 8
+    },
+    {
+      "annotated_start_seconds": 1661.189821,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 27,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 25,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 13,
+        "first_passage_steps": 14,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        19,
+        7,
+        1,
+        16,
+        4,
+        6,
+        5,
+        17,
+        13,
+        22,
+        8,
+        10,
+        20,
+        2,
+        3,
+        18,
+        12,
+        15,
+        21,
+        11,
+        9,
+        23,
+        14
+      ],
+      "source_frame_start": 1661,
+      "trial": 9
+    },
+    {
+      "annotated_start_seconds": 2013.942293,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        10,
+        8,
+        16,
+        15,
+        11,
+        14,
+        12,
+        4,
+        1,
+        18,
+        3,
+        23,
+        22,
+        13,
+        21,
+        17,
+        2,
+        6,
+        20,
+        19,
+        5,
+        7,
+        9
+      ],
+      "source_frame_start": 2013,
+      "trial": 10
+    },
+    {
+      "annotated_start_seconds": 2066.650214,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 2,
+        "censored_at_steps": null,
+        "first_passage_event": 19,
+        "first_passage_steps": 26,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 11,
+        "first_passage_steps": 14,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 13,
+        "first_passage_steps": 16,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        13,
+        5,
+        1,
+        2,
+        11,
+        19,
+        15,
+        8,
+        18,
+        23,
+        20,
+        10,
+        12,
+        4,
+        6,
+        22,
+        21,
+        17,
+        9,
+        14,
+        3,
+        7,
+        16
+      ],
+      "source_frame_start": 2066,
+      "trial": 11
+    },
+    {
+      "annotated_start_seconds": 2214.943438,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 4,
+        "first_passage_steps": 4,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 4,
+        "first_passage_steps": 4,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 4,
+        "first_passage_steps": 4,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        9,
+        1,
+        10,
+        2,
+        21,
+        19,
+        14,
+        6,
+        12,
+        13,
+        23,
+        11,
+        7,
+        20,
+        5,
+        22,
+        4,
+        8,
+        16,
+        15,
+        18,
+        3,
+        17
+      ],
+      "source_frame_start": 2214,
+      "trial": 12
+    },
+    {
+      "annotated_start_seconds": 2363.313054,
+      "blocked_edge": [
+        3,
+        2
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 2
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 21,
+        "first_passage_steps": 23,
+        "goal": 2
+      },
+      "goal_zone": 2,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 12,
+        "first_passage_steps": 13,
+        "goal": 2
+      },
+      "source_frame_permutation": [
+        0,
+        12,
+        17,
+        7,
+        21,
+        5,
+        22,
+        19,
+        23,
+        9,
+        16,
+        20,
+        15,
+        2,
+        3,
+        11,
+        6,
+        1,
+        18,
+        14,
+        4,
+        10,
+        8,
+        13
+      ],
+      "source_frame_start": 2363,
+      "trial": 13
+    },
+    {
+      "annotated_start_seconds": 2443.580985,
+      "blocked_edge": [
+        3,
+        7
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 7
+      },
+      "full": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 7
+      },
+      "goal_zone": 7,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 24,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 7
+      },
+      "source_frame_permutation": [
+        0,
+        11,
+        10,
+        9,
+        8,
+        16,
+        20,
+        17,
+        14,
+        1,
+        22,
+        23,
+        18,
+        6,
+        13,
+        19,
+        21,
+        5,
+        4,
+        15,
+        2,
+        3,
+        12,
+        7
+      ],
+      "source_frame_start": 2443,
+      "trial": 14
+    },
+    {
+      "annotated_start_seconds": 2693.849815,
+      "blocked_edge": [
+        3,
+        0
+      ],
+      "direct_source_only": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": null,
+        "first_passage_event": 12,
+        "first_passage_steps": 14,
+        "goal": 0
+      },
+      "full": {
+        "blocked_primary_attempts": 2,
+        "censored_at_steps": null,
+        "first_passage_event": 23,
+        "first_passage_steps": 28,
+        "goal": 0
+      },
+      "goal_zone": 0,
+      "same_audio_frames_and_dose": true,
+      "shuffled_audio_frames": {
+        "blocked_primary_attempts": 1,
+        "censored_at_steps": 29,
+        "first_passage_event": null,
+        "first_passage_steps": null,
+        "goal": 0
+      },
+      "source_frame_permutation": [
+        0,
+        7,
+        20,
+        9,
+        16,
+        22,
+        11,
+        4,
+        12,
+        18,
+        6,
+        14,
+        21,
+        17,
+        2,
+        5,
+        19,
+        1,
+        3,
+        23,
+        8,
+        10,
+        13,
+        15
+      ],
+      "source_frame_start": 2693,
+      "trial": 15
+    }
+  ],
+  "windows_selected_rule": "S19 labels without question mark at or after 440s, spaced at least 35s"
+}

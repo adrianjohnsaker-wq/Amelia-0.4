@@ -1,0 +1,138 @@
+{
+  "last_exchange": {
+    "exchange": 24,
+    "from_zone": 6,
+    "process_memory": {
+      "current_zone_profile": [
+        0.227868,
+        0.334968,
+        0.382494,
+        0.811765,
+        0.227868,
+        0.284002,
+        0.755157,
+        0.239825,
+        0.326571,
+        0.330684
+      ],
+      "dominant_zone": 3,
+      "history_depth": 28,
+      "interpretive_contribution": "The Z6\u2192Z3 path has already occurred 7 time(s) in retained process history. The present event therefore recurs through a previously deformed field; the strongest retained zone after this update is Z3.",
+      "module": "ProcessFieldMemory",
+      "persistence_scope": "python_process_session",
+      "previous_zone_profile": [
+        0.225987,
+        0.33755,
+        0.387057,
+        0.804588,
+        0.225987,
+        0.28446,
+        0.753289,
+        0.238442,
+        0.328804,
+        0.333088
+      ],
+      "prior_same_path_count": 7,
+      "relay_marker": "PFM-028-da234787e7de",
+      "schema": "amelia-p3.11-process-field-memory-v1",
+      "state_digest": "da234787e7de80beebb0abc17b16d74fea726e7425c606bf13a8467451f44bf6",
+      "status": "contribution_ready",
+      "transition": {
+        "event_type": "ACOUSTIC_SOURCE",
+        "from": 6,
+        "to": 3
+      }
+    },
+    "source_input": {
+      "end_hz": 1530,
+      "from_zone": 3,
+      "rms": 0.07,
+      "start_hz": 990,
+      "to_zone": 6
+    },
+    "source_output_centroid_hz": 1259.6201217047042,
+    "terminal": {
+      "classification": "Cyclic Chronodemon",
+      "key": "2-4",
+      "mesh": "Mesh-08",
+      "name": "Skoodu",
+      "netSpan": "4::2",
+      "pitch": "Ana-6",
+      "serial": 8,
+      "zones": [
+        2,
+        4
+      ]
+    },
+    "to_zone": 3
+  },
+  "live_log_sha256": "65f9cfaf588a0eba70b7152273e78bff21ccf0b2959d42572c8ea7a32bfe8be6",
+  "provenance": "ProcessFieldMemory.py session replay of recorded live transitions; not the tablet instance",
+  "second_exchange": {
+    "exchange": 2,
+    "from_zone": 8,
+    "process_memory": {
+      "current_zone_profile": [
+        0.02352,
+        0.02352,
+        0.02352,
+        0.02352,
+        0.02352,
+        0.02352,
+        0.02352,
+        0.06384,
+        0.16344,
+        0.12552
+      ],
+      "dominant_zone": 8,
+      "history_depth": 2,
+      "interpretive_contribution": "The transition extends retained process into Z9 while preserving deformation accumulated by earlier events. The strongest current field concentration is Z8 (0.163).",
+      "module": "ProcessFieldMemory",
+      "persistence_scope": "python_process_session",
+      "previous_zone_profile": [
+        0.012,
+        0.012,
+        0.012,
+        0.012,
+        0.012,
+        0.012,
+        0.012,
+        0.054,
+        0.114,
+        0.012
+      ],
+      "prior_same_path_count": 0,
+      "relay_marker": "PFM-002-35f553cd0f83",
+      "schema": "amelia-p3.11-process-field-memory-v1",
+      "state_digest": "35f553cd0f8379e88a2c9407ad6e3c66bd8539e5b6ee267afd5ca63404cbfeee",
+      "status": "contribution_ready",
+      "transition": {
+        "event_type": "ACOUSTIC_SOURCE",
+        "from": 8,
+        "to": 9
+      }
+    },
+    "source_input": {
+      "end_hz": 1890,
+      "from_zone": 7,
+      "rms": 0.07,
+      "start_hz": 1710,
+      "to_zone": 8
+    },
+    "source_output_centroid_hz": 1793.1574478032032,
+    "terminal": {
+      "classification": "Amphidemon",
+      "key": "0-1",
+      "mesh": "Mesh-00",
+      "name": "Lurgo",
+      "netSpan": "1::0",
+      "pitch": "Ana-1",
+      "serial": 0,
+      "zones": [
+        0,
+        1
+      ]
+    },
+    "to_zone": 9
+  }
+}

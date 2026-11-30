@@ -1,0 +1,369 @@
+{
+  "correct": 23,
+  "details": [
+    {
+      "blind_state_distances": [
+        0.0,
+        0.0
+      ],
+      "candidate_destinations": [
+        1,
+        1
+      ],
+      "classified_correctly": true,
+      "index": 0,
+      "indistinguishable_state_tie": true,
+      "relative_spectral_error": 6.123048273029286e-10,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.002406241883103193
+      ],
+      "candidate_destinations": [
+        9,
+        9
+      ],
+      "classified_correctly": true,
+      "index": 1,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 4.120830540710733e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.008520563361656316
+      ],
+      "candidate_destinations": [
+        1,
+        1
+      ],
+      "classified_correctly": true,
+      "index": 2,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 3.784314052864967e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        0.01041393297462587,
+        0.0
+      ],
+      "candidate_destinations": [
+        8,
+        8
+      ],
+      "classified_correctly": true,
+      "index": 3,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 1.0894960272036339e-08,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.0013453624047073702
+      ],
+      "candidate_destinations": [
+        9,
+        9
+      ],
+      "classified_correctly": true,
+      "index": 4,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 9.769484648306944e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.0009899494936611703
+      ],
+      "candidate_destinations": [
+        1,
+        1
+      ],
+      "classified_correctly": true,
+      "index": 5,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 4.160093311821243e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        1.4143234424982145,
+        0.0
+      ],
+      "candidate_destinations": [
+        8,
+        2
+      ],
+      "classified_correctly": true,
+      "index": 6,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 1.043864837337872e-08,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        1.4143309336926773
+      ],
+      "candidate_destinations": [
+        5,
+        7
+      ],
+      "classified_correctly": true,
+      "index": 7,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 4.094451032668758e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        0.0019798989873223336,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 8,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.788257416929304e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.008648699324175863,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 9,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 4.092530442979467e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.011296016997154351,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 10,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 7.072020736896786e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.013061010680647954,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 11,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.600738886534461e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0071470273540822525,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 12,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 7.48608722098434e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0027037011669191605,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 13,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.945718230895761e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        1.4142651766907082,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 14,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.4473872455230875e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0019104973174542954,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 15,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.39918262755981e-10,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.009000555538409841
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 16,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 7.533810166743096e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        0.0018973665961010292,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 17,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 7.063087597792435e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": false,
+      "index": 18,
+      "indistinguishable_state_tie": true,
+      "relative_spectral_error": 6.315716177273769e-10,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0,
+        0.00037416573867738817
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 19,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 8.37507281283739e-09,
+      "self_slot_chosen": 0
+    },
+    {
+      "blind_state_distances": [
+        0.005509083408335724,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 20,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.0787115333467186e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0026343879744638995,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 21,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.424774659238224e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.0021400934559032882,
+        0.0
+      ],
+      "candidate_destinations": [
+        6,
+        6
+      ],
+      "classified_correctly": true,
+      "index": 22,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.9623751421529364e-09,
+      "self_slot_chosen": 1
+    },
+    {
+      "blind_state_distances": [
+        0.01282926342390708,
+        0.0
+      ],
+      "candidate_destinations": [
+        3,
+        3
+      ],
+      "classified_correctly": true,
+      "index": 23,
+      "indistinguishable_state_tie": false,
+      "relative_spectral_error": 6.5191962318615984e-09,
+      "self_slot_chosen": 1
+    }
+  ],
+  "max_relative_spectral_error": 1.0894960272036339e-08,
+  "pairs": 24,
+  "scope": "Each blind candidate is processed from the same actual Amelia pre-state; the chosen candidate has the closer post-state to an explicit prediction of its own outgoing pulse. This new exact-echo comparator is a narrow Z-like instrument test, not the original QUATERMASS semantic reader or proof of an other mind.",
+  "state_ties": 2
+}
