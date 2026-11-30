@@ -1,0 +1,30 @@
+{
+  "active_source_events_retained": 24,
+  "archive_source_events_retained": 120,
+  "checkpoint_sha256": "1ad2c0ae3e0657b452a641ff8652f79b8792e85d53ceb8c4172a9a74220288bf",
+  "chosen_route_changes": 1,
+  "elapsed_seconds": 600.0084986686707,
+  "example": {
+    "memory_erased": {
+      "from": 1,
+      "gates": [
+        "ccru-1-7"
+      ],
+      "terminal": "Ixix",
+      "to": 7
+    },
+    "memory_intact": {
+      "from": 1,
+      "gates": [
+        "ccru-1-1"
+      ],
+      "terminal": "Ixix",
+      "to": 1
+    },
+    "probe_index": 0
+  },
+  "gate_score_changes": 8,
+  "qualification": "The ablation removes all current EncounterMemory, not just source-specific memory. Probes are previously inspected source data. This is a single research-port trajectory; not a P or I7 pass.",
+  "same_state_memory_ablation_probes": 8,
+  "silent_steps": 10
+}
