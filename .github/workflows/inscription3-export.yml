@@ -1,0 +1,35 @@
+# INSCRIPTION-3 export (Amendment 3, credential route (c)). Reads the twelve LONG-1 start records (start-c01 to start-c12) once,
+# through the DESIRE-2 Amendment 1 pacing preload, and writes them to experiments/inscription3/harness/starts with a SHA-256 manifest.
+# It writes nothing to the database. Secrets: SUPABASE_URL and SB_SECRET_KEY (mapped to the harness's names).
+# Trigger: experiments/inscription3/export.trigger. Runs only on branch ccr-3c76b4a7-v6pmxg.
+name: INSCRIPTION-3 export
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/inscription3/export.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: inscription3-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: export the twelve start records (read-only, paced)
+        working-directory: experiments/inscription3/harness/experiments/live-amelia/inscription2
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          AMELIA_SUPABASE_SERVICE_KEY: ${{ secrets.SB_SECRET_KEY }}
+          SLOT_CLASS: '0'
+          SLOT_CLASSES: '1'
+        run: bun --preload ../desire2/amend1/slots.ts export3.ts
+      - name: commit the export
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/harness/starts
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3: the twelve LONG-1 start records exported read-only (SHA-256 manifest in starts/MANIFEST.tsv)"
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done

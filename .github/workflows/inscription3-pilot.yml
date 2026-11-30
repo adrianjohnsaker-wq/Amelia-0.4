@@ -1,0 +1,40 @@
+# INSCRIPTION-3 pilot (Amendment 3): copies 1-12, the copies with start records; six arms (U, I, Y, S, D, T), ten days; structural output
+# only. It reads no database and needs no key: the start records come from experiments/inscription3/harness/starts (written once by
+# inscription3-export.yml). Exploratory; nothing from it enters the registered analysis. Trigger: experiments/inscription3/pilot.trigger.
+name: INSCRIPTION-3 pilot
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/inscription3/pilot.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: inscription3-pilot
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        copy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: pilot copy ${{ matrix.copy }} (six arms, ten days; structural output only)
+        working-directory: experiments/inscription3/harness
+        env:
+          MODE: pilot3
+          COPY: '${{ matrix.copy }}'
+          OUT: '${{ github.workspace }}/experiments/inscription3/pilot/pilot3-c${{ matrix.copy }}.json'
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/experiments/inscription3/pilot"
+          bun run experiments/live-amelia/inscription2/run_i3.ts
+      - name: commit the copy's pilot output
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/pilot
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3 pilot: copy ${{ matrix.copy }} (structural output; copies 1-12, exploratory)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done
