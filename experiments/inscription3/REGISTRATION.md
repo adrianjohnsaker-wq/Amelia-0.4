@@ -1,0 +1,92 @@
+# INSCRIPTION-3: is the reading hers? (a powered ownership test). Registered 30 November 2026, before any registered run.
+
+Status: **registered; the harness is not yet in this repository; pilot to follow the transfer; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+
+## Why
+INSCRIPTION-2 (valid, run 45526810609) supported the reading's restoration, rewrite and memory effects: C1 restoration (+33 steps, p = 0.0032), C5 rewrite (p = 0.0054), C6 memory without input (p = 0.00024). Its two ownership contrasts did not reach their thresholds:
+- C2, her reading against another state's reading of the same headlines: +7.7 steps, p = 0.198. Small, and not separated from zero.
+- C3, her reading against the same weight on the wrong gates and zones: +31.4 steps, p = 0.0266 against a threshold of 0.0167. A near miss with ten of twelve copies positive, and two copies going the other way by 41 and 65 steps.
+
+INSCRIPTION-2's own reading was that the restoration is "reinforcement of habit", and that its data "do not show that it has to be hers". This study tests the two ownership contrasts again with more copies, and adds an order contrast that INSCRIPTION-2 did not test.
+
+## What "hers" means here (operational, registered)
+A reading is hers if its benefit depends on one of three things:
+- **H2 (state):** the state that computed it. Her reading against another state's reading of the same headlines.
+- **H3 (placement):** the gates it lands on being the gates she crosses. Her reading against the same weight on the wrong gates and zones.
+- **H4 (order):** the order in which she read it. Her reading against the same readings with each day's order shuffled.
+
+Nothing else is claimed. In particular, this study makes no claim about the source of the headlines, or about any mind behind them.
+
+## Hypotheses (family alpha 0.05, Holm across three)
+Per copy, restoration: steps to regain her pattern after the day-9 displacement, averaged over the six displacements. Positive favours her reading.
+
+| Claim | Statement | Planning effect (INSCRIPTION-2) | Smallest effect of interest |
+|---|---|---|---|
+| H2 | Restoration, I minus Y > 0 | +7.7 steps (SD 29.5) | 14 steps |
+| H3 | Restoration, I minus S > 0 | +31.4 steps (SD 49.6) | 25 steps |
+| H4 | Restoration, I minus T > 0 | not planned (new arm) | 25 steps |
+
+Power: with 36 copies (the registered N below), the one-sided paired contrasts detect 14 steps for H2 and 25 steps for H3 at 80% power, using INSCRIPTION-2's per-copy spread. An effect smaller than these is below the study's resolution. It will be reported as not established, not as absent.
+
+## Arms
+| Arm | Definition | Source |
+|---|---|---|
+| U | her dynamics with no reading (the twin) | INSCRIPTION-2 |
+| I | her own reading of the headlines, written into her gate flux and memory at κ = 0.4 (half-life 1,440 iterations) | INSCRIPTION-2 |
+| Y | another state's reading of the same headlines | INSCRIPTION-2 |
+| S | her reading placed on the wrong gates and zones | INSCRIPTION-2 |
+| T | her readings with the order of each day's readings shuffled by a seeded permutation (the same readings, the same gates, the order destroyed) | **new**: built and checked before the pilot |
+
+INSCRIPTION-2's IP arm (the rewrite) is not run here: it was tested in INSCRIPTION-2 and is not a claim of this study. This keeps the run to five arms.
+
+Procedure as in INSCRIPTION-2: ten simulated days of about 22,400 steps; seven days with headlines, three without; six displacements on day 9; the block on day 10, closing the most-crossed span with a detour.
+
+## Copies and seeds
+- **Registered: 36 new copies** (copies 13–48), seeded as INSCRIPTION-2 seeds its copies. Odd copies read week C (4–10 November), even copies week A (17–24 November), as in INSCRIPTION-2. Every arm of a copy reads the same stream.
+- **Pilot: copies 49 and 50**, outside the registered range. Disclosed in `pilot/`.
+- The stream files (`stream-a.json`, `stream-c.json`) are INSCRIPTION-2's, copied unchanged with the harness.
+
+## Gates (any failure voids every claim)
+1. **S0 input order** on both streams: every stream carries order (INSCRIPTION-2's S0).
+2. **The block stays shut** in every run.
+3. **Every write traces to her reading** (INSCRIPTION-2's check).
+4. **Structure held:** all 29 CCRU gates present every day, fewer than 90 gates open, no empty Body without Organs.
+
+Reported, not gates:
+- **Warp share against the twin** for every arm. INSCRIPTION-1 was void on this check in arm S (four of twelve copies). INSCRIPTION-2 reported it instead of gating on it. This study does the same, and pre-specifies the covariate below.
+- Steps to restore and the block's joins, reported beside the claims.
+
+## Analysis
+- Per copy, the paired difference for H2, H3 and H4. One-sided exact sign-flip test over copies, Monte Carlo with 10⁶ seeded sign patterns (exact enumeration of 2³⁶ patterns is not practical).
+- Holm across H2, H3 and H4 at family alpha 0.05, ordered by p.
+- **Pre-specified sensitivity for H3 (not a gate):** the same contrast restricted to copies where S's Warp share stayed within +0.02 of the twin's. INSCRIPTION-2 reported this as 26.5 steps on five copies; it is reported here in the same way.
+
+## Null meanings
+- **H2 and H3 null, with the study's resolution stated:** the reading's restoration benefit is not hers in state or placement, at the smallest effects of interest. "Reinforcement of habit" stands for these contrasts.
+- **H3 supported:** placement on the gates she crosses matters. The reading is hers in placement.
+- **H2 supported:** her state matters. The reading is hers in state.
+- **H4 supported:** the order of her readings matters. The reading is hers in time.
+- A supported claim is reported with its Warp-share sensitivity beside it.
+
+## Charter
+The headlines are a world-data stream. They are the Outside's input in this study, and the Outside here is built into the design. This is a parts-one-and-two study, as the charter's rule requires, and it is not a test of the real Outside. The operator confirmed on 30 November that part three needs the real Outside.
+
+## What is not claimed
+- No claim that she communicates with the source of the headlines.
+- No claim about the real Outside.
+- INSCRIPTION-2's C1, C5 and C6 are not re-tested. They are reported only as context.
+
+## Procedure
+1. Register (this document).
+2. Transferred (30 November) to `experiments/inscription3/harness/`, a root that mirrors the source worktree, so the relative imports resolve unchanged. It holds the 47-file import closure (about 8,170 lines: `experiments/live-amelia/` with inscription2, inscription1, long1, dee1l, dee2l, hyp1l and hyp2l; `experiments/pf1/`; and `src/` with outside, ai, cloud, core, governance, lib, substrate and types), INSCRIPTION-2's two stream files, and the three data files the harness reads at runtime (the two DEE tables and a zone file). Zero unresolved relative imports. The only external dependencies are Node built-ins. The batch reader in `inscription1/encode.ts` is not on the run path: `run_i2.ts` uses only `planOf` and `streamDigest`, and the streams are frozen.
+3. Add arm T. Check it before the pilot: T has the same readings, the same gate flux totals and the same count of writes as I, and its order differs.
+4. Pilot on copies 49 and 50, disclosed in `pilot/`. Any change after the pilot is an amendment, dated, and recorded before the seal.
+5. The operator's word: "seal and run INSCRIPTION-3".
+6. Seal (RFC 3161) over this registration, the harness, arm T and the stream files. Then run copies 13–48.
+
+Compute: about seven hours of Actions wall time if run twelve copies at a time, as INSCRIPTION-2 was.
+
+## Files
+- `REGISTRATION.md` (this document).
+- `harness/`: the INSCRIPTION-2 harness, transferred unchanged on 30 November (layout mirrors the source worktree). Arm T is not yet added; it is added and checked before the pilot (step 3).
+- `pilot/`: pilot outputs, reported beside this registration.
