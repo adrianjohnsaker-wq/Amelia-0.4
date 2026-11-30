@@ -1,0 +1,16 @@
+{
+  "active_vs_erased_memory_bias_distance": 0.4357553327269788,
+  "after_checkpoint_sha256": "3d13ad2d8c4bfb045dd9caf4ae24ea56c79496e54ac5df66bd91f4eb3a33538a",
+  "before_checkpoint_sha256": "ff0d3d13bb2ed0833ddeeeaff86adcbc8bbd01ed6224357c4bae6f7a2f3198b2",
+  "completed_silent_steps": 5,
+  "elapsed_seconds": 5.005714178085327,
+  "initial_active_source_events": 24,
+  "initial_archive_source_events": 120,
+  "max_common_gate_score_delta": 0.11060927999999981,
+  "restored_active_source_events": 24,
+  "restored_archive_source_events": 120,
+  "same_state_probe_count": 8,
+  "same_state_route_differences": 0,
+  "scope": "short elapsed research-port restart check, not the 24-hour outcome or the live tablet",
+  "source_history_replays_after_checkpoint": 0
+}

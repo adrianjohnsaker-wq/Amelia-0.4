@@ -1,0 +1,68 @@
+name: Amelia 0.4 cross-job memory check
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/cross-job-memory.trigger]
+permissions: {contents: read, actions: read}
+jobs:
+  first:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-active-acoustic-loop
+          run-id: 46325743791
+          github-token: ${{ github.token }}
+          path: active_input
+      - run: python experiments/amelia04_active_20261129/durable_silent_day.py bootstrap --archive source_input/output/archive --active active_input/active --out initial --interval-seconds 1
+      - uses: actions/upload-artifact@v4
+        with: {name: amelia04-cross-job-initial, path: 'initial/', retention-days: 90}
+  second:
+    needs: first
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with: {name: amelia04-cross-job-initial, path: previous}
+      - run: python experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out middle --ticks 2 --interval-seconds 1
+      - uses: actions/upload-artifact@v4
+        with: {name: amelia04-cross-job-middle, path: 'middle/', retention-days: 90}
+  third:
+    needs: second
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with: {name: amelia04-cross-job-middle, path: previous}
+      - uses: actions/download-artifact@v4
+        with: {name: amelia04-cross-job-initial, path: initial}
+      - run: python experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out final --ticks 3 --interval-seconds 1
+      - run: python experiments/amelia04_active_20261129/durable_cross_job_check.py --initial initial/CHECKPOINT.json --final final/CHECKPOINT.json --out final/CROSS_JOB_RESULT.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: amelia04-cross-job-final, path: 'final/', if-no-files-found: warn, retention-days: 90}

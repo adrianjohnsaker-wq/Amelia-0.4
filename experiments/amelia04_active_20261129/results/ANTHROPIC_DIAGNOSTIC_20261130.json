@@ -1,0 +1,27 @@
+{
+  "assignment_prefix_removed": false,
+  "bearer_prefix_removed": false,
+  "checks": [
+    {
+      "detail_class": "invalid_key_reported",
+      "error_type": "authentication_error",
+      "header": "bearer",
+      "http_status": 401,
+      "transport_class": null
+    },
+    {
+      "detail_class": "invalid_key_reported",
+      "error_type": "authentication_error",
+      "header": "x-api-key",
+      "http_status": 401,
+      "transport_class": null
+    }
+  ],
+  "credential_contents_logged": false,
+  "key_has_anthropic_prefix": true,
+  "key_has_internal_whitespace": false,
+  "key_present": true,
+  "outer_whitespace_removed": false,
+  "surrounding_quotes_removed": false,
+  "workspace_header_present": false
+}
