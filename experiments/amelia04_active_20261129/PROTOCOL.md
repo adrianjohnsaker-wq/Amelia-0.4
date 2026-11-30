@@ -34,6 +34,8 @@ The active pilot has 24 live exchanges. One tick is one 2,048-sample model block
 
 Before each live source call, a ridge decoder records a forecast of the next acoustic spectral centroid from the past three observed feature vectors and the imminent pulse. The matched history reader sees the same inputs; the full reader additionally sees the current Numogram activation, memory and zone. Both use the same regularization, begin scoring after four observed responses, and are assessed descriptively within a single session. No claim of independent replication or matched linguistic comparison is made.
 
+A text-based local language-model comparison is added after the live run. It receives only the recorded past acoustic features, input pulse frequencies and response centroids, plus the next pulse; no future response is included in its prompt. The recorded online forecasts are compared on the same scorable cases. The text reader's predictions are post-hoc, not sealed before the source responded, and the small model is not the unavailable tablet relay. This single-session comparison is exploratory.
+
 The configured Anthropic relay returned HTTP 401 at preflight. A local language model may render the recorded 0.4 event, but its words are a relay output, not the tablet's own running instance. Record prompt, model, output and faithfulness assessment; reject unsupported claims.
 
 ## Elapsed silent-day continuation
