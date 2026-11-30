@@ -1,0 +1,17 @@
+{
+  "active_source_events_retained": 24,
+  "archive_source_events_retained": 120,
+  "arms_verified": [
+    "active",
+    "active_memory_erased",
+    "archive",
+    "archive_shuffled"
+  ],
+  "completed_silent_steps": 5,
+  "elapsed_seconds": 36.56757688522339,
+  "final_sha256": "0df9aeec97a25b6964820d8c573b4ed337a033e23420749243cc54954b7128fc",
+  "initial_sha256": "c46545c586b66b48cb86d20d4108c0dbb8df48b76f360a15671de32c935c1a56",
+  "scope": "Three separate GitHub Actions jobs; short engineering check; not the 24-hour result.",
+  "source_history_replays_after_checkpoint": 0,
+  "status": "passed"
+}
