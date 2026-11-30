@@ -201,13 +201,46 @@ def analyse(eps, dec, ref, extras, label):
                    "first_passage_partner_mean_step": round(mean([v for v in wb if v is not None]), 2) if any(v is not None for v in wb) else None}
     out["transduction"] = {"share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": round(mean(col("share_exit_visible")), 4)}
     out["lemur_layer_descriptive"] = lemur_layer(eps)
+    out["O1_uncued_twin_order"] = o1_order(eps)
     return out
+
+
+def plugin_mi(a, b):
+    """Plug-in mutual information in bits between two equal-length sequences."""
+    n = len(a)
+    joint, px, py = collections.Counter(zip(a, b)), collections.Counter(a), collections.Counter(b)
+    return sum((c / n) * math.log2((c / n) / ((px[x] / n) * (py[y] / n))) for (x, y), c in joint.items())
+
+
+def o1_order(eps):
+    """R2 check O1 (GR3T_R2_AMENDMENT.md section 4): the uncued twin's own order. Per episode, the lag-1 plug-in MI of the zone
+    sequence minus its mean over 20 time-shuffled copies; the mean over episodes, with a 95% episode-cluster interval.
+    Pass: point >= 0.10 bits and the lower bound > 0.05 bits."""
+    gaps = []
+    for k, e in enumerate(eps):
+        z = list(e["x_twin"])
+        if len(z) < 3:
+            continue
+        rng = random.Random(SEED + k)
+        nulls = []
+        for _ in range(20):
+            p = z[:]
+            rng.shuffle(p)
+            nulls.append(plugin_mi(z[:-1], p[1:]))
+        gaps.append(plugin_mi(z[:-1], z[1:]) - mean(nulls))
+    point = mean(gaps)
+    lo, hi = interval(gaps)
+    return {"episodes": len(gaps), "point_bits": round(point, 4), "ci95": [round(lo, 4), round(hi, 4)],
+            "pass": bool(point >= 0.10 and lo > 0.05)}
 
 
 def codes(res):
     """The codebook's reading, capped at I5 for this study. Z first (void if it fails), then C (I4: live above the delayed, shuffled and uncued partner), then U against the
     content-scrambled partner (I5). These are readings of descriptive contrasts under the codebook's wording; no threshold was set by the operator."""
     cm = res["information_cue_adds_to_partner_bits"]
+    o1 = res["O1_uncued_twin_order"]
+    if not o1["pass"]:
+        return {"code": "V", "why": "O1 failed: the uncued twin's stream has too little order (R2 section 4)", "O1": False}
     s0 = res["S0_structure_only_symbols_reader_live_minus_shuffled_own_streams"]
     if not s0["ci95"][1] < 0:
         return {"code": "V", "why": "S0 failed: the partner's stream has no order beyond its shuffled self", "S0": False}

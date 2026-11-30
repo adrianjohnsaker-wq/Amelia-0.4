@@ -1,5 +1,6 @@
 name: GOAL-RESPONSE-3T (a gap-junction tissue as the partner; can the 0.4 Numogram read a partner of another kind?)
 
+# R2 (this branch): experiments/goal_response_3t_20261130/GR3T_R2_AMENDMENT.md (drift 0.5, strength 0.10, check O1, test seeds 65,000,000). R1 is sealed on goal-response-3t-20261130.
 # Design: experiments/goal_response_3t_20261130/GR3_DESIGN.md; amendments: GR3_AMENDMENTS.md; registration: REGISTRATION_3T.md (sections 1 to 12).
 # Pilot: the self-test and the training fit (training seeds only). No provider call and no secret in any job. Started by committing a UTC time to a trigger file:
 #   pilot.trigger  self-test, training fit of the reader's floor; CONSTANTS_FITTED.json committed (no test seed used)
@@ -7,7 +8,7 @@ name: GOAL-RESPONSE-3T (a gap-junction tissue as the partner; can the 0.4 Numogr
 #   run.trigger    verify the seal and the sources, then blocks 1 to 4 (48 episodes), the re-seating arm, the switch block, and the analysis (result/ committed)
 on:
   push:
-    branches: [goal-response-3t-20261130]
+    branches: [goal-response-3t-order-20261130]
     paths: ['experiments/goal_response_3t_20261130/pilot.trigger', 'experiments/goal_response_3t_20261130/seal.trigger', 'experiments/goal_response_3t_20261130/run.trigger']
 
 permissions:
@@ -65,7 +66,7 @@ jobs:
           mkdir -p $L/pilot && cp pilot_out/train.out.txt $L/pilot/
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $L/pilot $L/CONSTANTS_FITTED.json; git commit -qm 'GOAL-RESPONSE-3T pilot: self-test and training fit (training seeds only)'
-          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3t-20261130 && git push -q origin HEAD:goal-response-3t-20261130 && break; sleep $((2**i)); done
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3t-order-20261130 && git push -q origin HEAD:goal-response-3t-order-20261130 && break; sleep $((2**i)); done
 
   seal:
     needs: which
@@ -88,12 +89,12 @@ jobs:
           import datetime, hashlib, json, os, pathlib
           from drift1a_c1.beacon import Sealer
           L = pathlib.Path(os.environ['L']); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
-          files = [str(L / 'REGISTRATION_3T.md'), str(L / 'GR3_DESIGN.md'), str(L / 'GR3_AMENDMENTS.md'), str(L / 'CONSTANTS_FITTED.json'), str(L / 'bank.json'),
+          files = [str(L / 'GR3T_R2_AMENDMENT.md'), str(L / 'REGISTRATION_3T.md'), str(L / 'GR3_DESIGN.md'), str(L / 'GR3_AMENDMENTS.md'), str(L / 'CONSTANTS_FITTED.json'), str(L / 'bank.json'),
                    *sorted(str(p) for p in L.glob('*.py')),
                    'experiments/pandemonium/pandemonium.py', 'experiments/pandemonium/pandemonium-45.json',
                    'Numogram.py', 'FullNumogram.py', 'ProcessFieldMemory.py', 'P312AssayCore.py', '.github/workflows/goal-response-3t.yml']
           b = {'schema': 'GR3T_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'blocks': 4, 'episodes_per_block': 12,
-               'steps': 24, 'kappa_a': 0.35, 'tissue_noise': 0.05, 'tissue_strength': 0.42, 'test_seed_base': 64000000,
+               'steps': 24, 'kappa_a': 0.35, 'tissue_noise': 0.05, 'tissue_drift': 0.5, 'tissue_strength': 0.10, 'test_seed_base': 65000000, 'order_check': 'O1 (uncued twin)',
                'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in files]}
           (L / 'seal').mkdir(exist_ok=True); (L / 'seal/GR3T_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
           imprint = sha(L / 'seal/GR3T_BUNDLE.json'); Sealer().seal(L / 'seal', imprint)
@@ -101,7 +102,7 @@ jobs:
           PY
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $L/seal; git commit -qm 'GOAL-RESPONSE-3T registration sealed (RFC3161)'
-          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3t-20261130 && git push -q origin HEAD:goal-response-3t-20261130 && break; sleep $((2**i)); done
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3t-order-20261130 && git push -q origin HEAD:goal-response-3t-order-20261130 && break; sleep $((2**i)); done
 
   verify:
     needs: which
@@ -167,4 +168,4 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add $L/result; git commit -qm 'GOAL-RESPONSE-3T result'
-          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3t-20261130 && git push -q origin HEAD:goal-response-3t-20261130 && break; sleep $((2**i)); done
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3t-order-20261130 && git push -q origin HEAD:goal-response-3t-order-20261130 && break; sleep $((2**i)); done

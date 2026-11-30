@@ -29,9 +29,9 @@ import grlib as G  # noqa: E402
 N_CELLS = 10
 K_SUB = 8
 DT = 0.1
-NOISE = 0.05        # registered primary setting (REGISTRATION_3T.md section 2)
-STRENGTH = 0.42     # fitted on fresh seeds 300000 to 300149 at NOISE 0.05 (section 2)
-DRIFT = 0.05
+NOISE = 0.05        # registered setting, unchanged in R2 (GR3T_R2_AMENDMENT.md section 2)
+STRENGTH = 0.10     # R2: matched on training seeds 91,000,000 to 91,000,149 (GR3T_R2_AMENDMENT.md section 3)
+DRIFT = 0.5         # R2: was 0.05 in R1; the R1 stream had no order (diagnostics/DIAGNOSIS.md)
 VIRTUAL_DRAWS = 512
 
 
