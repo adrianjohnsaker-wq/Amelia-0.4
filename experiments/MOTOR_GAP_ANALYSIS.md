@@ -2,6 +2,8 @@
 
 Date: 30 November 2026. Branch: `ccr-3c76b4a7-v6pmxg`. The index of every `RESULT.txt` in this repository is `experiments/INDEX.md` (built by `experiments/results_index.py`).
 
+**Superseded in part:** the operator's decisions of 30 November, and what they produced (MOTOR-1 registered and piloted; INSCRIPTION-3 registered with its harness and amendment 1; MORPH-1 closed; the WORLD-2 gap), are in `experiments/PROGRAMME_STATUS_30NOV.md`. Section 9 below lists the decisions as they stood before that.
+
 ## Summary
 
 - The review is right that the centre of the programme is the desiring motor and the Levin-type question. But much of what it lists as next has already been registered, sealed and run: Stages 1, 2 and 3 (`disj1`, `disj2`, `refrain1`, `refrain2`, `conj1`), Stage 5 (INSCRIPTION-1 and INSCRIPTION-2) and Stage 6 (CANON-1). Stage 10's WIRING-1 stage 2 has also run.
