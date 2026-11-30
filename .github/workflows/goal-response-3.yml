@@ -1,0 +1,230 @@
+name: GOAL-RESPONSE-3 (can the 0.4 Numogram learn to read a Cybergothic population that answers its position, and how fast?)
+
+# Design: experiments/goal_response3_20261130/DESIGN.md; registration: REGISTRATION.md. Runs in Amelia-0.4 on the pinned environment of GOAL-RESPONSE-2 (Python 3.8, torch 1.8.1+cpu; the engine is standard library only).
+# No database, no provider call and no secret in the pilot, seal or run jobs. Started by committing a UTC time to one trigger file on this branch:
+#   pilot.trigger  the self-test, the labelled training episodes and the fitted partner tables (absorbing and re-seating), and an exploratory block 0 (disclosed in full, entering no result); pilot/ and the tables committed
+#   seal.trigger   RFC 3161 seal over the registration, the design, the code, the pilot, the engine and the 0.4 source (once)
+#   run.trigger    verify the seal and the sources, then blocks 1 to 4 (the registered 48 episodes), the re-seating arm, the switch block, and the analysis (result/ committed)
+#   relay.trigger  the matched language relay, using the sealed relay.py of GOAL-RESPONSE-2 unchanged (needs a valid ANTHROPIC_API_KEY secret; at most 36 calls per block; stops on the first provider error)
+on:
+  push:
+    branches: [goal-response-3-20261130]
+    paths: ['experiments/goal_response3_20261130/pilot.trigger', 'experiments/goal_response3_20261130/seal.trigger', 'experiments/goal_response3_20261130/run.trigger', 'experiments/goal_response3_20261130/relay.trigger']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gr3
+  cancel-in-progress: false
+
+env:
+  L: experiments/goal_response3_20261130
+  G2: experiments/goal_response_20261128
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  which:
+    runs-on: ubuntu-22.04
+    outputs:
+      kind: ${{ steps.k.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: k
+        run: |
+          ch=$(git diff --name-only HEAD~1 HEAD)
+          if echo "$ch" | grep -qx "$L/run.trigger"; then echo kind=run >> $GITHUB_OUTPUT
+          elif echo "$ch" | grep -qx "$L/pilot.trigger"; then echo kind=pilot >> $GITHUB_OUTPUT
+          elif echo "$ch" | grep -qx "$L/seal.trigger"; then echo kind=seal >> $GITHUB_OUTPUT
+          elif echo "$ch" | grep -qx "$L/relay.trigger"; then echo kind=relay >> $GITHUB_OUTPUT
+          else echo kind=none >> $GITHUB_OUTPUT; fi
+
+  pilot:
+    needs: which
+    if: needs.which.outputs.kind == 'pilot'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Install the pinned CPU tensor dependencies (the same pins as GOAL-RESPONSE-2)
+        run: python -m pip install 'numpy==1.24.4' 'torch==1.8.1+cpu' -f https://download.pytorch.org/whl/torch_stable.html
+      - name: Self-test (sources, pandemonium, decoder whitelist, causality, the population process, commitments)
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: python $L/run_gr3.py --selftest
+      - name: Labelled training episodes and the fitted partner table (training seeds only, never a test seed)
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: |
+          set -euo pipefail
+          mkdir -p pilot_out
+          python -u $L/run_gr3.py --train 200 --out pilot_out/train | tee pilot_out/train.out.txt
+          cp pilot_out/train/TRAINING_MODEL.json $L/TRAINING_MODEL.json
+          python -u $L/run_gr3.py --train 200 --reseat --out pilot_out/train_reseat | tee pilot_out/train_reseat.out.txt
+          cp pilot_out/train_reseat/TRAINING_MODEL_RESEAT.json $L/TRAINING_MODEL_RESEAT.json
+      - name: Exploratory block 0 (absorbing Warp, re-seating arm, switch) and its analysis; none enters a result
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: |
+          set -euo pipefail
+          python -u $L/run_gr3.py --block 0 --out pilot_out | tee pilot_out/block0.out.txt
+          python -u $L/run_gr3.py --block 0 --reseat --out pilot_out | tee pilot_out/block0_reseat.out.txt
+          python -u $L/run_gr3.py --block 0 --switch --out pilot_out | tee pilot_out/block0_switch.out.txt
+          python $L/analyse_gr3.py --out pilot_out/analysis --exploratory pilot_out/block0 --secondary pilot_out/block0_reseat --switch pilot_out/block0_switch | tee pilot_out/analysis.out.txt
+          python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee pilot_out/ENV.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: gr3-pilot, path: pilot_out, if-no-files-found: error, retention-days: 90 }
+      - name: Commit pilot/ and TRAINING_MODEL.json
+        run: |
+          set -euo pipefail
+          mkdir -p $L/pilot
+          cp -r pilot_out/. $L/pilot/
+          find $L/pilot -name '*.json' -size +200k -exec xz -9 -f {} \;
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/pilot $L/TRAINING_MODEL.json $L/TRAINING_MODEL_RESEAT.json; git commit -qm 'GOAL-RESPONSE-3 pilot: self-test, training episodes and fitted tables, exploratory block 0 (enters no result)'
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3-20261130 && git push -q origin HEAD:goal-response-3-20261130 && break; sleep $((2**i)); done
+
+  seal:
+    needs: which
+    if: needs.which.outputs.kind == 'seal'
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: gr3-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Seal (RFC 3161)
+        env: { PYTHONPATH: '${{ github.workspace }}/gr3-pin', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          test ! -e $L/seal/receipt.json
+          python -m pip install -q -r gr3-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); G2 = pathlib.Path(os.environ['G2']); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          eng = pathlib.Path('experiments/cybergothic/engine_r7')
+          files = [str(L / 'REGISTRATION.md'), str(L / 'DESIGN.md'), str(L / 'TRAINING_MODEL.json'), str(L / 'TRAINING_MODEL_RESEAT.json'), str(L / 'bank.json'), *sorted(str(p) for p in L.glob('*.py')),
+                   *sorted(str(p) for p in G2.glob('*.py')), *sorted(str(p) for p in (L / 'pilot').rglob('*') if p.is_file()),
+                   *sorted(str(p) for p in eng.rglob('*') if p.is_file() and '__pycache__' not in p.parts), 'experiments/pandemonium/pandemonium.py', 'experiments/pandemonium/pandemonium-45.json',
+                   'Numogram.py', 'FullNumogram.py', 'ProcessFieldMemory.py', 'P312AssayCore.py', '.github/workflows/goal-response-3.yml']
+          b = {'schema': 'GR3_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'blocks': 4, 'episodes_per_block': 12, 'steps': 24,
+               'kappa_a': 0.35, 'volumes': [0, 10, 25, 50, 100, 200], 'headline_volume': 200, 'pulse': 1.0, 'warm': 30.0, 'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in files]}
+          (L / 'seal').mkdir(exist_ok=True); (L / 'seal/GR3_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(L / 'seal/GR3_BUNDLE.json'); Sealer().seal(L / 'seal', imprint)
+          assert Sealer().verify(L / 'seal', imprint)['status'] == 'PASS'; print('GR3_SEALED', imprint, len(files), 'files')
+          PY
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/seal; git commit -qm 'GOAL-RESPONSE-3 registration sealed (RFC3161)'
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3-20261130 && git push -q origin HEAD:goal-response-3-20261130 && break; sleep $((2**i)); done
+
+  verify:
+    needs: which
+    if: needs.which.outputs.kind == 'run' || needs.which.outputs.kind == 'relay'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: gr3-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Verify the seal and every sealed source
+        env: { PYTHONPATH: '${{ github.workspace }}/gr3-pin', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r gr3-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          b = json.loads((L / 'seal/GR3_BUNDLE.json').read_text())
+          assert Sealer().verify(L / 'seal', sha(L / 'seal/GR3_BUNDLE.json'))['status'] == 'PASS'
+          for x in b['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          print('GR3_SEAL_AND_SOURCES_VERIFIED', len(b['sourceSHA256']), 'files')
+          PY
+
+  run:
+    needs: [which, verify]
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Install the pinned CPU tensor dependencies
+        run: python -m pip install 'numpy==1.24.4' 'torch==1.8.1+cpu' -f https://download.pytorch.org/whl/torch_stable.html
+      - name: Self-test
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: python $L/run_gr3.py --selftest
+      - name: The registered blocks (1 to 4, absorbing Warp), the secondary re-seating arm, and the switch block
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: |
+          set -euo pipefail
+          mkdir -p gr3_out
+          for b in 1 2 3 4; do python -u $L/run_gr3.py --block $b --out gr3_out | tee gr3_out/block$b.out.txt; done
+          for b in 1 2 3 4; do python -u $L/run_gr3.py --block $b --reseat --out gr3_out | tee gr3_out/block${b}_reseat.out.txt; done
+          python -u $L/run_gr3.py --block 5 --switch --out gr3_out | tee gr3_out/block5_switch.out.txt
+          python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee gr3_out/ENV.txt
+      - name: Registered analysis
+        run: |
+          set -euo pipefail
+          mkdir -p $L/result
+          python $L/analyse_gr3.py --out $L/result gr3_out/block1 gr3_out/block2 gr3_out/block3 gr3_out/block4 \
+            --secondary gr3_out/block1_reseat gr3_out/block2_reseat gr3_out/block3_reseat gr3_out/block4_reseat --switch gr3_out/block5_switch | tee $L/result/analysis.out.txt
+          cp gr3_out/*.out.txt gr3_out/ENV.txt $L/result/
+          for d in gr3_out/block*/; do
+            n=$(basename $d); mkdir -p $L/result/$n
+            cp $d/summary.json $d/decision_lock.json $d/progress.jsonl $d/relay_prompts.json $L/result/$n/
+            for f in $d/*.json; do b=$(basename $f); case $b in summary.json|decision_lock.json|relay_prompts.json) ;; *) xz -9 -c $f > $L/result/$n/$b.xz ;; esac; done
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: gr3-run, path: gr3_out, if-no-files-found: error, retention-days: 90 }
+      - name: Commit result/
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/result; git commit -qm 'GOAL-RESPONSE-3 result'
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3-20261130 && git push -q origin HEAD:goal-response-3-20261130 && break; sleep $((2**i)); done
+
+  relay:
+    needs: [which, verify]
+    if: needs.which.outputs.kind == 'relay'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Relay self-test (the sealed relay.py of GOAL-RESPONSE-2, unchanged)
+        run: python $G2/relay.py --selftest
+      - name: Form of the repository secret (booleans and a length; never the value), written to the record
+        env: { RAW: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: |
+          mkdir -p $L/result/relay
+          python3 - <<'PY' | tee $L/result/relay/keycheck.txt
+          import json, os
+          raw = os.environ.get('RAW', '')
+          core = raw.strip().strip('"\'')
+          print('ANTHROPIC_KEY_FORM=' + json.dumps({'present': bool(raw), 'length': len(raw), 'starts_with_sk_ant_after_cleaning': core.startswith('sk-ant-'), 'whitespace_at_the_ends': raw != raw.strip(),
+                'quotes_present': ('"' in raw) or ("'" in raw)}, sort_keys=True))
+          PY
+      - name: Matched language relay (identical wording across conditions; at most 36 calls per block; no retries; stops on the first provider error)
+        env: { RAW: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: |
+          set -uo pipefail
+          export ANTHROPIC_API_KEY="$(printf '%s' "$RAW" | tr -d ' \t\r\n"'"'"'')"
+          python -u $G2/relay.py --result $L/result --blocks block1 block2 block3 block4 --out $L/result/relay | tee $L/result/relay/relay.out.txt
+          exit ${PIPESTATUS[0]}
+      - name: Commit result/relay (also after a stop, so that a partial record is kept)
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/result/relay; git commit -qm 'GOAL-RESPONSE-3 relay record' || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3-20261130 && git push -q origin HEAD:goal-response-3-20261130 && break; sleep $((2**i)); done
