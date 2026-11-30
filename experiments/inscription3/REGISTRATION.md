@@ -1,6 +1,18 @@
 # INSCRIPTION-3: is the reading hers? (a powered ownership test). Registered 30 November 2026, before any registered run.
 
-Status: **registered; the harness is not yet in this repository; pilot to follow the transfer; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+Status: **registered; harness transferred (30 November); amendment 1 below; arm T and the pilot to follow; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+
+## Amendment 1 (30 November, before any pilot)
+The statement "its only external dependencies are Node built-ins" is withdrawn. Checking the transferred harness against its runner showed that it is not self-contained:
+- **Start states come from a database at run time.** `run_i2.ts` (`startOf`) reads each copy's start record from the Supabase table `amelia_long1_runs` (row `start-cNN`), and needs the environment variables `SUPABASE_URL` and `AMELIA_SUPABASE_SERVICE_KEY`. The import graph does not show this, because it is a runtime fetch.
+- **It runs under Bun with a preload.** The INSCRIPTION-2 workflow runs `bun --preload ./experiments/live-amelia/desire2/amend1/slots.ts run_i2.ts`. That preload file is not yet transferred, and its own imports are not yet checked.
+- **Pilot and registered runs read the same start records.** The registration's data check (`runtimeKind` nd1, theta 12, a field checkpoint) applies to them.
+
+Two ways to resolve this, for the operator to choose before the pilot:
+1. Provide `SUPABASE_URL` and `AMELIA_SUPABASE_SERVICE_KEY` as repository secrets in Amelia-0.4, as was done for the relay key, and transfer the preload. The pilot then runs as the INSCRIPTION-2 pilot did.
+2. Export the start records for copies 13–50 from the database, read-only, into `harness/` with their hashes, and record the export in the seal. This changes the data path and needs the operator's approval.
+
+Arm T is still to be added and checked. No pilot has been run.
 
 ## Why
 INSCRIPTION-2 (valid, run 45526810609) supported the reading's restoration, rewrite and memory effects: C1 restoration (+33 steps, p = 0.0032), C5 rewrite (p = 0.0054), C6 memory without input (p = 0.00024). Its two ownership contrasts did not reach their thresholds:
@@ -78,7 +90,7 @@ The headlines are a world-data stream. They are the Outside's input in this stud
 
 ## Procedure
 1. Register (this document).
-2. Transferred (30 November) to `experiments/inscription3/harness/`, a root that mirrors the source worktree, so the relative imports resolve unchanged. It holds the 47-file import closure (about 8,170 lines: `experiments/live-amelia/` with inscription2, inscription1, long1, dee1l, dee2l, hyp1l and hyp2l; `experiments/pf1/`; and `src/` with outside, ai, cloud, core, governance, lib, substrate and types), INSCRIPTION-2's two stream files, and the three data files the harness reads at runtime (the two DEE tables and a zone file). Zero unresolved relative imports. The only external dependencies are Node built-ins. The batch reader in `inscription1/encode.ts` is not on the run path: `run_i2.ts` uses only `planOf` and `streamDigest`, and the streams are frozen.
+2. Transferred (30 November) to `experiments/inscription3/harness/`, a root that mirrors the source worktree, so the relative imports resolve unchanged. It holds the 47-file import closure (about 8,170 lines: `experiments/live-amelia/` with inscription2, inscription1, long1, dee1l, dee2l, hyp1l and hyp2l; `experiments/pf1/`; and `src/` with outside, ai, cloud, core, governance, lib, substrate and types), INSCRIPTION-2's two stream files, and the three data files the harness reads at runtime (the two DEE tables and a zone file). Zero unresolved relative imports. Its runtime dependencies (a database and a Bun preload) are set out in Amendment 1. The batch reader in `inscription1/encode.ts` is not on the run path: `run_i2.ts` uses only `planOf` and `streamDigest`, and the streams are frozen.
 3. Add arm T. Check it before the pilot: T has the same readings, the same gate flux totals and the same count of writes as I, and its order differs.
 4. Pilot on copies 49 and 50, disclosed in `pilot/`. Any change after the pilot is an amendment, dated, and recorded before the seal.
 5. The operator's word: "seal and run INSCRIPTION-3".

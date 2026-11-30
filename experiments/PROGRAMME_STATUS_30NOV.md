@@ -22,8 +22,9 @@ Companion to `experiments/MOTOR_GAP_ANALYSIS.md`. This records the operator's de
 ### INSCRIPTION-3 (is the reading hers?)
 - Registered design. Three contrasts, Holm across them: H2 (her reading against another state's), H3 (her reading against the same weight on the wrong gates), H4 (her reading against its day-shuffled order, arm T).
 - Power, from INSCRIPTION-2's per-copy spread (SD 29.5 for H2, 49.6 for H3): with 36 copies, 80% power at about 14 steps for H2 and 25 steps for H3. Smaller effects are reported as not established.
-- Harness transferred unchanged to `experiments/inscription3/harness/` (52 files: the 47-file import closure, the two stream files, and three runtime data files). Zero unresolved imports; only Node built-ins as external dependencies. Arm T is not yet added; it is added and checked before the pilot.
-- **Next:** add and check arm T, pilot on copies 49–50, then the operator's word.
+- Harness transferred unchanged to `experiments/inscription3/harness/` (52 files: the 47-file import closure, the two stream files, and three runtime data files). Zero unresolved imports. **Amendment 1 withdraws "only Node built-ins":** the harness reads each copy's start state from the Supabase table `amelia_long1_runs` at run time, needs `SUPABASE_URL` and `AMELIA_SUPABASE_SERVICE_KEY`, and runs under Bun with a preload not yet transferred. Arm T is not yet added.
+- **Blocked on the operator's choice:** either the Supabase URL and service key as repository secrets in Amelia-0.4 (then transfer the preload and run the pilot), or a read-only export of the start records with hashes (a change to the data path, needs approval).
+- **Then:** add and check arm T, pilot on copies 49–50, then the operator's word.
 
 ### MORPH-1
 - Closed, as directed on 25 November. Its results stay on its branch. No registration follows.
