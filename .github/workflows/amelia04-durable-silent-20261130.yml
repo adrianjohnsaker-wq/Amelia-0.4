@@ -1,0 +1,1745 @@
+name: Amelia 0.4 durable-memory silent day
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/durable-silent.trigger]
+permissions: {contents: read, actions: read}
+jobs:
+  h00:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-active-acoustic-loop
+          run-id: 46325743791
+          github-token: ${{ github.token }}
+          path: active_input
+      - name: Verify fresh-process restore and memory controls
+        env: {AMELIA_ARCHIVE_DIR: source_input/output/archive, AMELIA_ACTIVE_DIR: active_input/active}
+        run: python -u experiments/amelia04_active_20261129/test_durable_memory.py -v
+      - name: Prepare full checkpoints from the recorded source histories
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py bootstrap --archive source_input/output/archive --active active_input/active --out initial
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h00
+          path: initial/
+          if-no-files-found: warn
+          retention-days: 90
+  h01:
+    needs: h00
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h00
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h01-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h01-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h01-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h01-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h01-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h01-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h02:
+    needs: h01
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h01-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h02-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h02-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h02-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h02-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h02-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h02-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h03:
+    needs: h02
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h02-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h03-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h03-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h03-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h03-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h03-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h03-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h04:
+    needs: h03
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h03-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h04-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h04-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h04-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h04-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h04-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h04-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h05:
+    needs: h04
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h04-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h05-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h05-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h05-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h05-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h05-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h05-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h06:
+    needs: h05
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h05-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h06-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h06-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h06-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h06-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h06-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h06-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h07:
+    needs: h06
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h06-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h07-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h07-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h07-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h07-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h07-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h07-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h08:
+    needs: h07
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h07-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h08-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h08-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h08-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h08-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h08-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h08-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h09:
+    needs: h08
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h08-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h09-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h09-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h09-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h09-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h09-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h09-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h10:
+    needs: h09
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h09-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h10-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h10-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h10-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h10-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h10-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h10-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h11:
+    needs: h10
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h10-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h11-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h11-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h11-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h11-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h11-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h11-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h12:
+    needs: h11
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h11-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h12-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h12-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h12-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h12-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h12-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h12-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h13:
+    needs: h12
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h12-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h13-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h13-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h13-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h13-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h13-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h13-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h14:
+    needs: h13
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h13-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h14-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h14-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h14-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h14-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h14-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h14-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h15:
+    needs: h14
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h14-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h15-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h15-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h15-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h15-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h15-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h15-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h16:
+    needs: h15
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h15-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h16-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h16-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h16-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h16-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h16-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h16-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h17:
+    needs: h16
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h16-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h17-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h17-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h17-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h17-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h17-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h17-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h18:
+    needs: h17
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h17-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h18-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h18-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h18-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h18-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h18-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h18-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h19:
+    needs: h18
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h18-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h19-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h19-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h19-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h19-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h19-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h19-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h20:
+    needs: h19
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h19-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h20-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h20-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h20-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h20-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h20-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h20-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h21:
+    needs: h20
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h20-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h21-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h21-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h21-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h21-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h21-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h21-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h22:
+    needs: h21
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h21-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h22-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h22-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h22-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h22-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h22-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h22-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h23:
+    needs: h22
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h22-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h23-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h23-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h23-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h23-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h23-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h23-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90
+  h24:
+    needs: h23
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-durable-h23-c06
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Restore and run ten source-free minutes (1/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous previous/CHECKPOINT.json --out chunk01 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h24-c01
+          path: chunk01/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (2/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk01/CHECKPOINT.json --out chunk02 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h24-c02
+          path: chunk02/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (3/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk02/CHECKPOINT.json --out chunk03 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h24-c03
+          path: chunk03/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (4/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk03/CHECKPOINT.json --out chunk04 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h24-c04
+          path: chunk04/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (5/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk04/CHECKPOINT.json --out chunk05 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h24-c05
+          path: chunk05/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Restore and run ten source-free minutes (6/6)
+        run: python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous chunk05/CHECKPOINT.json --out chunk06 --ticks 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-h24-c06
+          path: chunk06/
+          if-no-files-found: warn
+          retention-days: 90

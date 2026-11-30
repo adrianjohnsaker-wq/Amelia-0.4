@@ -1,0 +1,44 @@
+name: Amelia 0.4 cold memory preflight
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/durable-preflight.trigger]
+permissions: {contents: read, actions: read}
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-structured-audio
+          run-id: 46326070786
+          github-token: ${{ github.token }}
+          path: source_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-active-acoustic-loop
+          run-id: 46325743791
+          github-token: ${{ github.token }}
+          path: active_input
+      - name: Test cold restore and matched memory ablation
+        env: {AMELIA_ARCHIVE_DIR: source_input/output/archive, AMELIA_ACTIVE_DIR: active_input/active}
+        run: python -u experiments/amelia04_active_20261129/test_durable_memory.py -v
+      - name: Exercise a real elapsed source-free interval
+        run: |
+          python -u experiments/amelia04_active_20261129/durable_silent_day.py bootstrap --archive source_input/output/archive --active active_input/active --out durable_preflight/before --interval-seconds 1
+          python -u experiments/amelia04_active_20261129/durable_silent_day.py resume --previous durable_preflight/before/CHECKPOINT.json --out durable_preflight/after --ticks 5 --interval-seconds 1
+          python -u experiments/amelia04_active_20261129/durable_preflight_report.py --before durable_preflight/before/CHECKPOINT.json --after durable_preflight/after/CHECKPOINT.json --measurement durable_preflight/after/MEASUREMENT.json --out durable_preflight/RESULT.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-durable-memory-preflight
+          path: durable_preflight/
+          if-no-files-found: warn
+          retention-days: 90
