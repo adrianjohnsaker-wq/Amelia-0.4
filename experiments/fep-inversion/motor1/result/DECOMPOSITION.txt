@@ -1,0 +1,11 @@
+seeds with all five regimes: 30
+
+coupling     B 0.612 | DT 1.299 | DTID 1.139 | MOTOR 1.128 | MOTORW 1.192
+carry        B -0.001 | DT 0.210 | DTID 0.225 | MOTOR 0.242 | MOTORW 0.223
+persistence  B 0.819 | DT 0.600 | DTID 0.607 | MOTOR 0.633 | MOTORW 0.927
+territories  B 4.733 | DT 7.267 | DTID 8.167 | MOTOR 8.200 | MOTORW 115.867
+
+record effect, coupling (DTID - DT):          -0.160 [-0.254, -0.060]
+refrain effect, coupling (MOTOR - DTID):     -0.011 [-0.105, +0.083]
+refrain effect, carry (MOTOR - DTID):        +0.017 [-0.011, +0.046]
+refrain effect, persistence (MOTOR - DTID):  +0.026 [-0.035, +0.085]
