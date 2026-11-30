@@ -96,7 +96,7 @@ class Source(object):
 # ------------------------------------------------------------------------------------------------ episodes and arms
 
 def seeds_for(block, i, kind, training=False):
-    base = (91000000 if training else 68000000) + 10000 * block + 100 * i   # R5 test base 68,000,000 (R1 64M, R2 65M, R3 66M, R4 67M are spent)
+    base = (91000000 if training else 69000000) + 10000 * block + 100 * i   # R6 test base 69,000,000 (R1 64M to R5 68M are spent)
     return base + {"C": 0, "M": 50, "Z": 70}[kind]
 
 
