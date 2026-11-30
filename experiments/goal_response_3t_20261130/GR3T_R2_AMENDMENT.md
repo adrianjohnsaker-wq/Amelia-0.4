@@ -14,7 +14,7 @@ The sealed run failed S0 because the tissue's own stream had no order. The cause
 | K_SUB, DT, N_CELLS, VIRTUAL_DRAWS | 8, 0.1, 10, 512 | unchanged |
 
 ## 3. How the new values were set (training seeds only, 91,000,000 + e, e < 150)
-- STRENGTH: matched the calibration measure (cue-to-next-response information beyond the surrogates) to the GR2 mean 0.0674. At S 0.10 the mean is 0.0664 (attend 0.0664 range per stance: 0.0568 to 0.0758). Values tried: 0.02 (0.0034), 0.05 (0.0176), 0.10 (0.0664), 0.20 (0.1933), 0.30 (0.3403), 0.42 (0.5088).
+- STRENGTH: matched the calibration measure (cue-to-next-response information beyond the surrogates) to the GR2 mean 0.0674. At S 0.10 the mean is 0.0664 (attend 0.0664, complement 0.0758, avoid 0.0568). Values tried: 0.02 (0.0034), 0.05 (0.0176), 0.10 (0.0664), 0.20 (0.1933), 0.30 (0.3403), 0.42 (0.5088).
 - Order: uncued twin, 150 episodes, 24 steps: gap 0.216 bits (SE 0.017).
 
 ## 4. Pre-registered order check (new check O1, applied before any other test)
