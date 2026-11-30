@@ -11,7 +11,7 @@ import ProcessFieldMemory
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--live',required=True,type=Path)
-    p.add_argument('--out',required=True,type=Path);a=p.parse_args()
+    p.add_argument('--out',required=True,type=Path);p.add_argument('--memory-only',action='store_true');a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=True)
     raw=a.live.read_bytes();rows=[json.loads(x) for x in raw.splitlines()]
     if len(rows)!=24:raise ValueError('expected 24 actual source interactions')
@@ -29,6 +29,9 @@ def main():
     record={'provenance':'ProcessFieldMemory.py session replay of recorded live transitions; not the tablet instance',
             'live_log_sha256':hashlib.sha256(raw).hexdigest(),'readings':readings}
     (a.out/'PFM_ACTIVE.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
+    if a.memory_only:
+        print(json.dumps(readings[1],indent=2,ensure_ascii=False))
+        return
     current=readings[1];next_row=readings[2]
     name=current['terminal']['name'] if current['terminal'] else 'no terminal'
     facts=[

@@ -1,0 +1,29 @@
+name: Amelia 0.4 active process-memory reading
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/active-memory.trigger]
+permissions: {contents: read, actions: read}
+jobs:
+  memory:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-active-acoustic-loop
+          run-id: 46325743791
+          github-token: ${{ github.token }}
+          path: active_input
+      - run: python experiments/amelia04_active_20261129/relay_active.py --live active_input/active/live.jsonl --out active_memory_output --memory-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-active-memory-reading
+          path: active_memory_output/
+          if-no-files-found: warn
+          retention-days: 90
