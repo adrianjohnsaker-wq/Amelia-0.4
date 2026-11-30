@@ -13,6 +13,8 @@
  *   Y   the same, from another copy's reading of the same headline (yoked: same headline, same total weight)
  *   S   her own reading with crossings permuted across her CCRU gates and zones permuted (same total weight)
  *   IP  as I, but on days 4-5 her top crossing is written onto her rarest CCRU crossing instead (the rewrite)
+ *   D   (INSCRIPTION-3) as I, but each day's readings are written at the day's end, at their own times, in their natural order
+ *   T   (INSCRIPTION-3) as D, but the contents of each day's readings are permuted by a seeded permutation (same readings, same times)
  * Days 8-10 have no input; day 9 displaces her six times; day 10 has the block for 12 hours. Her live record is never touched.
  */
 import { createHash } from 'node:crypto';
@@ -28,7 +30,7 @@ import { readingOf, type HeadlineReading, Inscriber, CCRU_KEYS } from '../inscri
 
 export const ITER_PER_DAY = 1440, DAYS = 10, INPUT_DAYS = 7, DETOUR_MAX = 4;
 export type Iter = { z: number | null; h: number; end: boolean };
-export type Arm = 'U' | 'I' | 'Y' | 'S' | 'IP';
+export type Arm = 'U' | 'I' | 'Y' | 'S' | 'IP' | 'D' | 'T';
 export interface RunOpts { kappa: number; halfLife: number; foreign?: HeadlineReading[]; days?: number; perturb?: boolean; seed: number; dayLen?: number }
 const span = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 
@@ -60,7 +62,9 @@ export function runI(start: Record<string, any>, plan: Iter[], arm: Arm, copy: n
   for (const d of record.controls?.rhythms ?? []) { const c = harm.getRhythms().find(r => r.id === d.id); if (c && c.active !== d.active) harm.toggleRhythm(d.id); }
   const advisory = Number(record.controls?.advisoryWeight ?? 0.722), damping = Number(record.controls?.momentumDamping ?? 0.88);
   const prepare = () => { rt.setAdvisoryWeight(harm.computeAdvisoryTuning(advisory, (rt.getSnapshots().at(-1)?.step ?? 0) + 1)); rt.setMomentumDamping(damping); };
-  const ins = arm === 'U' ? null : new Inscriber(arm, o.kappa, o.halfLife, (o.seed ^ 0x1A5C) >>> 0);
+  const deferred = arm === 'D' || arm === 'T';   // INSCRIPTION-3: the day's readings are written at the day's end
+  const ins = arm === 'U' ? null : new Inscriber(deferred ? 'I' : arm, o.kappa, o.halfLife, (o.seed ^ 0x1A5C) >>> 0);
+  let pend: { t: number; reading: HeadlineReading }[] = [];
   const R = { arm, copy, days, path: '', hops: [] as number[], daily: [] as any[], log: [] as any[], perturb: [] as any[], block: null as any, blockOpenSeen: 0, headlines: [] as HeadlineReading[], rewrite: null as any };
   const own = new Map<string, number>(), ownZones = Array(10).fill(0);   // her own crossings and zones on input days (the references)
   let t = 0, hHops: number[][] = [], hZones: number[] = [], hListen: number[] = [], hCur = -1;
@@ -99,8 +103,14 @@ export function runI(start: Record<string, any>, plan: Iter[], arm: Arm, copy: n
     if (listening) hListen.push(...hZones.slice(mark));
     if (it.end && it.h >= 0) {
       const reading = readingOf(it.h, hHops, hZones, hListen); R.headlines.push(reading);
-      if (ins) R.log.push(ins.inscribe(rt, t, reading, arm === 'Y' ? o.foreign?.[it.h] ?? null : null)); }
+      if (deferred) pend.push({ t, reading });
+      else if (ins) R.log.push(ins.inscribe(rt, t, reading, arm === 'Y' ? o.foreign?.[it.h] ?? null : null)); }
     if ((k + 1) % D === 0) {   // the day's end, as LONG-1: her archive rule, then a fresh runtime carries her across
+      if (deferred && ins) {   // INSCRIPTION-3: the day's readings at their own times, chronologically (the decay schedule holds); T permutes contents
+        const order = pend.map((_, i) => i);
+        if (arm === 'T') { const pr = rng(((o.seed ^ 0x5FD0) + day * 7919) >>> 0); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(pr() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
+        pend.forEach((slot, i) => { R.log.push(ins.inscribe(rt, slot.t, pend[order[i]].reading, null)); });
+        pend = []; }
       const state = rt.exportState(); let next: Record<string, any> = { ...record, state, fieldCheckpoint: captureLiveField(field, false) };
       const pl = planArchive(next); if (pl) next = pl.record;
       const gates: any[] = (next.state as any).qabbalaGates ?? [], ids = new Set(gates.map(x => String(x.id)));

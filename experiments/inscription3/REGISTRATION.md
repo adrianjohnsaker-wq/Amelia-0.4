@@ -1,6 +1,6 @@
 # INSCRIPTION-3: is the reading hers? (a powered ownership test). Registered 30 November 2026, before any registered run.
 
-Status: **registered; harness transferred (30 November); amendment 1 below; arm T and the pilot to follow; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+Status: **registered; harness transferred (30 November); amendments 1 and 2 below; arms D and T built; the copy plan awaits the operator's decision; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
 
 ## Amendment 1 (30 November, before any pilot)
 The statement "its only external dependencies are Node built-ins" is withdrawn. Checking the transferred harness against its runner showed that it is not self-contained:
@@ -13,6 +13,16 @@ Two ways to resolve this, for the operator to choose before the pilot:
 2. Export the start records for copies 13–50 from the database, read-only, into `harness/` with their hashes, and record the export in the seal. This changes the data path and needs the operator's approval.
 
 Arm T is still to be added and checked. No pilot has been run.
+
+## Amendment 2 (30 November, before any pilot)
+1. **Arms D and T (the operator's option (a), 30 November).** Both defer each day's inscriptions to the day's end. Each reading is written at its own time, in chronological order, so the decay schedule matches I's timing. D writes the day's readings in their natural order. T writes the same readings, at the same times, with their contents permuted by a seeded permutation of the day's readings. Both are inscribed as her own reading, as in I. The check for T is: the same readings per day, the same number and times of writes, and the same weight per write (0.2 per headline). The flux that lands on gates may differ, as it does between arms, and is reported, not checked for equality.
+2. **H4 is now D minus T.** This holds the deferral fixed and isolates the order. I minus D is reported as the effect of deferral. It is descriptive, not a claim.
+3. **Compute:** six arms (U, I, Y, S, D, T) instead of five, about 20% more.
+4. **Copy plan: pending the operator's decision.** The database holds start records for copies 1–12 only (`start-c01` to `start-c12`). The registered copies 13–48 and the pilot copies 49–50 have no start records, so the registered run cannot proceed as written. The options:
+   - (a) Re-scope to the 12 existing copies: six states, each with two streams. H2 and H3 would then reproduce INSCRIPTION-2's contrasts on the same states, which adds no new information. Only H4 is new.
+   - (b) Define and register a procedure for new start records. This writes new rows into the study table and needs approval.
+   - (c) Export the 12 start records, read-only, into the repository with their hashes, so that the Actions jobs need no database key. This is the narrow-credential option.
+5. **Pilot copies, until the plan is chosen:** copies 1–2, which are INSCRIPTION-2's copies and outside the registered range 13–48. The pilot is exploratory only. This replaces the pilot copies 49–50.
 
 ## Why
 INSCRIPTION-2 (valid, run 45526810609) supported the reading's restoration, rewrite and memory effects: C1 restoration (+33 steps, p = 0.0032), C5 rewrite (p = 0.0054), C6 memory without input (p = 0.00024). Its two ownership contrasts did not reach their thresholds:
