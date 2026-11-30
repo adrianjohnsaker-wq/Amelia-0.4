@@ -1,0 +1,16 @@
+INSCRIPTION-2 state-level contrasts (six states):
+  C2: states [28.0, 16.7, -0.3, -5.7, -0.7, 8.0]; mean 7.67; sd 12.69
+  C3: states [14.3, 16.3, 25.3, 23.3, 69.7, 39.3]; mean 31.39; sd 20.72
+  H4 planning sd (no prior; C3 proxy): 20.72
+
+Detectable effect (steps) at 80% power, paired by state:
+  n_states  copies  alpha   H2      H3      H4
+        12      24  0.0167    10.9    17.8    17.8
+        12      24  0.025     10.3    16.8    16.8
+        18      36  0.0167     8.9    14.5    14.5
+        18      36  0.025      8.4    13.7    13.7
+        24      48  0.0167     7.7    12.6    12.6
+        24      48  0.025      7.3    11.9    11.9
+
+Exact sign-flip over states: 2^18 = 262144 patterns for 18 states; minimum one-sided p = 3.8e-06.
+For comparison, the six INSCRIPTION-2 states give a minimum p of 1/64 = 0.0156.
