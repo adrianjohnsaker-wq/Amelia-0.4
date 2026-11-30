@@ -5,7 +5,7 @@ Status: **registered; harness transferred (30 November); amendment 1 below; arm 
 ## Amendment 1 (30 November, before any pilot)
 The statement "its only external dependencies are Node built-ins" is withdrawn. Checking the transferred harness against its runner showed that it is not self-contained:
 - **Start states come from a database at run time.** `run_i2.ts` (`startOf`) reads each copy's start record from the Supabase table `amelia_long1_runs` (row `start-cNN`), and needs the environment variables `SUPABASE_URL` and `AMELIA_SUPABASE_SERVICE_KEY`. The import graph does not show this, because it is a runtime fetch.
-- **It runs under Bun with a preload.** The INSCRIPTION-2 workflow runs `bun --preload ./experiments/live-amelia/desire2/amend1/slots.ts run_i2.ts`. That preload file is not yet transferred, and its own imports are not yet checked.
+- **It runs under Bun with a preload.** The INSCRIPTION-2 workflow runs `bun --preload ./experiments/live-amelia/desire2/amend1/slots.ts run_i2.ts`. That preload file was transferred unchanged on 30 November (`harness/experiments/live-amelia/desire2/amend1/slots.ts`, `ed8b84e`); it has no imports of its own. It paces every call to the database into free minute slots, so that her live ticks (pg_cron at :05, :20, :35 and :50) are not disturbed. The study's database reads therefore go to her live database, not to a separate copy.
 - **Pilot and registered runs read the same start records.** The registration's data check (`runtimeKind` nd1, theta 12, a field checkpoint) applies to them.
 
 Two ways to resolve this, for the operator to choose before the pilot:
