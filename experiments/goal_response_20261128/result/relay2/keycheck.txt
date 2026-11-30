@@ -1,0 +1,1 @@
+ANTHROPIC_KEY_FORM={"inner_space": false, "length": 108, "length_after_cleaning": 108, "newline_or_return_inside": false, "present": true, "quotes_present": false, "starts_with_sk_ant_after_cleaning": true, "whitespace_at_the_ends": false}

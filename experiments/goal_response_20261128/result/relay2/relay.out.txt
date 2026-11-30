@@ -1,0 +1,1 @@
+RELAY_STATUS={"accuracy_by_condition":{"Y":{"correct":0,"n":1}},"calls":1,"chance":0.25,"model_requested":"claude-sonnet-5","stopped":{"block":"block1","case_id":"B1C03","condition":"Y","http_status":401,"status":"provider_rejected"}}
