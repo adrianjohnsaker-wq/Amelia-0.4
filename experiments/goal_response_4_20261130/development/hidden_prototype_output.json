@@ -1,0 +1,214 @@
+{
+ "100": {
+  "G": {
+   "accuracy_matched_on_training": 0.51,
+   "ari_test": 0.368,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.45,
+    0.07,
+    0.08,
+    0.4
+   ]
+  },
+  "R": {
+   "accuracy_matched_on_training": 0.53,
+   "ari_test": 0.321,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.17,
+    0.37,
+    0.22,
+    0.25
+   ],
+   "same_syz_weights": [
+    [
+     0.732,
+     0.083
+    ],
+    [
+     0.036,
+     0.036
+    ],
+    [
+     0.134,
+     0.124
+    ],
+    [
+     0.436,
+     0.173
+    ]
+   ]
+  },
+  "supervised_G_ceiling_accuracy": 0.64
+ },
+ "200": {
+  "G": {
+   "accuracy_matched_on_training": 0.565,
+   "ari_test": 0.361,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.47,
+    0.24,
+    0.07,
+    0.22
+   ]
+  },
+  "R": {
+   "accuracy_matched_on_training": 0.54,
+   "ari_test": 0.322,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.26,
+    0.18,
+    0.2,
+    0.35
+   ],
+   "same_syz_weights": [
+    [
+     0.424,
+     0.162
+    ],
+    [
+     0.699,
+     0.08
+    ],
+    [
+     0.129,
+     0.126
+    ],
+    [
+     0.036,
+     0.04
+    ]
+   ]
+  },
+  "supervised_G_ceiling_accuracy": 0.7
+ },
+ "400": {
+  "G": {
+   "accuracy_matched_on_training": 0.54,
+   "ari_test": 0.351,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.34,
+    0.07,
+    0.22,
+    0.36
+   ]
+  },
+  "R": {
+   "accuracy_matched_on_training": 0.52,
+   "ari_test": 0.301,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.48,
+    0.25,
+    0.08,
+    0.19
+   ],
+   "same_syz_weights": [
+    [
+     0.036,
+     0.056
+    ],
+    [
+     0.279,
+     0.137
+    ],
+    [
+     0.368,
+     0.29
+    ],
+    [
+     0.691,
+     0.084
+    ]
+   ]
+  },
+  "supervised_G_ceiling_accuracy": 0.725
+ },
+ "800": {
+  "G": {
+   "accuracy_matched_on_training": 0.645,
+   "ari_test": 0.357,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.27,
+    0.22,
+    0.27,
+    0.24
+   ]
+  },
+  "R": {
+   "accuracy_matched_on_training": 0.525,
+   "ari_test": 0.31,
+   "classes_used_test": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "pi": [
+    0.2,
+    0.16,
+    0.24,
+    0.4
+   ],
+   "same_syz_weights": [
+    [
+     0.406,
+     0.218
+    ],
+    [
+     0.711,
+     0.073
+    ],
+    [
+     0.222,
+     0.129
+    ],
+    [
+     0.036,
+     0.049
+    ]
+   ]
+  },
+  "supervised_G_ceiling_accuracy": 0.755
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "control_scrambled_habit_test": 3.193,
+ "control_scrambled_mixture_minus_single_test": -0.0643,
+ "em_iterations": 88,
+ "em_monotone_nondecreasing": false,
+ "predictive_rows_sum_to_one": true,
+ "test_bits_a_step_mean": {
+  "habit": 3.1578,
+  "labelled_ceiling_K4": 2.8974,
+  "mixture_unlabelled_K4": 2.9144,
+  "single_unlabelled_K1": 3.0001
+ },
+ "test_labelled_minus_mixture": -0.0169,
+ "test_mixture_minus_single": -0.0858,
+ "test_recovery": {
+  "accuracy_matched_after_the_fact": 0.565,
+  "ari": 0.363,
+  "class_sizes": [
+   19,
+   78,
+   60,
+   43
+  ],
+  "pi": [
+   0.123,
+   0.42,
+   0.242,
+   0.215
+  ]
+ },
+ "validation_bits_by_K": {
+  "1": 2.9144,
+  "2": 2.7925,
+  "3": 2.806,
+  "4": 2.7958,
+  "5": 2.8135
+ }
+}
