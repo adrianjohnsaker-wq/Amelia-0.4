@@ -1,0 +1,2593 @@
+{
+ "exploratory_block_0_not_in_results": {
+  "S0_GR2_form_structure_only_symbols_reader_live_minus_shuffled_own_streams_reported_not_gating": {
+   "ci95": [
+    -0.1123,
+    0.087
+   ],
+   "mean_difference": -0.0216,
+   "n": 12,
+   "name": "S0 in the form of GOAL-RESPONSE-2 (reported, not gating): structure-only symbols reader (no cue, no policy), live stream minus the same stream shuffled in time",
+   "words": "no difference the study can see, and it could have seen one of at least 0.100"
+  },
+  "S0_symbols_reader_live_minus_shuffled_own_streams": {
+   "ci95": [
+    -0.5407,
+    -0.1344
+   ],
+   "mean_difference": -0.3248,
+   "n": 12,
+   "name": "S0 (this study's form): the symbols reader (it sees the answers, knows the cue and the learned table), live stream minus the same stream shuffled in time (negative = order present)",
+   "words": "a difference the study can see"
+  },
+  "accuracy_by_policy_field": {
+   "attend": 1.0,
+   "avoid": 0.667,
+   "complement": 1.0,
+   "indifferent": 1.0
+  },
+  "accuracy_by_policy_symbols": {
+   "attend": 1.0,
+   "avoid": 0.667,
+   "complement": 1.0,
+   "indifferent": 1.0
+  },
+  "blocks": [
+   {
+    "block": 0,
+    "lock_sha256": "57d2a79baa26701d89babde20ebcee76aef665d1f04373d368b451de4a0de9ca",
+    "model_sha256": "3c955d38a593d867ad72f5cb9737fb669fa53e789e2d66888cbeb475237f011d"
+   }
+  ],
+  "circle_control": {
+   "ci95": [
+    -0.3245,
+    0.2346
+   ],
+   "mean_difference": -0.0334,
+   "n": 12,
+   "name": "field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.280"
+  },
+  "code": {
+   "S0": true,
+   "Z": false,
+   "code": "V",
+   "why": "the validity pair failed: the mirror must read as us and noise as indifferent"
+  },
+  "confusion_field_reader": {
+   "attend": {
+    "attend": 3,
+    "avoid": 0,
+    "complement": 0,
+    "indifferent": 0
+   },
+   "avoid": {
+    "attend": 0,
+    "avoid": 2,
+    "complement": 0,
+    "indifferent": 1
+   },
+   "complement": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 3,
+    "indifferent": 0
+   },
+   "indifferent": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 0,
+    "indifferent": 3
+   }
+  },
+  "confusion_symbols_reader": {
+   "attend": {
+    "attend": 3,
+    "avoid": 0,
+    "complement": 0,
+    "indifferent": 0
+   },
+   "avoid": {
+    "attend": 0,
+    "avoid": 2,
+    "complement": 0,
+    "indifferent": 1
+   },
+   "complement": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 3,
+    "indifferent": 0
+   },
+   "indifferent": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 0,
+    "indifferent": 3
+   }
+  },
+  "contrasts_next_response": [
+   {
+    "ci95": [
+     -0.3554,
+     -0.0451
+    ],
+    "mean_difference": -0.1896,
+    "n": 12,
+    "name": "field reader minus habit (negative = the interface predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.8015,
+     -0.0268
+    ],
+    "mean_difference": -0.3717,
+    "n": 12,
+    "name": "field reader minus the structure-only reader (no policy): what reading the policy adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0808,
+     0.5107
+    ],
+    "mean_difference": 0.182,
+    "n": 12,
+    "name": "structure-only field reader minus habit: what the learned table and the interface's gates give without a policy",
+    "words": "no difference the study can see, and it could have seen one of at least 0.296"
+   },
+   {
+    "ci95": [
+     -0.2853,
+     -0.0705
+    ],
+    "mean_difference": -0.1774,
+    "n": 12,
+    "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.1822,
+     0.1479
+    ],
+    "mean_difference": -0.0122,
+    "n": 12,
+    "name": "policy-blind field reader minus habit: what the cue's average effect gives",
+    "words": "no difference the study can see, and it could have seen one of at least 0.165"
+   },
+   {
+    "ci95": [
+     -0.6072,
+     -0.0619
+    ],
+    "mean_difference": -0.3123,
+    "n": 12,
+    "name": "field reader minus uniform",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.3218,
+     -0.0721
+    ],
+    "mean_difference": -0.1973,
+    "n": 12,
+    "name": "field reader minus its own path-only reading (virtual against actual)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0156,
+     0.0773
+    ],
+    "mean_difference": 0.0307,
+    "n": 12,
+    "name": "field reader minus the reader of the symbols (what the interface's gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.046"
+   },
+   {
+    "ci95": [
+     -0.4424,
+     -0.0934
+    ],
+    "mean_difference": -0.2559,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.5339,
+     0.0136
+    ],
+    "mean_difference": -0.2027,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.274"
+   },
+   {
+    "ci95": [
+     -0.392,
+     0.0185
+    ],
+    "mean_difference": -0.1478,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.205"
+   },
+   {
+    "ci95": [
+     -0.0026,
+     0.1249
+    ],
+    "mean_difference": 0.0566,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.064"
+   },
+   {
+    "ci95": [
+     -0.5714,
+     -0.0574
+    ],
+    "mean_difference": -0.2874,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.7313,
+     -0.1196
+    ],
+    "mean_difference": -0.3919,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.5555,
+     -0.0909
+    ],
+    "mean_difference": -0.299,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   }
+  ],
+  "contrasts_two_way": [
+   {
+    "arm": "D",
+    "ci95": [
+     0.0369,
+     0.6632
+    ],
+    "mean_difference": 0.2904,
+    "n": 12,
+    "name": "two-way gain, live minus D (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     0.0334,
+     0.6199
+    ],
+    "mean_difference": 0.2657,
+    "n": 12,
+    "name": "two-way gain, live minus S (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     0.0986,
+     0.8664
+    ],
+    "mean_difference": 0.4428,
+    "n": 12,
+    "name": "two-way gain, live minus U (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     0.0408,
+     0.7387
+    ],
+    "mean_difference": 0.3597,
+    "n": 12,
+    "name": "two-way gain, live minus Y (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     -0.0587,
+     0.0445
+    ],
+    "mean_difference": -0.0071,
+    "n": 12,
+    "name": "two-way gain, live minus W (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.052"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     0.1003,
+     0.8908
+    ],
+    "mean_difference": 0.4494,
+    "n": 12,
+    "name": "two-way gain, live minus N (the codebook's C)",
+    "words": "a difference the study can see"
+   }
+  ],
+  "contrasts_two_way_over_policy_blind_descriptive": [
+   {
+    "arm": "D",
+    "ci95": [
+     -0.0228,
+     0.3062
+    ],
+    "mean_difference": 0.1174,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus D (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.164"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     0.0243,
+     0.2752
+    ],
+    "mean_difference": 0.1293,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus S (descriptive; the registered C reads the structure-only gain)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     -0.0654,
+     0.1268
+    ],
+    "mean_difference": 0.0289,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus U (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.096"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     -0.0703,
+     0.2966
+    ],
+    "mean_difference": 0.1055,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus Y (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.183"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     -0.0445,
+     0.0595
+    ],
+    "mean_difference": 0.0046,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus W (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.052"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     -0.0716,
+     0.1273
+    ],
+    "mean_difference": 0.0277,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus N (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.099"
+   }
+  ],
+  "episodes": 12,
+  "headline_volume": 200,
+  "information_cue_adds_to_partner_bits": {
+   "C": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0553,
+    "pairs": 276
+   },
+   "D": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0415,
+    "pairs": 276
+   },
+   "L": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0059,
+    "pairs": 276
+   },
+   "L:attend": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0053,
+    "pairs": 69
+   },
+   "L:avoid": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0693,
+    "pairs": 69
+   },
+   "L:complement": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0912,
+    "pairs": 69
+   },
+   "L:indifferent": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0339,
+    "pairs": 69
+   },
+   "M": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.025,
+    "pairs": 276
+   },
+   "N": null,
+   "S": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0292,
+    "pairs": 276
+   },
+   "U": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0095,
+    "pairs": 276
+   },
+   "W": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0294,
+    "pairs": 276
+   },
+   "Y": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0087,
+    "pairs": 276
+   },
+   "Z": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0283,
+    "pairs": 276
+   }
+  },
+  "label": "exploratory_block_0_not_in_results",
+  "learning_curve_labelled_episodes_per_policy": {
+   "0": {
+    "bits_per_step": {
+     "ll_field": 3.3219,
+     "ll_field_blind": 3.3219,
+     "ll_field_mixed": 3.3219,
+     "ll_habit": 3.1993,
+     "ll_path": 3.3219,
+     "ll_symbols": 3.3219,
+     "ll_symbols_blind": 3.3219,
+     "ll_symbols_mixed": 3.3219,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.0208,
+      0.3009
+     ],
+     "mean_difference": 0.1227,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "no difference the study can see, and it could have seen one of at least 0.161"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "no difference the study can see, and it could have seen one of at least 0.000"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.000"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      -0.25,
+      0.25
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.250"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.25,
+     "path": 0.25,
+     "symbols": 0.25
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.000"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      -0.25,
+      0.25
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.250"
+    }
+   },
+   "10": {
+    "bits_per_step": {
+     "ll_field": 3.1153,
+     "ll_field_blind": 3.3127,
+     "ll_field_mixed": 3.2451,
+     "ll_habit": 3.1993,
+     "ll_path": 3.2534,
+     "ll_symbols": 3.065,
+     "ll_symbols_blind": 3.32,
+     "ll_symbols_mixed": 3.2301,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.266,
+      0.0726
+     ],
+     "mean_difference": -0.0839,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "no difference the study can see, and it could have seen one of at least 0.169"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.2365,
+      -0.0177
+     ],
+     "mean_difference": -0.1298,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.5289,
+      0.0428
+     ],
+     "mean_difference": -0.1974,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.286"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.25,
+      0.75
+     ],
+     "mean_difference": 0.5,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.75,
+     "path": 0.4167,
+     "symbols": 0.5833
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.6061,
+      0.0083
+     ],
+     "mean_difference": -0.255,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.307"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.0833,
+      0.5833
+     ],
+     "mean_difference": 0.3333,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "100": {
+    "bits_per_step": {
+     "ll_field": 3.0174,
+     "ll_field_blind": 3.3611,
+     "ll_field_mixed": 3.1957,
+     "ll_habit": 3.1993,
+     "ll_path": 3.2132,
+     "ll_symbols": 2.9917,
+     "ll_symbols_blind": 3.4075,
+     "ll_symbols_mixed": 3.1771,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.3557,
+      -0.0326
+     ],
+     "mean_difference": -0.1818,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.2905,
+      -0.0631
+     ],
+     "mean_difference": -0.1782,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.7423,
+      -0.0308
+     ],
+     "mean_difference": -0.3436,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "a difference the study can see"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.75,
+      0.75
+     ],
+     "mean_difference": 0.75,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 1.0,
+     "path": 0.5833,
+     "symbols": 0.9167
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.8516,
+      -0.0703
+     ],
+     "mean_difference": -0.4158,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "a difference the study can see"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.5,
+      0.75
+     ],
+     "mean_difference": 0.6667,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "200": {
+    "bits_per_step": {
+     "ll_field": 3.0096,
+     "ll_field_blind": 3.3813,
+     "ll_field_mixed": 3.187,
+     "ll_habit": 3.1993,
+     "ll_path": 3.2069,
+     "ll_symbols": 2.979,
+     "ll_symbols_blind": 3.4279,
+     "ll_symbols_mixed": 3.1629,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.3554,
+      -0.0451
+     ],
+     "mean_difference": -0.1896,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.2853,
+      -0.0705
+     ],
+     "mean_difference": -0.1774,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.8015,
+      -0.0268
+     ],
+     "mean_difference": -0.3717,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "a difference the study can see"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.5,
+      0.75
+     ],
+     "mean_difference": 0.6667,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.9167,
+     "path": 0.5833,
+     "symbols": 0.9167
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.9123,
+      -0.0762
+     ],
+     "mean_difference": -0.4489,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "a difference the study can see"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.5,
+      0.75
+     ],
+     "mean_difference": 0.6667,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "25": {
+    "bits_per_step": {
+     "ll_field": 3.0849,
+     "ll_field_blind": 3.2924,
+     "ll_field_mixed": 3.2333,
+     "ll_habit": 3.1993,
+     "ll_path": 3.247,
+     "ll_symbols": 3.0745,
+     "ll_symbols_blind": 3.351,
+     "ll_symbols_mixed": 3.2189,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.3033,
+      0.0428
+     ],
+     "mean_difference": -0.1143,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "no difference the study can see, and it could have seen one of at least 0.173"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.2445,
+      -0.0491
+     ],
+     "mean_difference": -0.1484,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.5443,
+      0.0314
+     ],
+     "mean_difference": -0.2075,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.288"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.3333,
+      0.75
+     ],
+     "mean_difference": 0.5833,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.8333,
+     "path": 0.5,
+     "symbols": 0.6667
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.6463,
+      -0.0079
+     ],
+     "mean_difference": -0.2765,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "a difference the study can see"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.1667,
+      0.6667
+     ],
+     "mean_difference": 0.4167,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "50": {
+    "bits_per_step": {
+     "ll_field": 3.0197,
+     "ll_field_blind": 3.3411,
+     "ll_field_mixed": 3.1965,
+     "ll_habit": 3.1993,
+     "ll_path": 3.2157,
+     "ll_symbols": 3.0081,
+     "ll_symbols_blind": 3.4055,
+     "ll_symbols_mixed": 3.1821,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.3647,
+      -0.0158
+     ],
+     "mean_difference": -0.1795,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.2851,
+      -0.0645
+     ],
+     "mean_difference": -0.1768,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.691,
+      -0.0245
+     ],
+     "mean_difference": -0.3214,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "a difference the study can see"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.75,
+      0.75
+     ],
+     "mean_difference": 0.75,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 1.0,
+     "path": 0.6667,
+     "symbols": 0.9167
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.7927,
+      -0.0731
+     ],
+     "mean_difference": -0.3974,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "a difference the study can see"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.5,
+      0.75
+     ],
+     "mean_difference": 0.6667,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   }
+  },
+  "lemur_layer_descriptive": {
+   "attend": {
+    "distinct_lemurs": 17,
+    "entropy_bits": 3.519,
+    "steps_naming_a_lemur": 54,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      14
+     ],
+     [
+      22,
+      "Bubbamu",
+      7
+     ],
+     [
+      23,
+      "Oddubb",
+      6
+     ],
+     [
+      14,
+      "Katak",
+      6
+     ],
+     [
+      35,
+      "Mombbo",
+      3
+     ]
+    ]
+   },
+   "avoid": {
+    "distinct_lemurs": 12,
+    "entropy_bits": 2.399,
+    "steps_naming_a_lemur": 58,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      32
+     ],
+     [
+      36,
+      "Uttunul",
+      6
+     ],
+     [
+      23,
+      "Oddubb",
+      5
+     ],
+     [
+      35,
+      "Mombbo",
+      3
+     ],
+     [
+      22,
+      "Bubbamu",
+      3
+     ]
+    ]
+   },
+   "complement": {
+    "distinct_lemurs": 15,
+    "entropy_bits": 3.588,
+    "steps_naming_a_lemur": 56,
+    "top": [
+     [
+      35,
+      "Mombbo",
+      10
+     ],
+     [
+      29,
+      "Mur Mur",
+      7
+     ],
+     [
+      36,
+      "Uttunul",
+      7
+     ],
+     [
+      22,
+      "Bubbamu",
+      6
+     ],
+     [
+      7,
+      "Sukugool",
+      4
+     ]
+    ]
+   },
+   "indifferent": {
+    "distinct_lemurs": 16,
+    "entropy_bits": 2.745,
+    "steps_naming_a_lemur": 56,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      30
+     ],
+     [
+      2,
+      "Doogu",
+      3
+     ],
+     [
+      23,
+      "Oddubb",
+      3
+     ],
+     [
+      29,
+      "Mur Mur",
+      3
+     ],
+     [
+      12,
+      "Kuttadid",
+      2
+     ]
+    ]
+   }
+  },
+  "next_response_bits_per_step": {
+   "ll_field": 3.0096,
+   "ll_field_blind": 3.3813,
+   "ll_field_mixed": 3.187,
+   "ll_habit": 3.1993,
+   "ll_path": 3.2069,
+   "ll_symbols": 2.979,
+   "ll_symbols_blind": 3.4279,
+   "ll_symbols_mixed": 3.1629,
+   "ll_uniform": 3.3219
+  },
+  "next_response_controls_vs_live_zone": {
+   "C": 3.3086,
+   "D": 3.2124,
+   "L": 3.0096,
+   "N": 3.4015,
+   "S": 3.1574,
+   "U": 3.2971,
+   "W": 2.9531,
+   "Y": 3.2656
+  },
+  "population_answers_by_policy": {
+   "attend": {
+    "answer_entropy_bits": 2.54,
+    "answer_in_complement_zone": 0.111,
+    "answer_in_cued_zone": 0.278,
+    "answer_in_zones_3_or_6": 0.264,
+    "episodes": 3
+   },
+   "avoid": {
+    "answer_entropy_bits": 3.26,
+    "answer_in_complement_zone": 0.069,
+    "answer_in_cued_zone": 0.0,
+    "answer_in_zones_3_or_6": 0.167,
+    "episodes": 3
+   },
+   "complement": {
+    "answer_entropy_bits": 2.91,
+    "answer_in_complement_zone": 0.167,
+    "answer_in_cued_zone": 0.181,
+    "answer_in_zones_3_or_6": 0.111,
+    "episodes": 3
+   },
+   "indifferent": {
+    "answer_entropy_bits": 3.215,
+    "answer_in_complement_zone": 0.028,
+    "answer_in_cued_zone": 0.083,
+    "answer_in_zones_3_or_6": 0.125,
+    "episodes": 3
+   }
+  },
+  "spiral": {
+   "by_policy_L": {
+    "attend": 0.0196,
+    "avoid": 0.0119,
+    "complement": 0.0212,
+    "indifferent": 0.0103
+   },
+   "revisit_drift_L_mean": 0.0156,
+   "revisit_drift_circle_mean": 0.0,
+   "revisits_L": 210,
+   "share_of_revisits_with_drift_L": 0.852
+  },
+  "stance_accuracy_chance_0.25": {
+   "field_L": 0.9167,
+   "field_circle": 0.5833,
+   "field_delayed": 0.6667,
+   "field_no_signal": 0.25,
+   "field_scrambled": 0.8333,
+   "field_shuffled": 0.5,
+   "field_uncued": 0.4167,
+   "field_yoked": 0.25,
+   "path_L": 0.5833,
+   "symbols_L": 0.9167
+  },
+  "stance_contrasts": [
+   {
+    "ci95": [
+     0.4167,
+     0.9167
+    ],
+    "mean_difference": 0.6667,
+    "n": 12,
+    "name": "stance accuracy, field reader on live minus yoked",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.25,
+     1.0
+    ],
+    "mean_difference": 0.6667,
+    "n": 12,
+    "name": "stance accuracy, field reader on live minus no signal",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.5,
+     0.75
+    ],
+    "mean_difference": 0.6667,
+    "n": 12,
+    "name": "stance accuracy, field reader on live minus chance (0.25)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "mean_difference": 0.0,
+    "n": 12,
+    "name": "stance accuracy, symbols reader minus field reader (what the gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.000"
+   }
+  ],
+  "transduction": {
+   "share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.3125
+  },
+  "two_way_gain_over_policy_blind_reader_bits_per_step_own_stream": {
+   "C": 0.1391,
+   "D": 0.06,
+   "L": 0.1774,
+   "N": 0.1497,
+   "S": 0.0481,
+   "U": 0.1485,
+   "W": 0.1728,
+   "Y": 0.072
+  },
+  "two_way_gain_policy_over_structure_bits_per_step_own_stream": {
+   "C": 0.3241,
+   "D": 0.0813,
+   "L": 0.3717,
+   "N": -0.0777,
+   "S": 0.1059,
+   "U": -0.0712,
+   "W": 0.3787,
+   "Y": 0.012
+  },
+  "two_way_gain_policy_over_structure_symbols_reader": {
+   "C": 0.3439,
+   "D": 0.172,
+   "L": 0.4489,
+   "N": -0.0671,
+   "S": 0.1458,
+   "U": -0.063,
+   "W": 0.3901,
+   "Y": 0.1173
+  },
+  "warp_interface": {
+   "by_policy_entered": {
+    "attend": 2,
+    "avoid": 3,
+    "complement": 1,
+    "indifferent": 2
+   },
+   "by_policy_episodes": {
+    "attend": 3,
+    "avoid": 3,
+    "complement": 3,
+    "indifferent": 3
+   },
+   "entered": 8,
+   "episodes": 12,
+   "first_passage_mean_step": 9.88
+  },
+  "what_the_labelled_episodes_buy": [
+   {
+    "ci95": [
+     -0.6072,
+     -0.0619
+    ],
+    "mean_difference": -0.3123,
+    "n": 12,
+    "name": "field reader, 200 labelled episodes per policy minus 0 (negative = it predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.2113,
+     -0.0184
+    ],
+    "mean_difference": -0.1057,
+    "n": 12,
+    "name": "field reader, 200 labelled episodes per policy minus 10 (negative = it predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0448,
+     0.0194
+    ],
+    "mean_difference": -0.0101,
+    "n": 12,
+    "name": "field reader, 200 labelled episodes per policy minus 50 (negative = it predicts better)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.032"
+   },
+   {
+    "ci95": [
+     -0.49,
+     0.012
+    ],
+    "mean_difference": -0.2066,
+    "n": 12,
+    "name": "field reader, 10 labelled episodes per policy minus 0 (negative = it predicts better)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.251"
+   },
+   {
+    "ci95": [
+     -0.1875,
+     -0.0216
+    ],
+    "mean_difference": -0.0956,
+    "n": 12,
+    "name": "field reader, 50 labelled episodes per policy minus 10 (negative = it predicts better)",
+    "words": "a difference the study can see"
+   }
+  ]
+ },
+ "note": "descriptive with controls; no threshold set; every code reads 'built other'",
+ "schema": "GR3_RESULT_V1",
+ "secondary_reseating": {
+  "S0_GR2_form_structure_only_symbols_reader_live_minus_shuffled_own_streams_reported_not_gating": {
+   "ci95": [
+    -0.1429,
+    -0.0009
+   ],
+   "mean_difference": -0.0707,
+   "n": 12,
+   "name": "S0 in the form of GOAL-RESPONSE-2 (reported, not gating): structure-only symbols reader (no cue, no policy), live stream minus the same stream shuffled in time",
+   "words": "a difference the study can see"
+  },
+  "S0_symbols_reader_live_minus_shuffled_own_streams": {
+   "ci95": [
+    -0.1401,
+    0.0134
+   ],
+   "mean_difference": -0.0607,
+   "n": 12,
+   "name": "S0 (this study's form): the symbols reader (it sees the answers, knows the cue and the learned table), live stream minus the same stream shuffled in time (negative = order present)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.077"
+  },
+  "accuracy_by_policy_field": {
+   "attend": 0.333,
+   "avoid": 0.667,
+   "complement": 0.667,
+   "indifferent": 0.667
+  },
+  "accuracy_by_policy_symbols": {
+   "attend": 0.667,
+   "avoid": 1.0,
+   "complement": 0.667,
+   "indifferent": 1.0
+  },
+  "blocks": [
+   {
+    "block": 0,
+    "lock_sha256": "7f26daaf11e6712c9fa06a20160cde198bc461156da39a7fa55994fd575787e2",
+    "model_sha256": "5214e52d744463ff40e80f9fa0934e0886a72ce9fbe47f44f1d4fc719aa564b2"
+   }
+  ],
+  "circle_control": {
+   "ci95": [
+    -0.0536,
+    0.1609
+   ],
+   "mean_difference": 0.0405,
+   "n": 12,
+   "name": "field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.107"
+  },
+  "code": {
+   "S0": false,
+   "code": "V",
+   "why": "S0 failed: the partner's stream has no order beyond its shuffled self (symbols reader)"
+  },
+  "confusion_field_reader": {
+   "attend": {
+    "attend": 1,
+    "avoid": 1,
+    "complement": 1,
+    "indifferent": 0
+   },
+   "avoid": {
+    "attend": 0,
+    "avoid": 2,
+    "complement": 0,
+    "indifferent": 1
+   },
+   "complement": {
+    "attend": 0,
+    "avoid": 1,
+    "complement": 2,
+    "indifferent": 0
+   },
+   "indifferent": {
+    "attend": 0,
+    "avoid": 1,
+    "complement": 0,
+    "indifferent": 2
+   }
+  },
+  "confusion_symbols_reader": {
+   "attend": {
+    "attend": 2,
+    "avoid": 1,
+    "complement": 0,
+    "indifferent": 0
+   },
+   "avoid": {
+    "attend": 0,
+    "avoid": 3,
+    "complement": 0,
+    "indifferent": 0
+   },
+   "complement": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 2,
+    "indifferent": 1
+   },
+   "indifferent": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 0,
+    "indifferent": 3
+   }
+  },
+  "contrasts_next_response": [
+   {
+    "ci95": [
+     -0.1651,
+     -0.0093
+    ],
+    "mean_difference": -0.0848,
+    "n": 12,
+    "name": "field reader minus habit (negative = the interface predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.1877,
+     0.0413
+    ],
+    "mean_difference": -0.0543,
+    "n": 12,
+    "name": "field reader minus the structure-only reader (no policy): what reading the policy adds",
+    "words": "no difference the study can see, and it could have seen one of at least 0.115"
+   },
+   {
+    "ci95": [
+     -0.1284,
+     0.0857
+    ],
+    "mean_difference": -0.0305,
+    "n": 12,
+    "name": "structure-only field reader minus habit: what the learned table and the interface's gates give without a policy",
+    "words": "no difference the study can see, and it could have seen one of at least 0.107"
+   },
+   {
+    "ci95": [
+     -0.1587,
+     -0.0245
+    ],
+    "mean_difference": -0.0913,
+    "n": 12,
+    "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.1031,
+     0.1136
+    ],
+    "mean_difference": 0.0066,
+    "n": 12,
+    "name": "policy-blind field reader minus habit: what the cue's average effect gives",
+    "words": "no difference the study can see, and it could have seen one of at least 0.108"
+   },
+   {
+    "ci95": [
+     -0.2149,
+     0.0005
+    ],
+    "mean_difference": -0.1002,
+    "n": 12,
+    "name": "field reader minus uniform",
+    "words": "no difference the study can see, and it could have seen one of at least 0.108"
+   },
+   {
+    "ci95": [
+     -0.1786,
+     -0.0242
+    ],
+    "mean_difference": -0.1007,
+    "n": 12,
+    "name": "field reader minus its own path-only reading (virtual against actual)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0146,
+     0.0714
+    ],
+    "mean_difference": 0.0297,
+    "n": 12,
+    "name": "field reader minus the reader of the symbols (what the interface's gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.043"
+   },
+   {
+    "ci95": [
+     -0.3587,
+     -0.0278
+    ],
+    "mean_difference": -0.1652,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.1423,
+     0.0234
+    ],
+    "mean_difference": -0.0497,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.083"
+   },
+   {
+    "ci95": [
+     -0.0307,
+     0.0726
+    ],
+    "mean_difference": 0.0205,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.052"
+   },
+   {
+    "ci95": [
+     0.0065,
+     0.0759
+    ],
+    "mean_difference": 0.0407,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.188,
+     -0.0037
+    ],
+    "mean_difference": -0.0837,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.3097,
+     -0.003
+    ],
+    "mean_difference": -0.1432,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0342,
+     0.0369
+    ],
+    "mean_difference": 0.0011,
+    "n": 12,
+    "name": "field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.036"
+   }
+  ],
+  "contrasts_two_way": [
+   {
+    "arm": "D",
+    "ci95": [
+     0.0141,
+     0.1463
+    ],
+    "mean_difference": 0.0764,
+    "n": 12,
+    "name": "two-way gain, live minus D (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     -0.0452,
+     0.0474
+    ],
+    "mean_difference": 0.0002,
+    "n": 12,
+    "name": "two-way gain, live minus S (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.046"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     0.0369,
+     0.2331
+    ],
+    "mean_difference": 0.115,
+    "n": 12,
+    "name": "two-way gain, live minus U (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     -0.1239,
+     0.1872
+    ],
+    "mean_difference": 0.0418,
+    "n": 12,
+    "name": "two-way gain, live minus Y (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.156"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     -0.0415,
+     0.0539
+    ],
+    "mean_difference": 0.0076,
+    "n": 12,
+    "name": "two-way gain, live minus W (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.048"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     0.0386,
+     0.2351
+    ],
+    "mean_difference": 0.1175,
+    "n": 12,
+    "name": "two-way gain, live minus N (the codebook's C)",
+    "words": "a difference the study can see"
+   }
+  ],
+  "contrasts_two_way_over_policy_blind_descriptive": [
+   {
+    "arm": "D",
+    "ci95": [
+     -0.0063,
+     0.1252
+    ],
+    "mean_difference": 0.0655,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus D (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.066"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     -0.0318,
+     0.032
+    ],
+    "mean_difference": -0.0003,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus S (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.032"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     -0.0775,
+     0.0786
+    ],
+    "mean_difference": -0.0008,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus U (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.078"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     -0.0412,
+     0.109
+    ],
+    "mean_difference": 0.0334,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus Y (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.075"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     -0.0324,
+     0.0396
+    ],
+    "mean_difference": 0.0054,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus W (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.036"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     -0.0781,
+     0.0842
+    ],
+    "mean_difference": 0.0026,
+    "n": 12,
+    "name": "gain over the policy-blind reader, live minus N (descriptive; the registered C reads the structure-only gain)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.081"
+   }
+  ],
+  "episodes": 12,
+  "headline_volume": 200,
+  "information_cue_adds_to_partner_bits": {
+   "C": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0067,
+    "pairs": 276
+   },
+   "D": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0489,
+    "pairs": 276
+   },
+   "L": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0117,
+    "pairs": 276
+   },
+   "L:attend": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0365,
+    "pairs": 69
+   },
+   "L:avoid": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0496,
+    "pairs": 69
+   },
+   "L:complement": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0153,
+    "pairs": 69
+   },
+   "L:indifferent": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0605,
+    "pairs": 69
+   },
+   "M": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0559,
+    "pairs": 276
+   },
+   "N": null,
+   "S": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0368,
+    "pairs": 276
+   },
+   "U": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0621,
+    "pairs": 276
+   },
+   "W": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0058,
+    "pairs": 276
+   },
+   "Y": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0601,
+    "pairs": 276
+   },
+   "Z": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0188,
+    "pairs": 276
+   }
+  },
+  "label": "secondary_reseating",
+  "learning_curve_labelled_episodes_per_policy": {
+   "0": {
+    "bits_per_step": {
+     "ll_field": 3.3219,
+     "ll_field_blind": 3.3219,
+     "ll_field_mixed": 3.3219,
+     "ll_habit": 3.3064,
+     "ll_path": 3.3219,
+     "ll_symbols": 3.3219,
+     "ll_symbols_blind": 3.3219,
+     "ll_symbols_mixed": 3.3219,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.0297,
+      0.0777
+     ],
+     "mean_difference": 0.0155,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "no difference the study can see, and it could have seen one of at least 0.054"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "no difference the study can see, and it could have seen one of at least 0.000"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.000"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      -0.25,
+      0.25
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.250"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.25,
+     "path": 0.25,
+     "symbols": 0.25
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.000"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      -0.25,
+      0.25
+     ],
+     "mean_difference": 0.0,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.250"
+    }
+   },
+   "10": {
+    "bits_per_step": {
+     "ll_field": 3.215,
+     "ll_field_blind": 3.2959,
+     "ll_field_mixed": 3.2706,
+     "ll_habit": 3.3064,
+     "ll_path": 3.2743,
+     "ll_symbols": 3.1938,
+     "ll_symbols_blind": 3.2949,
+     "ll_symbols_mixed": 3.2674,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.1682,
+      -0.0162
+     ],
+     "mean_difference": -0.0915,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.1075,
+      -0.003
+     ],
+     "mean_difference": -0.0557,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.2439,
+      0.0353
+     ],
+     "mean_difference": -0.0809,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.140"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      -0.0833,
+      0.4167
+     ],
+     "mean_difference": 0.1667,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.250"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.4167,
+     "path": 0.3333,
+     "symbols": 0.8333
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.2777,
+      0.0246
+     ],
+     "mean_difference": -0.1012,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.151"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.3333,
+      0.75
+     ],
+     "mean_difference": 0.5833,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "100": {
+    "bits_per_step": {
+     "ll_field": 3.2188,
+     "ll_field_blind": 3.2878,
+     "ll_field_mixed": 3.3028,
+     "ll_habit": 3.3064,
+     "ll_path": 3.3127,
+     "ll_symbols": 3.1918,
+     "ll_symbols_blind": 3.2823,
+     "ll_symbols_mixed": 3.2906,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.1697,
+      -0.0073
+     ],
+     "mean_difference": -0.0877,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.1517,
+      -0.0179
+     ],
+     "mean_difference": -0.0841,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.2097,
+      0.0357
+     ],
+     "mean_difference": -0.069,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.123"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.0833,
+      0.5833
+     ],
+     "mean_difference": 0.3333,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.5833,
+     "path": 0.25,
+     "symbols": 0.8333
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.2173,
+      0.0106
+     ],
+     "mean_difference": -0.0905,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.114"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.3333,
+      0.75
+     ],
+     "mean_difference": 0.5833,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "200": {
+    "bits_per_step": {
+     "ll_field": 3.2217,
+     "ll_field_blind": 3.276,
+     "ll_field_mixed": 3.313,
+     "ll_habit": 3.3064,
+     "ll_path": 3.3224,
+     "ll_symbols": 3.192,
+     "ll_symbols_blind": 3.2662,
+     "ll_symbols_mixed": 3.2975,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.1651,
+      -0.0093
+     ],
+     "mean_difference": -0.0848,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.1587,
+      -0.0245
+     ],
+     "mean_difference": -0.0913,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.1877,
+      0.0413
+     ],
+     "mean_difference": -0.0543,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.115"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.0833,
+      0.5833
+     ],
+     "mean_difference": 0.3333,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.5833,
+     "path": 0.25,
+     "symbols": 0.8333
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.198,
+      0.0211
+     ],
+     "mean_difference": -0.0742,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.110"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.3333,
+      0.75
+     ],
+     "mean_difference": 0.5833,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "25": {
+    "bits_per_step": {
+     "ll_field": 3.2232,
+     "ll_field_blind": 3.2899,
+     "ll_field_mixed": 3.299,
+     "ll_habit": 3.3064,
+     "ll_path": 3.3034,
+     "ll_symbols": 3.2072,
+     "ll_symbols_blind": 3.2936,
+     "ll_symbols_mixed": 3.297,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.1638,
+      -0.0009
+     ],
+     "mean_difference": -0.0833,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "a difference the study can see"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.1378,
+      -0.0164
+     ],
+     "mean_difference": -0.0758,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.2244,
+      0.0431
+     ],
+     "mean_difference": -0.0667,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.134"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.1667,
+      0.6667
+     ],
+     "mean_difference": 0.4167,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.6667,
+     "path": 0.25,
+     "symbols": 0.75
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.2569,
+      0.031
+     ],
+     "mean_difference": -0.0864,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.144"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.25,
+      0.75
+     ],
+     "mean_difference": 0.5,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   },
+   "50": {
+    "bits_per_step": {
+     "ll_field": 3.2294,
+     "ll_field_blind": 3.2849,
+     "ll_field_mixed": 3.3052,
+     "ll_habit": 3.3064,
+     "ll_path": 3.3139,
+     "ll_symbols": 3.205,
+     "ll_symbols_blind": 3.2804,
+     "ll_symbols_mixed": 3.3001,
+     "ll_uniform": 3.3219
+    },
+    "field_minus_habit": {
+     "ci95": [
+      -0.1609,
+      0.0096
+     ],
+     "mean_difference": -0.0771,
+     "n": 12,
+     "name": "field reader minus habit",
+     "words": "no difference the study can see, and it could have seen one of at least 0.085"
+    },
+    "field_minus_policy_blind": {
+     "ci95": [
+      -0.1468,
+      -0.0102
+     ],
+     "mean_difference": -0.0758,
+     "n": 12,
+     "name": "field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds",
+     "words": "a difference the study can see"
+    },
+    "field_minus_structure_only": {
+     "ci95": [
+      -0.1762,
+      0.0361
+     ],
+     "mean_difference": -0.0555,
+     "n": 12,
+     "name": "field reader minus the structure-only reader (what reading the policy adds)",
+     "words": "no difference the study can see, and it could have seen one of at least 0.106"
+    },
+    "field_stance_minus_chance": {
+     "ci95": [
+      0.0833,
+      0.5833
+     ],
+     "mean_difference": 0.3333,
+     "n": 12,
+     "name": "stance accuracy, field reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    },
+    "stance_accuracy_chance_0.25": {
+     "field": 0.5833,
+     "path": 0.0833,
+     "symbols": 0.75
+    },
+    "symbols_minus_structure_only": {
+     "ci95": [
+      -0.1968,
+      0.0229
+     ],
+     "mean_difference": -0.0753,
+     "n": 12,
+     "name": "symbols reader minus its structure-only reader",
+     "words": "no difference the study can see, and it could have seen one of at least 0.110"
+    },
+    "symbols_stance_minus_chance": {
+     "ci95": [
+      0.25,
+      0.75
+     ],
+     "mean_difference": 0.5,
+     "n": 12,
+     "name": "stance accuracy, symbols reader minus chance (0.25)",
+     "words": "a difference the study can see"
+    }
+   }
+  },
+  "lemur_layer_descriptive": {
+   "attend": {
+    "distinct_lemurs": 14,
+    "entropy_bits": 3.424,
+    "steps_naming_a_lemur": 52,
+    "top": [
+     [
+      36,
+      "Uttunul",
+      13
+     ],
+     [
+      35,
+      "Mombbo",
+      7
+     ],
+     [
+      23,
+      "Oddubb",
+      5
+     ],
+     [
+      44,
+      "Ummnu",
+      4
+     ],
+     [
+      14,
+      "Katak",
+      4
+     ]
+    ]
+   },
+   "avoid": {
+    "distinct_lemurs": 14,
+    "entropy_bits": 3.499,
+    "steps_naming_a_lemur": 57,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      11
+     ],
+     [
+      22,
+      "Bubbamu",
+      10
+     ],
+     [
+      2,
+      "Doogu",
+      6
+     ],
+     [
+      12,
+      "Kuttadid",
+      4
+     ],
+     [
+      35,
+      "Mombbo",
+      4
+     ]
+    ]
+   },
+   "complement": {
+    "distinct_lemurs": 15,
+    "entropy_bits": 3.603,
+    "steps_naming_a_lemur": 65,
+    "top": [
+     [
+      23,
+      "Oddubb",
+      10
+     ],
+     [
+      14,
+      "Katak",
+      9
+     ],
+     [
+      22,
+      "Bubbamu",
+      8
+     ],
+     [
+      35,
+      "Mombbo",
+      8
+     ],
+     [
+      11,
+      "Tukkamu",
+      4
+     ]
+    ]
+   },
+   "indifferent": {
+    "distinct_lemurs": 14,
+    "entropy_bits": 3.313,
+    "steps_naming_a_lemur": 58,
+    "top": [
+     [
+      36,
+      "Uttunul",
+      12
+     ],
+     [
+      29,
+      "Mur Mur",
+      9
+     ],
+     [
+      35,
+      "Mombbo",
+      9
+     ],
+     [
+      23,
+      "Oddubb",
+      8
+     ],
+     [
+      44,
+      "Ummnu",
+      4
+     ]
+    ]
+   }
+  },
+  "next_response_bits_per_step": {
+   "ll_field": 3.2217,
+   "ll_field_blind": 3.276,
+   "ll_field_mixed": 3.313,
+   "ll_habit": 3.3064,
+   "ll_path": 3.3224,
+   "ll_symbols": 3.192,
+   "ll_symbols_blind": 3.2662,
+   "ll_symbols_mixed": 3.2975,
+   "ll_uniform": 3.3219
+  },
+  "next_response_controls_vs_live_zone": {
+   "C": 3.2206,
+   "D": 3.2714,
+   "L": 3.2217,
+   "N": 3.3648,
+   "S": 3.2012,
+   "U": 3.3054,
+   "W": 3.181,
+   "Y": 3.3869
+  },
+  "population_answers_by_policy": {
+   "attend": {
+    "answer_entropy_bits": 3.115,
+    "answer_in_complement_zone": 0.194,
+    "answer_in_cued_zone": 0.139,
+    "answer_in_zones_3_or_6": 0.125,
+    "episodes": 3
+   },
+   "avoid": {
+    "answer_entropy_bits": 3.166,
+    "answer_in_complement_zone": 0.125,
+    "answer_in_cued_zone": 0.014,
+    "answer_in_zones_3_or_6": 0.153,
+    "episodes": 3
+   },
+   "complement": {
+    "answer_entropy_bits": 2.964,
+    "answer_in_complement_zone": 0.111,
+    "answer_in_cued_zone": 0.139,
+    "answer_in_zones_3_or_6": 0.083,
+    "episodes": 3
+   },
+   "indifferent": {
+    "answer_entropy_bits": 3.178,
+    "answer_in_complement_zone": 0.069,
+    "answer_in_cued_zone": 0.125,
+    "answer_in_zones_3_or_6": 0.125,
+    "episodes": 3
+   }
+  },
+  "spiral": {
+   "by_policy_L": {
+    "attend": 0.0215,
+    "avoid": 0.0195,
+    "complement": 0.022,
+    "indifferent": 0.0196
+   },
+   "revisit_drift_L_mean": 0.0207,
+   "revisit_drift_circle_mean": 0.0,
+   "revisits_L": 204,
+   "share_of_revisits_with_drift_L": 1.0
+  },
+  "stance_accuracy_chance_0.25": {
+   "field_L": 0.5833,
+   "field_circle": 0.6667,
+   "field_delayed": 0.5,
+   "field_no_signal": 0.25,
+   "field_scrambled": 0.5,
+   "field_shuffled": 0.3333,
+   "field_uncued": 0.1667,
+   "field_yoked": 0.25,
+   "path_L": 0.25,
+   "symbols_L": 0.8333
+  },
+  "stance_contrasts": [
+   {
+    "ci95": [
+     0.0,
+     0.6667
+    ],
+    "mean_difference": 0.3333,
+    "n": 12,
+    "name": "stance accuracy, field reader on live minus yoked",
+    "words": "no difference the study can see, and it could have seen one of at least 0.333"
+   },
+   {
+    "ci95": [
+     0.0,
+     0.6667
+    ],
+    "mean_difference": 0.3333,
+    "n": 12,
+    "name": "stance accuracy, field reader on live minus no signal",
+    "words": "no difference the study can see, and it could have seen one of at least 0.333"
+   },
+   {
+    "ci95": [
+     0.0833,
+     0.5833
+    ],
+    "mean_difference": 0.3333,
+    "n": 12,
+    "name": "stance accuracy, field reader on live minus chance (0.25)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0833,
+     0.5833
+    ],
+    "mean_difference": 0.25,
+    "n": 12,
+    "name": "stance accuracy, symbols reader minus field reader (what the gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.333"
+   }
+  ],
+  "transduction": {
+   "share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.316
+  },
+  "two_way_gain_over_policy_blind_reader_bits_per_step_own_stream": {
+   "C": 0.1654,
+   "D": 0.0258,
+   "L": 0.0913,
+   "N": 0.0887,
+   "S": 0.0916,
+   "U": 0.0921,
+   "W": 0.0859,
+   "Y": 0.0579
+  },
+  "two_way_gain_policy_over_structure_bits_per_step_own_stream": {
+   "C": 0.1014,
+   "D": -0.0221,
+   "L": 0.0543,
+   "N": -0.0632,
+   "S": 0.0541,
+   "U": -0.0607,
+   "W": 0.0466,
+   "Y": 0.0125
+  },
+  "two_way_gain_policy_over_structure_symbols_reader": {
+   "C": 0.1112,
+   "D": 0.0068,
+   "L": 0.0742,
+   "N": -0.067,
+   "S": 0.0842,
+   "U": -0.0655,
+   "W": 0.0835,
+   "Y": 0.0422
+  },
+  "warp_interface": {
+   "by_policy_entered": {
+    "attend": 0,
+    "avoid": 0,
+    "complement": 0,
+    "indifferent": 0
+   },
+   "by_policy_episodes": {
+    "attend": 3,
+    "avoid": 3,
+    "complement": 3,
+    "indifferent": 3
+   },
+   "entered": 0,
+   "episodes": 12,
+   "first_passage_mean_step": null
+  },
+  "what_the_labelled_episodes_buy": [
+   {
+    "ci95": [
+     -0.2149,
+     0.0005
+    ],
+    "mean_difference": -0.1002,
+    "n": 12,
+    "name": "field reader, 200 labelled episodes per policy minus 0 (negative = it predicts better)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.108"
+   },
+   {
+    "ci95": [
+     -0.0319,
+     0.043
+    ],
+    "mean_difference": 0.0067,
+    "n": 12,
+    "name": "field reader, 200 labelled episodes per policy minus 10 (negative = it predicts better)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.037"
+   },
+   {
+    "ci95": [
+     -0.0338,
+     0.0168
+    ],
+    "mean_difference": -0.0077,
+    "n": 12,
+    "name": "field reader, 200 labelled episodes per policy minus 50 (negative = it predicts better)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.025"
+   },
+   {
+    "ci95": [
+     -0.2032,
+     -0.0156
+    ],
+    "mean_difference": -0.1069,
+    "n": 12,
+    "name": "field reader, 10 labelled episodes per policy minus 0 (negative = it predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0302,
+     0.0567
+    ],
+    "mean_difference": 0.0144,
+    "n": 12,
+    "name": "field reader, 50 labelled episodes per policy minus 10 (negative = it predicts better)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.043"
+   }
+  ]
+ },
+ "switch_block_5_reported_apart": {
+  "blocks": [
+   {
+    "block": 0,
+    "lock_sha256": "f91a175062ecbaf950f743c30003d2b2f1538a958d415e981867307d7cd5c269"
+   }
+  ],
+  "episodes": 12,
+  "event": {
+   "episodes": 12,
+   "mean_latency_steps": 8.12,
+   "never_recovered": 4,
+   "post_event_bits_next_four": 2.963,
+   "pre_event_bits": 3.009
+  }
+ }
+}
