@@ -1,0 +1,6 @@
+GATE {"nonSteering":{"pairs":60,"identical":60,"pass":true},"S0":{"seeds":30,"ordered":30,"pass":true},"pass":true}
+M1 consolidation: home persistence late, MOTOR minus DTID                                      0.026 [-0.035, 0.084] UNDECIDED (Holm stop)
+M2 coupling kept: coupling late, MOTOR minus 0.9 x DT                                          -0.041 [-0.135, 0.061] UNDECIDED
+M3 carry kept: carry index, MOTOR minus 0.9 x DT                                               0.053 [0.022, 0.085] SUPPORTED
+M4a the well freezes her (control): home persistence late, MOTORW minus MOTOR                  0.295 [0.241, 0.351] SUPPORTED
+M4b the well saturates (control): territories at the end, MOTORW minus MOTOR                   107.667 [103.233, 111.633] SUPPORTED

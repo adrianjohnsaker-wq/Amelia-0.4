@@ -1,0 +1,115 @@
+{
+  "schema": "MOTOR1_MECH_V1",
+  "seeds": [
+    48001,
+    48002,
+    48003,
+    48004,
+    48005,
+    48006,
+    48007,
+    48008,
+    48009,
+    48010,
+    48011,
+    48012,
+    48013,
+    48014,
+    48015,
+    48016,
+    48017,
+    48018,
+    48019,
+    48020,
+    48021,
+    48022,
+    48023,
+    48024,
+    48025,
+    48026,
+    48027,
+    48028,
+    48029,
+    48030
+  ],
+  "gate": {
+    "nonSteering": {
+      "pairs": 60,
+      "identical": 60,
+      "pass": true
+    },
+    "S0": {
+      "seeds": 30,
+      "ordered": 30,
+      "pass": true
+    },
+    "pass": true
+  },
+  "primary": [
+    {
+      "id": "M1",
+      "claim": "M1 consolidation: home persistence late, MOTOR minus DTID",
+      "pairedSeeds": 30,
+      "estimate": 0.025591578483244847,
+      "interval": [
+        -0.034695379188711344,
+        0.08445510582010532
+      ],
+      "p": 0.4058,
+      "alpha": 0.05,
+      "verdict": "UNDECIDED (Holm stop)"
+    },
+    {
+      "id": "M2",
+      "claim": "M2 coupling kept: coupling late, MOTOR minus 0.9 x DT",
+      "pairedSeeds": 30,
+      "estimate": -0.041329639709372784,
+      "interval": [
+        -0.13453419192305802,
+        0.06108642252495506
+      ],
+      "p": 0.3406,
+      "alpha": 0.025,
+      "verdict": "UNDECIDED"
+    },
+    {
+      "id": "M3",
+      "claim": "M3 carry kept: carry index, MOTOR minus 0.9 x DT",
+      "pairedSeeds": 30,
+      "estimate": 0.05345555555555555,
+      "interval": [
+        0.02226111111111111,
+        0.08458888888888887
+      ],
+      "p": 0,
+      "alpha": 0.01,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "M4a",
+      "claim": "M4a the well freezes her (control): home persistence late, MOTORW minus MOTOR",
+      "pairedSeeds": 30,
+      "estimate": 0.29486403880070333,
+      "interval": [
+        0.2412966137566112,
+        0.3510515520282121
+      ],
+      "p": 0,
+      "alpha": 0.0125,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "M4b",
+      "claim": "M4b the well saturates (control): territories at the end, MOTORW minus MOTOR",
+      "pairedSeeds": 30,
+      "estimate": 107.66666666666667,
+      "interval": [
+        103.23333333333333,
+        111.63333333333334
+      ],
+      "p": 0,
+      "alpha": 0.016666666666666666,
+      "verdict": "SUPPORTED"
+    }
+  ]
+}

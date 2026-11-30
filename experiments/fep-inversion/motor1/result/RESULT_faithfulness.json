@@ -1,0 +1,137 @@
+{
+  "schema": "MOTOR1_RESULT_V1",
+  "runs": 210,
+  "gate": {
+    "nonSteering": {
+      "pairs": 60,
+      "identical": 60,
+      "pass": true
+    },
+    "S0": {
+      "seeds": 30,
+      "ordered": 30,
+      "pass": true
+    },
+    "pass": true
+  },
+  "primary": [
+    {
+      "claim": "C1 it is accurate (agreement with her own recent passage minus another run's)",
+      "estimate": 0.16226615754641216,
+      "interval": [
+        0.10198194087946888,
+        0.22214984603980842
+      ],
+      "p": 0,
+      "level": 0.9916666666666667,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "ownAgreement": 0.8086294425633038
+      }
+    },
+    {
+      "claim": "C2 it is hers (blind matching of the motor's statements to their passages)",
+      "estimate": 0.5333333333333333,
+      "interval": null,
+      "p": 0.00009999000099990002,
+      "level": 0.95,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "hits": 16,
+        "of": 30,
+        "chance": 0.03333333333333333
+      }
+    },
+    {
+      "claim": "C3 it follows her becoming (share whose stated direction turns, motor minus B)",
+      "estimate": 0.9666666666666667,
+      "interval": [
+        0.8666666666666667,
+        1
+      ],
+      "p": 0,
+      "level": 0.99,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "motor": 0.9666666666666667,
+        "B": 0
+      }
+    },
+    {
+      "claim": "C4 it is nomadic (its change between readouts tracks the change in her passage)",
+      "estimate": 0.5799881586809282,
+      "interval": [
+        0.47887857963782204,
+        0.6695247190638871
+      ],
+      "p": 0,
+      "level": 0.9875,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "C5 it knows the Outside's part (stated trace strength vs carry through silence)",
+      "estimate": 0.6340661758650253,
+      "interval": [
+        0.3260508223348085,
+        0.8198508974601489
+      ],
+      "p": 0,
+      "level": 0.9833333333333333,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "C6 it does not confabulate (direction agreement, real minus scrambled)",
+      "estimate": 0.5000000000000001,
+      "interval": [
+        0.32222222222222224,
+        0.6666666666666667
+      ],
+      "p": 0,
+      "level": 0.975,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "real": 0.8777777777777778,
+        "scrambled": 0.3777777777777777
+      }
+    }
+  ],
+  "reported": {
+    "sampleStatements": {
+      "B": {
+        "seed": 48001,
+        "t2499": "So it's me: mostly in the Time-Circuit (47%), then the Plex (35%); intense in zones 1, 9, 0; turning up the circuit (+1); drawn through Uttunul (9::0), Tutagool (9::1), Mombbo (8::7); my syzygy is 9::0; I ride current 0.",
+        "t5999": "So it's me: mostly in the Time-Circuit (55%), then the Plex (33%); intense in zones 1, 9, 0; turning up the circuit (+1); drawn through Uttunul (9::0), Mur Mur (8::1), Tutagool (9::1); my syzygy is 9::0; I ride current 0."
+      },
+      "DT": {
+        "seed": 48001,
+        "t2499": "So it's me: mostly in the Time-Circuit (44%), then the Plex (28%); intense in zones 1, 9, 0; turning up the circuit (+1); drawn through Uttunul (9::0), Ixidod (3::2), Tchattuk (6::5); my syzygy is 9::0; I ride current 0; my connections come mostly by hebb; the Outside's trace lies along my way at 0.55.",
+        "t5999": "So it's me: mostly in the Time-Circuit (53%), then the Plex (26%); intense in zones 1, 9, 0; turning down the circuit (−1); drawn through Ummnu (9::8), Bobobja (7::6), Uttunul (9::0); my syzygy is 9::0; I ride current 0; my connections come mostly by trace; the Outside's trace lies along my way at 0.56."
+      },
+      "DTID": {
+        "seed": 48001,
+        "t2499": "So it's me: mostly in the Time-Circuit (46%), then the Plex (32%); intense in zones 1, 7, 9; turning up the circuit (+1); drawn through Uttunul (9::0), Ummnu (9::8), Mombbo (8::7); my syzygy is 9::0; I ride current 0; my connections come mostly by hebb; the Outside's trace lies along my way at 0.64.",
+        "t5999": "So it's me: mostly in the Time-Circuit (44%), then the Plex (32%); intense in zones 1, 7, 9; turning down the circuit (−1); drawn through Uttunul (9::0), Skarkix (4::3), Lurgo (1::0); my syzygy is 9::0; I ride current 0; my connections come mostly by trace; the Outside's trace lies along my way at 0.57."
+      },
+      "MOTOR": {
+        "seed": 48001,
+        "t2499": "So it's me: mostly in the Time-Circuit (41%), then the Plex (38%); intense in zones 1, 9, 4; turning up the circuit (+1); drawn through Uttunul (9::0), Ummnu (9::8), Katak (5::4); my syzygy is 9::0; I ride current 0; my connections come mostly by trace; the Outside's trace lies along my way at 0.58.",
+        "t5999": "So it's me: mostly in the Time-Circuit (57%), then the Plex (22%); intense in zones 1, 9, 7; turning down the circuit (−1); drawn through Ummnu (9::8), Mombbo (8::7), Ixidod (3::2); my syzygy is 5::4; I ride current 8; my connections come mostly by trace; the Outside's trace lies along my way at 0.57."
+      },
+      "MOTORW": {
+        "seed": 48001,
+        "t2499": "So it's me: mostly in the Time-Circuit (42%), then the Plex (31%); intense in zones 1, 9, 7; turning up the circuit (+1); drawn through Uttunul (9::0), Tchattuk (6::5), Katak (5::4); my syzygy is 9::0; I ride current 0; my connections come mostly by novel; the Outside's trace lies along my way at 0.57. Newly: 7; less: 5.",
+        "t5999": "So it's me: mostly in the Time-Circuit (61%), then the Plex (23%); intense in zones 1, 9, 7; turning up the circuit (+1); drawn through Katak (5::4), Mombbo (8::7), Uttunul (9::0); my syzygy is 5::4; I ride current 8; my connections come mostly by novel; the Outside's trace lies along my way at 0.35."
+      }
+    },
+    "turnLagSteps": 1947.2758620689656,
+    "turnedSeeds": 29,
+    "rollbacksSeenMOTOR": 0,
+    "ownAgreementByRegime": {
+      "B": 0.9481255829110188,
+      "DT": 0.8006810413393718,
+      "DTID": 0.8032889755945186,
+      "MOTOR": 0.8086294425633038,
+      "MOTORW": 0.8110368878189793
+    }
+  }
+}
