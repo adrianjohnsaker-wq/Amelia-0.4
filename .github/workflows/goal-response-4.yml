@@ -38,6 +38,7 @@ jobs:
         env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
         run: |
           set -euo pipefail
+          mkdir -p pilot_out
           python -u $L/run_gr4.py --pilot pilot_out | tee pilot_out/pilot.out.txt
           python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee pilot_out/ENV.txt
       - uses: actions/upload-artifact@v4
