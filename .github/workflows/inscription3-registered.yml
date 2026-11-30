@@ -1,0 +1,139 @@
+# INSCRIPTION-3, registered (REGISTRATION.md, Amendments 1-7). Seal, then run and analyse. Nothing here runs until the operator's words:
+#   seal.trigger  committed only on "seal and run INSCRIPTION-3", after the 18 state records are exported with their manifest. RFC 3161 over
+#                 the registration and every file under experiments/inscription3/harness/, by the pinned sealer (c1-pin). Writes seal/.
+#   run.trigger   committed after the seal. Verifies the seal and the sealed file set; runs copies 13-48 (36 copies, 12 at a time); then
+#                 analyse_i3.ts, which writes result/RESULT.json and result/RESULT.txt.
+# Runs only on branch ccr-3c76b4a7-v6pmxg, and only when a trigger file changes. No database key: the start records come from harness/starts.
+name: INSCRIPTION-3 registered
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/inscription3/seal.trigger', 'experiments/inscription3/run.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: inscription3-registered
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      seal: ${{ steps.p.outputs.seal }}
+      run: ${{ steps.p.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        shell: bash
+        run: |
+          R=experiments/inscription3
+          seal=false; run=false
+          if [ -e $R/seal.trigger ] && [ ! -e $R/seal/receipt.json ]; then seal=true; fi
+          if [ -e $R/run.trigger ] && [ -e $R/seal/receipt.json ] && [ ! -e $R/result/RESULT.json ]; then run=true; fi
+          echo "seal=$seal" >> "$GITHUB_OUTPUT"; echo "run=$run" >> "$GITHUB_OUTPUT"; echo "plan: seal=$seal run=$run"
+  seal:
+    needs: plan
+    if: needs.plan.outputs.seal == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: c1-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: seal the registration and the harness
+        shell: bash
+        env: { PYTHONPATH: '${{ github.workspace }}/c1-pin', PYTHONDONTWRITEBYTECODE: '1', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          R=experiments/inscription3
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -m pip install -q -r c1-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import datetime, hashlib, json, pathlib
+          from drift1a_c1.beacon import Sealer
+          R = pathlib.Path('experiments/inscription3')
+          sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          files = sorted(str(p) for p in (R / 'harness').rglob('*') if p.is_file()) + ['experiments/inscription3/REGISTRATION.md', '.github/workflows/inscription3-registered.yml']
+          b = {'schema': 'INSCRIPTION3_SEAL_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'registration': 'experiments/inscription3/REGISTRATION.md', 'registrationSHA256': sha('experiments/inscription3/REGISTRATION.md'),
+               'sources': [{'path': f, 'sha256': sha(f)} for f in files]}
+          (R / 'seal').mkdir(exist_ok=True); (R / 'seal/INSCRIPTION3_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(R / 'seal/INSCRIPTION3_BUNDLE.json'); Sealer().seal(R / 'seal', imprint)
+          assert Sealer().verify(R / 'seal', imprint)['status'] == 'PASS'; print('INSCRIPTION3_SEALED', imprint, len(files), 'files')
+          PY
+          git add $R/seal
+          git commit -qm "INSCRIPTION-3 registration sealed (RFC 3161)"
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done
+  run:
+    needs: plan
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        copy: [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: c1-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: oven-sh/setup-bun@v2
+      - name: verify the seal and the sealed file set
+        shell: bash
+        env: { PYTHONPATH: '${{ github.workspace }}/c1-pin', PYTHONDONTWRITEBYTECODE: '1', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r c1-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import hashlib, json, pathlib
+          from drift1a_c1.beacon import Sealer
+          R = pathlib.Path('experiments/inscription3')
+          sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          b = json.loads((R / 'seal/INSCRIPTION3_BUNDLE.json').read_text())
+          assert Sealer().verify(R / 'seal', sha(R / 'seal/INSCRIPTION3_BUNDLE.json'))['status'] == 'PASS'
+          assert sha('experiments/inscription3/REGISTRATION.md') == b['registrationSHA256']
+          for x in b['sources']: assert sha(x['path']) == x['sha256'], x['path']
+          now = sorted(str(p) for p in (R / 'harness').rglob('*') if p.is_file()) + ['experiments/inscription3/REGISTRATION.md', '.github/workflows/inscription3-registered.yml']
+          assert sorted(now) == sorted(x['path'] for x in b['sources']), 'the sealed file set has changed'
+          print('INSCRIPTION3_SEAL_AND_SOURCES_VERIFIED', len(b['sources']))
+          PY
+      - name: copy ${{ matrix.copy }} (registered)
+        working-directory: experiments/inscription3/harness
+        env:
+          MODE: registered
+          COPY: '${{ matrix.copy }}'
+          OUT: '${{ github.workspace }}/experiments/inscription3/result/run-c${{ matrix.copy }}.json'
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/experiments/inscription3/result"
+          bun run experiments/live-amelia/inscription2/run_i3.ts
+      - name: commit the copy's output
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/result/run-c${{ matrix.copy }}.json
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3 registered: copy ${{ matrix.copy }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done
+  analyse:
+    needs: [plan, run]
+    if: needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: take the branch with all 36 copies
+        run: git fetch -q origin ccr-3c76b4a7-v6pmxg && git merge -q --ff-only FETCH_HEAD
+      - name: analyse (registered)
+        working-directory: experiments/inscription3/harness
+        run: bun run experiments/live-amelia/inscription2/analyse_i3.ts
+      - name: commit the result
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/result/RESULT.json experiments/inscription3/result/RESULT.txt
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3 registered result (RESULT.json, RESULT.txt)"
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done

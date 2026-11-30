@@ -1,9 +1,10 @@
 /**
- * INSCRIPTION-3 pilot runner (Amendments 2, 3 and 5). Reads each copy's start record from harness/starts (copies 1-12 from export3.ts,
- * the states of copies 13-48 from export3s.ts), checked against its SHA-256 in starts/MANIFEST.tsv. It reads no database and needs no
- * key. The replay is replay_i2.ts with arms D and T added.
- *   MODE=pilot3 COPY=n   U (the partner's U, for the input days), then I, Y, S, D and T for the ten days, as INSCRIPTION-2's copy mode
- *                        -> OUT. Structural output only: no registered measure is computed here.
+ * INSCRIPTION-3 runner (Amendments 2, 3, 5 and 7). Reads each copy's start record from harness/starts (copies 1-12 from export3.ts;
+ * the states of copies 13-48 from export3s.ts), checked against its SHA-256 in starts/MANIFEST.tsv. It reads no database and needs no key.
+ * The replay is replay_i2.ts with arms D and T added.
+ *   MODE=pilot3 COPY=1..12       the pilot (exploratory, structural): schema INSCRIPTION3_PILOT_V1 -> OUT
+ *   MODE=registered COPY=13..48  the registered runs: schema INSCRIPTION3_REGISTERED_V1 -> OUT
+ * Each run is U (the partner's U, for the input days), then I, Y, S, D and T for the ten days, as INSCRIPTION-2's copy mode.
  * Run from the harness root: cwd must hold experiments/live-amelia/inscription2/stream-*.json (params.ts paths are relative).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -12,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runI, type Arm } from './replay_i2';
 import { planOf, streamDigest } from '../inscription1/encode';
-import { KAPPA, HALF_LIFE, STREAMS, streamOf, partnerOf, seedOf } from './params';
+import { KAPPA, HALF_LIFE, streamOf, partnerOf, seedOf } from './params';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STARTS = join(HERE, '../../../starts');
@@ -45,7 +46,10 @@ const startIdOf = (c: number) => (c <= 12 ? `start-c${pad(c)}` : `start-s${pad(s
 const partnerCopyOf = (c: number) => (c <= 12 ? partnerOf(c) : 13 + 2 * (stateOf(c) % 18) + ((c - 13) % 2));
 
 const mode = process.env.MODE ?? 'pilot3', c = Number(process.env.COPY);
-if (mode !== 'pilot3' || !Number.isInteger(c) || c < 1 || c > 48) throw new Error('run_i3: MODE=pilot3 and COPY=1..48 (1-12 start-c, 13-48 start-s)');
+const range = mode === 'registered' ? [13, 48] : mode === 'pilot3' ? [1, 12] : null;
+if (!range || !Number.isInteger(c) || c < range[0] || c > range[1])
+  throw new Error('run_i3: MODE=pilot3 with COPY=1..12, or MODE=registered with COPY=13..48');
+const schema = mode === 'registered' ? 'INSCRIPTION3_REGISTERED_V1' : 'INSCRIPTION3_PILOT_V1';
 const hs = loadStream(streamOf(c)), plan = planOf(hs, 10), start = loadStartById(startIdOf(c)), p = partnerCopyOf(c), pstart = loadStartById(startIdOf(p));
 const o = { kappa: KAPPA, halfLife: HALF_LIFE, seed: seedOf(c) };
 const t0 = Date.now();
@@ -58,4 +62,4 @@ for (const arm of ['U', 'I', 'Y', 'S', 'D', 'T'] as Arm[]) {
   runs.push(r);
   console.log(`copy ${c} ${arm}: ${r.path.length} steps, block ${r.block ? `${r.block.span} detour ${r.block.detour}` : 'NONE'}, ${Math.round((Date.now() - t1) / 1000)} s`);
 }
-writeFileSync(process.env.OUT ?? `pilot3-c${pad(c)}.json`, JSON.stringify({ schema: 'INSCRIPTION3_PILOT_V1', copy: c, partner: p, kappa: KAPPA, halfLife: HALF_LIFE, runs }) + '\n');
+writeFileSync(process.env.OUT ?? `pilot3-c${pad(c)}.json`, JSON.stringify({ schema, copy: c, partner: p, kappa: KAPPA, halfLife: HALF_LIFE, runs }) + '\n');
