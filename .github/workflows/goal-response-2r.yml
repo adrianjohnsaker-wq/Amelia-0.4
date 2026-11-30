@@ -1,0 +1,154 @@
+name: GOAL-RESPONSE-2R (a replication of GOAL-RESPONSE-2 on new seeds, the sealed code unchanged)
+
+# Registration: experiments/goal_response_2r_20261130/REGISTRATION.md. The design, the code and the constants are those sealed in GOAL-RESPONSE-2 (experiments/goal_response_20261128, bundle seal/GR2_BUNDLE.json);
+# only the blocks (seeds) and this workflow are new. Runs in Amelia-0.4 on the pinned environment of GOAL-RESPONSE-2 (Python 3.8, torch 1.8.1+cpu). No database, no provider call and no secret.
+# It lives on the study branch of GOAL-RESPONSE-3 and has its own trigger files (so that it does not touch that study's sealed files):
+#   seal.trigger  RFC 3161 seal over the replication's registration, the sealed GOAL-RESPONSE-2 files it uses, its committed result files, the 0.4 source and this workflow (once)
+#   run.trigger   verify the seal and the sources (and that every GOAL-RESPONSE-2 file still has its sealed hash), then blocks 6, 7 and 12 to 15, the re-seating arm, the switch block 16,
+#                 the analysis, and the pooled descriptive analysis with GOAL-RESPONSE-2's blocks 1 to 4 (result/ and result_pooled/ committed)
+on:
+  push:
+    branches: [goal-response-3-20261130]
+    paths: ['experiments/goal_response_2r_20261130/seal.trigger', 'experiments/goal_response_2r_20261130/run.trigger']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gr2r
+  cancel-in-progress: false
+
+env:
+  L: experiments/goal_response_2r_20261130
+  G2: experiments/goal_response_20261128
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  which:
+    runs-on: ubuntu-22.04
+    outputs:
+      kind: ${{ steps.k.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - id: k
+        run: |
+          ch=$(git diff --name-only HEAD~1 HEAD)
+          if echo "$ch" | grep -qx "$L/run.trigger"; then echo kind=run >> $GITHUB_OUTPUT
+          elif echo "$ch" | grep -qx "$L/seal.trigger"; then echo kind=seal >> $GITHUB_OUTPUT
+          else echo kind=none >> $GITHUB_OUTPUT; fi
+
+  seal:
+    needs: which
+    if: needs.which.outputs.kind == 'seal'
+    runs-on: ubuntu-24.04
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: gr2r-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Seal (RFC 3161)
+        env: { PYTHONPATH: '${{ github.workspace }}/gr2r-pin', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          test ! -e $L/seal/receipt.json
+          python -m pip install -q -r gr2r-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); G2 = pathlib.Path(os.environ['G2']); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          old = json.loads((G2 / 'seal/GR2_BUNDLE.json').read_text())
+          assert Sealer().verify(G2 / 'seal', sha(G2 / 'seal/GR2_BUNDLE.json'))['status'] == 'PASS'
+          for x in old['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          files = [str(L / 'REGISTRATION.md'), str(G2 / 'REGISTRATION.md'), str(G2 / 'DESIGN.md'), str(G2 / 'CONSTANTS_FITTED.json'), str(G2 / 'bank.json'), *sorted(str(p) for p in G2.glob('*.py')),
+                   *sorted(str(p) for p in (G2 / 'seal').iterdir() if p.is_file()), *sorted(str(p) for p in (G2 / 'pilot').rglob('*') if p.is_file()),
+                   *sorted(str(p) for n in (1, 2, 3, 4) for p in (G2 / 'result' / ('block%d' % n)).iterdir() if p.is_file()),
+                   'experiments/pandemonium/pandemonium.py', 'experiments/pandemonium/pandemonium-45.json', 'Numogram.py', 'FullNumogram.py', 'ProcessFieldMemory.py', 'P312AssayCore.py',
+                   '.github/workflows/goal-response-2.yml', '.github/workflows/goal-response-2r.yml']
+          b = {'schema': 'GR2R_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'replicates': 'GR2_V1 sealed ' + old['sealedAt'],
+               'primary_blocks': [6, 7, 12, 13, 14, 15], 'switch_block': 16, 'episodes_per_block': 12, 'steps': 24, 'kappa_b': 1.0, 'kappa_a': 0.35,
+               'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in files]}
+          (L / 'seal').mkdir(exist_ok=True); (L / 'seal/GR2R_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(L / 'seal/GR2R_BUNDLE.json'); Sealer().seal(L / 'seal', imprint)
+          assert Sealer().verify(L / 'seal', imprint)['status'] == 'PASS'; print('GR2R_SEALED', imprint, len(files), 'files')
+          PY
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/seal; git commit -qm 'GOAL-RESPONSE-2R registration sealed (RFC3161)'
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3-20261130 && git push -q origin HEAD:goal-response-3-20261130 && break; sleep $((2**i)); done
+
+  verify:
+    needs: which
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: gr2r-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Verify this seal, the seal of GOAL-RESPONSE-2, and every sealed source
+        env: { PYTHONPATH: '${{ github.workspace }}/gr2r-pin', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r gr2r-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); G2 = pathlib.Path(os.environ['G2']); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          b = json.loads((L / 'seal/GR2R_BUNDLE.json').read_text())
+          assert Sealer().verify(L / 'seal', sha(L / 'seal/GR2R_BUNDLE.json'))['status'] == 'PASS'
+          for x in b['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          old = json.loads((G2 / 'seal/GR2_BUNDLE.json').read_text())
+          assert Sealer().verify(G2 / 'seal', sha(G2 / 'seal/GR2_BUNDLE.json'))['status'] == 'PASS'
+          for x in old['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          print('GR2R_SEAL_AND_SOURCES_VERIFIED', len(b['sourceSHA256']), 'files; GR2_SEAL_AND_SOURCES_VERIFIED', len(old['sourceSHA256']), 'files')
+          PY
+
+  run:
+    needs: [which, verify]
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Install the pinned CPU tensor dependencies
+        run: python -m pip install 'numpy==1.24.4' 'torch==1.8.1+cpu' -f https://download.pytorch.org/whl/torch_stable.html
+      - name: Self-test (the sealed GOAL-RESPONSE-2 self-test)
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: python $G2/run_gr2.py --selftest
+      - name: The replication blocks (6, 7, 12 to 15, absorbing Warp), the secondary re-seating arm on the same seeds, and the switch block 16
+        env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+        run: |
+          set -euo pipefail
+          mkdir -p gr2r_out
+          for b in 6 7 12 13 14 15; do python -u $G2/run_gr2.py --block $b --out gr2r_out | tee gr2r_out/block$b.out.txt; done
+          for b in 6 7 12 13 14 15; do python -u $G2/run_gr2.py --block $b --reseat --out gr2r_out | tee gr2r_out/block${b}_reseat.out.txt; done
+          python -u $G2/run_gr2.py --block 16 --switch --out gr2r_out | tee gr2r_out/block16_switch.out.txt
+          python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee gr2r_out/ENV.txt
+      - name: Registered analysis of the replication (the sealed analysis code) and the pooled descriptive analysis with GOAL-RESPONSE-2's blocks 1 to 4
+        run: |
+          set -euo pipefail
+          mkdir -p $L/result $L/result_pooled gr2_old
+          P="gr2r_out/block6 gr2r_out/block7 gr2r_out/block12 gr2r_out/block13 gr2r_out/block14 gr2r_out/block15"
+          S="gr2r_out/block6_reseat gr2r_out/block7_reseat gr2r_out/block12_reseat gr2r_out/block13_reseat gr2r_out/block14_reseat gr2r_out/block15_reseat"
+          python $G2/analyse_gr2.py --out $L/result $P --secondary $S --switch gr2r_out/block16_switch | tee $L/result/analysis.out.txt
+          for n in 1 2 3 4; do
+            mkdir -p gr2_old/block$n; cp $G2/result/block$n/summary.json gr2_old/block$n/
+            for f in episodes decoder_decisions reference_decisions controls_extra; do xz -dc $G2/result/block$n/$f.json.xz > gr2_old/block$n/$f.json; done
+          done
+          python $G2/analyse_gr2.py --out $L/result_pooled gr2_old/block1 gr2_old/block2 gr2_old/block3 gr2_old/block4 $P | tee $L/result_pooled/analysis.out.txt
+          cp gr2r_out/*.out.txt gr2r_out/ENV.txt $L/result/
+          for d in gr2r_out/block*/; do n=$(basename $d); mkdir -p $L/result/$n; cp $d/summary.json $d/decision_lock.json $d/progress.jsonl $d/relay_prompts.json $L/result/$n/; for f in episodes decoder_decisions reference_decisions controls_extra decoder_input; do xz -9 -c $d/$f.json > $L/result/$n/$f.json.xz; done; done
+      - uses: actions/upload-artifact@v4
+        with: { name: gr2r-run, path: gr2r_out, if-no-files-found: error, retention-days: 90 }
+      - name: Commit result/ and result_pooled/
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/result $L/result_pooled; git commit -qm 'GOAL-RESPONSE-2R result'
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-3-20261130 && git push -q origin HEAD:goal-response-3-20261130 && break; sleep $((2**i)); done
