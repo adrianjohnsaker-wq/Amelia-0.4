@@ -1,0 +1,101 @@
+{
+  "regimes": [
+    "B",
+    "DT",
+    "DTID",
+    "MOTOR",
+    "MOTORW"
+  ],
+  "registration": "experiments/fep-inversion/motor1/REGISTRATION.md",
+  "registrationSHA256": "e4c66af6a6abf489dfa911fb8b8ec4d6915c7614b5aaae269bb73d715a5941c2",
+  "schema": "MOTOR1_V1",
+  "sealedAt": "2026-11-30T14:22:44Z",
+  "seeds": [
+    48001,
+    48030
+  ],
+  "sourceSHA256": [
+    {
+      "path": "experiments/fep-inversion/analyse_motor1.mjs",
+      "sha256": "139f65f1e13adf1efd05daaa5f79126c5e878b8f16c4e300fe885d4802a2fe00"
+    },
+    {
+      "path": "experiments/fep-inversion/analyse_motor1_mech.mjs",
+      "sha256": "83fb728ed030f966e7488d18c52591a0ca6dab7b13e5c470f43b5bf8d8fbfb43"
+    },
+    {
+      "path": "experiments/fep-inversion/fep.mjs",
+      "sha256": "ce96ac46d3a591824c91aeb58ee21597aa37d4046e9612c820d35437b39c11ff"
+    },
+    {
+      "path": "experiments/fep-inversion/motor1.mjs",
+      "sha256": "916410895a124faf82a654fa67ac2b2f12d78f72ef6b2e9e92a56b5fed483481"
+    },
+    {
+      "path": "experiments/fep-inversion/motor1/REGISTRATION.md",
+      "sha256": "e4c66af6a6abf489dfa911fb8b8ec4d6915c7614b5aaae269bb73d715a5941c2"
+    },
+    {
+      "path": "experiments/fep-inversion/motor1_core.mjs",
+      "sha256": "4e1fa133173d522b8f9991072cd348201d312f813477aecf424f7f4a5599df1b"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/ai/numogram/AmeliaQabbalaInterface.ts",
+      "sha256": "03a8bb827d31eaf730d2becea49306a863ede783de1f07fb9a8c50926621c275"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/core/fullNumogram.ts",
+      "sha256": "f63a453e62f9778033855bc8a26f20688aec22968d7b9d8b4e56f019424fa846"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/governance/CognitiveGovernor.ts",
+      "sha256": "50d2806b089e1f1d367b4e8d6404537bd2cf3733b58f21fa66595f731a4be782"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/lib/sha256.ts",
+      "sha256": "2f71b68b88525347ba3f53d270d3c07cc36c5610802e08636812bc85c53c3b5f"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/outside/AmeliaNDRuntime.ts",
+      "sha256": "c424d047e22489e3b21c7ff9d7e92f83f2fb1d80b85959b125da856fd703307d"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/outside/OutsideEncounterRuntime.ts",
+      "sha256": "a85ccc3a363209ab0de571981409432f5afd1cdee195a2d2e5c02ed1259ee3a3"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/outside/encounterTypes.ts",
+      "sha256": "2295f999b896bebf4d6c4a9d88d0992356f5b2148f10c50c23d229d2259316e0"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/substrate/IntegratedMemorySystem.ts",
+      "sha256": "b75db5ef8723bed0dd15003dee11d39a3b575ec4a2cb40edb22749ea2a485bab"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/substrate/TraitEvolution.ts",
+      "sha256": "8f83108cacd2fe19c5862aabf2d9d355d6755d72b4e2d7e9d130dd391e289d31"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/substrate/ameliaNumogramSubstrateRuntime.ts",
+      "sha256": "c13ec02299c8cbdf3c65d2218f18c650adee7c7873724764ab6cb30c10485583"
+    },
+    {
+      "path": "experiments/fep-inversion/nd/types/amelia.ts",
+      "sha256": "91df2ad3749dc55be8e0617d417034345b56d817ac2f8be0125d1946e4fe804a"
+    },
+    {
+      "path": "experiments/fep-inversion/run_motor1.sh",
+      "sha256": "c30bbf345d37b830955f674658225484dfcd6f30df151dee2e4dbe968c28a0d2"
+    },
+    {
+      "path": "experiments/fep-inversion/subject.mjs",
+      "sha256": "3ff0440400b1cf09b2c2fd3c70361e94ae9185a8ac487a547db3ac4af0d5fd7e"
+    }
+  ],
+  "sourcesListSHA256": "739e96eff6956911a51ced5da1a2fb62c1233707cf1a28176f533d53a71f6db3",
+  "steps": 6000,
+  "twinsOff": [
+    "MOTOR",
+    "MOTORW"
+  ]
+}
