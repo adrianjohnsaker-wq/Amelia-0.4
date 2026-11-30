@@ -96,7 +96,7 @@ class Source(object):
 # ------------------------------------------------------------------------------------------------ episodes and arms
 
 def seeds_for(block, i, kind, training=False):
-    base = (91000000 if training else 65000000) + 10000 * block + 100 * i   # R2 test base 65,000,000 (R1 used 64,000,000 and is spent)
+    base = (91000000 if training else 66000000) + 10000 * block + 100 * i   # R3 test base 66,000,000 (R1 64M and R2 65M are spent)
     return base + {"C": 0, "M": 50, "Z": 70}[kind]
 
 
@@ -163,7 +163,7 @@ def render_prompt(question, options_order, suggestion):
 
 # ------------------------------------------------------------------------------------------------ a block
 
-def run_block(block, out, cal, reseat, switch):
+def run_block(block, out, cal, reseat, switch, training=False):
     numogram = G.load_numogram()
     G.verify_sources()
     out = os.path.abspath(out)
@@ -172,7 +172,7 @@ def run_block(block, out, cal, reseat, switch):
     cases = ["B%dC%02d" % (block, i) for i in range(n)]
     mcases = ["B%dM%02d" % (block, i) for i in range(n)]
     zcases = ["B%dZ%02d" % (block, i) for i in range(n)]
-    seed_a = {c: seeds_for(block, i, "C") for i, c in enumerate(cases)}
+    seed_a = {c: seeds_for(block, i, "C", training) for i, c in enumerate(cases)}
     t0 = time.time()
     src = Source()
     journal = open(os.path.join(out, "progress.jsonl"), "a")
@@ -208,10 +208,10 @@ def run_block(block, out, cal, reseat, switch):
             for a in ARMS:
                 arms_events[(c, a)], arms_symbols[(c, a)] = streams[a]
         for i, c in enumerate(mcases):
-            sa = seeds_for(block, i, "M")
+            sa = seeds_for(block, i, "M", training)
             arms_events[(c, "M")], arms_symbols[(c, "M")] = stream_run(numogram, sa, reseat, None, mirror=True)[:2]
         for i, c in enumerate(zcases):
-            sa = seeds_for(block, i, "Z")
+            sa = seeds_for(block, i, "Z", training)
             arms_events[(c, "Z")], arms_symbols[(c, "Z")] = stream_run(numogram, sa, reseat, None, noise=True)[:2]
         log("arms_built")
         keys = [(c, a) for c in cases for a in ARMS] + [(c, "M") for c in mcases] + [(c, "Z") for c in zcases]
@@ -367,6 +367,7 @@ def main():
     ap.add_argument("--block", type=int, default=-1)
     ap.add_argument("--reseat", action="store_true")
     ap.add_argument("--switch", action="store_true")
+    ap.add_argument("--training", action="store_true")   # labelled training seeds only (R3 reader check); never a test seed
     ap.add_argument("--constants", default=os.path.join(HERE, "CONSTANTS_FITTED.json"))
     ap.add_argument("--out", default=os.path.join(HERE, "output"))
     a = ap.parse_args()
@@ -382,7 +383,7 @@ def main():
         eff = dict(cal)
         if a.reseat:
             eff["delta"] = cal["delta_reseat"]
-        res = run_block(a.block, os.path.join(a.out, "block%d%s%s" % (a.block, "_reseat" if a.reseat else "", "_switch" if a.switch else "")), eff, a.reseat, a.switch)
+        res = run_block(a.block, os.path.join(a.out, "block%d%s%s" % (a.block, "_reseat" if a.reseat else "", "_switch" if a.switch else "")), eff, a.reseat, a.switch, a.training)
         print("GR3T_BLOCK=" + G.canonical(res))
     else:
         ap.error("choose --selftest, --train N or --block B")

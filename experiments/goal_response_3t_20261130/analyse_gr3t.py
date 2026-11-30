@@ -202,6 +202,7 @@ def analyse(eps, dec, ref, extras, label):
     out["transduction"] = {"share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": round(mean(col("share_exit_visible")), 4)}
     out["lemur_layer_descriptive"] = lemur_layer(eps)
     out["O1_uncued_twin_order"] = o1_order(eps)
+    out["O2_cued_order"] = o2_order(eps)
     return out
 
 
@@ -234,16 +235,54 @@ def o1_order(eps):
             "pass": bool(point >= 0.10 and lo > 0.05)}
 
 
+def cond_mi_pooled(cues, resp, prev):
+    """I(resp ; prev | cue) in bits (plug-in), pooled over steps: sum over cue values of p(cue) I(resp ; prev | cue = c)."""
+    n = len(cues); total = 0.0
+    for c in set(cues):
+        idx = [i for i in range(n) if cues[i] == c]
+        if len(idx) < 2:
+            continue
+        total += (len(idx) / n) * plugin_mi([resp[i] for i in idx], [prev[i] for i in idx])
+    return total
+
+
+def o2_order(eps):
+    """R3 check O2 (GR3T_R3_REGISTRATION.md section 4): order on the CUED stream. Per episode, I(r_t ; r_{t-1} | c_t) with c_t the
+    interface's origin at t (the cue the partner received) and r_t the partner's response; minus its mean over 20 shuffles of the
+    response within the episode (cues kept). Mean over episodes, with a 95% episode-cluster interval.
+    Pass: point >= 0.10 bits and the lower bound > 0.05 bits."""
+    gaps = []
+    for k, e in enumerate(eps):
+        ev = e["arms"]["L"]["events"]
+        cues = [int(x["origin"]) for x in ev][1:]
+        r = list(e["x_live"])
+        resp, prev = r[1:], r[:-1]
+        if len(resp) < 3:
+            continue
+        rng = random.Random(SEED + 1000 + k)
+        nulls = []
+        for _ in range(20):
+            q = r[:]
+            rng.shuffle(q)
+            nulls.append(cond_mi_pooled(cues, q[1:], q[:-1]))
+        gaps.append(cond_mi_pooled(cues, resp, prev) - mean(nulls))
+    point = mean(gaps)
+    lo, hi = interval(gaps)
+    return {"episodes": len(gaps), "point_bits": round(point, 4), "ci95": [round(lo, 4), round(hi, 4)],
+            "pass": bool(point >= 0.10 and lo > 0.05)}
+
+
 def codes(res):
     """The codebook's reading, capped at I5 for this study. Z first (void if it fails), then C (I4: live above the delayed, shuffled and uncued partner), then U against the
     content-scrambled partner (I5). These are readings of descriptive contrasts under the codebook's wording; no threshold was set by the operator."""
     cm = res["information_cue_adds_to_partner_bits"]
     o1 = res["O1_uncued_twin_order"]
     if not o1["pass"]:
-        return {"code": "V", "why": "O1 failed: the uncued twin's stream has too little order (R2 section 4)", "O1": False}
-    s0 = res["S0_structure_only_symbols_reader_live_minus_shuffled_own_streams"]
-    if not s0["ci95"][1] < 0:
-        return {"code": "V", "why": "S0 failed: the partner's stream has no order beyond its shuffled self", "S0": False}
+        return {"code": "V", "why": "O1 failed: the uncued twin's stream has too little order (R3 section 4)", "O1": False}
+    o2 = res["O2_cued_order"]
+    if not o2["pass"]:
+        return {"code": "V", "why": "O2 failed: the cued stream has too little order given the cue (R3 section 4)", "O1": True, "O2": False}
+    s0 = res["S0_structure_only_symbols_reader_live_minus_shuffled_own_streams"]   # R3: descriptive only (R3 section 5)
     z_ok = bool(cm.get("M") and cm["M"]["above_every_surrogate"] and cm.get("Z") and not cm["Z"]["above_every_surrogate"])
     if not z_ok:
         return {"code": "V", "why": "the validity pair failed: the mirror must read as us and noise as indifferent", "S0": True, "Z": False}
