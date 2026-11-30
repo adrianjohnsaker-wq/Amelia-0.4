@@ -48,7 +48,7 @@ I have not started any collector: it is open-ended and fetches external data.
 ## 4. Status at the end of this pass
 | Item | Status |
 |---|---|
-| MOTOR-1 | Registered (`823e9a8`), pilot done (`d663f22`), not sealed |
+| MOTOR-1 | Sealed (`438ac04`, receipt PASS), registered run done (`63bae8f`): all six faithfulness claims supported; M3 and both controls supported; M1 and M2 undecided. See `experiments/fep-inversion/motor1/RESULTS.md`. The pilot's M2 reading did not hold at 30 seeds. |
 | INSCRIPTION-3 | Registered (`1eb08a2`), harness transferred, arm T to add, pilot to run, not sealed |
 | WORLD-2 | Not transferred; waiting for the collector decision (section 3) |
 | MORPH-1 | Closed |
