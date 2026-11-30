@@ -1,0 +1,36 @@
+Part A. Source cases, 12 scored (L01, L02, L07, L08 produced no history and are excluded)
+  goal (chance 3/12 at 25%):
+    native      2/12
+    linguistic  10/12   vs native: arm-only 8, native-only 0, sign test p = 0.008
+    aq          8/12   vs native: arm-only 6, native-only 0, sign test p = 0.031
+    shuffled    9/12   vs native: arm-only 7, native-only 0, sign test p = 0.016
+  direct move (chance 3/12 at 25%):
+    native      4/12
+    linguistic  7/12   vs native: arm-only 3, native-only 0, sign test p = 0.250
+    aq          6/12   vs native: arm-only 2, native-only 0, sign test p = 0.500
+    shuffled    8/12   vs native: arm-only 4, native-only 0, sign test p = 0.125
+  geometry-constrained move (chance 3/12 at 25%):
+    native      5/12
+    linguistic  7/12   vs native: arm-only 3, native-only 1, sign test p = 0.625
+    aq          6/12   vs native: arm-only 2, native-only 1, sign test p = 1.000
+    shuffled    8/12   vs native: arm-only 3, native-only 0, sign test p = 0.250
+  history and constant baselines (post hoc rules, declared above):
+    repeat last move (direct)     3/12
+    most frequent move (direct)   4/12
+    net displacement (goal)       10/12
+    constant SOUTHWEST (goal)     2/12
+    constant NORTH (direct)       4/12
+    constant SOUTH (direct)       4/12
+  net-displacement goal, per case: L03:ok L04:ok L05:ok L06:ok L09:ok L10:ok L11:ok L12:tie L13:miss L14:ok L15:ok L16:ok
+  net displacement vs native      goal: drift-only 8, arm-only 0, sign test p = 0.008
+  net displacement vs linguistic  goal: drift-only 1, arm-only 1, sign test p = 1.000
+  net displacement vs aq          goal: drift-only 3, arm-only 1, sign test p = 0.625
+  net displacement vs shuffled    goal: drift-only 2, arm-only 1, sign test p = 1.000
+
+Part B. Coupling report, normal-approximation checks
+  MDES at n=200: r = 0.2513
+  MDES at n=400: r = 0.1790
+  Fisher-z 95% CI at n=200 for r=0.0895: -0.0499 to 0.2254 (report: -0.0493 to 0.2270)
+  power at observed r: n=200 0.242, n=400 0.432 (report: 0.24, 0.43)
+  12-treatment-trial pilot: at observed r 0.058 (report: about 0.06); at the n=200 MDES 0.120
+  n for 95% power at observed r: 1617 (report: about 1,619)
