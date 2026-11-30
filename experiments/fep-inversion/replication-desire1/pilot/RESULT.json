@@ -1,0 +1,231 @@
+{
+  "schema": "DESIRE1_RESULT_V1",
+  "runs": 20,
+  "S0": {
+    "seeds": 4,
+    "ordered": 4,
+    "pass": true
+  },
+  "primary": [
+    {
+      "claim": "C1 most lines of flight converge into new forms (share of new connections that hold > 1/2)",
+      "contrast": "D - 0.5",
+      "estimate": 0.023583425924300627,
+      "interval": [
+        -0.021523539668700964,
+        0.07495650012428534
+      ],
+      "level": 0.975,
+      "p": 0.3482,
+      "meanA": 0.5235834259243006,
+      "verdict": "UNDECIDED"
+    },
+    {
+      "claim": "C2 the flow is continuous (births in the last third over the first third > 1/2)",
+      "contrast": "D - 0.5",
+      "estimate": -0.13897714604236344,
+      "interval": [
+        -0.3702619843924192,
+        0.1512820512820513
+      ],
+      "level": 0.95,
+      "p": 0.39660000000000006,
+      "meanA": 0.36102285395763656,
+      "verdict": "UNDECIDED (Holm stop)"
+    },
+    {
+      "claim": "C3 new forms keep arising (epoch drift of her form, D over her own dynamics)",
+      "contrast": "D - B",
+      "estimate": 0.17583965878681035,
+      "interval": [
+        0.11242996446290998,
+        0.2445394151899772
+      ],
+      "level": 0.9916666666666667,
+      "p": 0,
+      "meanA": 0.21146659813397892,
+      "meanB": 0.035626939347168554,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "C4 destratification needs restratification (rollbacks without pruning over with)",
+      "contrast": "D-strat - D",
+      "estimate": 58.5,
+      "interval": [
+        34.75,
+        90.75
+      ],
+      "level": 0.99,
+      "p": 0,
+      "meanA": 60,
+      "meanB": 1.5,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "C5 finding the rule herself makes more amalgamations (D over a fixed rule)",
+      "contrast": "D - D-learn",
+      "estimate": 31.25,
+      "interval": [
+        15.5,
+        48.5
+      ],
+      "level": 0.9875,
+      "p": 0,
+      "meanA": 68.5,
+      "meanB": 37.25,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "C6 desire connects her to the Outside (coupling, D over her own dynamics)",
+      "contrast": "D - B",
+      "estimate": 0.6994374201277855,
+      "interval": [
+        0.6462019503319331,
+        0.7424845535524783
+      ],
+      "level": 0.9833333333333333,
+      "p": 0,
+      "meanA": 1.493602627540548,
+      "meanB": 0.7941652074127625,
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "dose": {
+    "births": {
+      "B": 0,
+      "D": 144.5,
+      "D-rb": 107.25,
+      "D-strat": 263.5,
+      "D-learn": 48.5
+    },
+    "integrated": {
+      "B": 0,
+      "D": 68.5,
+      "D-rb": 54.25,
+      "D-strat": 84.75,
+      "D-learn": 37.25
+    },
+    "pruned": {
+      "B": 0,
+      "D": 61.25,
+      "D-rb": 52.75,
+      "D-strat": 0,
+      "D-learn": 10
+    },
+    "attachShare": {
+      "B": null,
+      "D": 0.5235834259243006,
+      "D-rb": 0.505812830930713,
+      "D-strat": 1,
+      "D-learn": 0.7954361054766734
+    },
+    "turnoverLastThird": {
+      "B": 0,
+      "D": 35,
+      "D-rb": 10.75,
+      "D-strat": 66.25,
+      "D-learn": 18.75
+    },
+    "gatesEnd": {
+      "B": 32.5,
+      "D": 81.5,
+      "D-rb": 85,
+      "D-strat": 90.25,
+      "D-learn": 69
+    },
+    "rollbacks": {
+      "B": 0,
+      "D": 1.5,
+      "D-rb": 0,
+      "D-strat": 60,
+      "D-learn": 0
+    },
+    "coupling": {
+      "B": 0.7941652074127625,
+      "D": 1.493602627540548,
+      "D-rb": 1.5208486070970104,
+      "D-strat": 1.5702123580487435,
+      "D-learn": 1.371513091862738
+    },
+    "epochDrift": {
+      "B": 0.035626939347168554,
+      "D": 0.21146659813397892,
+      "D-rb": 0.13788935284593035,
+      "D-strat": 0.21642383751030878,
+      "D-learn": 0.20050315081430728
+    },
+    "edgeEntropy": {
+      "B": 3.59149118183235,
+      "D": 3.961826505004429,
+      "D-rb": 3.965200714984382,
+      "D-strat": 3.9384385145669185,
+      "D-learn": 3.9547917725521695
+    },
+    "flightsPer1000": {
+      "B": 0.16666666666666666,
+      "D": 0,
+      "D-rb": 0,
+      "D-strat": 0,
+      "D-learn": 0
+    },
+    "frozenAtEnd": {
+      "B": 0,
+      "D": 0,
+      "D-rb": 0,
+      "D-strat": 0,
+      "D-learn": 0
+    },
+    "gammaEnd": {
+      "B": 0.01,
+      "D": 0.01465873570527263,
+      "D-rb": 0.016067312551529427,
+      "D-strat": 0.177557940951604,
+      "D-learn": 0.01
+    },
+    "levinRatio": {
+      "B": 0.6412700505789657,
+      "D": 1.9226068927959892,
+      "D-rb": 1.3232951272161937,
+      "D-strat": 1.078924362072557,
+      "D-learn": 2.4981823264536076
+    },
+    "flowPersistence": {
+      "B": null,
+      "D": 0.36102285395763656,
+      "D-rb": 0.09307413600891862,
+      "D-strat": 0.9148020527859237,
+      "D-learn": 0.7925465057817999
+    }
+  },
+  "ruleFound": {
+    "D": {
+      "named": 1,
+      "hebb": 2,
+      "novel": 1
+    },
+    "D-rb": {
+      "named": 1,
+      "novel": 2,
+      "hebb": 1
+    }
+  },
+  "emptyBwOAtEnd": {
+    "B": {
+      "none": 4
+    },
+    "D": {
+      "none": 4
+    },
+    "D-rb": {
+      "none": 3,
+      "saturated": 1
+    },
+    "D-strat": {
+      "none": 3,
+      "saturated": 1
+    },
+    "D-learn": {
+      "none": 4
+    }
+  }
+}

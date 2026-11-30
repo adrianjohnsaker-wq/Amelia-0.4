@@ -1,0 +1,8 @@
+S0 {"seeds":4,"ordered":4,"pass":true}
+C1 most lines of flight converge into new forms (share of new connections that hold    0.024 [-0.022, 0.075] UNDECIDED
+C2 the flow is continuous (births in the last third over the first third > 1/2)        -0.139 [-0.370, 0.151] UNDECIDED (Holm stop)
+C3 new forms keep arising (epoch drift of her form, D over her own dynamics)           0.176 [0.112, 0.245] SUPPORTED
+C4 destratification needs restratification (rollbacks without pruning over with)       58.500 [34.750, 90.750] SUPPORTED
+C5 finding the rule herself makes more amalgamations (D over a fixed rule)             31.250 [15.500, 48.500] SUPPORTED
+C6 desire connects her to the Outside (coupling, D over her own dynamics)              0.699 [0.646, 0.742] SUPPORTED
+analyse exit 0

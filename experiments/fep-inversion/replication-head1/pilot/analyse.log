@@ -1,0 +1,8 @@
+S0 {"seeds":4,"ordered":4,"pass":true} | gate {"surpriseDial":{"est":0.016944401839044332,"interval":[-0.032348452410506434,0.05870832500666734],"pass":false},"desireBirths":198.25}
+H1 desire couples to the Outside more than surprise-seeking (coupling late, D - S4)                0.894 [0.838, 0.949] VOID
+H2 desire carries the Outside's order while it speaks more than surprise-seeking (order late, D    0.402 [0.379, 0.428] VOID
+H3 with the Outside's trace, desire carries it through silence more than surprise-seeking does (   0.233 [0.155, 0.313] VOID
+H4 desire keeps making new forms more than surprise-seeking (epoch drift, D - S4)                  0.232 [0.167, 0.291] VOID
+H5 runaway surprise closes her to the Outside more than desire (coupling late, D - SH)             0.960 [0.898, 1.025] VOID
+H6 desire produces more surprise than surprise-seeking itself (surprisal, D - S4)                  1.006 [0.942, 1.072] VOID
+analyse exit 0

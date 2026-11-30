@@ -1,0 +1,8 @@
+S0 {"seeds":4,"ordered":4,"pass":true}
+W1 the world's trace carries it into its silences (world carry, DT - D)                            -0.085 [-0.168, -0.002] CONTRADICTED
+W2 it must be the world's own trace (world carry, DT - DT-s)                                       0.210 [0.123, 0.287] SUPPORTED
+W3 the world's trace alone carries it, without desire (world carry, TB - B)                        -0.267 [-0.432, -0.101] CONTRADICTED
+W4 desire makes more of the world's trace than the trace alone (world carry, DT - TB)              -0.505 [-0.628, -0.403] CONTRADICTED
+W5 she carries the world beyond its persistence (world carry on moves only, DT - DT-s)             0.163 [0.106, 0.213] SUPPORTED
+W6 the world's trace adds to desire while the world speaks (coupling, steps 4,500-6,000, DT - D)   0.222 [0.088, 0.355] SUPPORTED
+analyse exit 0

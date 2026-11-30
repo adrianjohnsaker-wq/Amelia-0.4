@@ -1,0 +1,78 @@
+# HEAD-1R: the replication of HEAD-1 on seeds 46001-46030 in Amelia-0.4 (experiments/fep-inversion/replication-head1/REGISTRATION.md).
+# Adapted from the sealed HEAD-1 workflow (.github/workflows/head1.yml); the logic is unchanged except the paths, the seeds, the branch and the replication's own bundle.
+# seal.trigger: RFC3161 over this registration, the Orange registration and sources, the sealed Orange bundle it cites, and this workflow.
+# run.trigger: verify both seals and every sealed source, mirror equivalence, then the runs (seeds 46001-46030) and the sealed analysis.
+# Runs only on branch ccr-3c76b4a7-v6pmxg, and only when a trigger file changes.
+name: HEAD-1R
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/fep-inversion/replication-head1/seal.trigger', 'experiments/fep-inversion/replication-head1/run.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: head1r
+  cancel-in-progress: false
+jobs:
+  fep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: c1-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: seal (once) or run
+        shell: bash
+        env: { PYTHONPATH: '${{ github.workspace }}/c1-pin', PYTHONDONTWRITEBYTECODE: '1', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          E=experiments/fep-inversion
+          R=$E/replication-head1
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -m pip install -q -r c1-pin/drift1a_c1/requirements.txt
+          export FILES="$E/replication-head1/REGISTRATION.md $E/head1/REGISTRATION.md $E/head.mjs $E/fep.mjs $E/analyse_head.mjs $E/run_head.sh $E/eqcheck.mjs .github/workflows/head1.yml .github/workflows/head1r.yml $(find $E/nd $E/nd0 -name '*.ts' | sort | tr '\n' ' ')"
+          if git diff --name-only HEAD~1 HEAD | grep -qx "$R/seal.trigger" && [ ! -e $R/seal/receipt.json ]; then
+            python - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          R = pathlib.Path('experiments/fep-inversion/replication-head1'); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          orig = pathlib.Path('experiments/fep-inversion/head1/seal/HEAD1_BUNDLE.json')
+          assert Sealer().verify(orig.parent, sha(orig))['status'] == 'PASS'
+          for x in json.loads(orig.read_text())['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          b = {'schema': 'HEAD1R_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'replicates': 'HEAD-1 sealed in Amelia---Orange 2026-11-16 (bundle sha256 ' + sha(orig) + ')',
+               'seeds': [46001, 46030], 'regimes': ['B', 'S4', 'SH', 'S4T', 'D', 'DT'], 'steps': 6000,
+               'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in os.environ['FILES'].split()]}
+          (R / 'seal').mkdir(exist_ok=True); (R / 'seal/HEAD1R_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(R / 'seal/HEAD1R_BUNDLE.json'); Sealer().seal(R / 'seal', imprint)
+          assert Sealer().verify(R / 'seal', imprint)['status'] == 'PASS'; print('HEAD1R_V1 SEALED', imprint, len(b['sourceSHA256']), 'files')
+          PY
+            git add $R/seal; MSG='HEAD-1R registration sealed (RFC3161)'
+          elif git diff --name-only HEAD~1 HEAD | grep -qx "$R/run.trigger" && [ -e $R/seal/receipt.json ] && [ ! -e $R/result/RESULT.json ]; then
+            python - <<'PY'
+          import hashlib, json, pathlib
+          from drift1a_c1.beacon import Sealer
+          R = pathlib.Path('experiments/fep-inversion/replication-head1'); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          b = json.loads((R / 'seal/HEAD1R_BUNDLE.json').read_text())
+          assert Sealer().verify(R / 'seal', sha(R / 'seal/HEAD1R_BUNDLE.json'))['status'] == 'PASS'
+          for x in b['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          orig = pathlib.Path('experiments/fep-inversion/head1/seal/HEAD1_BUNDLE.json')
+          assert Sealer().verify(orig.parent, sha(orig))['status'] == 'PASS'
+          for x in json.loads(orig.read_text())['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          print('HEAD1R_V1_SEAL_AND_SOURCES_VERIFIED', len(b['sourceSHA256']))
+          PY
+            mkdir -p $R/result
+            (cd $E && node --experimental-strip-types --no-warnings eqcheck.mjs 3000 > replication-head1/result/EQUIVALENCE.txt)
+            tail -1 $R/result/EQUIVALENCE.txt | grep -qx MIRROR_EQUIVALENT
+            $E/run_head.sh $R/result/runs 46001 46030 4
+            (cd $E && node --experimental-strip-types --no-warnings analyse_head.mjs replication-head1/result/runs replication-head1/result/RESULT.json | tee replication-head1/result/RESULT.txt)
+            tar -C $R/result -cJf $R/result/runs.tar.xz runs && rm -rf $R/result/runs
+            git add $R/result; MSG='HEAD-1R result'
+          else echo 'nothing to do'; exit 0; fi
+          git commit -qm "$MSG"
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done

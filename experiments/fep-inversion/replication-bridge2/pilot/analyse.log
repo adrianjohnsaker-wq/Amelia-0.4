@@ -1,0 +1,8 @@
+S0 {"seeds":4,"ordered":4,"pass":true}
+C1 change bridges carry the Outside's change (kappa, BR2 over chance bridges BR2-s)                0.091 [0.030, 0.160] SUPPORTED
+C2 change bridges carry the Outside into its silence (carry index, BR2 - D)                        0.020 [-0.016, 0.055] UNDECIDED (Holm stop)
+C3 change bridges carry it more than reading bridges (carry index, BR2 - BR1)                      0.016 [-0.016, 0.042] UNDECIDED (Holm stop)
+C4 reading bridges under the kappa test carry it into silence (carry index, BR1 - D)               0.004 [-0.032, 0.040] UNDECIDED (Holm stop)
+C5 after the reversal, the order change bridges carry turns with it (late carry in BR2, against    0.030 [0.011, 0.054] SUPPORTED
+C6 change bridges add to desire after the change (late coupling, BR2 - D)                          -0.265 [-0.693, 0.078] UNDECIDED
+analyse exit 0
