@@ -1,0 +1,81 @@
+name: GOAL-RESPONSE-2 relay, second attempt (an amendment that cleans the key of whitespace and quotes in the shell; the sealed relay.py and every sealed file are unchanged)
+
+# The first relay attempt (relay.trigger) stopped at its first call with HTTP 401, before any model output. This workflow is a new, unsealed file: it checks the form of the repository secret
+# (booleans and a length only, never the value; written to the committed record), verifies the seal and every sealed source, and runs the sealed relay.py with the key cleaned of leading and trailing whitespace,
+# newlines and quotes. The same cap (36 calls per block), the same precommitted order, no retries, and a stop on the first provider error. Started by committing a UTC time to relay2.trigger.
+on:
+  push:
+    branches: [goal-response-2-20261128]
+    paths: ['experiments/goal_response_20261128/relay2.trigger']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gr2-relay2
+  cancel-in-progress: false
+
+env:
+  L: experiments/goal_response_20261128
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: gr2-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Verify the seal and every sealed source
+        env: { PYTHONPATH: '${{ github.workspace }}/gr2-pin', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r gr2-pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          b = json.loads((L / 'seal/GR2_BUNDLE.json').read_text())
+          assert Sealer().verify(L / 'seal', sha(L / 'seal/GR2_BUNDLE.json'))['status'] == 'PASS'
+          for x in b['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          print('GR2_SEAL_AND_SOURCES_VERIFIED')
+          PY
+
+  relay:
+    needs: verify
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Form of the repository secret (booleans and a length; never the value), written to the record
+        env: { RAW: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: |
+          mkdir -p $L/result/relay2
+          python3 - <<'PY' | tee $L/result/relay2/keycheck.txt
+          import json, os
+          raw = os.environ.get('RAW', '')
+          core = raw.strip().strip('"\'')
+          print('ANTHROPIC_KEY_FORM=' + json.dumps({'present': bool(raw), 'length': len(raw), 'length_after_cleaning': len(core.replace(' ', '')),
+                'starts_with_sk_ant_after_cleaning': core.startswith('sk-ant-'), 'whitespace_at_the_ends': raw != raw.strip(), 'newline_or_return_inside': ('\n' in raw.strip()) or ('\r' in raw.strip()),
+                'quotes_present': ('"' in raw) or ("'" in raw), 'inner_space': ' ' in core}, sort_keys=True))
+          PY
+      - name: Matched language relay with the cleaned key (identical wording across conditions; at most 36 calls per block; no retries; stops on the first provider error)
+        env: { RAW: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: |
+          set -uo pipefail
+          export ANTHROPIC_API_KEY="$(printf '%s' "$RAW" | tr -d ' \t\r\n"'"'"'')"
+          mkdir -p $L/result/relay2
+          python -u $L/relay.py --result $L/result --blocks block1 block2 block3 block4 --out $L/result/relay2 | tee $L/result/relay2/relay.out.txt
+          exit ${PIPESTATUS[0]}
+      - name: Commit result/relay2 (also after a stop)
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add $L/result/relay2; git commit -qm 'GOAL-RESPONSE-2 relay record, second attempt' || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin goal-response-2-20261128 && git push -q origin HEAD:goal-response-2-20261128 && break; sleep $((2**i)); done
