@@ -1,0 +1,1264 @@
+{
+ "note": "descriptive with controls; no threshold set; every code reads 'built other'",
+ "primary_absorbing_blocks_1_to_4": {
+  "O1_uncued_twin_order": {
+   "ci95": [
+    0.2324,
+    0.3612
+   ],
+   "episodes": 48,
+   "pass": true,
+   "point_bits": 0.2954
+  },
+  "O2_cued_order": {
+   "ci95": [
+    -0.0151,
+    0.1127
+   ],
+   "episodes": 48,
+   "pass": false,
+   "point_bits": 0.0467
+  },
+  "S0_structure_only_symbols_reader_live_minus_shuffled_own_streams": {
+   "ci95": [
+    -0.0907,
+    -0.0186
+   ],
+   "mean_difference": -0.0544,
+   "n": 48,
+   "name": "S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present)",
+   "words": "a difference the study can see"
+  },
+  "accuracy_by_stance_field": {
+   "attend": 0.833,
+   "avoid": 0.667,
+   "complement": 0.083,
+   "indifferent": 0.0
+  },
+  "blocks": [
+   {
+    "block": 1,
+    "lock_sha256": "918101ec2be0a333749b7fa18b2c19a7895ce259dfeaa71c5b04175babe439a4"
+   },
+   {
+    "block": 2,
+    "lock_sha256": "9ee79d0380480e7d57630c715506f0b6280b2c713bf948aa448b1749107c1014"
+   },
+   {
+    "block": 3,
+    "lock_sha256": "11b94357fc6ca4226f49a8cb33edadf937a5219c55c6c3a7a8b572d87812f230"
+   },
+   {
+    "block": 4,
+    "lock_sha256": "b6b68636fb3bfcb37035d9a0a8841f594800f59d63a01c3da823bfaf89d64398"
+   }
+  ],
+  "circle_control": {
+   "ci95": [
+    -0.0259,
+    0.0885
+   ],
+   "mean_difference": 0.0299,
+   "n": 48,
+   "name": "field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.057"
+  },
+  "code": {
+   "O1": true,
+   "O2": false,
+   "code": "V",
+   "why": "O2 failed: the cued stream has too little order given the cue (R3 section 4)"
+  },
+  "confusion_field_reader": {
+   "attend": {
+    "attend": 10,
+    "avoid": 1,
+    "complement": 1,
+    "indifferent": 0
+   },
+   "avoid": {
+    "attend": 1,
+    "avoid": 8,
+    "complement": 1,
+    "indifferent": 2
+   },
+   "complement": {
+    "attend": 5,
+    "avoid": 6,
+    "complement": 1,
+    "indifferent": 0
+   },
+   "indifferent": {
+    "attend": 6,
+    "avoid": 5,
+    "complement": 1,
+    "indifferent": 0
+   }
+  },
+  "contrasts_next_response": [
+   {
+    "ci95": [
+     0.8351,
+     1.1031
+    ],
+    "mean_difference": 0.9651,
+    "n": 48,
+    "name": "field reader minus habit (negative = the interface predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.004,
+     -0.0002
+    ],
+    "mean_difference": -0.0019,
+    "n": 48,
+    "name": "field reader minus the structure-only reader (the interface's own gates, no stance): what reading the partner's stance adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.8362,
+     1.1054
+    ],
+    "mean_difference": 0.967,
+    "n": 48,
+    "name": "structure-only field reader minus habit: what the interface's own gates give",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.123,
+     -0.0184
+    ],
+    "mean_difference": -0.069,
+    "n": 48,
+    "name": "field reader minus uniform",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0898,
+     -0.0187
+    ],
+    "mean_difference": -0.0528,
+    "n": 48,
+    "name": "field reader minus its own path-only reading (virtual against actual)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0257,
+     0.0571
+    ],
+    "mean_difference": 0.0162,
+    "n": 48,
+    "name": "field reader minus the reader of the symbols (what the interface's gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.041"
+   },
+   {
+    "ci95": [
+     2.2742,
+     2.5199
+    ],
+    "mean_difference": 2.3928,
+    "n": 48,
+    "name": "symbols reader minus the partner's own virtual (the organisation not yet acquired)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.1185,
+     -0.019
+    ],
+    "mean_difference": -0.0666,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0358,
+     -0.0016
+    ],
+    "mean_difference": -0.0178,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0419,
+     -0.0007
+    ],
+    "mean_difference": -0.0205,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.013,
+     0.0114
+    ],
+    "mean_difference": -0.0009,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.012"
+   },
+   {
+    "ci95": [
+     -0.0803,
+     -0.0168
+    ],
+    "mean_difference": -0.0462,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.1308,
+     -0.0412
+    ],
+    "mean_difference": -0.0825,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0886,
+     -0.0116
+    ],
+    "mean_difference": -0.0481,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones",
+    "words": "a difference the study can see"
+   }
+  ],
+  "contrasts_two_way": [
+   {
+    "arm": "D",
+    "ci95": [
+     -0.0011,
+     0.0024
+    ],
+    "mean_difference": 0.0007,
+    "n": 48,
+    "name": "two-way gain, live minus D (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     -0.0004,
+     0.0027
+    ],
+    "mean_difference": 0.0011,
+    "n": 48,
+    "name": "two-way gain, live minus S (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     -0.0002,
+     0.0041
+    ],
+    "mean_difference": 0.0017,
+    "n": 48,
+    "name": "two-way gain, live minus U (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     -0.0001,
+     0.0047
+    ],
+    "mean_difference": 0.0022,
+    "n": 48,
+    "name": "two-way gain, live minus Y (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     0.0002,
+     0.003
+    ],
+    "mean_difference": 0.0015,
+    "n": 48,
+    "name": "two-way gain, live minus W (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     -0.0001,
+     0.0038
+    ],
+    "mean_difference": 0.0017,
+    "n": 48,
+    "name": "two-way gain, live minus N (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   }
+  ],
+  "episodes": 48,
+  "information_cue_adds_to_partner_bits": {
+   "C": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.028,
+    "pairs": 1104
+   },
+   "D": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0052,
+    "pairs": 1104
+   },
+   "L": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0101,
+    "pairs": 1104
+   },
+   "L:attend": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0015,
+    "pairs": 276
+   },
+   "L:avoid": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0497,
+    "pairs": 276
+   },
+   "L:complement": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0295,
+    "pairs": 276
+   },
+   "L:indifferent": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0451,
+    "pairs": 276
+   },
+   "M": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.1795,
+    "pairs": 1104
+   },
+   "N": null,
+   "S": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0174,
+    "pairs": 1104
+   },
+   "U": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0082,
+    "pairs": 1104
+   },
+   "W": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0006,
+    "pairs": 1104
+   },
+   "Y": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0037,
+    "pairs": 1104
+   },
+   "Z": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0127,
+    "pairs": 1104
+   }
+  },
+  "label": "primary_absorbing_blocks_1_to_4",
+  "lemur_layer_descriptive": {
+   "attend": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.098,
+    "steps_naming_a_lemur": 236,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      102
+     ],
+     [
+      29,
+      "Mur Mur",
+      20
+     ],
+     [
+      36,
+      "Uttunul",
+      19
+     ],
+     [
+      22,
+      "Bubbamu",
+      17
+     ],
+     [
+      14,
+      "Katak",
+      16
+     ]
+    ]
+   },
+   "avoid": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 2.416,
+    "steps_naming_a_lemur": 223,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      137
+     ],
+     [
+      29,
+      "Mur Mur",
+      12
+     ],
+     [
+      14,
+      "Katak",
+      11
+     ],
+     [
+      22,
+      "Bubbamu",
+      10
+     ],
+     [
+      23,
+      "Oddubb",
+      7
+     ]
+    ]
+   },
+   "complement": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 2.657,
+    "steps_naming_a_lemur": 227,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      130
+     ],
+     [
+      29,
+      "Mur Mur",
+      13
+     ],
+     [
+      2,
+      "Doogu",
+      9
+     ],
+     [
+      36,
+      "Uttunul",
+      8
+     ],
+     [
+      20,
+      "Tchattuk",
+      7
+     ]
+    ]
+   },
+   "indifferent": {
+    "distinct_lemurs": 18,
+    "entropy_bits": 3.28,
+    "steps_naming_a_lemur": 227,
+    "top": [
+     [
+      18,
+      "Djynxx",
+      90
+     ],
+     [
+      29,
+      "Mur Mur",
+      21
+     ],
+     [
+      22,
+      "Bubbamu",
+      19
+     ],
+     [
+      35,
+      "Mombbo",
+      13
+     ],
+     [
+      23,
+      "Oddubb",
+      11
+     ]
+    ]
+   }
+  },
+  "next_response_bits_per_step": {
+   "ll_field": 3.253,
+   "ll_field_blind": 3.2549,
+   "ll_habit": 2.2879,
+   "ll_path": 3.3058,
+   "ll_symbols": 3.2367,
+   "ll_symbols_blind": 3.2387,
+   "ll_uniform": 3.3219,
+   "ll_virtual": 0.8439
+  },
+  "next_response_controls_vs_live_zone": {
+   "C": 3.3011,
+   "D": 3.2708,
+   "L": 3.253,
+   "N": 3.3355,
+   "S": 3.2734,
+   "U": 3.2992,
+   "W": 3.2538,
+   "Y": 3.3195
+  },
+  "spiral": {
+   "by_stance_L": {
+    "attend": 0.0111,
+    "avoid": 0.0102,
+    "complement": 0.01,
+    "indifferent": 0.0149
+   },
+   "revisit_drift_L_mean": 0.0115,
+   "revisit_drift_circle_mean": 0.0,
+   "revisits_L": 849,
+   "share_of_revisits_with_drift_L": 0.768
+  },
+  "stance_accuracy_chance_0.25": {
+   "field_L": 0.3958,
+   "field_circle": 0.3958,
+   "field_delayed": 0.3542,
+   "field_no_signal": 0.2708,
+   "field_scrambled": 0.375,
+   "field_shuffled": 0.4167,
+   "field_uncued": 0.2708,
+   "field_yoked": 0.2708,
+   "path_L": 0.125,
+   "symbols_L": 0.5
+  },
+  "stance_contrasts": [
+   {
+    "ci95": [
+     -0.0417,
+     0.2917
+    ],
+    "mean_difference": 0.125,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus yoked",
+    "words": "no difference the study can see, and it could have seen one of at least 0.167"
+   },
+   {
+    "ci95": [
+     -0.0208,
+     0.2708
+    ],
+    "mean_difference": 0.125,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus no signal",
+    "words": "no difference the study can see, and it could have seen one of at least 0.146"
+   },
+   {
+    "ci95": [
+     0.0208,
+     0.2917
+    ],
+    "mean_difference": 0.1458,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus chance (0.25)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.0,
+     0.2083
+    ],
+    "mean_difference": 0.1042,
+    "n": 48,
+    "name": "stance accuracy, symbols reader minus field reader (what the gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.104"
+   }
+  ],
+  "transduction": {
+   "share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.3559
+  },
+  "two_way_gain_stance_over_structure_bits_per_step_own_stream": {
+   "C": 0.0176,
+   "D": 0.0012,
+   "L": 0.0019,
+   "N": 0.0002,
+   "S": 0.0008,
+   "U": 0.0002,
+   "W": 0.0004,
+   "Y": -0.0003
+  },
+  "two_way_gain_stance_over_structure_symbols_reader": {
+   "C": 0.0196,
+   "D": 0.001,
+   "L": 0.0019,
+   "N": 0.0001,
+   "S": 0.0001,
+   "U": 0.0007,
+   "W": 0.0002,
+   "Y": -0.0005
+  },
+  "warp": {
+   "episodes": 48,
+   "first_passage_interface_mean_step": 7.32,
+   "first_passage_partner_mean_step": 10.06,
+   "interface_entered": 38,
+   "partner_entered": 33
+  }
+ },
+ "schema": "GR3T_RESULT_V1",
+ "secondary_reseating": {
+  "O1_uncued_twin_order": {
+   "ci95": [
+    0.2324,
+    0.3612
+   ],
+   "episodes": 48,
+   "pass": true,
+   "point_bits": 0.2954
+  },
+  "O2_cued_order": {
+   "ci95": [
+    0.0099,
+    0.1013
+   ],
+   "episodes": 48,
+   "pass": false,
+   "point_bits": 0.0549
+  },
+  "S0_structure_only_symbols_reader_live_minus_shuffled_own_streams": {
+   "ci95": [
+    -0.045,
+    0.0199
+   ],
+   "mean_difference": -0.0121,
+   "n": 48,
+   "name": "S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.032"
+  },
+  "accuracy_by_stance_field": {
+   "attend": 0.583,
+   "avoid": 0.833,
+   "complement": 0.167,
+   "indifferent": 0.0
+  },
+  "blocks": [
+   {
+    "block": 1,
+    "lock_sha256": "70e645414276781bca682de297d0cdd38d53fb95f4572eff5065adc4129d5711"
+   },
+   {
+    "block": 2,
+    "lock_sha256": "59c462ebcdde3848b2064618e83c5e2f45fbe57fe6d18167c55ef2ea8ed8c24f"
+   },
+   {
+    "block": 3,
+    "lock_sha256": "88a71e856b12ae39b8ccd1e761fd215c8f4d6f4d7fcf9705becf6c8f4a4b3a67"
+   },
+   {
+    "block": 4,
+    "lock_sha256": "86c876df5b5e4af12001319a9ed4de4b4d6e8fbb88677128f15aaf06d8b0672e"
+   }
+  ],
+  "circle_control": {
+   "ci95": [
+    -0.0159,
+    0.0698
+   ],
+   "mean_difference": 0.0258,
+   "n": 48,
+   "name": "field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit)",
+   "words": "no difference the study can see, and it could have seen one of at least 0.043"
+  },
+  "code": {
+   "O1": true,
+   "O2": false,
+   "code": "V",
+   "why": "O2 failed: the cued stream has too little order given the cue (R3 section 4)"
+  },
+  "confusion_field_reader": {
+   "attend": {
+    "attend": 7,
+    "avoid": 5,
+    "complement": 0,
+    "indifferent": 0
+   },
+   "avoid": {
+    "attend": 1,
+    "avoid": 10,
+    "complement": 0,
+    "indifferent": 1
+   },
+   "complement": {
+    "attend": 1,
+    "avoid": 9,
+    "complement": 2,
+    "indifferent": 0
+   },
+   "indifferent": {
+    "attend": 5,
+    "avoid": 6,
+    "complement": 1,
+    "indifferent": 0
+   }
+  },
+  "contrasts_next_response": [
+   {
+    "ci95": [
+     0.8792,
+     1.1436
+    ],
+    "mean_difference": 1.0082,
+    "n": 48,
+    "name": "field reader minus habit (negative = the interface predicts better)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0037,
+     -0.0003
+    ],
+    "mean_difference": -0.0019,
+    "n": 48,
+    "name": "field reader minus the structure-only reader (the interface's own gates, no stance): what reading the partner's stance adds",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.8816,
+     1.1447
+    ],
+    "mean_difference": 1.0101,
+    "n": 48,
+    "name": "structure-only field reader minus habit: what the interface's own gates give",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0423,
+     0.0445
+    ],
+    "mean_difference": 0.0024,
+    "n": 48,
+    "name": "field reader minus uniform",
+    "words": "no difference the study can see, and it could have seen one of at least 0.043"
+   },
+   {
+    "ci95": [
+     -0.0113,
+     0.0373
+    ],
+    "mean_difference": 0.0145,
+    "n": 48,
+    "name": "field reader minus its own path-only reading (virtual against actual)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.024"
+   },
+   {
+    "ci95": [
+     -0.029,
+     0.0301
+    ],
+    "mean_difference": 0.0012,
+    "n": 48,
+    "name": "field reader minus the reader of the symbols (what the interface's gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.030"
+   },
+   {
+    "ci95": [
+     2.3374,
+     2.5788
+    ],
+    "mean_difference": 2.4557,
+    "n": 48,
+    "name": "symbols reader minus the partner's own virtual (the organisation not yet acquired)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     -0.0464,
+     0.0239
+    ],
+    "mean_difference": -0.0113,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.035"
+   },
+   {
+    "ci95": [
+     -0.0237,
+     0.0058
+    ],
+    "mean_difference": -0.0092,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.015"
+   },
+   {
+    "ci95": [
+     -0.0203,
+     0.0062
+    ],
+    "mean_difference": -0.0067,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.013"
+   },
+   {
+    "ci95": [
+     -0.0289,
+     0.0022
+    ],
+    "mean_difference": -0.013,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.016"
+   },
+   {
+    "ci95": [
+     -0.0138,
+     0.0164
+    ],
+    "mean_difference": 0.0017,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.015"
+   },
+   {
+    "ci95": [
+     -0.0254,
+     0.0161
+    ],
+    "mean_difference": -0.0034,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.021"
+   },
+   {
+    "ci95": [
+     -0.023,
+     0.0246
+    ],
+    "mean_difference": 0.001,
+    "n": 48,
+    "name": "field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones",
+    "words": "no difference the study can see, and it could have seen one of at least 0.024"
+   }
+  ],
+  "contrasts_two_way": [
+   {
+    "arm": "D",
+    "ci95": [
+     -0.0007,
+     0.0029
+    ],
+    "mean_difference": 0.001,
+    "n": 48,
+    "name": "two-way gain, live minus D (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "S",
+    "ci95": [
+     0.0003,
+     0.0039
+    ],
+    "mean_difference": 0.0021,
+    "n": 48,
+    "name": "two-way gain, live minus S (the codebook's C)",
+    "words": "a difference the study can see"
+   },
+   {
+    "arm": "U",
+    "ci95": [
+     -0.0001,
+     0.0041
+    ],
+    "mean_difference": 0.0019,
+    "n": 48,
+    "name": "two-way gain, live minus U (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "Y",
+    "ci95": [
+     -0.0013,
+     0.003
+    ],
+    "mean_difference": 0.0008,
+    "n": 48,
+    "name": "two-way gain, live minus Y (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "W",
+    "ci95": [
+     -0.0004,
+     0.0035
+    ],
+    "mean_difference": 0.0015,
+    "n": 48,
+    "name": "two-way gain, live minus W (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   },
+   {
+    "arm": "N",
+    "ci95": [
+     -0.0002,
+     0.0033
+    ],
+    "mean_difference": 0.0015,
+    "n": 48,
+    "name": "two-way gain, live minus N (the codebook's C)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.002"
+   }
+  ],
+  "episodes": 48,
+  "information_cue_adds_to_partner_bits": {
+   "C": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0278,
+    "pairs": 1104
+   },
+   "D": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0142,
+    "pairs": 1104
+   },
+   "L": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.0236,
+    "pairs": 1104
+   },
+   "L:attend": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0199,
+    "pairs": 276
+   },
+   "L:avoid": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.055,
+    "pairs": 276
+   },
+   "L:complement": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0198,
+    "pairs": 276
+   },
+   "L:indifferent": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0068,
+    "pairs": 276
+   },
+   "M": {
+    "above_every_surrogate": true,
+    "corrected_bits": 0.2379,
+    "pairs": 1104
+   },
+   "N": null,
+   "S": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0032,
+    "pairs": 1104
+   },
+   "U": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0083,
+    "pairs": 1104
+   },
+   "W": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.0009,
+    "pairs": 1104
+   },
+   "Y": {
+    "above_every_surrogate": false,
+    "corrected_bits": 0.019,
+    "pairs": 1104
+   },
+   "Z": {
+    "above_every_surrogate": false,
+    "corrected_bits": -0.0231,
+    "pairs": 1104
+   }
+  },
+  "label": "secondary_reseating",
+  "lemur_layer_descriptive": {
+   "attend": {
+    "distinct_lemurs": 16,
+    "entropy_bits": 3.698,
+    "steps_naming_a_lemur": 228,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      33
+     ],
+     [
+      22,
+      "Bubbamu",
+      28
+     ],
+     [
+      14,
+      "Katak",
+      26
+     ],
+     [
+      36,
+      "Uttunul",
+      25
+     ],
+     [
+      35,
+      "Mombbo",
+      20
+     ]
+    ]
+   },
+   "avoid": {
+    "distinct_lemurs": 16,
+    "entropy_bits": 3.768,
+    "steps_naming_a_lemur": 253,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      35
+     ],
+     [
+      35,
+      "Mombbo",
+      31
+     ],
+     [
+      22,
+      "Bubbamu",
+      25
+     ],
+     [
+      23,
+      "Oddubb",
+      24
+     ],
+     [
+      14,
+      "Katak",
+      20
+     ]
+    ]
+   },
+   "complement": {
+    "distinct_lemurs": 16,
+    "entropy_bits": 3.668,
+    "steps_naming_a_lemur": 243,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      40
+     ],
+     [
+      36,
+      "Uttunul",
+      39
+     ],
+     [
+      22,
+      "Bubbamu",
+      27
+     ],
+     [
+      35,
+      "Mombbo",
+      24
+     ],
+     [
+      44,
+      "Ummnu",
+      14
+     ]
+    ]
+   },
+   "indifferent": {
+    "distinct_lemurs": 17,
+    "entropy_bits": 3.818,
+    "steps_naming_a_lemur": 261,
+    "top": [
+     [
+      29,
+      "Mur Mur",
+      33
+     ],
+     [
+      22,
+      "Bubbamu",
+      28
+     ],
+     [
+      14,
+      "Katak",
+      26
+     ],
+     [
+      35,
+      "Mombbo",
+      23
+     ],
+     [
+      36,
+      "Uttunul",
+      20
+     ]
+    ]
+   }
+  },
+  "next_response_bits_per_step": {
+   "ll_field": 3.3243,
+   "ll_field_blind": 3.3262,
+   "ll_habit": 2.3161,
+   "ll_path": 3.3098,
+   "ll_symbols": 3.3231,
+   "ll_symbols_blind": 3.3244,
+   "ll_uniform": 3.3219,
+   "ll_virtual": 0.8674
+  },
+  "next_response_controls_vs_live_zone": {
+   "C": 3.3233,
+   "D": 3.3335,
+   "L": 3.3243,
+   "N": 3.3278,
+   "S": 3.331,
+   "U": 3.3226,
+   "W": 3.3373,
+   "Y": 3.3356
+  },
+  "spiral": {
+   "by_stance_L": {
+    "attend": 0.02,
+    "avoid": 0.0199,
+    "complement": 0.02,
+    "indifferent": 0.0196
+   },
+   "revisit_drift_L_mean": 0.0199,
+   "revisit_drift_circle_mean": 0.0,
+   "revisits_L": 825,
+   "share_of_revisits_with_drift_L": 1.0
+  },
+  "stance_accuracy_chance_0.25": {
+   "field_L": 0.3958,
+   "field_circle": 0.3333,
+   "field_delayed": 0.2083,
+   "field_no_signal": 0.1875,
+   "field_scrambled": 0.3125,
+   "field_shuffled": 0.3125,
+   "field_uncued": 0.3125,
+   "field_yoked": 0.3125,
+   "path_L": 0.4375,
+   "symbols_L": 0.5
+  },
+  "stance_contrasts": [
+   {
+    "ci95": [
+     -0.0625,
+     0.2292
+    ],
+    "mean_difference": 0.0833,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus yoked",
+    "words": "no difference the study can see, and it could have seen one of at least 0.146"
+   },
+   {
+    "ci95": [
+     0.0625,
+     0.3542
+    ],
+    "mean_difference": 0.2083,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus no signal",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.0208,
+     0.2917
+    ],
+    "mean_difference": 0.1458,
+    "n": 48,
+    "name": "stance accuracy, field reader on live minus chance (0.25)",
+    "words": "a difference the study can see"
+   },
+   {
+    "ci95": [
+     0.0,
+     0.2083
+    ],
+    "mean_difference": 0.1042,
+    "n": 48,
+    "name": "stance accuracy, symbols reader minus field reader (what the gates lose)",
+    "words": "no difference the study can see, and it could have seen one of at least 0.104"
+   }
+  ],
+  "transduction": {
+   "share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.421
+  },
+  "two_way_gain_stance_over_structure_bits_per_step_own_stream": {
+   "C": 0.0111,
+   "D": 0.0009,
+   "L": 0.0019,
+   "N": 0.0004,
+   "S": -0.0002,
+   "U": 0.0,
+   "W": 0.0004,
+   "Y": 0.0011
+  },
+  "two_way_gain_stance_over_structure_symbols_reader": {
+   "C": 0.0116,
+   "D": -0.0,
+   "L": 0.0013,
+   "N": 0.0005,
+   "S": -0.0008,
+   "U": -0.0006,
+   "W": -0.0002,
+   "Y": 0.0002
+  },
+  "warp": {
+   "episodes": 48,
+   "first_passage_interface_mean_step": null,
+   "first_passage_partner_mean_step": 8.62,
+   "interface_entered": 0,
+   "partner_entered": 26
+  }
+ },
+ "switch_block_5_reported_apart": {
+  "blocks": [
+   {
+    "block": 5,
+    "lock_sha256": "9b52b21c530401e5a1bd37d71dcfad086e2a8dd6e33662954700b21fc2c0dc7e"
+   }
+  ],
+  "episodes": 12,
+  "event": {
+   "episodes": 12,
+   "mean_latency_steps": 4.2,
+   "never_recovered": 7,
+   "post_event_bits_next_four": 3.371,
+   "pre_event_bits": 3.394
+  }
+ }
+}

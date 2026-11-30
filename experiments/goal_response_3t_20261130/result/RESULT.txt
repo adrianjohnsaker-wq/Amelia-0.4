@@ -1,0 +1,77 @@
+== primary_absorbing_blocks_1_to_4: 48 episodes, 24 steps each
+code: {"code": "V", "why": "O2 failed: the cued stream has too little order given the cue (R3 section 4)", "O1": true, "O2": false}
+next-response bits per step (uniform 3.322): {"ll_uniform": 3.3219, "ll_habit": 2.2879, "ll_field_blind": 3.2549, "ll_path": 3.3058, "ll_field": 3.253, "ll_symbols_blind": 3.2387, "ll_symbols": 3.2367, "ll_virtual": 0.8439}
+the same field reader fed each control arm, scored on the live partner's zones: {"L": 3.253, "C": 3.3011, "U": 3.2992, "Y": 3.3195, "D": 3.2708, "S": 3.2734, "W": 3.2538, "N": 3.3355}
+stance accuracy (chance 0.25): {"field_L": 0.3958, "path_L": 0.125, "symbols_L": 0.5, "field_yoked": 0.2708, "field_no_signal": 0.2708, "field_uncued": 0.2708, "field_delayed": 0.3542, "field_shuffled": 0.4167, "field_scrambled": 0.375, "field_circle": 0.3958}
+two-way gain, stance over structure, field reader, own stream: {"L": 0.0019, "C": 0.0176, "U": 0.0002, "Y": -0.0003, "D": 0.0012, "S": 0.0008, "W": 0.0004, "N": 0.0002}
+same, symbols reader: {"L": 0.0019, "C": 0.0196, "U": 0.0007, "Y": -0.0005, "D": 0.001, "S": 0.0001, "W": 0.0002, "N": 0.0001}
+  S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present): -0.054 [-0.091, -0.019] -> a difference the study can see
+  field reader minus habit (negative = the interface predicts better): +0.965 [+0.835, +1.103] -> a difference the study can see
+  field reader minus the structure-only reader (the interface's own gates, no stance): what reading the partner's stance adds: -0.002 [-0.004, -0.000] -> a difference the study can see
+  structure-only field reader minus habit: what the interface's own gates give: +0.967 [+0.836, +1.105] -> a difference the study can see
+  field reader minus uniform: -0.069 [-0.123, -0.018] -> a difference the study can see
+  field reader minus its own path-only reading (virtual against actual): -0.053 [-0.090, -0.019] -> a difference the study can see
+  field reader minus the reader of the symbols (what the interface's gates lose): +0.016 [-0.026, +0.057] -> no difference the study can see, and it could have seen one of at least 0.041
+  symbols reader minus the partner's own virtual (the organisation not yet acquired): +2.393 [+2.274, +2.520] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones: -0.067 [-0.118, -0.019] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones: -0.018 [-0.036, -0.002] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones: -0.021 [-0.042, -0.001] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones: -0.001 [-0.013, +0.011] -> no difference the study can see, and it could have seen one of at least 0.012
+  field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones: -0.046 [-0.080, -0.017] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones: -0.083 [-0.131, -0.041] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones: -0.048 [-0.089, -0.012] -> a difference the study can see
+  stance accuracy, field reader on live minus yoked: +0.125 [-0.042, +0.292] -> no difference the study can see, and it could have seen one of at least 0.167
+  stance accuracy, field reader on live minus no signal: +0.125 [-0.021, +0.271] -> no difference the study can see, and it could have seen one of at least 0.146
+  stance accuracy, field reader on live minus chance (0.25): +0.146 [+0.021, +0.292] -> a difference the study can see
+  stance accuracy, symbols reader minus field reader (what the gates lose): +0.104 [+0.000, +0.208] -> no difference the study can see, and it could have seen one of at least 0.104
+  two-way gain, live minus D (the codebook's C): +0.001 [-0.001, +0.002] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus S (the codebook's C): +0.001 [-0.000, +0.003] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus U (the codebook's C): +0.002 [-0.000, +0.004] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus Y (the codebook's C): +0.002 [-0.000, +0.005] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus W (the codebook's C): +0.002 [+0.000, +0.003] -> a difference the study can see
+  two-way gain, live minus N (the codebook's C): +0.002 [-0.000, +0.004] -> no difference the study can see, and it could have seen one of at least 0.002
+  field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit): +0.030 [-0.026, +0.088] -> no difference the study can see, and it could have seen one of at least 0.057
+information the cue adds to the partner (bits, corrected): {"L": {"corrected_bits": 0.0101, "above_every_surrogate": false, "pairs": 1104}, "C": {"corrected_bits": 0.028, "above_every_surrogate": false, "pairs": 1104}, "U": {"corrected_bits": -0.0082, "above_every_surrogate": false, "pairs": 1104}, "Y": {"corrected_bits": -0.0037, "above_every_surrogate": false, "pairs": 1104}, "D": {"corrected_bits": -0.0052, "above_every_surrogate": false, "pairs": 1104}, "S": {"corrected_bits": -0.0174, "above_every_surrogate": false, "pairs": 1104}, "W": {"corrected_bits": 0.0006, "above_every_surrogate": false, "pairs": 1104}, "N": null, "L:attend": {"corrected_bits": -0.0015, "above_every_surrogate": false, "pairs": 276}, "L:complement": {"corrected_bits": 0.0295, "above_every_surrogate": false, "pairs": 276}, "L:avoid": {"corrected_bits": -0.0497, "above_every_surrogate": false, "pairs": 276}, "L:indifferent": {"corrected_bits": 0.0451, "above_every_surrogate": false, "pairs": 276}, "M": {"corrected_bits": 0.1795, "above_every_surrogate": true, "pairs": 1104}, "Z": {"corrected_bits": -0.0127, "above_every_surrogate": false, "pairs": 1104}}
+spiral: {"revisit_drift_L_mean": 0.0115, "share_of_revisits_with_drift_L": 0.768, "revisits_L": 849, "revisit_drift_circle_mean": 0.0, "by_stance_L": {"attend": 0.0111, "complement": 0.01, "avoid": 0.0102, "indifferent": 0.0149}}
+warp: {"interface_entered": 38, "partner_entered": 33, "episodes": 48, "first_passage_interface_mean_step": 7.32, "first_passage_partner_mean_step": 10.06}
+transduction: {"share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.3559}
+
+== secondary_reseating: 48 episodes, 24 steps each
+code: {"code": "V", "why": "O2 failed: the cued stream has too little order given the cue (R3 section 4)", "O1": true, "O2": false}
+next-response bits per step (uniform 3.322): {"ll_uniform": 3.3219, "ll_habit": 2.3161, "ll_field_blind": 3.3262, "ll_path": 3.3098, "ll_field": 3.3243, "ll_symbols_blind": 3.3244, "ll_symbols": 3.3231, "ll_virtual": 0.8674}
+the same field reader fed each control arm, scored on the live partner's zones: {"L": 3.3243, "C": 3.3233, "U": 3.3226, "Y": 3.3356, "D": 3.3335, "S": 3.331, "W": 3.3373, "N": 3.3278}
+stance accuracy (chance 0.25): {"field_L": 0.3958, "path_L": 0.4375, "symbols_L": 0.5, "field_yoked": 0.3125, "field_no_signal": 0.1875, "field_uncued": 0.3125, "field_delayed": 0.2083, "field_shuffled": 0.3125, "field_scrambled": 0.3125, "field_circle": 0.3333}
+two-way gain, stance over structure, field reader, own stream: {"L": 0.0019, "C": 0.0111, "U": 0.0, "Y": 0.0011, "D": 0.0009, "S": -0.0002, "W": 0.0004, "N": 0.0004}
+same, symbols reader: {"L": 0.0013, "C": 0.0116, "U": -0.0006, "Y": 0.0002, "D": -0.0, "S": -0.0008, "W": -0.0002, "N": 0.0005}
+  S0: structure-only symbols reader, live stream minus the same stream shuffled in time (negative = order present): -0.012 [-0.045, +0.020] -> no difference the study can see, and it could have seen one of at least 0.032
+  field reader minus habit (negative = the interface predicts better): +1.008 [+0.879, +1.144] -> a difference the study can see
+  field reader minus the structure-only reader (the interface's own gates, no stance): what reading the partner's stance adds: -0.002 [-0.004, -0.000] -> a difference the study can see
+  structure-only field reader minus habit: what the interface's own gates give: +1.010 [+0.882, +1.145] -> a difference the study can see
+  field reader minus uniform: +0.002 [-0.042, +0.044] -> no difference the study can see, and it could have seen one of at least 0.043
+  field reader minus its own path-only reading (virtual against actual): +0.015 [-0.011, +0.037] -> no difference the study can see, and it could have seen one of at least 0.024
+  field reader minus the reader of the symbols (what the interface's gates lose): +0.001 [-0.029, +0.030] -> no difference the study can see, and it could have seen one of at least 0.030
+  symbols reader minus the partner's own virtual (the organisation not yet acquired): +2.456 [+2.337, +2.579] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones: -0.011 [-0.046, +0.024] -> no difference the study can see, and it could have seen one of at least 0.035
+  field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones: -0.009 [-0.024, +0.006] -> no difference the study can see, and it could have seen one of at least 0.015
+  field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones: -0.007 [-0.020, +0.006] -> no difference the study can see, and it could have seen one of at least 0.013
+  field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones: -0.013 [-0.029, +0.002] -> no difference the study can see, and it could have seen one of at least 0.016
+  field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones: +0.002 [-0.014, +0.016] -> no difference the study can see, and it could have seen one of at least 0.015
+  field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones: -0.003 [-0.025, +0.016] -> no difference the study can see, and it could have seen one of at least 0.021
+  field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones: +0.001 [-0.023, +0.025] -> no difference the study can see, and it could have seen one of at least 0.024
+  stance accuracy, field reader on live minus yoked: +0.083 [-0.062, +0.229] -> no difference the study can see, and it could have seen one of at least 0.146
+  stance accuracy, field reader on live minus no signal: +0.208 [+0.062, +0.354] -> a difference the study can see
+  stance accuracy, field reader on live minus chance (0.25): +0.146 [+0.021, +0.292] -> a difference the study can see
+  stance accuracy, symbols reader minus field reader (what the gates lose): +0.104 [+0.000, +0.208] -> no difference the study can see, and it could have seen one of at least 0.104
+  two-way gain, live minus D (the codebook's C): +0.001 [-0.001, +0.003] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus S (the codebook's C): +0.002 [+0.000, +0.004] -> a difference the study can see
+  two-way gain, live minus U (the codebook's C): +0.002 [-0.000, +0.004] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus Y (the codebook's C): +0.001 [-0.001, +0.003] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus W (the codebook's C): +0.002 [-0.000, +0.004] -> no difference the study can see, and it could have seen one of at least 0.002
+  two-way gain, live minus N (the codebook's C): +0.002 [-0.000, +0.003] -> no difference the study can see, and it could have seen one of at least 0.002
+  field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit): +0.026 [-0.016, +0.070] -> no difference the study can see, and it could have seen one of at least 0.043
+information the cue adds to the partner (bits, corrected): {"L": {"corrected_bits": 0.0236, "above_every_surrogate": true, "pairs": 1104}, "C": {"corrected_bits": 0.0278, "above_every_surrogate": true, "pairs": 1104}, "U": {"corrected_bits": -0.0083, "above_every_surrogate": false, "pairs": 1104}, "Y": {"corrected_bits": 0.019, "above_every_surrogate": false, "pairs": 1104}, "D": {"corrected_bits": 0.0142, "above_every_surrogate": false, "pairs": 1104}, "S": {"corrected_bits": -0.0032, "above_every_surrogate": false, "pairs": 1104}, "W": {"corrected_bits": 0.0009, "above_every_surrogate": false, "pairs": 1104}, "N": null, "L:attend": {"corrected_bits": 0.0199, "above_every_surrogate": false, "pairs": 276}, "L:complement": {"corrected_bits": -0.0198, "above_every_surrogate": false, "pairs": 276}, "L:avoid": {"corrected_bits": 0.055, "above_every_surrogate": false, "pairs": 276}, "L:indifferent": {"corrected_bits": 0.0068, "above_every_surrogate": false, "pairs": 276}, "M": {"corrected_bits": 0.2379, "above_every_surrogate": true, "pairs": 1104}, "Z": {"corrected_bits": -0.0231, "above_every_surrogate": false, "pairs": 1104}}
+spiral: {"revisit_drift_L_mean": 0.0199, "share_of_revisits_with_drift_L": 1.0, "revisits_L": 825, "revisit_drift_circle_mean": 0.0, "by_stance_L": {"attend": 0.02, "complement": 0.02, "avoid": 0.0199, "indifferent": 0.0196}}
+warp: {"interface_entered": 0, "partner_entered": 26, "episodes": 48, "first_passage_interface_mean_step": null, "first_passage_partner_mean_step": 8.62}
+transduction: {"share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.421}
+
+== switch block (reported apart): {"episodes": 12, "event": {"episodes": 12, "never_recovered": 7, "mean_latency_steps": 4.2, "pre_event_bits": 3.394, "post_event_bits_next_four": 3.371}, "blocks": [{"block": 5, "lock_sha256": "9b52b21c530401e5a1bd37d71dcfad086e2a8dd6e33662954700b21fc2c0dc7e"}]}
