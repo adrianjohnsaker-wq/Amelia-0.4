@@ -1,0 +1,38 @@
+name: Amelia 0.4 S19 blocked-exit follow-up
+on:
+  push:
+    branches: [research/amelia04-active-ingression-20261129]
+    paths: [experiments/amelia04_active_20261129/goal-followup.trigger]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  followup:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install audio tools
+        run: |
+          python -m pip install -q 'numpy==1.26.4' 'scipy==1.14.1'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: amelia04-orcasound-source
+          run-id: 46316305733
+          github-token: ${{ github.token }}
+          path: original_source
+      - name: Run fixed S19 window selection and matched blocked-exit arms
+        run: python -u experiments/amelia04_active_20261129/goal_followup.py --ogg original_source/source.ogg --annotations original_source/annotations.txt --out goal_followup_output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amelia04-s19-goal-followup
+          path: goal_followup_output/
+          if-no-files-found: warn
+          retention-days: 90

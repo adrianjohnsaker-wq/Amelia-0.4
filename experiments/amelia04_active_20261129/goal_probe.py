@@ -33,15 +33,18 @@ def evaluate(state,sequence,goal,full=True):
     r.process.current_zone=3  # explicit experimental displacement
     r.warp_run=12
     r.blocked_pair=(3,goal)
-    count=0;first=None;trace=[]
+    count=0;first=None;first_event=None;trace=[]
     for i,v in enumerate(sequence):
         row=r.accept(v,10000+i,full)
         for step in row['steps']:
             count+=1
             trace.append({'from_zone':step['from_zone'],'to_zone':step['to_zone'],
                           'gate':step['gate'],'experimental_release':step['experimental_release']})
-            if first is None and step['to_zone']==goal:first=count
+            if first is None and step['to_zone']==goal:
+                first=count
+                first_event=i+1
     return {'goal':goal,'first_passage_steps':first,'censored_at_steps':count if first is None else None,
+            'first_passage_event':first_event,
             'blocked_primary_attempts':r.blocks,'trace':trace}
 
 
