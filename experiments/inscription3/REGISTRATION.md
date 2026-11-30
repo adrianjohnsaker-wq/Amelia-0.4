@@ -1,6 +1,6 @@
 # INSCRIPTION-3: is the reading hers? (a powered ownership test). Registered 30 November 2026, before any registered run.
 
-Status: **registered; harness transferred (30 November); amendments 1 and 2 below; arms D and T built; the copy plan awaits the operator's decision; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+Status: **registered; harness transferred (30 November); amendments 1 to 6 below, with Amendment 6 consolidating the body and listing three OPEN operator choices; arms D and T built; the copy plan is the state unit of Amendments 4 and 5; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
 
 ## Amendment 1 (30 November, before any pilot)
 The statement "its only external dependencies are Node built-ins" is withdrawn. Checking the transferred harness against its runner showed that it is not self-contained:
@@ -50,6 +50,36 @@ Arm T is still to be added and checked. No pilot has been run.
 6. **Harness.** `run_i3.ts` maps copy to start id: copies 1–12 to `start-cNN`, copies 13–48 to `start-sNN`. Copies 1–12 and their partners are unchanged, so the running pilot is unaffected. `export3s.ts` exports the eighteen `start-sNN` rows once, read-only, through the same preload, with the same checks, and appends their hashes to the manifest.
 7. **Repository.** The export of the eighteen state records (about 150 MB) runs after the saves are complete, through `inscription3-export-states.yml` and the trigger `experiments/inscription3/export-states.trigger`.
 8. **Unchanged.** The registered run and its seal follow Amendment 4. The pilot on copies 1–12 stays exploratory and structural. The spec for the cloud-home session is `CLOUDHOME_SAVES.md`.
+
+## Amendment 6 (30 November, before any seal and before any registered run)
+This amendment consolidates the body above with Amendments 1 to 5. Where the body conflicts with an amendment, the amendment governs. The items below replace the body text they name. Three choices are the operator's and are marked **OPEN**. The seal waits for each of them.
+
+1. **Status (replaces the status line).** Registered. The harness is transferred and arm T is built (Amendments 1 and 2). The copy plan is the state unit: 18 states, two streams each, 36 copies, analysed at the state level (Amendments 4 and 5). Not sealed; not run. The seal must follow the export of the 18 state records and their manifest (Amendment 5, item 7), because the seal covers that manifest.
+
+2. **Hypotheses and power (replaces the Hypotheses table and the Power paragraph).** The unit is the state. Each claim's contrast for a state is the mean of its two copies' contrasts (Amendment 4, item 1). Restoration is measured per copy, as in the body. H2: I minus Y > 0. H3: I minus S > 0. **H4: D minus T > 0** (Amendment 2, item 2; the body's "I minus T" is withdrawn). Power is the state-level figure of Amendment 4, item 4: for 18 states at alpha 0.0167, H2 8.9 steps, H3 14.5, H4 14.5. The copy-level paragraph is withdrawn.
+   **OPEN (smallest effects of interest).** The body's 14, 25 and 25 steps were the copy-level detectable effects, so they are withdrawn with the rest. Proposed: the state-level detectable effects, 8.9 (H2), 14.5 (H3) and 14.5 (H4). The operator keeps or replaces them before the seal.
+
+3. **Analysis (replaces the Analysis section).**
+   (a) Per state, each claim's contrast is the mean of its two copies' contrasts.
+   (b) One-sided exact sign-flip over the 18 state contrasts, enumerating all 2^18 sign patterns. The statistic is the mean of the contrasts; the p-value is the share of patterns whose statistic is at least the observed one. The Monte Carlo over 10⁶ patterns and the enumeration of 2³⁶ are withdrawn.
+   (c) Holm across H2, H3 and H4 at family alpha 0.05, ordered by p.
+   (d) Reported beside the claims, not gated: steps to restore; the block's joins; the Warp share against the twin for every arm.
+   **OPEN (H3 sensitivity).** The body's sensitivity (copies where S's Warp share stays within +0.02 of the twin's; 26.5 steps on five copies in INSCRIPTION-2) has no state-level form. Proposed: a state enters the sensitivity only if both its copies meet the criterion; the same exact sign-flip is applied to the states that enter; the number of states entering is reported.
+
+4. **Arm T (replaces the T row of the Arms table and procedure step 3).** The check of Amendment 2, item 1, on the 12 pilot copies (structural output, 30 November):
+   - The same headlines on every day that has headlines, in every copy.
+   - The same number of writes, at the same times, from the same source.
+   - The memory total per headline is 0.5 × κ = 0.2 in 99.4% to 100% of writes in both arms. The rest are readings that lack one of the three memory parts. That is a property of the reading, and it is not gated.
+   - Gate flux and decay amounts differ between D and T, as Amendment 2 allows. Both are reported, not checked for equality.
+   - On day 1 the readings of D and T are identical (the memory parts match as a multiset). On each of days 2 to 7, the days with headlines after the first, her readings differ, because her state differs after the day's writes are permuted.
+   The body's "the same readings, the same gates" is therefore not met after day 1, and is withdrawn.
+   **OPEN (what H4 tests).** (a) T as built: each day's writes are permuted, and her later readings follow her altered state. H4 then tests the effect of destroying each day's written order, including its effect on her later readings. This is recommended, because it is built and checked. The body's wording "the same readings with each day's order shuffled" is withdrawn for it. (b) T yoked: each day's readings are taken from D and written in a permuted order, so the readings are literally the same. This needs T rebuilt and checked before the seal, and tests the write order alone, with the readings held fixed.
+
+5. **Copies and pilot (replaces "Copies and seeds" and procedure step 4).** Registered: 36 copies, 13 to 48, forming 18 states (state k = ⌊(c−13)/2⌋ + 1), each state on streams C and A, with the partner rule of Amendment 5, item 5. Pilot: copies 1 to 12 only, exploratory and structural (Amendments 3 and 4, item 6). Copies 49 and 50 are not used (Amendment 2, item 5).
+
+6. **Order of the seal and the run (replaces procedure steps 5 and 6).** (i) Export of the 18 state records with their manifest (Amendment 5, item 7). (ii) The registered analysis script and the run workflow committed, and their rehearsal reported. (iii) The operator's word, "seal and run INSCRIPTION-3", given after (i) and (ii) and after the three OPEN items are closed. (iv) The seal (RFC 3161) over this registration with Amendments 1 to 6, the harness, the export manifest, arm T, the stream files, the analysis script and the run workflow. (v) The run of copies 13 to 48, then the analysis.
+
+7. **Harness and files (replaces the harness and files notes).** Arm T is in `replay_i2.ts` (Amendment 2). The study jobs read the start records from `harness/starts`, not from the database (Amendment 3). The registered analysis starts from INSCRIPTION-2's `analyse_i2.ts` and is written in its state-level form before the seal.
 
 ## Why
 INSCRIPTION-2 (valid, run 45526810609) supported the reading's restoration, rewrite and memory effects: C1 restoration (+33 steps, p = 0.0032), C5 rewrite (p = 0.0054), C6 memory without input (p = 0.00024). Its two ownership contrasts did not reach their thresholds:
