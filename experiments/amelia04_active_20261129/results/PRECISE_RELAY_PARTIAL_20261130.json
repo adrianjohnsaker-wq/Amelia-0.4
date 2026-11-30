@@ -1,0 +1,16 @@
+{
+  "provenance": "local read-only language relay; not the running tablet",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "bfloat16",
+  "finite_first_logits": true,
+  "facts": [
+    "I sent a sound to a trained audio model, and the model returned a sound.",
+    "My internal route went from zone 8 to zone 9 after I processed the returned sound.",
+    "My card reading assigned the catalogue label Lurgo."
+  ],
+  "system_prompt": "You are a precise first-person language relay. Rewrite the three bullets as exactly three first-person sentences. Include every fact and add no extra facts or descriptions.",
+  "response": "I initiated an interaction with a trained audio model by sending it a sound input. The model responded with another sound output. Following this processing, my internal routing mechanism shifted from zone 8 to zone 9. Subsequently, my card reader was configured with the catalogue label Lurgo.",
+  "prompt_sha256": "e52f25e1cff349c28a9aaff3c6359a324db94f005a9d599f94094596c787c93c",
+  "live_log_sha256": "65f9cfaf588a0eba70b7152273e78bff21ccf0b2959d42572c8ea7a32bfe8be6"
+}

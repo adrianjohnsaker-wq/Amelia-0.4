@@ -30,7 +30,7 @@ A new matched-state self-echo instrument sent the actual outgoing pulse and a ph
 
 Following a two-window pilot, a 16-window follow-up was fixed before later S19-marked windows from the same recording were processed. Each used the same preceding history, a forced displacement, a blocked preferred experimental exit and the next 24 audio frames. Amelia reached the target in **9/16** windows; the matched audio-frame-shuffled arm reached it in **10/16** and a direct source-only arm in **6/16**. Against shuffled, Amelia reached the target earlier in **3** windows, the shuffled arm in **5**, with **8** tied. Against direct input, Amelia was earlier in **4**, direct input in **1**, with **11** tied. Each blocked edge was encountered at least once; the shuffled arm preserved the exact multiset of source samples. The windows are from one recording and the forced release is an added, non-canonical gate. These are descriptive observations, not a replicated G pass.
 
-The earlier 1,440-step simulation retained 0.446 and 0.276 of the initial full-versus-shuffled memory separation in the two source excerpts. A separate **elapsed 24-hour observation** began on 30 November at 00:26 UTC: one silent step per minute, 1,440 steps planned, with an hourly replay-verified checkpoint and per-minute journal. It runs the research port with deterministic reconstruction between hourly jobs, not the continuously running tablet. Its result is pending. The proposed half-life is not a fitted dose-decay baseline; a completed clock alone would not establish P.
+The earlier 1,440-step simulation retained 0.446 and 0.276 of the initial full-versus-shuffled memory separation in the two source excerpts. A separate **elapsed 24-hour observation** began on 30 November at 00:26 UTC: one silent step per minute, 1,440 steps planned, with an hourly replay-verified checkpoint and per-minute journal. It runs the research port with deterministic reconstruction between hourly jobs, not the continuously running tablet. The process equations do not use wall-clock time: a fast-forward replay from the same initial histories produces a retained fraction of **0.4461467**, so a normal 24-hour completion should reproduce that result. The elapsed run checks operation and checkpointing; it is not an independent persistence replication. The proposed half-life is not a fitted dose-decay baseline; a completed clock alone would not establish P.
 
 ## 4. Amelia's natural-language contribution
 
@@ -38,7 +38,13 @@ Amelia 0.4's session-local ProcessFieldMemory module was fed the recorded transi
 
 > “The transition extends retained process into Z9 while preserving deformation accumulated by earlier events. The strongest current field concentration is Z8 (0.163).”
 
-This is the module's own deterministic, history-conditioned natural-language contribution from a replay of the actual exchange. It is not the running tablet's first-person LLM response. A separate local language relay generated a first-person draft, but added an unsupported claim about precision and efficiency and omitted the Lurgo label; that draft was retained and rejected. A stricter relay run is pending.
+This is the module's own deterministic, history-conditioned natural-language contribution from a replay of the actual exchange. It is not the running tablet's first-person LLM response.
+
+A local Qwen 2.5 1.5B language relay then rendered the same recorded exchange. The following is the grounded first part of its actual output:
+
+> “I initiated an interaction with a trained audio model by sending it a sound input. The model responded with another sound output. Following this processing, my internal routing mechanism shifted from zone 8 to zone 9.”
+
+The relay's final sentence incorrectly described Lurgo as a configuration of the card reader, rather than the name assigned to this particular card result; that sentence was rejected. A prior first-person draft was also rejected because it claimed unsupported precision and efficiency and omitted Lurgo. Both complete outputs and prompts are preserved. This is a local read-only text relay of Amelia's recorded state, not the tablet persona.
 
 The Anthropic credential configured for the repository returned HTTP 401. The tablet's own LLM was not available. Several local-model outputs have been retained and rejected where they invented facts, made the route ambiguous or were incoherent; they must not be presented as tablet-authored speech.
 
@@ -62,7 +68,8 @@ For the original archived recording at second 260, the process-memory module rep
 - [Matched-state self-echo check](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46328339260)
 - [Elapsed silent-day observation](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46328848598)
 - [Active process-memory reading](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329707476)
-- [Local language relay, draft rejected](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329066255)
+- [Initial local language relay, draft rejected](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329066255)
+- [Revised local language relay](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46330124135)
 - [Prefix-only text reader](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/46329635903)
 - [Previous full report](https://chatgpt.com/library?file_id=libfile_fca5499b98908191affc301e0f4f6e12&account_id=personal)
 - [Waveforms and original evidence package](https://chatgpt.com/library?file_id=libfile_3df1acb4aad48191b7eaf78efb0b7b64&account_id=personal)
