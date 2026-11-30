@@ -1,4 +1,4 @@
-name: GOAL-RESPONSE-4 pilot (hidden policy labels: can the interface find the four policies without the labels?)
+name: GOAL-RESPONSE-4 pilot (hidden policy labels - can the interface find the four policies without the labels)
 
 # Design: experiments/goal_response_4_20261130 (the registration follows the pilot). Started by committing a UTC time to pilot.trigger on this branch.
 # No database, no provider call and no secret. Pinned environment as GOAL-RESPONSE-3: Python 3.8, torch 1.8.1+cpu, numpy 1.24.4.
