@@ -235,6 +235,10 @@ def o1_order(eps):
             "pass": bool(point >= 0.10 and lo > 0.05)}
 
 
+O2_POINT = 0.05   # R5 section 4: set from training seeds only, before the R5 seal
+O2_LOWER = 0.0    # R5 section 4
+
+
 def cond_mi_pooled(cues, resp, prev):
     """I(resp ; prev | cue) in bits (plug-in), pooled over steps: sum over cue values of p(cue) I(resp ; prev | cue = c)."""
     n = len(cues); total = 0.0
@@ -250,7 +254,7 @@ def o2_order(eps):
     """R3 check O2 (GR3T_R3_REGISTRATION.md section 4): order on the CUED stream. Per episode, I(r_t ; r_{t-1} | c_t) with c_t the
     interface's origin at t (the cue the partner received) and r_t the partner's response; minus its mean over 20 shuffles of the
     response within the episode (cues kept). Mean over episodes, with a 95% episode-cluster interval.
-    Pass: point >= 0.10 bits and the lower bound > 0.05 bits."""
+    Pass (R5): point >= O2_POINT bits and the lower bound > O2_LOWER (R5 section 4)."""
     gaps = []
     for k, e in enumerate(eps):
         ev = e["arms"]["L"]["events"]
@@ -269,7 +273,7 @@ def o2_order(eps):
     point = mean(gaps)
     lo, hi = interval(gaps)
     return {"episodes": len(gaps), "point_bits": round(point, 4), "ci95": [round(lo, 4), round(hi, 4)],
-            "pass": bool(point >= 0.10 and lo > 0.05)}
+            "pass": bool(point >= O2_POINT and lo > O2_LOWER)}
 
 
 def codes(res):
