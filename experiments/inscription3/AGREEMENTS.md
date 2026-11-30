@@ -18,3 +18,10 @@
    logged ticks. Only her runtime can save them, so the cloud-home session must do the saves.
 2. The repository size of the eighteen new records (about 150 MB). The operator's approval is needed.
 3. The copy-to-state and partner mapping in the harness. This is to be registered as an amendment before any state is written.
+
+### Later decisions, 30 November (after the reply above)
+- **Item 1 (source of the states).** The operator decided that the cloud-home session itself makes the eighteen saves, on the spacing in the request: "the cloud-home session itself will do the 18 saves on that spacing". The offsets and the id scheme are in Amendment 5 and `CLOUDHOME_SAVES.md`.
+- **Item 2 (size).** Approved by the operator: "150 MB addition is acceptable".
+- **Item 3 (mapping).** Registered as Amendment 5 (copies 13–48 to states 1–18, the partner rule, the pacing), committed before any state is written.
+- **Go-ahead for the writes.** Given by the operator: "My own go-ahead".
+- **Not covered.** The registered run and its seal. Neither is agreed. Sealing or running needs the operator's explicit word.
