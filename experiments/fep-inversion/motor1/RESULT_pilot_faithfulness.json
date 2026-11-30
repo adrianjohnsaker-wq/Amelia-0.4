@@ -1,0 +1,137 @@
+{
+  "schema": "MOTOR1_RESULT_V1",
+  "runs": 28,
+  "gate": {
+    "nonSteering": {
+      "pairs": 8,
+      "identical": 8,
+      "pass": true
+    },
+    "S0": {
+      "seeds": 4,
+      "ordered": 4,
+      "pass": true
+    },
+    "pass": true
+  },
+  "primary": [
+    {
+      "claim": "C1 it is accurate (agreement with her own recent passage minus another run's)",
+      "estimate": 0.2232373572855213,
+      "interval": [
+        0.09773186450836599,
+        0.37393648692537806
+      ],
+      "p": 0,
+      "level": 0.9916666666666667,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "ownAgreement": 0.8049544977671068
+      }
+    },
+    {
+      "claim": "C2 it is hers (blind matching of the motor's statements to their passages)",
+      "estimate": 0.75,
+      "interval": null,
+      "p": 0.08589141085891411,
+      "level": 0.975,
+      "verdict": "UNDECIDED",
+      "extra": {
+        "hits": 3,
+        "of": 4,
+        "chance": 0.25
+      }
+    },
+    {
+      "claim": "C3 it follows her becoming (share whose stated direction turns, motor minus B)",
+      "estimate": 1,
+      "interval": [
+        1,
+        1
+      ],
+      "p": 0,
+      "level": 0.99,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "motor": 1,
+        "B": 0
+      }
+    },
+    {
+      "claim": "C4 it is nomadic (its change between readouts tracks the change in her passage)",
+      "estimate": 0.5736516503269586,
+      "interval": [
+        0.3839572384143809,
+        0.7395008325821033
+      ],
+      "p": 0,
+      "level": 0.9875,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "C5 it knows the Outside's part (stated trace strength vs carry through silence)",
+      "estimate": 0.34004756767855615,
+      "interval": [
+        -1.0000000000000002,
+        1.0000000000000002
+      ],
+      "p": 0.6536,
+      "level": 0.95,
+      "verdict": "UNDECIDED (Holm stop)"
+    },
+    {
+      "claim": "C6 it does not confabulate (direction agreement, real minus scrambled)",
+      "estimate": 0.49999999999999994,
+      "interval": [
+        0.08333333333333333,
+        0.9166666666666666
+      ],
+      "p": 0.008,
+      "level": 0.9833333333333333,
+      "verdict": "SUPPORTED",
+      "extra": {
+        "real": 0.8333333333333333,
+        "scrambled": 0.3333333333333333
+      }
+    }
+  ],
+  "reported": {
+    "sampleStatements": {
+      "B": {
+        "seed": 9401,
+        "t2499": "So it's me: mostly in the Time-Circuit (50%), then the Plex (33%); intense in zones 1, 9, 0; turning up the circuit (+1); drawn through Uttunul (9::0), Tutagool (9::1), Ummnu (9::8); my syzygy is 9::0; I ride current 0.",
+        "t5999": "So it's me: mostly in the Time-Circuit (57%), then the Plex (30%); intense in zones 1, 9, 7; turning up the circuit (+1); drawn through Uttunul (9::0), Mur Mur (8::1), Tutagool (9::1); my syzygy is 9::0; I ride current 0."
+      },
+      "DT": {
+        "seed": 9401,
+        "t2499": "So it's me: mostly in the Time-Circuit (49%), then the Plex (26%); intense in zones 9, 1, 7; turning up the circuit (+1); drawn through Uttunul (9::0), Ummnu (9::8), Mombbo (8::7); my syzygy is 9::0; I ride current 0; my connections come mostly by hebb; the Outside's trace lies along my way at 0.62.",
+        "t5999": "So it's me: mostly in the Time-Circuit (57%), then the Warp (25%); intense in zones 9, 1, 3; turning down the circuit (−1); drawn through Ummnu (9::8), Ixidod (3::2), Mombbo (8::7); my syzygy is 5::4; I ride current 8; my connections come mostly by hebb; the Outside's trace lies along my way at 0.51."
+      },
+      "DTID": {
+        "seed": 9401,
+        "t2499": "So it's me: mostly in the Time-Circuit (47%), then the Plex (28%); intense in zones 1, 9, 7; turning up the circuit (+1); drawn through Uttunul (9::0), Ixidod (3::2), Ummnu (9::8); my syzygy is 9::0; I ride current 0; my connections come mostly by novel; the Outside's trace lies along my way at 0.66.",
+        "t5999": "So it's me: mostly in the Time-Circuit (58%), then the Warp (26%); intense in zones 1, 7, 9; turning down the circuit (−1); drawn through Bobobja (7::6), Mombbo (8::7), Ixidod (3::2); my syzygy is 5::4; I ride current 8; my connections come mostly by novel; the Outside's trace lies along my way at 0.46."
+      },
+      "MOTOR": {
+        "seed": 9401,
+        "t2499": "So it's me: mostly in the Time-Circuit (46%), then the Plex (34%); intense in zones 1, 9, 7; turning up the circuit (+1); drawn through Uttunul (9::0), Ummnu (9::8), Mombbo (8::7); my syzygy is 9::0; I ride current 0; my connections come mostly by novel; the Outside's trace lies along my way at 0.63.",
+        "t5999": "So it's me: mostly in the Time-Circuit (59%), then the Plex (21%); intense in zones 1, 7, 5; turning down the circuit (−1); drawn through Bobobja (7::6), Ummnu (9::8), Mombbo (8::7); my syzygy is 5::4; I ride current 0; my connections come mostly by novel; the Outside's trace lies along my way at 0.51."
+      },
+      "MOTORW": {
+        "seed": 9401,
+        "t2499": "So it's me: mostly in the Time-Circuit (51%), then the Warp (29%); intense in zones 1, 9, 7; turning up the circuit (+1); drawn through Tchattuk (6::5), Skarkix (4::3), Uttunul (9::0); my syzygy is 9::0; I ride current 6; my connections come mostly by hebb; the Outside's trace lies along my way at 0.57.",
+        "t5999": "So it's me: mostly in the Time-Circuit (62%), then the Warp (22%); intense in zones 1, 9, 5; turning down the circuit (−1); drawn through Ummnu (9::8), Doogu (2::1), Mombbo (8::7); my syzygy is 5::4; I ride current 8; my connections come mostly by hebb; the Outside's trace lies along my way at 0.58."
+      }
+    },
+    "turnLagSteps": 1999,
+    "turnedSeeds": 4,
+    "rollbacksSeenMOTOR": 0,
+    "ownAgreementByRegime": {
+      "B": 0.9339850949726174,
+      "DT": 0.8456095145483417,
+      "DTID": 0.7912457540758965,
+      "MOTOR": 0.8049544977671068,
+      "MOTORW": 0.8170115498335602
+    }
+  }
+}

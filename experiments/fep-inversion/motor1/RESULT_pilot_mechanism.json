@@ -1,0 +1,89 @@
+{
+  "schema": "MOTOR1_MECH_V1",
+  "seeds": [
+    9401,
+    9402,
+    9403,
+    9404
+  ],
+  "gate": {
+    "nonSteering": {
+      "pairs": 8,
+      "identical": 8,
+      "pass": true
+    },
+    "S0": {
+      "seeds": 4,
+      "ordered": 4,
+      "pass": true
+    },
+    "pass": true
+  },
+  "primary": [
+    {
+      "id": "M1",
+      "claim": "M1 consolidation: home persistence late, MOTOR minus DTID",
+      "pairedSeeds": 4,
+      "estimate": 0.08139404761904544,
+      "interval": [
+        -0.05528875661375414,
+        0.19356428571428125
+      ],
+      "p": 0.254,
+      "alpha": 0.05,
+      "verdict": "UNDECIDED (Holm stop)"
+    },
+    {
+      "id": "M2",
+      "claim": "M2 coupling kept: coupling late, MOTOR minus 0.9 x DT",
+      "pairedSeeds": 4,
+      "estimate": -0.17111567048410523,
+      "interval": [
+        -0.2670150308411078,
+        -0.11468639235318934
+      ],
+      "p": 0,
+      "alpha": 0.01,
+      "verdict": "CONTRADICTED"
+    },
+    {
+      "id": "M3",
+      "claim": "M3 carry kept: carry index, MOTOR minus 0.9 x DT",
+      "pairedSeeds": 4,
+      "estimate": -0.02775000000000004,
+      "interval": [
+        -0.06866666666666671,
+        0.019166666666666637
+      ],
+      "p": 0.2408,
+      "alpha": 0.025,
+      "verdict": "UNDECIDED"
+    },
+    {
+      "id": "M4a",
+      "claim": "M4a the well freezes her (control): home persistence late, MOTORW minus MOTOR",
+      "pairedSeeds": 4,
+      "estimate": 0.34752195767195887,
+      "interval": [
+        0.24922949735449978,
+        0.49525912698412694
+      ],
+      "p": 0,
+      "alpha": 0.0125,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "id": "M4b",
+      "claim": "M4b the well saturates (control): territories at the end, MOTORW minus MOTOR",
+      "pairedSeeds": 4,
+      "estimate": 107.75,
+      "interval": [
+        103.5,
+        112.25
+      ],
+      "p": 0,
+      "alpha": 0.016666666666666666,
+      "verdict": "SUPPORTED"
+    }
+  ]
+}
