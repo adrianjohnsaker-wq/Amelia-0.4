@@ -329,7 +329,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     result = {"schema": "GR3T_RESULT_V1", "note": "descriptive with controls; no threshold set; every code reads 'built other'"}
-    for label, dirs in (("primary_absorbing_blocks_1_to_64", a.blocks), ("secondary_reseating", a.secondary), ("exploratory_block_0_not_in_results", a.exploratory)):
+    for label, dirs in (("primary_absorbing_blocks_1_to_309", a.blocks), ("secondary_reseating", a.secondary), ("exploratory_block_0_not_in_results", a.exploratory)):
         if dirs:
             eps, dec, ref, extras, meta = load(dirs)
             if not all(m["locked_before_reveal"] and m["commitments_verified"] for m in meta):
