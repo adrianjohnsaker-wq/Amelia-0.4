@@ -1,0 +1,7 @@
+S0 {"seeds":30,"ordered":30,"pass":true}
+T1 the Outside's trace carries it into its silence (carry index, DT - D)                           0.212 [0.186, 0.238] SUPPORTED
+T2 it must be the Outside's own trace (carry index, DT - DT-s)                                     0.217 [0.191, 0.243] SUPPORTED
+T3 the trace alone carries it, without desire (carry index, TB - B)                                0.027 [0.012, 0.042] SUPPORTED
+T4 desire makes more of the trace than the trace alone (carry index, DT - TB)                      0.196 [0.171, 0.221] SUPPORTED
+T5 after the reversal, the carried order turns with it (late carry, DT - D)                        0.216 [0.176, 0.254] SUPPORTED
+T6 the trace adds to desire while the Outside speaks (late coupling, DT - D)                       -0.160 [-0.230, -0.091] CONTRADICTED
