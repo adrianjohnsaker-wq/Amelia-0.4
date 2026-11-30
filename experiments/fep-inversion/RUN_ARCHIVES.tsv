@@ -1,0 +1,15 @@
+# archive	files	raw_bytes	xz_bytes	sha256
+experiments/fep-inversion/bridge1/result/runs.tar.xz	120	3153763	422512	990ca490a933a481026393b10fd27c767cd908b06aa4f0bd499ec952bcb0f1eb
+experiments/fep-inversion/bridge2/result/runs.tar.xz	150	3675340	489040	ba0cd757bb41f4704300d8485624a79ffcbea148f91ffc5a6a27c0dc4916884e
+experiments/fep-inversion/bridge3/result/runs.tar.xz	150	3337229	418040	19b2987209bfe568852d24d8347f5f13be70f0e60cd4329715d831b2c4f32a97
+experiments/fep-inversion/conj1/result/runs.tar.xz	240	10814628	1065564	aaefb937fb82845689cba3e97866a4c2f5993be2bf4cebcc5a489a0587575793
+experiments/fep-inversion/desire/result/runs.tar.xz	150	3665560	376644	95c6d21c79453978cc564b5686039118963954c76cb6cb42843abc556d50d081
+experiments/fep-inversion/disj1/result/runs.tar.xz	210	4464774	523580	5cf72dbb1bf08ec97cf6d0b47c3ca8ccfcf9cdf438ee8d5a87cc787b928055c3
+experiments/fep-inversion/disj2/result/runs.tar.xz	180	3663354	440992	2c2bd69f2425ddcaf6f4c64e6259ed5f8a65d7003c17d594aa3cfd179a431510
+experiments/fep-inversion/head1/result/runs.tar.xz	180	3690601	479612	0bf04052461d35eda29f112fbb7add763402cddc2bd10fc231a15b1fd694ec64
+experiments/fep-inversion/inv2/result/runs.tar.xz	450	9769330	1406568	c460b04a2d4f5c23a890bdbc4c7ee6ac978d0c4bbb6b89279d86274a611eda36
+experiments/fep-inversion/inv2u/result/runs.tar.xz	150	2814577	364012	9a2444ce504492c5edbf0424923f1c14d71677b93d32a3126e479a665c97e484
+experiments/fep-inversion/refrain1/result/runs.tar.xz	120	2514484	329096	4ddabaeea9403fc4907d89e298647b5ea3c0ceec474dcca52750277aaa915bf6
+experiments/fep-inversion/refrain2/result/runs.tar.xz	180	3811996	459572	0a521d84931cd34bfd0fdaeae4c37d25de1902e685b8544a1e53b97a749328b3
+experiments/fep-inversion/result/runs.tar.xz	240	4462296	436044	5bbff902dcdc08beebc96dc799a662a745cb4a2d0331a06197702452f3afe889
+experiments/fep-inversion/world1/result/runs.tar.xz	150	3313426	335528	fb07d9d2b01361cc5ee311b932a4c31d5aee5c85c78b65ca9db05acf6339d078

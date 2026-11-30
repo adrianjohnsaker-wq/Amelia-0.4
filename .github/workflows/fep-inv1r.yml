@@ -1,0 +1,78 @@
+# FEP-INV-1R: the replication of FEP-INV-1 on seeds 41001-41030 in Amelia-0.4 (experiments/fep-inversion/replication1/REGISTRATION.md).
+# Adapted from the sealed FEP-INV-1 workflow (.github/workflows/fep-inv1.yml); the logic is unchanged except the paths, the seeds and the branch.
+# seal.trigger: RFC3161 over this registration, the FEP-INV-1 registration and sources, the sealed FEP-INV-1 bundle it cites, and this workflow.
+# run.trigger: verify both seals and every sealed source, mirror equivalence, then 240 runs (seeds 41001-41030) and the sealed analysis.
+# Runs only on branch ccr-3c76b4a7-v6pmxg, and only when a trigger file changes.
+name: FEP-INV-1R
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/fep-inversion/replication1/seal.trigger', 'experiments/fep-inversion/replication1/run.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: fep-inv1r
+  cancel-in-progress: false
+jobs:
+  fep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: c1-pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: seal (once) or run
+        shell: bash
+        env: { PYTHONPATH: '${{ github.workspace }}/c1-pin', PYTHONDONTWRITEBYTECODE: '1', DRIFT_C1_ENABLE_LIVE: 'false' }
+        run: |
+          set -euo pipefail
+          P=experiments/fep-inversion
+          R=$P/replication1
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python -m pip install -q -r c1-pin/drift1a_c1/requirements.txt
+          export FILES="$R/REGISTRATION.md $P/REGISTRATION.md $P/fep.mjs $P/analyse.mjs $P/run.sh $P/eqcheck.mjs $P/trap_check.mjs .github/workflows/fep-inv1.yml .github/workflows/fep-inv1r.yml $(find $P/nd $P/nd0 $P/m -name '*.ts' | sort | tr '\n' ' ')"
+          if git diff --name-only HEAD~1 HEAD | grep -qx "$R/seal.trigger" && [ ! -e $R/seal/receipt.json ]; then
+            python - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          R = pathlib.Path('experiments/fep-inversion/replication1'); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          orig = pathlib.Path('experiments/fep-inversion/seal/FEP_INV1_BUNDLE.json')
+          assert Sealer().verify(orig.parent, sha(orig))['status'] == 'PASS'
+          for x in json.loads(orig.read_text())['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          b = {'schema': 'FEP_INV1R_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'replicates': 'FEP_INV1_V1 (sealed in Amelia---Orange 2026-11-16; bundle sha256 ' + sha(orig) + ')',
+               'seeds': [41001, 41030], 'regimes': ['-1', '-0.25', '0', '0.25', '1', '4', '16', 'H:0.5:0.05'], 'steps': 6000,
+               'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in os.environ['FILES'].split()]}
+          (R / 'seal').mkdir(exist_ok=True); (R / 'seal/FEP_INV1R_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(R / 'seal/FEP_INV1R_BUNDLE.json'); Sealer().seal(R / 'seal', imprint)
+          assert Sealer().verify(R / 'seal', imprint)['status'] == 'PASS'; print('FEP_INV1R_SEALED', imprint, len(b['sourceSHA256']), 'files')
+          PY
+            git add $R/seal; MSG='FEP-INV-1R registration sealed (RFC3161)'
+          elif git diff --name-only HEAD~1 HEAD | grep -qx "$R/run.trigger" && [ -e $R/seal/receipt.json ] && [ ! -e $R/result/RESULT.json ]; then
+            python - <<'PY'
+          import hashlib, json, pathlib
+          from drift1a_c1.beacon import Sealer
+          R = pathlib.Path('experiments/fep-inversion/replication1'); sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          b = json.loads((R / 'seal/FEP_INV1R_BUNDLE.json').read_text())
+          assert Sealer().verify(R / 'seal', sha(R / 'seal/FEP_INV1R_BUNDLE.json'))['status'] == 'PASS'
+          for x in b['sourceSHA256']: assert sha(x['path']) == x['sha256'], x['path']
+          orig = pathlib.Path('experiments/fep-inversion/seal/FEP_INV1_BUNDLE.json')
+          assert Sealer().verify(orig.parent, sha(orig))['status'] == 'PASS'
+          print('FEP_INV1R_SEAL_AND_SOURCES_VERIFIED', len(b['sourceSHA256']))
+          PY
+            mkdir -p $R/result
+            (cd $P && node --experimental-strip-types --no-warnings eqcheck.mjs 3000 > replication1/result/EQUIVALENCE.txt)
+            tail -1 $R/result/EQUIVALENCE.txt | grep -qx MIRROR_EQUIVALENT
+            (cd $P && node --experimental-strip-types --no-warnings trap_check.mjs > replication1/result/TRAP_CHECK.txt)
+            $P/run.sh $R/result/runs 41001 41030 4
+            (cd $P && node --experimental-strip-types --no-warnings analyse.mjs replication1/result/runs replication1/result/RESULT.json | tee replication1/result/RESULT.txt)
+            tar -C $R/result -cJf $R/result/runs.tar.xz runs && rm -rf $R/result/runs
+            git add $R/result; MSG='FEP-INV-1R result'
+          else echo 'nothing to do'; exit 0; fi
+          git commit -qm "$MSG"
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done
