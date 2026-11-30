@@ -1,0 +1,167 @@
+{
+  "schema": "WORLD1_RESULT_V1",
+  "runs": 150,
+  "S0": {
+    "seeds": 30,
+    "ordered": 30,
+    "pass": true
+  },
+  "primary": [
+    {
+      "claim": "W1 the world's trace carries it into its silences (world carry, DT - D)",
+      "contrast": "DT - D",
+      "estimate": -0.053619423144776385,
+      "meanA": 0.13375961235313436,
+      "meanB": 0.18737903549791074,
+      "interval": [
+        -0.10072006305933097,
+        -0.005041213887412577
+      ],
+      "level": 0.95,
+      "p": 0.033199999999999896,
+      "verdict": "CONTRADICTED"
+    },
+    {
+      "claim": "W2 it must be the world's own trace (world carry, DT - DT-s)",
+      "contrast": "DT - DT-s",
+      "estimate": 0.210460866036006,
+      "meanA": 0.13375961235313436,
+      "meanB": -0.07670125368287165,
+      "interval": [
+        0.15025215596597197,
+        0.27288131949651795
+      ],
+      "level": 0.9916666666666667,
+      "p": 0,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "W3 the world's trace alone carries it, without desire (world carry, TB - B)",
+      "contrast": "TB - B",
+      "estimate": -0.21067304601429082,
+      "meanA": 0.5899263960134318,
+      "meanB": 0.8005994420277226,
+      "interval": [
+        -0.2849862929507426,
+        -0.14153033504763468
+      ],
+      "level": 0.99,
+      "p": 0,
+      "verdict": "CONTRADICTED"
+    },
+    {
+      "claim": "W4 desire makes more of the world's trace than the trace alone (world carry, DT - TB)",
+      "contrast": "DT - TB",
+      "estimate": -0.4561667836602974,
+      "meanA": 0.13375961235313436,
+      "meanB": 0.5899263960134318,
+      "interval": [
+        -0.5096928271971536,
+        -0.3989421717722068
+      ],
+      "level": 0.9875,
+      "p": 0,
+      "verdict": "CONTRADICTED"
+    },
+    {
+      "claim": "W5 she carries the world beyond its persistence (world carry on moves only, DT - DT-s)",
+      "contrast": "DT - DT-s",
+      "estimate": 0.1615965441735283,
+      "meanA": -0.01736170620275487,
+      "meanB": -0.17895825037628318,
+      "interval": [
+        0.13564043074931215,
+        0.18766330902395895
+      ],
+      "level": 0.9833333333333333,
+      "p": 0,
+      "verdict": "SUPPORTED"
+    },
+    {
+      "claim": "W6 the world's trace adds to desire while the world speaks (coupling, steps 4,500-6,000, DT - D)",
+      "contrast": "DT - D",
+      "estimate": 0.1920423758784784,
+      "meanA": 1.4888747169192762,
+      "meanB": 1.2968323410407978,
+      "interval": [
+        0.14360479172322682,
+        0.24110571197577535
+      ],
+      "level": 0.975,
+      "p": 0,
+      "verdict": "SUPPORTED"
+    }
+  ],
+  "reported": {
+    "worldCarryAll": {
+      "B": 0.8005994420277226,
+      "TB": 0.5899263960134318,
+      "D": 0.18737903549791074,
+      "DT": 0.13375961235313436,
+      "DT-s": -0.07670125368287165
+    },
+    "worldCarryMoves": {
+      "B": 0.15620300791169492,
+      "TB": -0.06267362304481901,
+      "D": 0.08965746579037874,
+      "DT": -0.01736170620275487,
+      "DT-s": -0.17895825037628318
+    },
+    "silentStayShare": {
+      "B": 0.16946666666666674,
+      "TB": 0.4728666666666667,
+      "D": 0.027966666666666692,
+      "DT": 0.061366666666666674,
+      "DT-s": 0.02853333333333336
+    },
+    "couplingBefore": {
+      "B": 0.6150090180841477,
+      "TB": 0.5606855431762457,
+      "D": 1.0974817223829625,
+      "DT": 1.2513885867743955,
+      "DT-s": 1.2788405494496187
+    },
+    "couplingLate": {
+      "B": 0.6297800739577691,
+      "TB": 0.5706214425787872,
+      "D": 1.2968323410407978,
+      "DT": 1.4888747169192762,
+      "DT-s": 1.412923152787046
+    },
+    "traceWeight": {
+      "B": 1,
+      "TB": 1,
+      "D": 1,
+      "DT": 325.7265364225744,
+      "DT-s": 1564.6256337151285
+    },
+    "bridgesBuilt": {
+      "B": 0,
+      "TB": 0,
+      "D": 118.76666666666667,
+      "DT": 50.1,
+      "DT-s": 50.46666666666667
+    },
+    "gatesEnd": {
+      "B": 33.56666666666667,
+      "TB": 33.766666666666666,
+      "D": 81.8,
+      "DT": 81.26666666666667,
+      "DT-s": 80.93333333333334
+    },
+    "rollbacks": {
+      "B": 0,
+      "TB": 0,
+      "D": 4.566666666666666,
+      "DT": 0.06666666666666667,
+      "DT-s": 0.03333333333333333
+    },
+    "positiveCarrySeeds": {
+      "B": 30,
+      "TB": 30,
+      "D": 28,
+      "DT": 30,
+      "DT-s": 6
+    }
+  }
+}
