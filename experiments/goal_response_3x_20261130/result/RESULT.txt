@@ -1,0 +1,129 @@
+== primary_absorbing_blocks_1_to_4: 96 episodes, 24 steps each, headline volume 200 labelled episodes per policy
+code: {"S0": true, "Z": true, "C": true, "U": true, "code": "I5", "cap": "I5", "source": "built other"}
+-- learning curve (bits a step over steps 2 to 24, uniform 3.322; stance accuracy, chance 0.25) --
+  v=  0: habit 3.158  structure-only 3.322  policy-blind 3.322  path 3.322  FIELD 3.322  symbols-structure-only 3.322  symbols 3.322 | stance field 0.250 path 0.250 symbols 0.250 | field-habit +0.164 [+0.112, +0.220]  field-structure +0.000 [+0.000, +0.000]
+  v= 10: habit 3.158  structure-only 3.359  policy-blind 3.095  path 3.096  FIELD 2.931  symbols-structure-only 3.369  symbols 2.937 | stance field 0.625 path 0.312 symbols 0.615 | field-habit -0.226 [-0.290, -0.165]  field-structure -0.428 [-0.566, -0.299]
+  v= 25: habit 3.158  structure-only 3.362  policy-blind 3.076  path 3.079  FIELD 2.902  symbols-structure-only 3.403  symbols 2.887 | stance field 0.677 path 0.271 symbols 0.625 | field-habit -0.255 [-0.324, -0.189]  field-structure -0.459 [-0.613, -0.317]
+  v= 50: habit 3.158  structure-only 3.400  policy-blind 3.060  path 3.065  FIELD 2.867  symbols-structure-only 3.446  symbols 2.849 | stance field 0.646 path 0.271 symbols 0.688 | field-habit -0.290 [-0.356, -0.227]  field-structure -0.533 [-0.692, -0.385]
+  v=100: habit 3.158  structure-only 3.438  policy-blind 3.051  path 3.058  FIELD 2.851  symbols-structure-only 3.490  symbols 2.823 | stance field 0.688 path 0.292 symbols 0.688 | field-habit -0.306 [-0.373, -0.241]  field-structure -0.587 [-0.766, -0.420]
+  v=200: habit 3.158  structure-only 3.466  policy-blind 3.043  path 3.052  FIELD 2.841  symbols-structure-only 3.514  symbols 2.801 | stance field 0.635 path 0.292 symbols 0.656 | field-habit -0.316 [-0.383, -0.251]  field-structure -0.625 [-0.818, -0.447]
+-- at the headline volume --
+next-response bits per step: {"ll_uniform": 3.3219, "ll_habit": 3.1575, "ll_field_blind": 3.4665, "ll_field_mixed": 3.0433, "ll_path": 3.0516, "ll_field": 2.8414, "ll_symbols_blind": 3.5135, "ll_symbols_mixed": 3.0117, "ll_symbols": 2.8011}
+the same field reader fed each control arm, scored on the live partner's zones: {"L": 2.8414, "C": 3.3185, "U": 3.3213, "Y": 3.3249, "D": 3.1946, "S": 2.9339, "W": 2.8615, "N": 3.4915}
+stance accuracy (chance 0.25): {"field_L": 0.6354, "path_L": 0.2917, "symbols_L": 0.6562, "field_yoked": 0.2292, "field_no_signal": 0.25, "field_uncued": 0.2917, "field_delayed": 0.4688, "field_shuffled": 0.5208, "field_scrambled": 0.5521, "field_circle": 0.6667}
+two-way gain, policy over structure, field reader, own stream: {"L": 0.6251, "C": 0.3883, "U": -0.0516, "Y": 0.3218, "D": 0.1596, "S": 0.3349, "W": 0.5027, "N": -0.0424}
+same, symbols reader: {"L": 0.7124, "C": 0.4456, "U": -0.055, "Y": 0.4477, "D": 0.2794, "S": 0.4272, "W": 0.631, "N": -0.0553}
+  S0 (this study's form): the symbols reader (it sees the answers, knows the cue and the learned table), live stream minus the same stream shuffled in time (negative = order present): -0.315 [-0.381, -0.253] -> a difference the study can see
+  S0 in the form of GOAL-RESPONSE-2 (reported, not gating): structure-only symbols reader (no cue, no policy), live stream minus the same stream shuffled in time: -0.030 [-0.074, +0.015] -> no difference the study can see, and it could have seen one of at least 0.045
+two-way gain over the policy-blind reader, field reader, own stream: {"L": 0.2018, "C": 0.19, "U": 0.1629, "Y": 0.0838, "D": -0.0311, "S": 0.0574, "W": 0.1137, "N": 0.1546}
+  field reader, 200 labelled episodes per policy minus 0 (negative = it predicts better): -0.480 [-0.593, -0.371] -> a difference the study can see
+  field reader, 200 labelled episodes per policy minus 10 (negative = it predicts better): -0.090 [-0.118, -0.062] -> a difference the study can see
+  field reader, 200 labelled episodes per policy minus 50 (negative = it predicts better): -0.026 [-0.038, -0.013] -> a difference the study can see
+  field reader, 10 labelled episodes per policy minus 0 (negative = it predicts better): -0.391 [-0.498, -0.288] -> a difference the study can see
+  field reader, 50 labelled episodes per policy minus 10 (negative = it predicts better): -0.064 [-0.086, -0.043] -> a difference the study can see
+  field reader minus habit (negative = the interface predicts better): -0.316 [-0.383, -0.251] -> a difference the study can see
+  field reader minus the structure-only reader (no policy): what reading the policy adds: -0.625 [-0.818, -0.447] -> a difference the study can see
+  structure-only field reader minus habit: what the learned table and the interface's gates give without a policy: +0.309 [+0.181, +0.449] -> a difference the study can see
+  field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds: -0.202 [-0.246, -0.158] -> a difference the study can see
+  policy-blind field reader minus habit: what the cue's average effect gives: -0.114 [-0.176, -0.052] -> a difference the study can see
+  field reader minus uniform: -0.480 [-0.593, -0.371] -> a difference the study can see
+  field reader minus its own path-only reading (virtual against actual): -0.210 [-0.254, -0.166] -> a difference the study can see
+  field reader minus the reader of the symbols (what the interface's gates lose): +0.040 [+0.019, +0.061] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones: -0.483 [-0.615, -0.358] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones: -0.353 [-0.444, -0.266] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones: -0.092 [-0.146, -0.043] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones: -0.020 [-0.055, +0.013] -> no difference the study can see, and it could have seen one of at least 0.034
+  field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones: -0.480 [-0.630, -0.343] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones: -0.650 [-0.835, -0.479] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones: -0.477 [-0.632, -0.335] -> a difference the study can see
+  stance accuracy, field reader on live minus yoked: +0.406 [+0.271, +0.531] -> a difference the study can see
+  stance accuracy, field reader on live minus no signal: +0.385 [+0.271, +0.500] -> a difference the study can see
+  stance accuracy, field reader on live minus chance (0.25): +0.385 [+0.292, +0.479] -> a difference the study can see
+  stance accuracy, symbols reader minus field reader (what the gates lose): +0.021 [-0.083, +0.125] -> no difference the study can see, and it could have seen one of at least 0.104
+  two-way gain, live minus D (the codebook's C): +0.466 [+0.346, +0.593] -> a difference the study can see
+  two-way gain, live minus S (the codebook's C): +0.290 [+0.210, +0.380] -> a difference the study can see
+  two-way gain, live minus U (the codebook's C): +0.677 [+0.497, +0.871] -> a difference the study can see
+  two-way gain, live minus Y (the codebook's C): +0.303 [+0.090, +0.523] -> a difference the study can see
+  two-way gain, live minus W (the codebook's C): +0.122 [+0.080, +0.166] -> a difference the study can see
+  two-way gain, live minus N (the codebook's C): +0.667 [+0.491, +0.859] -> a difference the study can see
+  gain over the policy-blind reader, live minus D (descriptive; the registered C reads the structure-only gain): +0.233 [+0.165, +0.304] -> a difference the study can see
+  gain over the policy-blind reader, live minus S (descriptive; the registered C reads the structure-only gain): +0.144 [+0.104, +0.187] -> a difference the study can see
+  gain over the policy-blind reader, live minus U (descriptive; the registered C reads the structure-only gain): +0.039 [-0.005, +0.084] -> no difference the study can see, and it could have seen one of at least 0.044
+  gain over the policy-blind reader, live minus Y (descriptive; the registered C reads the structure-only gain): +0.118 [+0.059, +0.178] -> a difference the study can see
+  gain over the policy-blind reader, live minus W (descriptive; the registered C reads the structure-only gain): +0.088 [+0.059, +0.118] -> a difference the study can see
+  gain over the policy-blind reader, live minus N (descriptive; the registered C reads the structure-only gain): +0.047 [-0.003, +0.101] -> no difference the study can see, and it could have seen one of at least 0.052
+  field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit): -0.095 [-0.209, +0.018] -> no difference the study can see, and it could have seen one of at least 0.114
+confusion, field reader: {"attend": {"attend": 17, "complement": 7, "avoid": 0, "indifferent": 0}, "complement": {"attend": 10, "complement": 11, "avoid": 0, "indifferent": 3}, "avoid": {"attend": 0, "complement": 0, "avoid": 19, "indifferent": 5}, "indifferent": {"attend": 1, "complement": 0, "avoid": 9, "indifferent": 14}}
+confusion, symbols reader: {"attend": {"attend": 14, "complement": 10, "avoid": 0, "indifferent": 0}, "complement": {"attend": 9, "complement": 15, "avoid": 0, "indifferent": 0}, "avoid": {"attend": 0, "complement": 0, "avoid": 16, "indifferent": 8}, "indifferent": {"attend": 1, "complement": 0, "avoid": 5, "indifferent": 18}}
+accuracy by policy, field: {"attend": 0.708, "complement": 0.458, "avoid": 0.792, "indifferent": 0.583} ; symbols: {"attend": 0.583, "complement": 0.625, "avoid": 0.667, "indifferent": 0.75}
+information the cue adds to the partner (bits, corrected): {"L": {"corrected_bits": 0.0927, "above_every_surrogate": true, "pairs": 2208}, "C": {"corrected_bits": 0.1094, "above_every_surrogate": true, "pairs": 2208}, "U": {"corrected_bits": -0.0037, "above_every_surrogate": false, "pairs": 2208}, "Y": {"corrected_bits": -0.009, "above_every_surrogate": false, "pairs": 2208}, "D": {"corrected_bits": 0.0745, "above_every_surrogate": true, "pairs": 2208}, "S": {"corrected_bits": 0.0396, "above_every_surrogate": true, "pairs": 2208}, "W": {"corrected_bits": 0.0586, "above_every_surrogate": true, "pairs": 2208}, "N": null, "L:attend": {"corrected_bits": 0.185, "above_every_surrogate": true, "pairs": 552}, "L:complement": {"corrected_bits": 0.1565, "above_every_surrogate": true, "pairs": 552}, "L:avoid": {"corrected_bits": -0.0195, "above_every_surrogate": false, "pairs": 552}, "L:indifferent": {"corrected_bits": -0.0273, "above_every_surrogate": false, "pairs": 552}, "M": {"corrected_bits": 0.2048, "above_every_surrogate": true, "pairs": 2208}, "Z": {"corrected_bits": -0.0005, "above_every_surrogate": false, "pairs": 2208}}
+the population's answers by policy: {"attend": {"episodes": 24, "answer_in_cued_zone": 0.339, "answer_in_complement_zone": 0.22, "answer_in_zones_3_or_6": 0.38, "answer_entropy_bits": 2.788}, "complement": {"episodes": 24, "answer_in_cued_zone": 0.252, "answer_in_complement_zone": 0.245, "answer_in_zones_3_or_6": 0.37, "answer_entropy_bits": 2.935}, "avoid": {"episodes": 24, "answer_in_cued_zone": 0.012, "answer_in_complement_zone": 0.062, "answer_in_zones_3_or_6": 0.146, "answer_entropy_bits": 3.217}, "indifferent": {"episodes": 24, "answer_in_cued_zone": 0.099, "answer_in_complement_zone": 0.082, "answer_in_zones_3_or_6": 0.151, "answer_entropy_bits": 3.203}}
+spiral: {"revisit_drift_L_mean": 0.0132, "share_of_revisits_with_drift_L": 0.826, "revisits_L": 1709, "revisit_drift_circle_mean": 0.0, "by_policy_L": {"attend": 0.0132, "complement": 0.0139, "avoid": 0.0149, "indifferent": 0.0109}}
+warp (interface): {"entered": 63, "episodes": 96, "first_passage_mean_step": 8.19, "by_policy_entered": {"attend": 14, "complement": 17, "avoid": 14, "indifferent": 18}, "by_policy_episodes": {"attend": 24, "complement": 24, "avoid": 24, "indifferent": 24}}
+transduction: {"share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.4028}
+
+== secondary_reseating: 96 episodes, 24 steps each, headline volume 200 labelled episodes per policy
+code: {"S0": true, "Z": true, "C": true, "U": false, "code": "I4", "cap": "I5", "source": "built other"}
+-- learning curve (bits a step over steps 2 to 24, uniform 3.322; stance accuracy, chance 0.25) --
+  v=  0: habit 3.209  structure-only 3.322  policy-blind 3.322  path 3.322  FIELD 3.322  symbols-structure-only 3.322  symbols 3.322 | stance field 0.250 path 0.250 symbols 0.250 | field-habit +0.113 [+0.072, +0.158]  field-structure +0.000 [+0.000, +0.000]
+  v= 10: habit 3.209  structure-only 3.316  policy-blind 3.154  path 3.161  FIELD 3.077  symbols-structure-only 3.300  symbols 3.058 | stance field 0.594 path 0.375 symbols 0.562 | field-habit -0.132 [-0.172, -0.093]  field-structure -0.239 [-0.331, -0.154]
+  v= 25: habit 3.209  structure-only 3.260  policy-blind 3.139  path 3.149  FIELD 3.052  symbols-structure-only 3.237  symbols 3.026 | stance field 0.583 path 0.312 symbols 0.646 | field-habit -0.157 [-0.202, -0.113]  field-structure -0.208 [-0.296, -0.128]
+  v= 50: habit 3.209  structure-only 3.223  policy-blind 3.127  path 3.145  FIELD 3.029  symbols-structure-only 3.195  symbols 3.003 | stance field 0.625 path 0.344 symbols 0.615 | field-habit -0.180 [-0.229, -0.132]  field-structure -0.194 [-0.276, -0.119]
+  v=100: habit 3.209  structure-only 3.234  policy-blind 3.116  path 3.138  FIELD 3.013  symbols-structure-only 3.200  symbols 2.981 | stance field 0.625 path 0.375 symbols 0.646 | field-habit -0.197 [-0.248, -0.146]  field-structure -0.222 [-0.310, -0.141]
+  v=200: habit 3.209  structure-only 3.219  policy-blind 3.110  path 3.137  FIELD 3.005  symbols-structure-only 3.183  symbols 2.967 | stance field 0.625 path 0.333 symbols 0.698 | field-habit -0.204 [-0.257, -0.153]  field-structure -0.214 [-0.300, -0.135]
+-- at the headline volume --
+next-response bits per step: {"ll_uniform": 3.3219, "ll_habit": 3.2093, "ll_field_blind": 3.2189, "ll_field_mixed": 3.1102, "ll_path": 3.1373, "ll_field": 3.0048, "ll_symbols_blind": 3.1826, "ll_symbols_mixed": 3.0758, "ll_symbols": 2.9672}
+the same field reader fed each control arm, scored on the live partner's zones: {"L": 3.0048, "C": 3.1262, "U": 3.2639, "Y": 3.2526, "D": 3.175, "S": 3.0177, "W": 2.9726, "N": 3.3378}
+stance accuracy (chance 0.25): {"field_L": 0.625, "path_L": 0.3333, "symbols_L": 0.6979, "field_yoked": 0.2396, "field_no_signal": 0.25, "field_uncued": 0.3021, "field_delayed": 0.4896, "field_shuffled": 0.5625, "field_scrambled": 0.5312, "field_circle": 0.5312}
+two-way gain, policy over structure, field reader, own stream: {"L": 0.214, "C": 0.1999, "U": -0.0605, "Y": 0.1417, "D": 0.0822, "S": 0.1744, "W": 0.1962, "N": -0.0683}
+same, symbols reader: {"L": 0.2155, "C": 0.1984, "U": -0.0526, "Y": 0.1388, "D": 0.077, "S": 0.1862, "W": 0.2086, "N": -0.0565}
+  S0 (this study's form): the symbols reader (it sees the answers, knows the cue and the learned table), live stream minus the same stream shuffled in time (negative = order present): -0.145 [-0.177, -0.113] -> a difference the study can see
+  S0 in the form of GOAL-RESPONSE-2 (reported, not gating): structure-only symbols reader (no cue, no policy), live stream minus the same stream shuffled in time: -0.116 [-0.148, -0.084] -> a difference the study can see
+two-way gain over the policy-blind reader, field reader, own stream: {"L": 0.1053, "C": 0.115, "U": 0.0729, "Y": 0.0442, "D": 0.0186, "S": 0.0551, "W": 0.0813, "N": 0.058}
+  field reader, 200 labelled episodes per policy minus 0 (negative = it predicts better): -0.317 [-0.398, -0.239] -> a difference the study can see
+  field reader, 200 labelled episodes per policy minus 10 (negative = it predicts better): -0.072 [-0.105, -0.042] -> a difference the study can see
+  field reader, 200 labelled episodes per policy minus 50 (negative = it predicts better): -0.024 [-0.039, -0.010] -> a difference the study can see
+  field reader, 10 labelled episodes per policy minus 0 (negative = it predicts better): -0.245 [-0.303, -0.188] -> a difference the study can see
+  field reader, 50 labelled episodes per policy minus 10 (negative = it predicts better): -0.048 [-0.073, -0.025] -> a difference the study can see
+  field reader minus habit (negative = the interface predicts better): -0.204 [-0.257, -0.153] -> a difference the study can see
+  field reader minus the structure-only reader (no policy): what reading the policy adds: -0.214 [-0.300, -0.135] -> a difference the study can see
+  structure-only field reader minus habit: what the learned table and the interface's gates give without a policy: +0.010 [-0.042, +0.068] -> no difference the study can see, and it could have seen one of at least 0.055
+  field reader minus the policy-blind field reader (the cue and its average effect, no policy): what reading this partner's policy adds: -0.105 [-0.139, -0.074] -> a difference the study can see
+  policy-blind field reader minus habit: what the cue's average effect gives: -0.099 [-0.143, -0.055] -> a difference the study can see
+  field reader minus uniform: -0.317 [-0.398, -0.239] -> a difference the study can see
+  field reader minus its own path-only reading (virtual against actual): -0.132 [-0.168, -0.098] -> a difference the study can see
+  field reader minus the reader of the symbols (what the interface's gates lose): +0.038 [+0.020, +0.057] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the Y arm, both scored on the live partner's zones: -0.248 [-0.313, -0.184] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the D arm, both scored on the live partner's zones: -0.170 [-0.215, -0.127] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the S arm, both scored on the live partner's zones: -0.013 [-0.041, +0.015] -> no difference the study can see, and it could have seen one of at least 0.028
+  field reader on the live partner minus the same reader fed the W arm, both scored on the live partner's zones: +0.032 [+0.010, +0.053] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the U arm, both scored on the live partner's zones: -0.259 [-0.351, -0.178] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the N arm, both scored on the live partner's zones: -0.333 [-0.441, -0.233] -> a difference the study can see
+  field reader on the live partner minus the same reader fed the C arm, both scored on the live partner's zones: -0.121 [-0.179, -0.070] -> a difference the study can see
+  stance accuracy, field reader on live minus yoked: +0.385 [+0.260, +0.510] -> a difference the study can see
+  stance accuracy, field reader on live minus no signal: +0.375 [+0.250, +0.500] -> a difference the study can see
+  stance accuracy, field reader on live minus chance (0.25): +0.375 [+0.281, +0.469] -> a difference the study can see
+  stance accuracy, symbols reader minus field reader (what the gates lose): +0.073 [-0.021, +0.167] -> no difference the study can see, and it could have seen one of at least 0.094
+  two-way gain, live minus D (the codebook's C): +0.132 [+0.084, +0.183] -> a difference the study can see
+  two-way gain, live minus S (the codebook's C): +0.040 [+0.018, +0.062] -> a difference the study can see
+  two-way gain, live minus U (the codebook's C): +0.275 [+0.196, +0.359] -> a difference the study can see
+  two-way gain, live minus Y (the codebook's C): +0.072 [-0.044, +0.188] -> no difference the study can see, and it could have seen one of at least 0.116
+  two-way gain, live minus W (the codebook's C): +0.018 [-0.005, +0.040] -> no difference the study can see, and it could have seen one of at least 0.022
+  two-way gain, live minus N (the codebook's C): +0.282 [+0.199, +0.373] -> a difference the study can see
+  gain over the policy-blind reader, live minus D (descriptive; the registered C reads the structure-only gain): +0.087 [+0.056, +0.117] -> a difference the study can see
+  gain over the policy-blind reader, live minus S (descriptive; the registered C reads the structure-only gain): +0.050 [+0.032, +0.068] -> a difference the study can see
+  gain over the policy-blind reader, live minus U (descriptive; the registered C reads the structure-only gain): +0.032 [-0.000, +0.067] -> no difference the study can see, and it could have seen one of at least 0.034
+  gain over the policy-blind reader, live minus Y (descriptive; the registered C reads the structure-only gain): +0.061 [+0.017, +0.107] -> a difference the study can see
+  gain over the policy-blind reader, live minus W (descriptive; the registered C reads the structure-only gain): +0.024 [+0.007, +0.041] -> a difference the study can see
+  gain over the policy-blind reader, live minus N (descriptive; the registered C reads the structure-only gain): +0.047 [+0.003, +0.095] -> a difference the study can see
+  field reader fed the live partner, minus the same with the interface rebuilt at every step (no habit): -0.020 [-0.104, +0.069] -> no difference the study can see, and it could have seen one of at least 0.086
+confusion, field reader: {"attend": {"attend": 15, "complement": 9, "avoid": 0, "indifferent": 0}, "complement": {"attend": 5, "complement": 16, "avoid": 1, "indifferent": 2}, "avoid": {"attend": 0, "complement": 0, "avoid": 16, "indifferent": 8}, "indifferent": {"attend": 1, "complement": 2, "avoid": 8, "indifferent": 13}}
+confusion, symbols reader: {"attend": {"attend": 14, "complement": 9, "avoid": 0, "indifferent": 1}, "complement": {"attend": 5, "complement": 17, "avoid": 1, "indifferent": 1}, "avoid": {"attend": 0, "complement": 0, "avoid": 15, "indifferent": 9}, "indifferent": {"attend": 0, "complement": 0, "avoid": 3, "indifferent": 21}}
+accuracy by policy, field: {"attend": 0.625, "complement": 0.667, "avoid": 0.667, "indifferent": 0.542} ; symbols: {"attend": 0.583, "complement": 0.708, "avoid": 0.625, "indifferent": 0.875}
+information the cue adds to the partner (bits, corrected): {"L": {"corrected_bits": 0.0199, "above_every_surrogate": true, "pairs": 2208}, "C": {"corrected_bits": 0.0442, "above_every_surrogate": true, "pairs": 2208}, "U": {"corrected_bits": -0.0044, "above_every_surrogate": false, "pairs": 2208}, "Y": {"corrected_bits": -0.0095, "above_every_surrogate": false, "pairs": 2208}, "D": {"corrected_bits": -0.0008, "above_every_surrogate": false, "pairs": 2208}, "S": {"corrected_bits": 0.0208, "above_every_surrogate": true, "pairs": 2208}, "W": {"corrected_bits": 0.0085, "above_every_surrogate": false, "pairs": 2208}, "N": null, "L:attend": {"corrected_bits": 0.0672, "above_every_surrogate": true, "pairs": 552}, "L:complement": {"corrected_bits": 0.0502, "above_every_surrogate": true, "pairs": 552}, "L:avoid": {"corrected_bits": 0.0246, "above_every_surrogate": false, "pairs": 552}, "L:indifferent": {"corrected_bits": -0.0343, "above_every_surrogate": false, "pairs": 552}, "M": {"corrected_bits": 0.2441, "above_every_surrogate": true, "pairs": 2208}, "Z": {"corrected_bits": -0.0079, "above_every_surrogate": false, "pairs": 2208}}
+the population's answers by policy: {"attend": {"episodes": 24, "answer_in_cued_zone": 0.24, "answer_in_complement_zone": 0.116, "answer_in_zones_3_or_6": 0.085, "answer_entropy_bits": 2.766}, "complement": {"episodes": 24, "answer_in_cued_zone": 0.179, "answer_in_complement_zone": 0.179, "answer_in_zones_3_or_6": 0.089, "answer_entropy_bits": 3.0}, "avoid": {"episodes": 24, "answer_in_cued_zone": 0.031, "answer_in_complement_zone": 0.106, "answer_in_zones_3_or_6": 0.141, "answer_entropy_bits": 3.125}, "indifferent": {"episodes": 24, "answer_in_cued_zone": 0.092, "answer_in_complement_zone": 0.083, "answer_in_zones_3_or_6": 0.149, "answer_entropy_bits": 3.261}}
+spiral: {"revisit_drift_L_mean": 0.0192, "share_of_revisits_with_drift_L": 1.0, "revisits_L": 1676, "revisit_drift_circle_mean": 0.0, "by_policy_L": {"attend": 0.0197, "complement": 0.0187, "avoid": 0.019, "indifferent": 0.0193}}
+warp (interface): {"entered": 0, "episodes": 96, "first_passage_mean_step": null, "by_policy_entered": {"attend": 0, "complement": 0, "avoid": 0, "indifferent": 0}, "by_policy_episodes": {"attend": 24, "complement": 24, "avoid": 24, "indifferent": 24}}
+transduction: {"share_of_steps_the_partner_zone_is_an_exit_of_the_interface_zone": 0.4058}
+
+== switch block (reported apart): {"episodes": 12, "event": {"episodes": 12, "never_recovered": 7, "mean_latency_steps": 5.8, "pre_event_bits": 2.886, "post_event_bits_next_four": 2.807}, "blocks": [{"block": 48, "lock_sha256": "3c2444b8b7967a7a556bbd8de6a73cbc0bd3b28ad7cdcb1441870e68752931e8"}]}
