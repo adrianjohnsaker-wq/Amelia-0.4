@@ -31,14 +31,14 @@ Stages 1b–1c were **uncapped** in composition depth (realised depth to 241). T
 
 ## Scoping statement (precision as measured)
 
-Per-connection yield is flat across cores at uncapped composition (Stage 1c, depth to 241; true/shuffled 0.997, CI 0.987–1.007 at moderate viability). At depth-2-capped composition, the true core yields **+4.0% (95% CI +2.8% to +5.3%)** more viable amalgamations per accepted connection than the shuffled core. This is a small positive effect at the precision the 80-seed extension supports. It is not a generative advantage, and it does not rescue the strong quality claim: at the scale of the original design, a 4% per-connection effect is negligible.
+Per-connection yield is flat across cores at uncapped composition (Stage 1c, depth to 241; true/shuffled 0.997, CI 0.987–1.007 at moderate viability). At depth-2-capped composition, the true core yields **+4.0% (95% CI +2.8% to +5.3%)** more viable amalgamations per accepted connection than the shuffled core. This is a small positive effect at the precision the 80-seed extension supports. It is not a generative advantage and does not rescue the strong quality claim. The effect is small in absolute terms; whether a 4% per-connection difference matters for the original design is a judgement this report does not make.
 
 Together with Stage 1b (the true core lowers acceptance, H2-reverse), the numogram's effect is still predominantly at the selection layer. At depth 2 it adds a small positive quality contribution on top, not a generative one.
 
 ## Not done
 
 - No further seeds, cells or pilots were run to narrow the interval (not chased, per the rule).
-- The pilot and extension were not pooled for the decision. Pooled over 4000–4019 and 5000–5079 the estimate is about +3.8%; that pooling was not part of the registration and is not used.
+- The pilot and extension were not pooled for the decision. Pooled over 4000–4019 and 5000–5079 the estimate is +3.9% (computed); that pooling was not part of the registration and is not used.
 
 ## Next
 
