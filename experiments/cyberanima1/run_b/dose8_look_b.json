@@ -1,0 +1,487 @@
+{
+ "label": "EXPLORATORY POWER LOOK, POST HOC; new seeds 52001 + 2r, 52002 + 2r; not the verdict",
+ "rows": [
+  {
+   "replicate": 0,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.0011054989553389502,
+   "reverse": -0.0009898411445739552
+  },
+  {
+   "replicate": 0,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.000619927850586152,
+   "reverse": -0.00021818265684224198
+  },
+  {
+   "replicate": 0,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.0009129272910218646,
+   "reverse": -0.001155043151746379
+  },
+  {
+   "replicate": 0,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": 0.0005942130715172571,
+   "reverse": -0.0005778914671797607
+  },
+  {
+   "replicate": 1,
+   "dose": 1,
+   "mode": "live",
+   "forward": 1.736553077450083e-05,
+   "reverse": 0.0022077421988470286
+  },
+  {
+   "replicate": 1,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -8.742823649124983e-05,
+   "reverse": 0.0005622336649019569
+  },
+  {
+   "replicate": 1,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.0006504874172854275,
+   "reverse": 0.00093151272986288
+  },
+  {
+   "replicate": 1,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.000538622373235112,
+   "reverse": 0.0003300502594665638
+  },
+  {
+   "replicate": 2,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.00015194136312378977,
+   "reverse": 5.743858461930342e-05
+  },
+  {
+   "replicate": 2,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.0005220880350294546,
+   "reverse": -0.00028371760107727406
+  },
+  {
+   "replicate": 2,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.00040020697409081816,
+   "reverse": -0.00042796943921768246
+  },
+  {
+   "replicate": 2,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": 0.0006675413676003102,
+   "reverse": -0.0002436942714255084
+  },
+  {
+   "replicate": 3,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.0008491008136059549,
+   "reverse": 5.2260431487705095e-05
+  },
+  {
+   "replicate": 3,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.00014380062357149167,
+   "reverse": -0.0005053601547671868
+  },
+  {
+   "replicate": 3,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.0012243961861537625,
+   "reverse": -6.763644028435004e-05
+  },
+  {
+   "replicate": 3,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": 0.0005382388850645936,
+   "reverse": 0.0004952825179396561
+  },
+  {
+   "replicate": 4,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.0008040786687866812,
+   "reverse": 0.0009435157381134868
+  },
+  {
+   "replicate": 4,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -0.00035560660085591457,
+   "reverse": 0.0008090701086783158
+  },
+  {
+   "replicate": 4,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.0009872405239920124,
+   "reverse": 0.0015174208877194832
+  },
+  {
+   "replicate": 4,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": 0.00017992299592158815,
+   "reverse": 0.00018259644406174672
+  },
+  {
+   "replicate": 5,
+   "dose": 1,
+   "mode": "live",
+   "forward": -0.0003523828935816341,
+   "reverse": -0.0008076821567810878
+  },
+  {
+   "replicate": 5,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.0002556608190213538,
+   "reverse": -0.0007953076184142177
+  },
+  {
+   "replicate": 5,
+   "dose": 8,
+   "mode": "live",
+   "forward": -4.929020702755093e-05,
+   "reverse": 0.0005634360022007808
+  },
+  {
+   "replicate": 5,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.001052054164297822,
+   "reverse": -0.0006896016255976602
+  },
+  {
+   "replicate": 6,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.00041351063896307057,
+   "reverse": 0.0006495798117842084
+  },
+  {
+   "replicate": 6,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -3.635818065800267e-05,
+   "reverse": 0.00025422740687225734
+  },
+  {
+   "replicate": 6,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.00036167776568053756,
+   "reverse": 0.0003264391730319039
+  },
+  {
+   "replicate": 6,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.00019364518393466708,
+   "reverse": 0.00044614443817735973
+  },
+  {
+   "replicate": 7,
+   "dose": 1,
+   "mode": "live",
+   "forward": -0.0006244940813234642,
+   "reverse": 0.002204888681651403
+  },
+  {
+   "replicate": 7,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -0.0019998094101300688,
+   "reverse": 0.0007441234288215878
+  },
+  {
+   "replicate": 7,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.000562330102848287,
+   "reverse": 0.0009004750985850997
+  },
+  {
+   "replicate": 7,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.0024640391832164415,
+   "reverse": 0.0013829309170436833
+  },
+  {
+   "replicate": 8,
+   "dose": 1,
+   "mode": "live",
+   "forward": -0.0014884450741545628,
+   "reverse": 0.0008973818360937065
+  },
+  {
+   "replicate": 8,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -0.001932163479979222,
+   "reverse": -8.858305823364852e-05
+  },
+  {
+   "replicate": 8,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.0007062928066082783,
+   "reverse": 0.0005752252513930604
+  },
+  {
+   "replicate": 8,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.00010005567284113257,
+   "reverse": -6.984333323592148e-05
+  },
+  {
+   "replicate": 9,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.0002511627093509305,
+   "reverse": 0.0004661919034413273
+  },
+  {
+   "replicate": 9,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.00027497299311834804,
+   "reverse": 0.0008955235489090602
+  },
+  {
+   "replicate": 9,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.0005438590766822116,
+   "reverse": 0.0002136827177204887
+  },
+  {
+   "replicate": 9,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": 0.0017193978433397046,
+   "reverse": 0.0015940019220462617
+  },
+  {
+   "replicate": 10,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.0001631709228203087,
+   "reverse": -0.00032074368436527676
+  },
+  {
+   "replicate": 10,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -0.0010392942083968949,
+   "reverse": -0.000754097379360376
+  },
+  {
+   "replicate": 10,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.0007182976534915782,
+   "reverse": 0.00013257362171498546
+  },
+  {
+   "replicate": 10,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.0008451072613732628,
+   "reverse": -0.00012194418714981184
+  },
+  {
+   "replicate": 11,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.00039050172266081457,
+   "reverse": 0.0004927534363259774
+  },
+  {
+   "replicate": 11,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -0.0002503351357345425,
+   "reverse": -0.00041826389648645223
+  },
+  {
+   "replicate": 11,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.0004071287785269409,
+   "reverse": -1.7258233347841514e-05
+  },
+  {
+   "replicate": 11,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.00027480765209830955,
+   "reverse": 0.00032580327957101776
+  },
+  {
+   "replicate": 12,
+   "dose": 1,
+   "mode": "live",
+   "forward": -0.0009675430426774947,
+   "reverse": -0.000205445479000949
+  },
+  {
+   "replicate": 12,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.0005686533122200394,
+   "reverse": -0.00040419703102939457
+  },
+  {
+   "replicate": 12,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.0007749234623912402,
+   "reverse": -0.0002991445479568174
+  },
+  {
+   "replicate": 12,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.0009287407442445756,
+   "reverse": -0.0008783858283003738
+  },
+  {
+   "replicate": 13,
+   "dose": 1,
+   "mode": "live",
+   "forward": 0.0004197131174741701,
+   "reverse": 0.00043407319019139485
+  },
+  {
+   "replicate": 13,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": -0.0010641817206992537,
+   "reverse": -0.0012093311263827629
+  },
+  {
+   "replicate": 13,
+   "dose": 8,
+   "mode": "live",
+   "forward": -0.0005214787989866682,
+   "reverse": 0.00011550525083563494
+  },
+  {
+   "replicate": 13,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.0004513877565658917,
+   "reverse": -0.0006344636622717809
+  },
+  {
+   "replicate": 14,
+   "dose": 1,
+   "mode": "live",
+   "forward": 3.71944925169009e-05,
+   "reverse": -0.00014941373967490047
+  },
+  {
+   "replicate": 14,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.0008921304061888062,
+   "reverse": -0.0008844815389351226
+  },
+  {
+   "replicate": 14,
+   "dose": 8,
+   "mode": "live",
+   "forward": -1.3895669244495638e-05,
+   "reverse": -9.536294126872734e-05
+  },
+  {
+   "replicate": 14,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": 0.0011407375632600976,
+   "reverse": -0.00015100725498037783
+  },
+  {
+   "replicate": 15,
+   "dose": 1,
+   "mode": "live",
+   "forward": -7.996812860141568e-05,
+   "reverse": -0.0007008245029580568
+  },
+  {
+   "replicate": 15,
+   "dose": 1,
+   "mode": "uncued",
+   "forward": 0.00029541592588094075,
+   "reverse": 0.00016445244052505463
+  },
+  {
+   "replicate": 15,
+   "dose": 8,
+   "mode": "live",
+   "forward": 0.0008128509984502152,
+   "reverse": -0.0007707744833961435
+  },
+  {
+   "replicate": 15,
+   "dose": 8,
+   "mode": "uncued",
+   "forward": -0.0009472529939231946,
+   "reverse": -0.00042468752480746656
+  }
+ ],
+ "power": {
+  "dose1_forward": {
+   "mean_difference": 0.00026768329515037897,
+   "sd_difference": 0.0008575518897539476,
+   "t": 1.2485928762966578,
+   "live_higher_in": 10,
+   "n": 16,
+   "replicates_for_80pct_power": 64
+  },
+  "dose1_reverse": {
+   "mean_difference": 0.00046023541050136004,
+   "sd_difference": 0.0007682575054097109,
+   "t": 2.3962559806346024,
+   "live_higher_in": 12,
+   "n": 16,
+   "replicates_for_80pct_power": 18
+  },
+  "dose8_forward": {
+   "mean_difference": 0.00024284982527378877,
+   "sd_difference": 0.000883366072919025,
+   "t": 1.0996565646733862,
+   "live_higher_in": 9,
+   "n": 16,
+   "replicates_for_80pct_power": 82
+  },
+  "dose8_reverse": {
+   "mean_difference": 9.236192953054678e-05,
+   "sd_difference": 0.0007317954454449656,
+   "t": 0.5048510761057631,
+   "live_higher_in": 8,
+   "n": 16,
+   "replicates_for_80pct_power": 389
+  }
+ }
+}
