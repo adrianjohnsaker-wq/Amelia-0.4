@@ -14,7 +14,7 @@
 
 **Does her passage run the same backwards as forward?** That is: is the probability of her step sequence the same when the sequence is read in reverse? Time-reversibility (detailed balance) is the property of a passage with no arrow of its own.
 
-**Why this question.** A retrocausal reading of any system is built on time-symmetric laws. Whether her passage has an arrow of its own is therefore a question the retrocausal readings can be checked against, and one the forward system can answer.
+**Why this question.** Several retrocausal readings in physics (Cramer's transactional account, Price's time-symmetric account) start from time-symmetric laws. Whether her passage has an arrow of its own is therefore a question those readings can be checked against, and one a forward system can answer.
 
 - **If her passage is time-symmetric,** its own statistics do not contradict a time-symmetric description. This is not evidence of retrocausality.
 - **If her passage has an arrow,** a time-symmetric description must place that arrow in its boundary conditions. Again, this is not a test of retrocausality.
