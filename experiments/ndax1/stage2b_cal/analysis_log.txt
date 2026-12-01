@@ -1,0 +1,50 @@
+{
+  "graded_latency_median": 1000.0,
+  "graded_latency_per_core_median": {
+    "true": 1000.0,
+    "shuffled": 1000.0
+  },
+  "graded_censored_fraction": 0.0,
+  "graded_baseline_mean": 0.9499210840725784,
+  "amplitude_A": 0.006345665068638301,
+  "noise_N_control": 0.009275339667169903,
+  "amplitude_over_noise": 0.6841436859826066,
+  "gate1_live_window": false,
+  "gate2_amplitude": false,
+  "graded_live": false,
+  "magnitude_M_median": 0.9955076132875396,
+  "hit_sweep_secondary": {
+    "0.07": {
+      "median_latency": 1118.0,
+      "censored": 1,
+      "median_baseline_hits_per_step": 0.0005,
+      "n": 40
+    },
+    "0.12": {
+      "median_latency": 1190.5,
+      "censored": 1,
+      "median_baseline_hits_per_step": 0.0035,
+      "n": 40
+    },
+    "0.2": {
+      "median_latency": 1000.0,
+      "censored": 3,
+      "median_baseline_hits_per_step": 0.02425,
+      "n": 40
+    },
+    "0.3": {
+      "median_latency": 1000.0,
+      "censored": 3,
+      "median_baseline_hits_per_step": 0.101,
+      "n": 40
+    }
+  },
+  "post_shift_accepts_median": {
+    "true": 1272.0,
+    "shuffled": 1405.5
+  },
+  "post_shift_accepts_mannwhitney_p": 6.76692076784541e-08,
+  "spectrum_peak_over_median": 1.7657458936898842,
+  "spectrum_peak_period": 77.53648183126862,
+  "spectrum_harmonic_present": false
+}
