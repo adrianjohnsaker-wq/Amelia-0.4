@@ -1,6 +1,6 @@
 # RETRO-2: does her passage run the same backwards? (redesign, 1 December 2026; draft, not registered, not run)
 
-**Status.** Withdrawn as a test (1 December 2026). A symmetry test cannot discriminate a retrocausal account from a forward one, because reversible forward dynamics produce symmetry, so there is no test here. The design below is kept as history. The calibration-week measurements in the last section are exploratory descriptive findings, not registered results. The synthetic feasibility check (`experiments/retro2/feasibility.ts`) is exploratory and is not the registered instrument check.
+**Status.** Withdrawn as a test (1 December 2026). A symmetry test cannot discriminate a retrocausal account from a forward one, because reversible forward dynamics produce symmetry, so there is no test here. The design below is kept as history. It continues as ARROW-1 (`experiments/arrow1/ARROW-1.md`), a descriptive study with a Numogram-based reference. The calibration-week measurements in the last section are exploratory descriptive findings, not registered results. The synthetic feasibility check (`experiments/retro2/feasibility.ts`) is exploratory and is not the registered instrument check.
 
 ## Why RETRO-1L failed, and what this redesign changes
 
