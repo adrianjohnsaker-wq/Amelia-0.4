@@ -79,3 +79,12 @@ The design's wording is "live exceeds delayed, shuffled and uncued in at least 2
 ## 10. Not in this run
 
 Step B (the QUATERMASS-sized run with Amelia). Nothing from the Orange line is pushed.
+
+## Amendment A1 (written before the positive control's result was read, and before any test-seed run)
+
+Section 9's void rules are extended as follows.
+
+- **Noise.** The noise neighbour must read indifferent in the engine as well as in the control. For each direction (forward and reverse), the number of the 32 test replicates flagged must give a one-sided binomial p above 0.05 against the null rate 1/21. Otherwise the run is void.
+- **S0.** S0 must pass in both worlds (P and Q) of every test replicate, on the live run. A failure in either world in any replicate voids the run.
+
+Reason: section 9 omitted the noise check that section 6 applies to the control, and did not say whether S0 applies to one world or both. Both are fixed here, before any test run.
