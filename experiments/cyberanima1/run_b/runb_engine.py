@@ -180,6 +180,10 @@ def replicate_test(r):
 
 
 def test():
+    with open(os.path.join(HERE, 'positive_control_b.json')) as f:
+        ctrl = json.load(f)
+    if not ctrl.get('pass'):
+        raise SystemExit('refused: the synthetic positive control did not pass (SPEC section 6)')
     with open(os.path.join(HERE, 'calibration_b.json')) as f:
         cal = json.load(f)
     with open(os.path.join(HERE, 'determinism_b.json')) as f:

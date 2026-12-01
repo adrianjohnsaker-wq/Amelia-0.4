@@ -88,3 +88,7 @@ Section 9's void rules are extended as follows.
 - **S0.** S0 must pass in both worlds (P and Q) of every test replicate, on the live run. A failure in either world in any replicate voids the run.
 
 Reason: section 9 omitted the noise check that section 6 applies to the control, and did not say whether S0 applies to one world or both. Both are fixed here, before any test run.
+
+## Amendment A2 (a record of a deviation; no rule changed)
+
+Section 6 says the positive control "runs first; gates the engine run". The determinism check (section 7) and the calibration (section 8) ran on the engine while the synthetic control was still running. Neither uses test seeds. The determinism result and L* were computed before the control's result existed, and the control cannot change either of them. The engine test still refuses to run unless the control passed (enforced in `runb_engine.py`). This deviation is recorded here, before the control's result is read, and is reported with the results.

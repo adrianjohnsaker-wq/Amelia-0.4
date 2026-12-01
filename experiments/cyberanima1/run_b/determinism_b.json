@@ -1,0 +1,29 @@
+{
+ "what": "Z: the live run of test replicate 0 repeated; arrays must be identical",
+ "seeds": [
+  47001,
+  47002
+ ],
+ "identical": {
+  "tP": true,
+  "zP": true,
+  "tQ": true,
+  "zQ": true
+ },
+ "pass": true,
+ "hash_zP": "fff0988dfa9a7edf2b42627cb8757c4e5a45c353b567eff75846c85603010bf1",
+ "hash_zQ": "26058b438da4eaca0f9961c57142a84384ab08691bde2a36be7e4e92adb6abe4",
+ "peak_rss_mb": 221,
+ "provenance": {
+  "engine_dir": "/home/user/cyberanima1-wt/experiments/cybergothic/can2/engine_r7",
+  "orange_clone_head": "7799e2aeb5217d92c698888bf5a3b4efb12a85b4",
+  "file_sha256": {
+   "pilot_stop_screen.py": "2fa7c6a32ea4011025ec4cddf0acf95c5a89b289cbc09e052810b852f10fb375",
+   "digit_world.py": "4c05bf30346962a9fc9e1b1de6601ec77725ff3a77b990343024b8131693f4ab",
+   "assemblage.py": "9d86d3e9f7b762945ab63bce630ba15f93478e1bea3ecd52c0060778bce6cd08",
+   "portable.py": "ee3aca9bbb31d2f4078798ba64825158a42c6616912aafe2445a1be54bac27d2",
+   "legacy_engine.py": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+   "reactor.py": "2502ee6c86f4ab956437192edb6848eba7c755f91b4daad46f763dec1d6e3d8a"
+  }
+ }
+}
