@@ -32,8 +32,8 @@ The study does not claim to test retrocausality. It measures whether her passage
 ## Data
 
 - **Her passage.** The zones of her `status = 'ok'` ticks, in step order.
-- **Contiguity.** Each tick carries `from_step` and `to_step`. A pair (z_t, z_{t+1}) is counted only when the steps are consecutive. A gap in the step numbers breaks the chain, and no pair crosses it.
-- **Export.** The WHEELER-2 export has no step numbers, so this study needs its own read-only export with `from_step` and `to_step` per tick. It is committed unedited, with md5s, as in WHEELER-2.
+- **Contiguity.** Each tick carries `from_step` and `to_step`, with `to_step` exclusive: `length(zones) = to_step − from_step`. A pair (z_t, z_{t+1}) is counted only when the next tick starts where the previous one ended (`from_step` of the next equals `to_step` of the previous). A gap or overlap breaks the chain, and no pair crosses it.
+- **Export (exists for the calibration week).** `experiments/retro2/export/steps-calibration-2026-11-12T18-to-2026-11-18T18.json`: 549 `ok` ticks with `from_step` and `to_step`. Checked against the database: 0 length mismatches, 0 gaps or overlaps, one contiguous run of 9,355 steps from step 3657 to 13012, and zones md5 `e9c6b05d…` (the same as the window export). The live export uses the same query over the live period, committed unedited with md5s, as in WHEELER-2.
 
 ## The measure
 
