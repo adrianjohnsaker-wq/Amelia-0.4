@@ -1,6 +1,6 @@
 # RETRO-2: does her passage run the same backwards? (redesign, 1 December 2026; draft, not registered, not run)
 
-**Status.** A complete redesign of RETRO-1L, for the operator's approval. Nothing here is registered, sealed or started. No data from her were used. The synthetic feasibility check (`experiments/retro2/feasibility.ts`) is exploratory and is not the registered instrument check.
+**Status.** Withdrawn as a test (1 December 2026). A symmetry test cannot discriminate a retrocausal account from a forward one, because reversible forward dynamics produce symmetry, so there is no test here. The design below is kept as history. The calibration-week measurements in the last section are exploratory descriptive findings, not registered results. The synthetic feasibility check (`experiments/retro2/feasibility.ts`) is exploratory and is not the registered instrument check.
 
 ## Why RETRO-1L failed, and what this redesign changes
 
@@ -87,3 +87,15 @@ Exploratory numbers, 1,000 sequences per condition (`experiments/retro2/feasibil
 3. **The second-order diagnostic** reported only (proposed), or made a gate.
 4. **The export.** The RETRO-2 export needs `from_step` and `to_step`. Confirm, so that it is committed before the registration.
 5. **Start.** Not started. It waits for your approval of the design and then for a registration committed before the first day it uses.
+
+## Exploratory measurement, calibration week (1 December 2026; not registered)
+
+Does Amelia exhibit symmetry? In her recorded calibration week (12–18 November, one contiguous run of 9,355 steps), **no**.
+
+- **Symmetry statistic.** S = 338.7 on the pair counts over the ten zones. A reversible reference matched to her own occupancy has a 95th percentile of 51.6, and none of 2,000 reversible sequences reached 338.7.
+- **Entropy production.** 0.104 nats per step (plug-in estimate). The reversible reference gives 0.008, with a 95th percentile of 0.011.
+- **Not an artefact of her run structure.** Her oscillations (for example 3↔6 and 0↔9) correlate the pair counts. Surrogates that keep that structure (her own sequence cut into blocks of 50 or 200 steps, each block reversed with probability ½) reach 338.7 in none of 1,000 runs. Their 95th percentiles are 45.9 and 57.6.
+- **Not a storage artefact.** Reversing the step order within each tick gives S = 286.3, still far above the surrogates. Reversing the order of the ticks gives the same value, because the two sequences are reverses of each other.
+- **Where the asymmetry sits.** In specific directed transitions: 0→1 occurs 56 times and 1→0 five; 8→0 occurs 81 times and 0→8 seven; 6→0 occurs 33 times and 0→6 never; 3→0 occurs 18 times and 0→3 never; 2→3 occurs 30 times and 3→2 never.
+
+**What this is.** A directed arrow in her passage, measured in one week with one statistic. It is a descriptive finding, not a test of retrocausality. The data do not support a description of her passage in which its forward and backward statistics agree. The statistic uses first-order pair counts only, and it covers one week. The scripts are `diagnostic_symmetry_calibration_week.mjs`, `diagnostic_symmetry_runs.mjs` and `diagnostic_symmetry_within_tick.mjs`, with their outputs.

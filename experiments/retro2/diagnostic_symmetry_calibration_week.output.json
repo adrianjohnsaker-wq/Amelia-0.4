@@ -1,0 +1,23 @@
+{
+ "note": "exploratory diagnostic on the calibration week; not a registered test; no interpretation is drawn from it here",
+ "steps": 9355,
+ "occupancy_share": [
+  0.1436,
+  0.3948,
+  0.0075,
+  0.0534,
+  0.0125,
+  0.0125,
+  0.0466,
+  0.0243,
+  0.0908,
+  0.2141
+ ],
+ "symmetry_statistic_observed": 338.65,
+ "reversible_reference_95th": 51.62,
+ "reversible_reference_mean": 36.27,
+ "share_of_reversible_sims_at_or_above_observed": 0,
+ "entropy_estimate_observed": 0.104,
+ "entropy_estimate_reversible_mean": 0.0077,
+ "entropy_estimate_reversible_95th": 0.0111
+}

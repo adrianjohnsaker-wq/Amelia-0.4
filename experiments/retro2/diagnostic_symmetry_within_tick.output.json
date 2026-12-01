@@ -1,0 +1,8 @@
+{
+ "note": "exploratory robustness check on the calibration week; not a registered test",
+ "ticks": 549,
+ "length_check": true,
+ "S_as_stored": 338.65,
+ "S_steps_reversed_within_each_tick": 286.27,
+ "S_tick_order_reversed": 286.27
+}
