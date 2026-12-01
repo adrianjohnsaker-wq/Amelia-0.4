@@ -64,3 +64,45 @@ Transfer gains are near zero for all conditions (|mean| < 0.25 unseen targets, p
 - `results/stage1b/runs.jsonl`: 1 000 rows.
 - `results/stage1b/analysis.json`: all tests.
 - `pilot_1b/`: pilot seeds 1–4 (used only for the substrate gate and R_HIT rule).
+
+---
+
+## Addendum (post-hoc, 2026-12-01): rate analysis and reframing
+
+The registered verdicts above are unchanged. This addendum adds a supplementary yield analysis (`rate_model.py` → `results/stage1b/rate_model.json`), which replaces the NaN rate-matched model.
+
+**Model.** Amalgamations ~ condition + offset(log accepted connections). Overdispersion (Pearson χ²/df) = 68, so a negative-binomial model was used instead of Poisson. Yield ratios are relative to active α=2, true core.
+
+| Condition | Yield ratio (NB) | p |
+|---|---|---|
+| desire-off | 0.973 | 0.62 |
+| deficit-only | 0.973 | 0.63 |
+| random | 0.996 | 0.94 |
+| active α=1 | 0.996 | 0.95 |
+| active α=4 | 1.000 | 1.00 |
+| shuffled core | 0.9995 | 0.99 |
+| ablated core | 0.998 | 0.97 |
+
+Seed-bootstrap (2 000 resamples, pooled yield ratios) gives the same picture with one exception. Shuffled vs true: 0.999 (95% CI 0.991–1.007). Ablated vs true: 0.998 (0.989–1.007). Random vs true: 0.995 (0.985–1.006). Desire-off and deficit-only: 0.972 (0.962–0.983) and 0.972 (0.962–0.983). **The bootstrap CI for desire-off and deficit-only excludes 1; the NB model does not (p ≈ 0.6).** The discrepancy is about 3%, and I report it without resolving it. It is too small to change the conclusion that per-connection yield is flat.
+
+**The H2 ratio, as requested.** Shuffled vs true: 1.104× more accepted connections, 1.103× more amalgamations, and 0.999× yield per connection. The effect is about 10%, not 40%+, and the shuffled core does not generate more distinct parent pairs per connection. Yield is identical. This is consistent with a routing-concentration bottleneck. I have not verified the mechanism behind it (for example, that syzygy pairs concentrate flow onto five gates), so that remains a hypothesis to test.
+
+**Reframing (agreed in review).** The primary finding of Stage 1b is structural, not directional:
+
+- Positive desire raises the acceptance rate of connections (H1/H3, the positive mirror).
+- The true Numogram core lowers the acceptance rate relative to a shuffled core (H2-reverse, the primary finding).
+- Per-connection yield is flat across every condition, at about 0.10.
+
+The two controls act on one knob, acceptance, in opposite directions, and the knob is not amalgamation quality. Under the D&G–Numogram framing, the numogram here acts as a selector that shapes which recombinations are attempted (disjunctive), not as a generator that amplifies recombination (connective). This does not falsify the alliance; it relocates the numogram's contribution. Whether the shaping is adaptive is a question for later stages.
+
+**What to cite.**
+- *Established (Stage 1b, registered):* positive desire raises amalgamation throughput via acceptance; the true core reduces acceptance relative to a shuffled core; per-connection yield is invariant across conditions in this substrate.
+- *Not established:* that desire produces better amalgamations, or that the Numogram's arithmetic is generatively load-bearing. On quality, Stage 1b is a clean null.
+- *Abstract sentence:* the strong claim is neither supported nor falsified by Stage 1b, because this substrate may be yield-locked by construction.
+
+**Open limitation.** Yield is fixed by the composition rule (ordered-parent, fixed W). A null on quality here cannot distinguish "desire does not improve quality" from "this substrate cannot express quality differences." The next tests need a substrate where yield can vary (see Stage 1c and Stage 2 below).
+
+**Proposed next steps (not yet registered).**
+1. *Stage 1c:* true vs shuffled × {strict, moderate, lax} viability thresholds, on fresh seeds, to test whether the flat yield reflects a permissive viability filter or the substrate itself.
+2. *Stage 2:* make true vs shuffled in a volatile ecology the primary contrast, with the viability sweep as a registered prerequisite. Re-register H5 as true-vs-shuffled transfer, powered against the observed H2 effect (about 10%). Add an operator-complexity moderator (depth-limited recursive composition or multiple composition operators) so that yield can vary.
+These need design decisions (viability levels, ecology parameters, operator set), so they should be registered before any confirmatory run.

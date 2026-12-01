@@ -1,0 +1,83 @@
+{
+  "overdispersion_pearson_chi2_over_df": 68.38672203015794,
+  "family": "negative binomial (exposure = accepts)",
+  "coefficients": {
+    "off|a0|th1|true": {
+      "yield_ratio_vs_ref": 0.9725018461947282,
+      "p": 0.6234827380552482
+    },
+    "deficit|a0|th1|true": {
+      "yield_ratio_vs_ref": 0.9727380594619887,
+      "p": 0.6257983740237429
+    },
+    "random|a0|th1|true": {
+      "yield_ratio_vs_ref": 0.9956490437198497,
+      "p": 0.9386754157960101
+    },
+    "active|a1|th1|true": {
+      "yield_ratio_vs_ref": 0.9961792077778953,
+      "p": 0.9461502364044526
+    },
+    "active|a4|th1|true": {
+      "yield_ratio_vs_ref": 0.9999172374436912,
+      "p": 0.9988333954468751
+    },
+    "active|a2|th1|shuffled": {
+      "yield_ratio_vs_ref": 0.9995435101001211,
+      "p": 0.993566562686479
+    },
+    "active|a2|th1|ablated": {
+      "yield_ratio_vs_ref": 0.9975622873652847,
+      "p": 0.9656263501976131
+    }
+  },
+  "pooled_yield": {
+    "off|a0|th1|true": 0.10058956765038972,
+    "deficit|a0|th1|true": 0.100617405936918,
+    "random|a0|th1|true": 0.10300000199906843,
+    "active|a1|th1|true": 0.10304458093440869,
+    "active|a2|th1|true": 0.1034768250788409,
+    "active|a4|th1|true": 0.10342500641132459,
+    "active|a2|th1|shuffled": 0.10338616765745785,
+    "active|a2|th1|ablated": 0.10323241174305003
+  },
+  "yield_ratios_bootstrap": {
+    "yield_vs_ref_off": {
+      "ratio": 0.9720975452595175,
+      "ci95": [
+        0.9619400382791605,
+        0.9831884834776378
+      ]
+    },
+    "yield_vs_ref_deficit": {
+      "ratio": 0.9723665744504215,
+      "ci95": [
+        0.9616001161180002,
+        0.9829205157550353
+      ]
+    },
+    "yield_vs_ref_random": {
+      "ratio": 0.9953919819301649,
+      "ci95": [
+        0.9847127950020923,
+        1.0062082933379917
+      ]
+    },
+    "yield_shuffled_vs_true": {
+      "ratio": 0.9991238867126627,
+      "ci95": [
+        0.9905557566556003,
+        1.007246134721214
+      ]
+    },
+    "yield_ablated_vs_true": {
+      "ratio": 0.9976379896116387,
+      "ci95": [
+        0.988790253900759,
+        1.0069492885871107
+      ]
+    }
+  },
+  "accept_ratio_shuffled_vs_true": 1.1044221333604614,
+  "ia_ratio_shuffled_vs_true": 1.103454534454595
+}
