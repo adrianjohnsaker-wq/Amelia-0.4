@@ -94,7 +94,13 @@ Before the first replay, a calibration plants shifts of known size in M2 values 
 
 - **A. Alignment (blocks sealing).** (i) Read the per-reading times from the `world-live` batches (commit 3c1febc) and align each headline to the 45 readings that precede its time, as designed. Those batches are not in this clone, and the branch may sit in the blocked Orange repository. Or (ii) align headline k to a fixed block of 45 readings. That drops the "precedes the headline's time" property and must be registered as a change. **Recommendation:** (i) if the batches can be read; otherwise (ii), registered as a change.
 - **B. The dose check.** The 26 November design lists equal written dose across arms, within a stated tolerance, as a validity condition. Order alone changes how many casts terminate (MS and MP), so a tolerance could void the content control by construction. **Recommendation:** report the dose and test it as a secondary contrast, with no dose gate.
-- **C. The cards.** The stream's values (recommended, as in the design) or a receipt-shuffled pack (the design's alternative). A pack would test random name-routes, not the stream.
+- **C. The cards. Decided by the operator on 1 December: the stream's values.** A receipt-shuffled pack would test random name-routes, not the stream.
+
+## Status (1 December)
+
+- **Built and tested (not registered):** the stream deal, `experiments/method1/cast_stream.mjs` (seven hand-computed windows and the input check pass); the serial-to-entity lookup, `experiments/method1/entity.mjs`, on a copy of the Pandemonium matrix pinned by sha256 (`741cf541…`); the zero-terminal window links to Lurgo.
+- **Decided:** C, the cards, is the stream's values.
+- **Open:** A, the alignment (per-reading times are not in this repository; the batches are in the blocked Orange repository, and the registration waits on this); B, the dose check (report-only recommended).
 
 ## What it does not claim
 

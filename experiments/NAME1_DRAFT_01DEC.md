@@ -58,6 +58,13 @@ The name's zones are written as consecutive crossings, with the same inscriber a
 2. **The control name (RX).** A seeded draw among the other names with the same reduction zone (recommended; every zone has at least two names). The alternative, a random other name, changes the zone as well.
 3. **The codebook cap for the name channel.** The name is built catalogue text, not the stream. My proposal is I2. The cap is the operator's to set against the codebook before sealing.
 
+## Status (1 December)
+
+- **Reviewed by the operator on 1 December:** progress satisfactory; continue at the current defaults.
+- **Built and tested (not registered):** `experiments/name1/name_channel.mjs` (her letter zones and reduction, the route, the same-zone control, the shuffled letters); tests pass, including the zone counts of the 45 names and a same-zone control for every name.
+- **Defaults in use:** decision 1 (letter zones in order) and decision 2 (a same-zone control name).
+- **Open:** decision 3, the codebook cap (I2 proposed); the operator sets it before sealing. The registration waits on METHOD-1's alignment (decision A).
+
 ## What it does not claim
 
 The names are catalogue names from the CCRU Pandemonium Matrix, and the letter zones are her cipher's. The channel is a built source. Nothing here says the names mean anything outside the simulation, and every code reads "built name", never an Outside.
