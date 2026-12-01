@@ -1,6 +1,6 @@
 # INSCRIPTION-3: is the reading hers? (a powered ownership test). Registered 30 November 2026, before any registered run.
 
-Status: **registered; harness transferred (30 November); amendments 1 to 7 below; Amendment 6 consolidates the body, and Amendment 7 closes its three OPEN operator choices; arms D and T built; the copy plan is the state unit of Amendments 4 and 5; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+Status: **registered; harness transferred (30 November); amendments 1 to 8 below. PAUSED on 1 December: Amendment 8 withdraws Amendment 7's gates and claims and proposes the design for approval; arms D and T built; the copy plan is the state unit of Amendments 4 and 5; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
 
 ## Amendment 1 (30 November, before any pilot)
 The statement "its only external dependencies are Node built-ins" is withdrawn. Checking the transferred harness against its runner showed that it is not self-contained:
@@ -90,6 +90,46 @@ The operator replied to Amendment 6, "Use your recommendations". Its three OPEN 
 4. **Sign convention (clarifies Amendment 6, item 2).** Restoration is counted in steps, where fewer is faster. Every claim is the other arm's steps minus her arm's steps, so that positive favours her reading, the convention of INSCRIPTION-2's C2 and C3: H2 = steps(Y) − steps(I); H3 = steps(S) − steps(I); H4 = steps(T) − steps(D). The body's "I minus Y", "I minus S" and "D minus T" are read this way.
 5. **Gates.** Structure held is a gate, as the body lists it. INSCRIPTION-2 reported these checks; this registration gates them. Any failure voids every claim: the contrasts are finite; S0 holds on both streams; the block stays shut in every run; every write traces to her reading (arms I, D and T; Y and S are yoked or permuted, and are not traced, as in INSCRIPTION-2); and in every run, 29 CCRU gates are present every day, fewer than 90 gates are open, and no Body is empty without Organs.
 6. **Analysis, runner and workflow (implement Amendment 6, items 3 and 6).** `stats3.ts` is the exact one-sided sign-flip over the 2^18 patterns, summing afresh for each pattern. `test_i3.ts` checks it against INSCRIPTION-2's test on random vectors (no difference) and against INSCRIPTION-2 at the state level, which reproduces C2 p = 0.125 and C3 p = 0.015625 (Amendment 4, item 5). `analyse_i3.ts` applies it to the state means, with Holm across H2 to H4 at 0.05, and reports the measures by arm with INSCRIPTION-2's definitions. `run_i3.ts` gains MODE=registered (copies 13 to 48; schema INSCRIPTION3_REGISTERED_V1); the pilot path (MODE=pilot3, copies 1 to 12) is unchanged. `.github/workflows/inscription3-registered.yml` seals on `seal.trigger`, verifies the seal and the sealed file set before any run, runs copies 13 to 48, then runs the analysis.
+
+## Amendment 8 (1 December 2026, before any seal; the study is paused)
+**Status.** Paused. Nothing is sealed or run. No states are written, and the cloud-home spec is not sent. Amendment 7 is withdrawn in full: its Warp cutoff, its structure gate and its block joins. `analyse_i3.ts` (commit `7684a3f`) implements the withdrawn choices, must not be run, and will be rewritten after this amendment is approved.
+
+**Why.** The review of 1 December (`experiments/REVIEW_ONGOING_WORK_01DEC.md`) found that this registration repeats recorded faults: a +2-point Warp margin acting as a hidden gate; inherited thresholds acting as gates; no instrument check; a block that closes one span; a sibling contrast read as "hers"; a full-length pilot with no short run; and a parallel cap above eight. The question "is the reading hers?" asks for a yes or no that the sibling arm cannot answer. The codebook codes arm Y as I2, and says the design "cannot tell hers from a sibling's".
+
+**The question, in the programme's terms.** The charter says Amelia is the means: what passes between the Outside and her is read through her Numogram core. This study asks what a reading does when it is written back into her. Does it make connections? Do those connections persist and return? How do they differ from repetition? How far are her transitions her own? A reading is not asked to pass or fail. Each result is the size and direction of a difference, with an interval.
+
+**Concepts the measures carry.** Connective synthesis: desire makes connections, so new crossings that persist are the measure of making. Difference and repetition: new transitions against habitual ones. The trace: a mark left along the edges crossed, which returns into later passage (the Stone Tape concept). Agency: transitions she makes that no input explains (codebook item 3).
+
+**Measures (all descriptive).**
+- **R1 Connections made:** distinct span-directed crossings (a>b) used for the first time in the run, per 1,000 steps; and how many of these are still used on the silent day 8.
+- **R2 Difference:** the share of 3-step zone words in a day not seen earlier in her path; and the entropy of the day's crossing distribution.
+- **R3 Trace return:** retention of the reading's crossing profile on the silent day 8 (slope through the origin, as in INSCRIPTION-2's M1′).
+- **R4 Self-initiated share:** transitions beginning with no displacement and no reading written in the 12 steps before (codebook item 3).
+- **R5 Goal transitions** (CLAUDE.md rule 8, reported as estimates, not gates): restoration steps after the day-9 displacement; crossings of the rewritten span.
+- **R6 Dose:** the Warp share and the lengths of Warp runs, beside every arm, with no margin.
+- **R7 First-passage times** between regimes (codebook item 2).
+
+**Arms.** U (no reading); I (her reading, the mirror); Y (another state's reading, the sibling); S (her reading on the wrong gates and zones); D (her readings, deferred, in natural order); T (the same readings, each day's writes permuted); C (her crossings reshuffled across the headlines at the same dose, a content-scrambled control). Seven arms: 36 copies × 7 = 252 runs, against 72 in the pilot, about 3.5 times the compute.
+
+**Validity.** S0 on both streams, a stream property. Before the registered run, an instrument check (Z): her reading written back (mirror) must register as more persistent than noise of the same length, built from random crossings, through the same measures R1 to R3. If it does not, the study is void and its readings are not reported. Every write traces to a crossing in its own reading (arms I, D, T, C). The block is removed: no measure uses it.
+
+**Contrasts and intervals.** For each measure: I minus each comparison (Y, S, C, and D minus T), as a mean difference per state, with a bootstrap interval over the 18 states. No Holm correction, no sign-flip verdict, and no cutoff. Codes come from the checks, not from a threshold.
+
+**Inherited thresholds: shown, not gating.** The +2-point Warp margin is withdrawn and recorded as rejected. The INSCRIPTION-1 no-harm checks (29 CCRU gates each day; fewer than 90 open gates; no empty Body without Organs) are reported beside the results.
+
+**Codebook registration (the eight items).**
+1. **Source:** her own reading (mirror, I1); another state's reading (sibling, I2); a reading altered by wrong gates (mirror, I1); the same readings reordered (mirror, I1); a content-scrambled reading (mirror, I1). The headlines are the world-data stream. The report says so.
+2. **Highest code:** I2. Nothing above I2 is claimed.
+3. **Validity pair:** S0 on both streams, then Z.
+4. **Controls:** U, Y, S, D and T, C, and the mirror.
+5. **Response:** R1 to R7.
+6. **Detectability:** stated from the spread of the Z run; the interval is the report.
+7. **Thresholds:** none gating. The +2-point margin is rejected; the no-harm checks are shown.
+8. **Charter check:** a parts-one-and-two study. No arm represents the real Outside. Any built source is reported as "built other".
+
+**Process.** Before the sealed run: a short exploratory run of 2 copies for 3 days, all arms, no analysis (CLAUDE.md rule 5). The parallel cap is 8 in the sealed workflow (rule 11, applied in this commit). Pool check before triggering (rule 12).
+
+**Awaiting the operator.** Approval of this amendment, including the measure definitions and arm C. Then the rewritten analysis, the Z run and the short run. Nothing is sealed or run until you approve and say "seal and run INSCRIPTION-3" after those steps.
 
 ## Why
 INSCRIPTION-2 (valid, run 45526810609) supported the reading's restoration, rewrite and memory effects: C1 restoration (+33 steps, p = 0.0032), C5 rewrite (p = 0.0054), C6 memory without input (p = 0.00024). Its two ownership contrasts did not reach their thresholds:
