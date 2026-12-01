@@ -324,16 +324,18 @@ CELLS.append(("active", 2.0, 1.5, "true"))
 
 
 def cell_name(c):
-    return "%s|a%g|th%g|%s" % c
+    name = "%s|a%g|th%g|%s" % tuple(c[:4])
+    return name if len(c) == 4 else name + "|" + c[4]
 
 
 # Stage 1c viability levels: (AFF cutoff, ACT cutoff). Moderate = Stage 1b values.
+# Extended once under the calibration rule (stage1c/CALIBRATION_RULE.md); values are literal.
 VIABILITY = {
-    "moderate": (VIAB_AFF, VIAB_ACT),
-    "act_strict": (VIAB_AFF, VIAB_ACT * 1.5),
-    "act_lax": (VIAB_AFF, VIAB_ACT * 0.5),
-    "aff_strict": (VIAB_AFF * 1.5, VIAB_ACT),
-    "aff_lax": (VIAB_AFF * 0.5, VIAB_ACT),
+    "moderate": (0.50, 0.35),
+    "act_strict": (0.50, 0.70),      # ACT x2.0
+    "act_lax": (0.50, 0.0875),       # ACT x0.25
+    "aff_strict": (0.95, 0.35),      # AFF strict capped at 0.95
+    "aff_lax": (0.125, 0.35),        # AFF x0.25 (no-op: every pair already passes at 0.25)
 }
 
 
