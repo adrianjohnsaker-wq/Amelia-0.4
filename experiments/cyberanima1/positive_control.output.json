@@ -1,0 +1,75 @@
+{
+ "parameters": {
+  "K": 10,
+  "T": 2000,
+  "PC": 0.6,
+  "REPS": 1000,
+  "SURR": 20,
+  "STAY": 0.5,
+  "measure": "I(X_k; Y_{k-1} | X_{k-1}) minus the mean of 20 circular-shift surrogates, bits"
+ },
+ "modes": {
+  "live": {
+   "flagged_share": 1,
+   "mean_corrected_gain_bits": 1.02346,
+   "mean_observed_bits": 1.36739,
+   "mean_surrogate_bits": 0.34393
+  },
+  "delayed": {
+   "flagged_share": 0.038,
+   "mean_corrected_gain_bits": -0.0007,
+   "mean_observed_bits": 0.3434,
+   "mean_surrogate_bits": 0.3441
+  },
+  "shuffled": {
+   "flagged_share": 0.047,
+   "mean_corrected_gain_bits": -0.00026,
+   "mean_observed_bits": 0.34321,
+   "mean_surrogate_bits": 0.34347
+  },
+  "uncued": {
+   "flagged_share": 0.054,
+   "mean_corrected_gain_bits": -0.00004,
+   "mean_observed_bits": 0.33962,
+   "mean_surrogate_bits": 0.33966
+  }
+ },
+ "criterion": {
+  "null_rate": 0.04762,
+  "test": "one-sided binomial upper tail P(X >= flagged | REPS, 1/21); indifferent if above 0.05"
+ },
+ "control": {
+  "live_reads_us": true,
+  "uncued_reads_indifferent": true,
+  "shuffled_reads_indifferent": true,
+  "delayed_reads_indifferent": true,
+  "passes": true
+ },
+ "control_p_values": {
+  "uncued": 0.1897,
+  "shuffled": 0.5573,
+  "delayed": 0.9376
+ },
+ "dose_sweep_live": {
+  "PC_0.02": {
+   "flagged_share": 0.105,
+   "mean_corrected_gain_bits": 0.00361
+  },
+  "PC_0.05": {
+   "flagged_share": 0.435,
+   "mean_corrected_gain_bits": 0.01921
+  },
+  "PC_0.1": {
+   "flagged_share": 0.99,
+   "mean_corrected_gain_bits": 0.06525
+  },
+  "PC_0.2": {
+   "flagged_share": 1,
+   "mean_corrected_gain_bits": 0.20707
+  },
+  "PC_0.6": {
+   "flagged_share": 1,
+   "mean_corrected_gain_bits": 1.01969
+  }
+ }
+}

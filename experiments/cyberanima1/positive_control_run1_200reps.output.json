@@ -1,0 +1,44 @@
+{
+ "parameters": {
+  "K": 10,
+  "T": 2000,
+  "PC": 0.6,
+  "REPS": 200,
+  "SURR": 20,
+  "STAY": 0.5,
+  "measure": "I(X_k; Y_{k-1} | X_{k-1}) minus the mean of 20 circular-shift surrogates, bits"
+ },
+ "modes": {
+  "live": {
+   "flagged_share": 1,
+   "mean_corrected_gain_bits": 1.02187,
+   "mean_observed_bits": 1.3662,
+   "mean_surrogate_bits": 0.34432
+  },
+  "delayed": {
+   "flagged_share": 0.03,
+   "mean_corrected_gain_bits": -0.002,
+   "mean_observed_bits": 0.34221,
+   "mean_surrogate_bits": 0.34421
+  },
+  "shuffled": {
+   "flagged_share": 0.045,
+   "mean_corrected_gain_bits": -0.00022,
+   "mean_observed_bits": 0.34304,
+   "mean_surrogate_bits": 0.34326
+  },
+  "uncued": {
+   "flagged_share": 0.065,
+   "mean_corrected_gain_bits": -0.00028,
+   "mean_observed_bits": 0.3394,
+   "mean_surrogate_bits": 0.33968
+  }
+ },
+ "control": {
+  "live_reads_us": true,
+  "uncued_reads_indifferent": false,
+  "shuffled_reads_indifferent": true,
+  "delayed_reads_indifferent": true,
+  "passes": false
+ }
+}
