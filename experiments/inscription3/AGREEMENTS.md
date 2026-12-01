@@ -25,3 +25,9 @@
 - **Item 3 (mapping).** Registered as Amendment 5 (copies 13–48 to states 1–18, the partner rule, the pacing), committed before any state is written.
 - **Go-ahead for the writes.** Given by the operator: "My own go-ahead".
 - **Not covered.** The registered run and its seal. Neither is agreed. Sealing or running needs the operator's explicit word.
+
+## 1 December 2026: the void, accepted
+
+- The instrument check Z failed under its rule: the mirror was below noise on R1 persistence in all 12 copies, and 0 of 12 copies passed. The operator accepted the void. INSCRIPTION-3 is void: its readings are not reported, and nothing is sealed or run. The outcome is in `REGISTRATION.md`.
+- The 18 cloud-home saves agreed on 30 November are not to be made for this study.
+- A complete new study is needed. It is not started, and it needs its own registration and the operator's words.

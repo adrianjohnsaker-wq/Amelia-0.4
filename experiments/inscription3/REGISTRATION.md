@@ -1,6 +1,15 @@
 # INSCRIPTION-3: is the reading hers? (a powered ownership test). Registered 30 November 2026, before any registered run.
 
-Status: **registered; harness transferred (30 November); amendments 1 to 8 below. PAUSED on 1 December: Amendment 8 withdraws Amendment 7's gates and claims and proposes the design for approval; arms D and T built; the copy plan is the state unit of Amendments 4 and 5; not sealed; not run.** The seal and the registered run wait for the operator's word ("seal and run INSCRIPTION-3").
+Status: **VOID on 1 December 2026, at the instrument check Z. The operator accepted the void. Not sealed; not run; readings not reported.** A new study needs its own registration and the operator's words; none is started. The amendments below are the history.
+
+## Outcome (1 December 2026): void at the instrument check Z
+
+- **What ran.** Z: copies 1 to 12, arms U (twin), I (mirror) and N (noise), ten days each (run 46573548662). Result: `zcheck/RESULT_Z.json`.
+- **What failed.** The mirror was below noise on R1 persistence in 12 of 12 copies, and on R3 return in 9 of 12. The instrument rule for Z (the mirror above noise on both R1 and R3 in at least 11 of 12 copies) passed 0 of 12. The result file marks that threshold 'pending approval'. The operator has said the threshold does not change the verdict: R1 failed in every copy.
+- **Consequence.** Under Validity the study is void, and its readings are not reported. The registered run does not follow. Nothing is sealed or run. The 18 cloud-home saves agreed on 30 November are not to be made for this study (`AGREEMENTS.md`).
+- **What passed.** The replays of U, I, Y, S, D and T match the committed code, and the short run is structurally sound. Under Validity these cannot rescue the readings.
+- **Post hoc diagnosis** (not part of the registered analysis; it cannot change the outcome). Connections first used on days 1 to 7 number 36 to 39 in every arm, so the denominator is not the cause. The mirror's paths differ from the twin's in every copy, so its writes take effect. Connections made on days 1 to 7 that recur on the silent day number 10 to 26 for the mirror, against 25 to 31 for the twin, and the mirror's R1 persistence is below the twin's in 12 of 12 copies. The reversal is in the reuse on the silent day. The evidence points at R1's premise, that a written-back reading reads as persistent, not at the harness. The 60-step smoke test showed the same ordering before the run.
+- **Next.** A complete new study, with its own registration, an instrument check on copies not used here, and the operator's words. It is not started, and no start records are written for it.
 
 ## Amendment 1 (30 November, before any pilot)
 The statement "its only external dependencies are Node built-ins" is withdrawn. Checking the transferred harness against its runner showed that it is not self-contained:
