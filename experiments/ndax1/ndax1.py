@@ -45,7 +45,7 @@ STEPS = 20000         # training steps
 TEST_STEPS = 2000     # transfer test steps
 K_TRAIN = 6           # training target combinations
 K_TEST = 6            # unseen target combinations
-R_HIT = 0.25          # target hit radius (Euclidean, raw feature units)
+R_HIT = 0.07          # target hit radius (Stage 1b; selected by pre-stated pilot rule)
 NOVELTY_MIN = 0.15    # archive novelty threshold (raw Euclidean distance)
 NOVELTY_WINDOW = 500  # sliding archive: last 500 creations
 VIAB_AFF = 0.5        # viability: parent affordance >= this
@@ -132,6 +132,11 @@ class World:
         self.feats = [tuple(wr.random() for _ in range(D)) for _ in range(N_PRIM)]
         self.targets = [tuple(wr.random() for _ in range(D)) for _ in range(K_TRAIN)]
         self.unseen = [tuple(wr.random() for _ in range(D)) for _ in range(K_TEST)]
+        # Stage 1b composition matrices (dedicated stream; leaves primitives/targets unchanged)
+        wm = random.Random(seed * 1000 + 41)
+        self.WL = [[wm.random() for _ in range(D)] for _ in range(D)]
+        self.WR = [[wm.random() for _ in range(D)] for _ in range(D)]
+        self.feat_set = set()
         self.core = core
         self.members = [frozenset([i]) for i in range(N_PRIM)]
         self.efeat = list(self.feats)
@@ -247,7 +252,11 @@ class World:
             self.zone_visits[z_new] += 1
 
         mem = self.members[ei] | self.members[ej]
-        feat = tuple(math.fmod(sum(self.feats[p][d] for p in mem), 1.0) for d in range(D))
+        L, R = (ei, ej) if ei < ej else (ej, ei)
+        fL, fR = self.efeat[L], self.efeat[R]
+        feat = tuple(math.fmod(sum(self.WL[d][k] * fL[k] + self.WR[d][k] * fR[k] for k in range(D)), 1.0)
+                     for d in range(D))
+        self.feat_set.add(tuple(round(x, 9) for x in feat))
         act = sum(feat) / D
         viable = (aff >= VIAB_AFF) and (act >= VIAB_ACT)
         nvalid = min(self.n_arch, NOVELTY_WINDOW)
@@ -375,6 +384,7 @@ def run_one(job):
         "transfer_gain": trained_unseen - fresh_unseen,
         "swap_done": (core["swap"] or {}).get("swaps_done", 0),
         "cap_evictions": w.cap_evictions,
+        "distinct_feature_frac": len(w.feat_set) / max(1, w.created),
     }
 
 

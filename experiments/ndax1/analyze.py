@@ -190,6 +190,9 @@ def main(src, dst):
         "H4_not_tested_in_stage1": "requires volatile/stable ecologies (Stage 2)",
     }
 
+    res["diversity_gate"] = {"min_distinct_feature_frac": float(df.distinct_feature_frac.min()),
+                             "runs_below_0.5": int((df.distinct_feature_frac < 0.5).sum())}
+
     with open(dst, "w") as f:
         json.dump(res, f, indent=2, default=float)
     print(json.dumps(res["verdicts"], indent=2))

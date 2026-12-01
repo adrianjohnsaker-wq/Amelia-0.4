@@ -100,6 +100,11 @@ class InvariantTests(unittest.TestCase):
                 self.assertEqual(len(vals), 1, "%s differs across cores on %s: %s"
                                  % (controller, field, vals))
 
+    def test_composition_does_not_saturate(self):
+        # Stage 1b: composites must stay diverse (Stage 1 saturated to 127 features / 12452).
+        r = m.run_one((11, ("active", 2.0, m.THETA, "true")))
+        self.assertGreater(r["distinct_feature_frac"], 0.5)
+
     def test_run_is_deterministic(self):
         job = (9, ("active", 2.0, m.THETA, "true"))
         self.assertEqual(m.run_one(job), m.run_one(job))
