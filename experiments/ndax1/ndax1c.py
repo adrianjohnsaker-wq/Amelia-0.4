@@ -127,7 +127,15 @@ def build_core(kind: str, seed: int) -> dict:
 # ---------------------------------------------------------------- world
 
 class World:
-    def __init__(self, seed: int, core: dict, viab_aff: float = VIAB_AFF, viab_act: float = VIAB_ACT):
+    def __init__(self, seed: int, core: dict, viab_aff: float = VIAB_AFF, viab_act: float = VIAB_ACT,
+                 depth_cap=None):
+        self.depth_cap = depth_cap          # None = uncapped (Stage 1b/1c substrate)
+        self.depth = [0] * N_PRIM
+        self.refused = 0
+        self.depth_created = Counter()
+        self.depth_viable = Counter()
+        self.depth_novel = Counter()
+        self.depth_ia = Counter()
         self.viab_aff = viab_aff
         self.viab_act = viab_act
         self.n_pass_act = 0
@@ -175,6 +183,7 @@ class World:
         persist = t_end - self.birth[e]
         if self.flag[e] and persist >= PERSIST_MIN and self.reuse[e] >= REUSE_MIN:
             self.ia.append(persist)
+            self.depth_ia[self.depth[e]] += 1
 
     def reset_for_test(self, targets) -> None:
         """Reset phase state; credit retained composites against the new targets."""
@@ -255,6 +264,10 @@ class World:
             self.zone = z_new
             self.zone_visits[z_new] += 1
 
+        d_new = 1 + max(self.depth[ei], self.depth[ej])
+        if self.depth_cap is not None and d_new > self.depth_cap:
+            self.refused += 1           # connection accepted, composition refused
+            return False
         mem = self.members[ei] | self.members[ej]
         L, R = (ei, ej) if ei < ej else (ej, ei)
         fL, fR = self.efeat[L], self.efeat[R]
@@ -288,6 +301,12 @@ class World:
         self.birth.append(t)
         self.reuse.append(0)
         self.flag.append(viable and novel)
+        self.depth.append(d_new)
+        self.depth_created[d_new] += 1
+        if viable:
+            self.depth_viable[d_new] += 1
+        if novel:
+            self.depth_novel[d_new] += 1
         self.ws.append(e)
         if len(self.ws) > C_WS:
             old = self.ws.popleft()
@@ -343,9 +362,10 @@ def run_one(job):
     seed, cell = job
     controller, alpha, theta, core_kind = cell[:4]
     level = cell[4] if len(cell) > 4 else "moderate"
+    depth_cap = cell[5] if len(cell) > 5 else None
     viab_aff, viab_act = VIABILITY[level]
     core = build_core(core_kind, seed)
-    w = World(seed, core, viab_aff, viab_act)
+    w = World(seed, core, viab_aff, viab_act, depth_cap)
     ar = random.Random(seed * 1000 + 11)
     cr = random.Random(seed * 1000 + 13)
     for t in range(STEPS):
@@ -356,7 +376,7 @@ def run_one(job):
     train_hits = len(w.hits)
     train_ws_size = len(w.ws)
 
-    fresh = World(seed, build_core(core_kind, seed), viab_aff, viab_act)
+    fresh = World(seed, build_core(core_kind, seed), viab_aff, viab_act, depth_cap)
     tw = copy.deepcopy(w)
     tw.reset_for_test(tw.unseen)
     fresh.reset_for_test(fresh.unseen)
@@ -408,6 +428,14 @@ def run_one(job):
         "cap_evictions": w.cap_evictions,
         "distinct_feature_frac": len(w.feat_set) / max(1, w.created),
         "viab_level": level,
+        "depth_cap": depth_cap if depth_cap is not None else "uncapped",
+        "refused": w.refused,
+        "max_depth": max(w.depth),
+        "mean_depth_created": (sum(d * n for d, n in w.depth_created.items()) / max(1, w.created)),
+        "depth_created": {str(k): v for k, v in sorted(w.depth_created.items())},
+        "depth_viable": {str(k): v for k, v in sorted(w.depth_viable.items())},
+        "depth_novel": {str(k): v for k, v in sorted(w.depth_novel.items())},
+        "depth_ia": {str(k): v for k, v in sorted(w.depth_ia.items())},
         "viab_aff_cut": viab_aff,
         "viab_act_cut": viab_act,
         "frac_pass_aff": w.n_pass_aff / max(1, w.created),
