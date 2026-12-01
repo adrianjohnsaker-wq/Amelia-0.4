@@ -1,0 +1,40 @@
+# INSCRIPTION-3, short exploratory run (REGISTRATION.md, Amendment 8; CLAUDE.md rule 5): copies 1 and 2, seven arms (U, I, Y, S, D, T, C),
+# three days. Structure only; no analysis. It runs before any full-length run. Trigger: experiments/inscription3/short.trigger.
+# Runs only on branch ccr-3c76b4a7-v6pmxg, and only when the trigger changes. No database key: start records come from harness/starts.
+name: INSCRIPTION-3 short run
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/inscription3/short.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: inscription3-short
+  cancel-in-progress: false
+jobs:
+  short:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        copy: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: short run, copy ${{ matrix.copy }} (seven arms, three days; structure only)
+        working-directory: experiments/inscription3/harness
+        env:
+          MODE: short
+          COPY: '${{ matrix.copy }}'
+          OUT: '${{ github.workspace }}/experiments/inscription3/short/short-c${{ matrix.copy }}.json'
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/experiments/inscription3/short"
+          bun run experiments/live-amelia/inscription2/run_i3.ts
+      - name: commit the copy's output
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/short/short-c${{ matrix.copy }}.json
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3 short run: copy ${{ matrix.copy }} (exploratory, structure only)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done

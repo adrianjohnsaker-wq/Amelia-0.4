@@ -15,6 +15,8 @@
  *   IP  as I, but on days 4-5 her top crossing is written onto her rarest CCRU crossing instead (the rewrite)
  *   D   (INSCRIPTION-3) as I, but each day's readings are written at the day's end, at their own times, in their natural order
  *   T   (INSCRIPTION-3) as D, but the contents of each day's readings are permuted by a seeded permutation (same readings, same times)
+ *   C   (INSCRIPTION-3, Amendment 8) as D, with the day's crossings reshuffled across its headlines at the same dose (content-scrambled)
+ *   N   (INSCRIPTION-3, Amendment 8, instrument check only) as D, with uniformly random crossings of the same number per headline
  * Days 8-10 have no input; day 9 displaces her six times; day 10 has the block for 12 hours. Her live record is never touched.
  */
 import { createHash } from 'node:crypto';
@@ -30,7 +32,7 @@ import { readingOf, type HeadlineReading, Inscriber, CCRU_KEYS } from '../inscri
 
 export const ITER_PER_DAY = 1440, DAYS = 10, INPUT_DAYS = 7, DETOUR_MAX = 4;
 export type Iter = { z: number | null; h: number; end: boolean };
-export type Arm = 'U' | 'I' | 'Y' | 'S' | 'IP' | 'D' | 'T';
+export type Arm = 'U' | 'I' | 'Y' | 'S' | 'IP' | 'D' | 'T' | 'C' | 'N';
 export interface RunOpts { kappa: number; halfLife: number; foreign?: HeadlineReading[]; days?: number; perturb?: boolean; seed: number; dayLen?: number }
 const span = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 
@@ -48,6 +50,30 @@ export function blockSpan(open: { source: number; target: number }[], own: Map<s
     skipped.push(`${key}:${w === Infinity ? 'none' : w}`); }
   return null; }
 
+/** Amendment 8 controls, applied to a day's readings before they are written. C (content-scrambled): the day's crossings are pooled and
+ *  reshuffled across the day's headlines; each headline keeps its own number of crossings (the dose) and the pool keeps its spectrum; the
+ *  memory parts stay with the headline. N (noise, instrument check only): each headline's crossings are replaced by the same number of
+ *  uniformly random directed crossings. For C, the gate writes trace to the day's pooled crossings, not to the headline's own reading. */
+export function controlReadings(arm: 'C' | 'N', pend: { t: number; reading: HeadlineReading }[], seed: number, day: number, checks: any[]) {
+  const keysOf = (rd: HeadlineReading) => Object.entries(rd.cross).flatMap(([k, c]) => Array<string>(c as number).fill(k));
+  const sizes = pend.map(p => keysOf(p.reading).length);
+  const pool = pend.flatMap(p => keysOf(p.reading));
+  const build = (ks: string[]) => { const m: Record<string, number> = {}; for (const k of ks) m[k] = (m[k] ?? 0) + 1; return m; };
+  let out: string[][];
+  if (arm === 'C') {
+    const pr = rng(((seed ^ 0x3C0) + day * 7919) >>> 0);
+    const sh = [...pool];
+    for (let i = sh.length - 1; i > 0; i--) { const j = Math.floor(pr() * (i + 1)); [sh[i], sh[j]] = [sh[j], sh[i]]; }
+    let at = 0; out = sizes.map(n => { const s = sh.slice(at, at + n); at += n; return s; });
+    checks.push({ day, arm, spectrumPreserved: JSON.stringify([...pool].sort()) === JSON.stringify([...sh].sort()), dosePreserved: out.every((s, i) => s.length === sizes[i]) });
+  } else {
+    const pr = rng(((seed ^ 0x90E) + day * 7919) >>> 0);
+    const pairs: string[] = []; for (let a = 0; a <= 9; a++) for (let b = 0; b <= 9; b++) if (a !== b) pairs.push(`${a}>${b}`);
+    out = sizes.map(n => Array.from({ length: n }, () => pairs[Math.floor(pr() * pairs.length)]));
+    checks.push({ day, arm, dosePreserved: out.every((s, i) => s.length === sizes[i]) });
+  }
+  return pend.map((p, i) => ({ t: p.t, reading: { ...p.reading, cross: build(out[i]) } }));
+}
 export function runI(start: Record<string, any>, plan: Iter[], arm: Arm, copy: number, o: RunOpts) {
   const days = o.days ?? DAYS, W = new Set([3, 6]), D = o.dayLen ?? ITER_PER_DAY;   // dayLen: tests only
   if (plan.length < days * D) throw new Error(`INSCRIPTION-2: plan has ${plan.length} iterations for ${days} days`);
@@ -62,10 +88,10 @@ export function runI(start: Record<string, any>, plan: Iter[], arm: Arm, copy: n
   for (const d of record.controls?.rhythms ?? []) { const c = harm.getRhythms().find(r => r.id === d.id); if (c && c.active !== d.active) harm.toggleRhythm(d.id); }
   const advisory = Number(record.controls?.advisoryWeight ?? 0.722), damping = Number(record.controls?.momentumDamping ?? 0.88);
   const prepare = () => { rt.setAdvisoryWeight(harm.computeAdvisoryTuning(advisory, (rt.getSnapshots().at(-1)?.step ?? 0) + 1)); rt.setMomentumDamping(damping); };
-  const deferred = arm === 'D' || arm === 'T';   // INSCRIPTION-3: the day's readings are written at the day's end
+  const deferred = arm === 'D' || arm === 'T' || arm === 'C' || arm === 'N';   // INSCRIPTION-3: the day's readings are written at the day's end (C and N as D: Amendment 8)
   const ins = arm === 'U' ? null : new Inscriber(deferred ? 'I' : arm, o.kappa, o.halfLife, (o.seed ^ 0x1A5C) >>> 0);
   let pend: { t: number; reading: HeadlineReading }[] = [];
-  const R = { arm, copy, days, path: '', hops: [] as number[], daily: [] as any[], log: [] as any[], perturb: [] as any[], block: null as any, blockOpenSeen: 0, headlines: [] as HeadlineReading[], rewrite: null as any };
+  const R = { arm, copy, days, path: '', hops: [] as number[], daily: [] as any[], log: [] as any[], perturb: [] as any[], block: null as any, blockOpenSeen: 0, headlines: [] as HeadlineReading[], rewrite: null as any, controlChecks: [] as any[] };
   const own = new Map<string, number>(), ownZones = Array(10).fill(0);   // her own crossings and zones on input days (the references)
   let t = 0, hHops: number[][] = [], hZones: number[] = [], hListen: number[] = [], hCur = -1;
   const g = rng((o.seed ^ 0x7E57) >>> 0);
@@ -107,6 +133,7 @@ export function runI(start: Record<string, any>, plan: Iter[], arm: Arm, copy: n
       else if (ins) R.log.push(ins.inscribe(rt, t, reading, arm === 'Y' ? o.foreign?.[it.h] ?? null : null)); }
     if ((k + 1) % D === 0) {   // the day's end, as LONG-1: her archive rule, then a fresh runtime carries her across
       if (deferred && ins) {   // INSCRIPTION-3: the day's readings at their own times, chronologically (the decay schedule holds); T permutes contents
+        if (arm === 'C' || arm === 'N') pend = controlReadings(arm, pend, o.seed, day, R.controlChecks);
         const order = pend.map((_, i) => i);
         if (arm === 'T') { const pr = rng(((o.seed ^ 0x5FD0) + day * 7919) >>> 0); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(pr() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
         pend.forEach((slot, i) => { R.log.push(ins.inscribe(rt, slot.t, pend[order[i]].reading, null)); });

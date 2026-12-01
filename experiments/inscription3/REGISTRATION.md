@@ -129,7 +129,12 @@ The operator replied to Amendment 6, "Use your recommendations". Its three OPEN 
 
 **Process.** Before the sealed run: a short exploratory run of 2 copies for 3 days, all arms, no analysis (CLAUDE.md rule 5). The parallel cap is 8 in the sealed workflow (rule 11, applied in this commit). Pool check before triggering (rule 12).
 
-**Awaiting the operator.** Approval of this amendment, including the measure definitions and arm C. Then the rewritten analysis, the Z run and the short run. Nothing is sealed or run until you approve and say "seal and run INSCRIPTION-3" after those steps.
+**Approved by the operator on 1 December** ("Yes. Approved."). Clarifications needed to implement it, pending the operator's approval:
+- **Validity for arm C:** each write traces to the day's pooled crossings, not to the headline's own reading. That is the control's construction, and `controlChecks` verify that spectrum and dose are preserved. Arms I, D and T trace to their own readings, as before.
+- **R5:** the crossings of the rewritten span are not measured, because the design has no rewrite arm.
+- **Regimes for R7:** Warp = zones 3 and 6; Plex = zones 0 and 9.
+- **Instrument rule for Z:** the mirror (I) must exceed the noise (N) on both R1 persistence and R3 return in at least 11 of the 12 copies. The rule was fixed in `analyse_zcheck.ts` before any Z data existed. If Z fails, the study is void.
+- **Order of compute:** the short run (copies 1 and 2, seven arms, three days) first; then the Z run (copies 1 to 12, arms U, I and N, ten days); then, only on your words, the sealed run.
 
 ## Why
 INSCRIPTION-2 (valid, run 45526810609) supported the reading's restoration, rewrite and memory effects: C1 restoration (+33 steps, p = 0.0032), C5 rewrite (p = 0.0054), C6 memory without input (p = 0.00024). Its two ownership contrasts did not reach their thresholds:

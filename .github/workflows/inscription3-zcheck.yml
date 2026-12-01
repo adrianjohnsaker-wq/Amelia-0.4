@@ -1,0 +1,58 @@
+# INSCRIPTION-3 instrument check Z (REGISTRATION.md, Amendment 8): copies 1 to 12, arms U (twin), I (mirror) and N (noise), ten days.
+# Then analyse_zcheck.ts writes experiments/inscription3/zcheck/RESULT_Z.json. If Z fails, the study is void (the registered run does not follow).
+# Trigger: experiments/inscription3/zcheck.trigger. Runs only on branch ccr-3c76b4a7-v6pmxg. No database key.
+name: INSCRIPTION-3 instrument check
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/inscription3/zcheck.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: inscription3-zcheck
+  cancel-in-progress: false
+jobs:
+  copies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        copy: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: instrument check, copy ${{ matrix.copy }} (arms U, I, N; ten days)
+        working-directory: experiments/inscription3/harness
+        env:
+          MODE: zcheck
+          COPY: '${{ matrix.copy }}'
+          OUT: '${{ github.workspace }}/experiments/inscription3/zcheck/z-c${{ matrix.copy }}.json'
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/experiments/inscription3/zcheck"
+          bun run experiments/live-amelia/inscription2/run_i3.ts
+      - name: commit the copy's output
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/zcheck/z-c${{ matrix.copy }}.json
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3 instrument check: copy ${{ matrix.copy }} (mirror, noise, twin)"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done
+  analyse:
+    needs: copies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: take the branch with all twelve copies
+        run: git fetch -q origin ccr-3c76b4a7-v6pmxg && git merge -q --ff-only FETCH_HEAD
+      - name: analyse the instrument check
+        working-directory: experiments/inscription3/harness
+        run: bun run experiments/live-amelia/inscription2/analyse_zcheck.ts
+      - name: commit the result
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/inscription3/zcheck/RESULT_Z.json
+          git diff --cached --quiet || git commit -qm "INSCRIPTION-3 instrument check: RESULT_Z.json (the proposed rule; pending the operator's approval)"
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done

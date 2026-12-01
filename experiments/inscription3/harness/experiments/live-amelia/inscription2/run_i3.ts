@@ -1,10 +1,12 @@
 /**
- * INSCRIPTION-3 runner (Amendments 2, 3, 5 and 7). Reads each copy's start record from harness/starts (copies 1-12 from export3.ts;
+ * INSCRIPTION-3 runner (Amendments 2, 3, 5, 7 and 8). Each copy's start record comes from harness/starts (copies 1-12 from export3.ts;
  * the states of copies 13-48 from export3s.ts), checked against its SHA-256 in starts/MANIFEST.tsv. It reads no database and needs no key.
- * The replay is replay_i2.ts with arms D and T added.
- *   MODE=pilot3 COPY=1..12       the pilot (exploratory, structural): schema INSCRIPTION3_PILOT_V1 -> OUT
- *   MODE=registered COPY=13..48  the registered runs: schema INSCRIPTION3_REGISTERED_V1 -> OUT
- * Each run is U (the partner's U, for the input days), then I, Y, S, D and T for the ten days, as INSCRIPTION-2's copy mode.
+ * The replay is replay_i2.ts: arms D and T (Amendment 2), and C and N (Amendment 8).
+ *   MODE=pilot3 COPY=1..12        exploratory pilot, six arms, ten days: INSCRIPTION3_PILOT_V1
+ *   MODE=short COPY=1..2          short exploratory run, seven arms, three days (Amendment 8; CLAUDE.md rule 5): INSCRIPTION3_SHORT_V1
+ *   MODE=zcheck COPY=1..12        instrument check Z, arms U, I and N, ten days: INSCRIPTION3_ZCHECK_V1
+ *   MODE=registered COPY=13..48   the registered runs, seven arms, ten days: INSCRIPTION3_REGISTERED_V1 (not run; needs the operator's words)
+ * Modes that use arm Y also run the partner's U (its input days: seven days, or the mode's days in a short run).
  * Run from the harness root: cwd must hold experiments/live-amelia/inscription2/stream-*.json (params.ts paths are relative).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -45,21 +47,30 @@ const stateOf = (c: number) => Math.floor((c - 13) / 2) + 1;                    
 const startIdOf = (c: number) => (c <= 12 ? `start-c${pad(c)}` : `start-s${pad(stateOf(c))}`);
 const partnerCopyOf = (c: number) => (c <= 12 ? partnerOf(c) : 13 + 2 * (stateOf(c) % 18) + ((c - 13) % 2));
 
-const mode = process.env.MODE ?? 'pilot3', c = Number(process.env.COPY);
-const range = mode === 'registered' ? [13, 48] : mode === 'pilot3' ? [1, 12] : null;
-if (!range || !Number.isInteger(c) || c < range[0] || c > range[1])
-  throw new Error('run_i3: MODE=pilot3 with COPY=1..12, or MODE=registered with COPY=13..48');
-const schema = mode === 'registered' ? 'INSCRIPTION3_REGISTERED_V1' : 'INSCRIPTION3_PILOT_V1';
-const hs = loadStream(streamOf(c)), plan = planOf(hs, 10), start = loadStartById(startIdOf(c)), p = partnerCopyOf(c), pstart = loadStartById(startIdOf(p));
-const o = { kappa: KAPPA, halfLife: HALF_LIFE, seed: seedOf(c) };
-const t0 = Date.now();
-const P = runI(pstart, plan, 'U', p, { ...o, days: 7, perturb: false, seed: seedOf(p) });
-console.log(`partner ${p} U (input days): ${P.headlines.length} readings, ${Math.round((Date.now() - t0) / 1000)} s`);
+const MODES: Record<string, { range: [number, number]; arms: Arm[]; days: number; partner: boolean; schema: string }> = {
+  pilot3: { range: [1, 12], arms: ['U', 'I', 'Y', 'S', 'D', 'T'], days: 10, partner: true, schema: 'INSCRIPTION3_PILOT_V1' },
+  short: { range: [1, 2], arms: ['U', 'I', 'Y', 'S', 'D', 'T', 'C'], days: 3, partner: true, schema: 'INSCRIPTION3_SHORT_V1' },
+  zcheck: { range: [1, 12], arms: ['U', 'I', 'N'], days: 10, partner: false, schema: 'INSCRIPTION3_ZCHECK_V1' },
+  registered: { range: [13, 48], arms: ['U', 'I', 'Y', 'S', 'D', 'T', 'C'], days: 10, partner: true, schema: 'INSCRIPTION3_REGISTERED_V1' },
+};
+const mode = process.env.MODE ?? 'pilot3', c = Number(process.env.COPY), M = MODES[mode];
+if (!M || !Number.isInteger(c) || c < M.range[0] || c > M.range[1])
+  throw new Error(`run_i3: MODE=${mode} needs COPY in ${M ? `${M.range[0]}..${M.range[1]}` : 'a known mode'}`);
+const hs = loadStream(streamOf(c)), plan = planOf(hs, 10), start = loadStartById(startIdOf(c));
+const o = { kappa: KAPPA, halfLife: HALF_LIFE, seed: seedOf(c), days: M.days };
+let p: number | null = null, P: any = null;
+if (M.partner) {
+  p = partnerCopyOf(c);
+  const pstart = loadStartById(startIdOf(p));
+  const t0 = Date.now();
+  P = runI(pstart, plan, 'U', p, { ...o, days: M.days === 10 ? 7 : M.days, perturb: false, seed: seedOf(p) });
+  console.log(`partner ${p} U (input days): ${P.headlines.length} readings, ${Math.round((Date.now() - t0) / 1000)} s`);
+}
 const runs: any[] = [];
-for (const arm of ['U', 'I', 'Y', 'S', 'D', 'T'] as Arm[]) {
+for (const arm of M.arms) {
   const t1 = Date.now();
-  const r = runI(start, plan, arm, c, { ...o, foreign: P.headlines });
+  const r = runI(start, plan, arm, c, { ...o, foreign: P?.headlines });
   runs.push(r);
   console.log(`copy ${c} ${arm}: ${r.path.length} steps, block ${r.block ? `${r.block.span} detour ${r.block.detour}` : 'NONE'}, ${Math.round((Date.now() - t1) / 1000)} s`);
 }
-writeFileSync(process.env.OUT ?? `pilot3-c${pad(c)}.json`, JSON.stringify({ schema, copy: c, partner: p, kappa: KAPPA, halfLife: HALF_LIFE, runs }) + '\n');
+writeFileSync(process.env.OUT ?? `${mode}-c${pad(c)}.json`, JSON.stringify({ schema: M.schema, copy: c, partner: p, kappa: KAPPA, halfLife: HALF_LIFE, days: M.days, runs }) + '\n');
