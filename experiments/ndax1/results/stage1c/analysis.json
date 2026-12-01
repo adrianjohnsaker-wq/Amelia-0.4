@@ -1,0 +1,128 @@
+{
+  "n_seeds": 50,
+  "per_arm_true_over_shuffled": {
+    "moderate": {
+      "ratio": 0.9972550013286301,
+      "ci95": [
+        0.9870773871742672,
+        1.007442184106521
+      ],
+      "yield_true": 0.0993646095993693,
+      "yield_shuffled": 0.09950427788773361
+    },
+    "act_strict": {
+      "ratio": 1.0181267805428058,
+      "ci95": [
+        0.9861753548355555,
+        1.0512159616111283
+      ],
+      "yield_true": 0.011983569323564192,
+      "yield_shuffled": 0.011846894263422678
+    },
+    "act_lax": {
+      "ratio": 0.9965964293719405,
+      "ci95": [
+        0.98709936312778,
+        1.0069266337171874
+      ],
+      "yield_true": 0.1190676560945546,
+      "yield_shuffled": 0.11941391733808984
+    },
+    "aff_strict": {
+      "ratio": 1.0075487846907651,
+      "ci95": [
+        0.9827081363473912,
+        1.0335202544199322
+      ],
+      "yield_true": 0.02371529754791238,
+      "yield_shuffled": 0.023513860809618058
+    },
+    "aff_lax": {
+      "ratio": 0.9972550013286301,
+      "ci95": [
+        0.9872432965861271,
+        1.0073360720723556
+      ],
+      "yield_true": 0.0993646095993693,
+      "yield_shuffled": 0.09950427788773361
+    }
+  },
+  "interaction_contrasts": {
+    "act_strict": {
+      "mean_I": 0.020713222306619778,
+      "ci95": [
+        -0.010579338769467572,
+        0.05156917273831926
+      ],
+      "perm_p": 0.19148085191480851,
+      "holm_p": 0.7659234076592341,
+      "predicted_direction": "positive (true > shuffled at strict)"
+    },
+    "act_lax": {
+      "mean_I": -0.0006606028618772537,
+      "ci95": [
+        -0.005087258191946314,
+        0.00374554843430393
+      ],
+      "perm_p": 0.7661233876612339,
+      "holm_p": 1.0,
+      "predicted_direction": "zero"
+    },
+    "aff_strict": {
+      "mean_I": 0.010269208284698059,
+      "ci95": [
+        -0.00971159204957862,
+        0.030275275684977603
+      ],
+      "perm_p": 0.32536746325367466,
+      "holm_p": 0.9761023897610239,
+      "predicted_direction": "positive (true > shuffled at strict)"
+    },
+    "aff_lax": {
+      "mean_I": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "perm_p": 1.0,
+      "holm_p": 1.0,
+      "predicted_direction": "zero"
+    }
+  },
+  "key_test_verdict": "FAIL",
+  "lax_moderate_prediction": {
+    "moderate": "confirmed",
+    "act_lax": "confirmed",
+    "aff_lax": "confirmed"
+  },
+  "aff_lax_identity_check": {
+    "max_abs_diff_true_yield": 0.0,
+    "identical": true
+  },
+  "accepts_identical_across_arms_within_core": {
+    "true": true,
+    "shuffled": true
+  },
+  "pass_rates": {
+    "act_lax": {
+      "frac_pass_act": 0.9993,
+      "frac_pass_aff": 1.0
+    },
+    "act_strict": {
+      "frac_pass_act": 0.0873,
+      "frac_pass_aff": 1.0
+    },
+    "aff_lax": {
+      "frac_pass_act": 0.8442,
+      "frac_pass_aff": 1.0
+    },
+    "aff_strict": {
+      "frac_pass_act": 0.8442,
+      "frac_pass_aff": 0.2621
+    },
+    "moderate": {
+      "frac_pass_act": 0.8442,
+      "frac_pass_aff": 1.0
+    }
+  }
+}
