@@ -29,16 +29,16 @@ The rule was pre-registered and is applied as written. This is not re-read as a 
 
 Stages 1b–1c were **uncapped** in composition depth (realised depth to 241). The depth-2 results here are for a **capped, much shallower** substrate. The 73% yield drop (0.108 → 0.028) is the cap binding. The 4% core advantage is a statement about capped-shallow composition only.
 
-## Scoping statement (precision as measured)
+## Status of the claims (as measured)
 
-Per-connection yield is flat across cores at uncapped composition (Stage 1c, depth to 241; true/shuffled 0.997, CI 0.987–1.007 at moderate viability). At depth-2-capped composition, the true core yields **+4.0% (95% CI +2.8% to +5.3%)** more viable amalgamations per accepted connection than the shuffled core. This is a small positive effect at the precision the 80-seed extension supports. It is not a generative advantage and does not rescue the strong quality claim. The effect is small in absolute terms; whether a 4% per-connection difference matters for the original design is a judgement this report does not make.
+- **Uncapped composition (Stage 1c, depth to 241):** per-connection yield is flat across cores. True/shuffled ratio 0.997 (CI 0.987–1.007) at moderate viability. This is a null on the quality claim at that substrate.
+- **Depth-2-capped composition (Stage 2a):** **inconclusive.** E = +4.0%, 95% CI +2.8% to +5.3%. The CI excludes zero and straddles the registered 5% boundary. No verdict beyond that is licensed. In particular, this report does not call it "yield-locked," and it does not call the strong quality claim refuted at depth 2.
 
-Together with Stage 1b (the true core lowers acceptance, H2-reverse), the numogram's effect is still predominantly at the selection layer. At depth 2 it adds a small positive quality contribution on top, not a generative one.
+The two results are different substrates and are not numerically related. They are not one bounding the other.
 
-## Not done
+**Not for citation.** A pooled pilot-plus-extension estimate was computed during analysis. It pools a pilot whose anchor was amended and is not decision-grade. It does not appear in this report, abstracts or figures.
 
-- No further seeds, cells or pilots were run to narrow the interval (not chased, per the rule).
-- The pilot and extension were not pooled for the decision. Pooled over 4000–4019 and 5000–5079 the estimate is +3.9% (computed); that pooling was not part of the registration and is not used.
+**Programme status.** The quality question is open at depth 2. The substrate will be reworked and redesigned, in a later review, to reach a conclusive verdict. This report does not treat the current state as final.
 
 ## Next
 
