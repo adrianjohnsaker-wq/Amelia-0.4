@@ -175,6 +175,9 @@ class World:
         self.changes = 0
         self.syz = 0
         self.hits = set()
+        self.hit_times = []      # Stage 2b: steps at which a target was hit
+        self.accept_times = []   # Stage 2b: steps at which a connection was accepted
+        self.syz_times = []      # Stage 2b: steps at which a syzygy gate transition occurred
         self.er = random.Random(seed * 1000 + 31)   # eviction stream
         self.cap_evictions = 0
 
@@ -236,7 +239,10 @@ class World:
         self.sum_N += N
         success = False
         if ar.random() < p:
+            self.accept_times.append(t)
             success = self._accept(t, ei, ej, aff, targets, cr)
+        if success:
+            self.hit_times.append(t)
         self.U = (1.0 - U_RATE) * self.U + U_RATE * (1.0 if success else 0.0)
 
     def _accept(self, t, ei, ej, aff, targets, cr) -> bool:
@@ -261,6 +267,7 @@ class World:
                 self.changes += 1
             if z_new == syzygy_of(self.zone):
                 self.syz += 1
+                self.syz_times.append(t)
             self.zone = z_new
             self.zone_visits[z_new] += 1
 
