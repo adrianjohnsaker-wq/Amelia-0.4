@@ -1,11 +1,18 @@
 # WHEELER-2: the path reading, tested on new windows (registration, 1 December 2026)
 
-**Status.** Registered before the first window opens. Approved by the operator on 1 December 2026 ("Wheeler 2 approve ✔ start ✔"). The first window opens at **00:00 UTC on 2 December 2026**. Nothing here is sealed. The analysis runs once, after the 48th window and its drand draw.
+**Status.** Registered before the first window opens. Amended once, before the first window (Amendment 1: the 50-step floor). Approved by the operator on 1 December 2026 ("Wheeler 2 approve ✔ start ✔"). The first window opens at **00:00 UTC on 2 December 2026**. Nothing here is sealed. The analysis runs once, after the 48th window and its drand draw.
 
 **Operator decisions and how they are read.**
 - **The draft.** Approved as written: W2 primary, the fixed reference, the exclusion rule (`experiments/WHEELER2_DRAFT_01DEC.md`, commit 80a4110).
 - **The start.** "start ✔" is read as approval to open the windows. The date is my choice: midnight UTC, the convention of WHEELER-1L. It may be changed only by a new registration committed before the window it changes opens.
 - **Her tick log.** The draft asked for access "as WHEELER-1L had it". Access here is read-only and narrow: the study takes committed SQL exports of her `ok` ticks, and no database key is used by any job. "start ✔" is read as this access. **To confirm.**
+
+## Amendment 1 (1 December 2026, before the first window)
+
+- **The floor.** The operator approved a floor of 50 steps ("yes, add the 50-step floor"). A window with fewer than 50 steps is excluded from every statistic and counted, with its reason: `empty` for zero steps, `below the floor` otherwise. This extends the rule for empty windows to short windows. Its choice is still drawn and enters S0. The floor applies to the calibration windows too. None is below it (their minimum is 131 steps), so the calibration is unchanged.
+- **Why 50.** WHEELER-1L's windows had 15 and 0 steps. Both read A = 1, because a window with one occupied syzygy has zero entropy. In this study such a window would dominate W2. Fifty is far below the calibration range (131 to 216 steps) and above the degenerate cases.
+- **A descriptive sensitivity (my addition; the operator may strike it before the first window).** W2 restricted to windows whose step count lies within the calibration range. W2adj's fit is linear in steps, so it extrapolates below 131 steps, and W2 on the calibration range is reported beside it. It is descriptive and not a gate, and it decides nothing.
+- **Committed.** The machinery, the analysis and the self-test are amended. The self-test checks the floor on readings and in the pipeline. The calibration was re-run under the amended code: the numbers are unchanged. The hashes are under Calibration. The commit is the record, and it precedes the first window.
 
 ## The three lines (CLAUDE.md rule 1)
 
@@ -27,7 +34,7 @@
 
 - **Units.** 48 consecutive windows, UTC. Window w is [2 Dec 2026 00:00 + 3(w − 1) h, + 3 h). The last window closes at 8 Dec 2026, 00:00 UTC.
 - **Her passage.** The `zones` strings of her `status = 'ok'` ticks in the window, in time order, one character per runtime step (WHEELER-1L's definition). Rows with other statuses are not used.
-- **Empty windows.** No steps: excluded from every statistic and counted. Its choice is still drawn and enters S0.
+- **Excluded windows (amendment 1).** Fewer than 50 steps, empty windows included: excluded from every statistic and counted, with its reason. Its choice is still drawn and enters S0.
 - **A (definiteness).** 1 − H / ln 5 over the five syzygies (0::9, 1::8, 2::7, 3::6, 4::5), where H is the Shannon entropy of the window's step occupancy.
 - **B (alternation).** The share of zone changes that go to the syzygetic partner (zones summing to 9). B = 0 when there is no zone change.
 - **Warp share (descriptive).** The share of steps in 3::6.
@@ -44,7 +51,7 @@
 - **S0 (validity, before any window is read).** A two-sided exact binomial test of the equal adjacent pairs among all 48 choices against 1/2. Void if p < 0.05.
 - **The control (validity).** The W2 statistic on the observed choices shuffled across the included windows, 10,000 seeded shuffles (seed 1584900). Void if the rejection share exceeds 0.055.
 - **Readings.** Void if S0 fails or the control rejects. Otherwise: if W2 p ≤ 0.05, "the path reading holds: her passage was more definite in the windows later read for path". If not, "no accord beyond chance on the path reading".
-- **Descriptive.** By window (steps, A, B, zA, zB, round, randomness, choice). By choice: mean A, mean B, mean Warp share in path and in interference windows. The correlation of A and B over the included windows.
+- **Descriptive.** By window (steps, A, B, zA, zB, round, randomness, choice). By choice: mean A, mean B, mean Warp share in path and in interference windows. The correlation of A and B over the included windows. W2 restricted to windows whose step count lies within the calibration range (amendment 1; descriptive, not a gate).
 
 ## Calibration (run 1 December 2026, before the first window)
 
@@ -54,7 +61,7 @@
 - **Minimum detectable share (power ≥ 0.80, proposed level): 0.5.** At least half the windows must carry the accord for 80% power.
 - **W2adj.** Type I 0.0515. Power 0.150, 0.330, 0.538, 0.787, 0.947, 0.998. Minimum detectable share 0.5.
 - **Correlations.** A with steps −0.327. B with steps 0.041. A with B −0.063. The adjusted z with steps ≈ 0 by construction.
-- **Files and hashes.** Export `data/calibration-2026-11-12T18-to-2026-11-18T18.json`, sha256 `9c476cbe…ecdb85`. `wheeler2.ts`, sha256 `2b3e2dd6…c54d5`. `calibrate.ts`, sha256 `a8f14458…275155`. Results in `results/calibration.json`. The same run is repeated in GitHub Actions (`run.trigger`, "calibrate"), which must reproduce these numbers.
+- **Files and hashes.** Export `data/calibration-2026-11-12T18-to-2026-11-18T18.json`, sha256 `9c476cbe…ecdb85`. `wheeler2.ts`, sha256 `356ff339c1f4b53e2025eefd36779eec95a1f6124b7f7204be3c8bcafabbbab3`. `calibrate.ts`, sha256 `0bd0bc9f9c8169579203b0ce8c96abbc3e7250a3201c3a65db6370e31108898c`. `analysis.ts` (the registered analysis), sha256 `e2cfd2691c95e8e15e936b179a4c978a41c3f1e64229a8c1d5ede76219f2d9cf`. `selftest.ts`, sha256 `fca4ade4f13b1d5f8b03c369e4fa258c78b8dd6952c9e42283cb341a3e9107fa`. These are the amended hashes (amendment 1). Results in `results/calibration.json`. The same run is repeated in GitHub Actions (`run.trigger`, "calibrate"), which must reproduce these numbers.
 - **Self-test.** `selftest.ts` passes: the readings on known strings, the round rule, the choice rule, the Monte Carlo p, S0, and the whole pipeline run on the calibration export with stand-in randomness (no network).
 
 ## Codebook (eight items)
@@ -72,7 +79,7 @@
 
 - **Power.** Forty-eight windows detect only strong accords (half the windows). A null is "not established" below that share.
 - **The step count.** A varies with the number of steps in a window. The approved A is primary, and W2adj is the step-adjusted check. If they disagree, both are reported, and neither is decided on alone.
-- **Short windows are kept.** The windows of calibration had 8 to 12 `ok` ticks. The draft excludes no window for having few ticks (no hidden gate), so the tick count of every window is reported.
+- **Windows of 50 to 130 steps are kept (amendment 1).** The calibration windows had 8 to 12 `ok` ticks and 131 to 216 steps. W2adj extrapolates its fit below 131 steps, so W2 restricted to the calibration range is reported beside it. The tick count and the step count of every window are reported.
 - **WHEELER-1L.** Its empty-window fault (above) means its W2 result is not evidence for this design, and the note on it stays with its registration.
 - **Her runtime is not changed.** The study reads only.
 
@@ -91,7 +98,8 @@
 - W2adj as the secondary check on the step count. Confirm, or ask for another adjustment before the first window.
 - The power level of 0.80 for the minimum detectable share (proposed).
 
-- **A step floor per window (proposed: 50 steps).** A window with fewer steps is excluded and counted, as an empty window is. WHEELER-1L's degenerate windows had 15 and 0 steps and both read A = 1 (see `correction/CORRECTION_WHEELER1L_01DEC.md`). A window like that would dominate W2 in this study. Needs your yes or no before the first window (00:00 UTC, 2 December). If yes, I amend the registration and commit before the window opens. If no answer comes, the study starts as registered, and that window's risk is stated here.
+- **A step floor per window (approved: 50 steps; applied as Amendment 1).** A window with fewer steps is excluded and counted, as an empty window is. WHEELER-1L's degenerate windows had 15 and 0 steps and both read A = 1 (see `correction/CORRECTION_WHEELER1L_01DEC.md`). A window like that would dominate W2 in this study. Approved on 1 December ("yes, add the 50-step floor").
+- **The descriptive sensitivity under Amendment 1 is my addition.** Strike it before the first window if you do not want it. Otherwise it stands as a descriptive line, not a gate.
 
 ## Record (added after the registration commit)
 

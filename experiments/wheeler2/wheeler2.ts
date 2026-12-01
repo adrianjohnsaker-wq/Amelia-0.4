@@ -2,7 +2,8 @@
  * WHEELER-2 machinery (experiments/wheeler2/REGISTRATION.md). Pure functions, no network.
  * Readings of a window's passage (A, B, Warp share), the fixed reference from the calibration windows, the delayed
  * choice from drand, the one-sided Monte Carlo sign test (10^6 seeded patterns, add-one p), and the lag-one check S0.
- * Empty windows are excluded from every statistic (WHEELER-1L's readings gave an empty window A = 1; fixed here).
+ * Windows below MIN_STEPS steps, empty windows included, are excluded from every statistic (amendment 1, 1 December 2026).
+ * WHEELER-1L's readings gave A = 1 for an empty window and for a 15-step window, so the floor is applied here.
  */
 import { createHash } from 'node:crypto';
 
@@ -19,6 +20,7 @@ export const SEEDS = { mcNull: 1584800, typeI: 1584600, planted: 1584700, shuffl
 export const ALPHA = 0.05;
 export const TYPE_I_MAX = 0.055;
 export const POWER_LEVEL = 0.8;
+export const MIN_STEPS = 50; // amendment 1 (1 December 2026): a window with fewer steps is excluded from every statistic
 
 const syz = (z: number) => Math.min(z, 9 - z); // 0::9 -> 0, 1::8 -> 1, 2::7 -> 2, 3::6 -> 3, 4::5 -> 4
 
@@ -52,12 +54,12 @@ export function roundTimeS(r: number): number {
 
 /**
  * A: definiteness, 1 - H / ln 5 over the five syzygies. B: the share of zone changes that go to the syzygetic partner
- * (B = 0 when there is no zone change). Warp share: the share of steps in 3::6. Returns null for an empty window.
+ * (B = 0 when there is no zone change). Warp share: the share of steps in 3::6. Returns null for a window below MIN_STEPS steps.
  */
 export function readings(path: string) {
   if (!/^[0-9]*$/.test(path)) throw new Error('zones must be digits 0-9');
   const steps = path.length;
-  if (steps === 0) return null;
+  if (steps < MIN_STEPS) return null; // excluded from every statistic (amendment 1)
   const z = [...path].map(Number);
   const occ = [0, 0, 0, 0, 0];
   let changes = 0;

@@ -13,6 +13,7 @@ import {
   CALIBRATION_START,
   adjustedFit,
   adjustedZ,
+  MIN_STEPS,
   POWER_LEVEL,
   SEEDS,
   TYPE_I_MAX,
@@ -94,7 +95,8 @@ const out: Record<string, unknown> = {
   schema: 'WHEELER2_CALIBRATION_RESULT_V1',
   windows: `${CALIBRATION_START} to 2026-11-18T18:00Z, 48 x 3 h, her recorded windows (status = ok)`,
   included_windows: n,
-  excluded_empty_windows: excluded,
+  excluded_windows: excluded,
+  min_steps: MIN_STEPS,
   steps: { min: Math.min(...rs.map(r => r.steps)), max: Math.max(...rs.map(r => r.steps)), mean: rs.reduce((a, r) => a + r.steps, 0) / n },
   reference: ref,
   correlations: {

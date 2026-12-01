@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
   ALPHA,
+  MIN_STEPS,
   QUICKNET,
   STUDY_START,
   TYPE_I_MAX,
@@ -71,7 +72,9 @@ export async function analyse(study: Export, randomness: RandomnessSource, start
   const s0 = s0LagOne(windows.map(w => w.choice));
 
   const included = windows.filter(w => w.reading !== null);
-  const excluded = windows.filter(w => w.reading === null).map(w => w.w);
+  const excluded = windows
+    .filter(w => w.reading === null)
+    .map(w => ({ w: w.w, steps: w.steps, reason: w.steps === 0 ? 'empty' : 'below the floor' }));
   const cs = contrasts(included.map(w => w.reading as { A: number; B: number }), ref);
   const zAadj = included.map(w => adjustedZ({ A: (w.reading as { A: number }).A, steps: (w.reading as { steps: number }).steps }, fit));
   const s = included.map(w => w.choice);
@@ -98,6 +101,21 @@ export async function analyse(study: Export, randomness: RandomnessSource, start
   else if (results.W2.significant_at_alpha) reading = 'THE PATH READING HOLDS: HER PASSAGE WAS MORE DEFINITE IN THE WINDOWS LATER READ FOR PATH';
   else reading = 'NO ACCORD BEYOND CHANCE ON THE PATH READING';
 
+  // descriptive sensitivity (no pass/fail, not a gate): W2 restricted to windows whose step count lies within the
+  // calibration range. W2adj extrapolates its fit below that range, so this is reported beside it.
+  const calMinSteps = Math.min(...calReadings.map(r => r.steps));
+  const withinRange = included
+    .map((w, i) => ({ choice: w.choice, zA: cs[i].zA, steps: (w.reading as { steps: number }).steps }))
+    .filter(x => x.steps >= calMinSteps);
+  const sens =
+    withinRange.length >= 2
+      ? (() => {
+          const zs = withinRange.map(x => x.zA);
+          const obs = signTest(withinRange.map(x => x.choice), zs, nullSums(zs));
+          return { min_steps: calMinSteps, windows: withinRange.length, T: obs.T, p: obs.p };
+        })()
+      : null;
+
   // descriptive only (no pass/fail): the readings by choice, and the correlation of A and B over included windows
   const byChoice = (k: 1 | -1) => {
     const ix = included.filter(w => w.choice === k);
@@ -107,6 +125,7 @@ export async function analyse(study: Export, randomness: RandomnessSource, start
   };
   const descriptive = {
     byChoice: { path: byChoice(1), interference: byChoice(-1) },
+    W2_within_calibration_range: sens,
     correlation_A_B: pearson(
       included.map(w => (w.reading as { A: number }).A),
       included.map(w => (w.reading as { B: number }).B),
@@ -121,7 +140,8 @@ export async function analyse(study: Export, randomness: RandomnessSource, start
     control: { shuffled_rejection_share: control, max: TYPE_I_MAX, passes: controlPasses },
     tests: results,
     included_windows: included.length,
-    excluded_empty_windows: excluded,
+    min_steps: MIN_STEPS,
+    excluded_windows: excluded,
     reference: ref,
     adjustment: fit,
     windows: windows.map((w, i) => ({

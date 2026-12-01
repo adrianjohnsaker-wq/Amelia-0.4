@@ -2,7 +2,8 @@
   "schema": "WHEELER2_CALIBRATION_RESULT_V1",
   "windows": "2026-11-12T18:00:00Z to 2026-11-18T18:00Z, 48 x 3 h, her recorded windows (status = ok)",
   "included_windows": 48,
-  "excluded_empty_windows": 0,
+  "excluded_windows": 0,
+  "min_steps": 50,
   "steps": {
     "min": 131,
     "max": 216,
@@ -216,7 +217,7 @@
   "inputs": {
     "data_file": "data/calibration-2026-11-12T18-to-2026-11-18T18.json",
     "data_sha256": "9c476cbe5c742d9813efe005dd4ab9deb831af7e311d8eb890f5da9ba4ecdb85",
-    "wheeler2_ts_sha256": "2b3e2dd6aff75145812d1a04a70437ba3a4a55f25e375b5ba228592be05c54d5",
-    "calibrate_ts_sha256": "a8f14458f5deb29bbbcf1682fce7ce3f863eef7e5a3e4ab97392c972af275155"
+    "wheeler2_ts_sha256": "356ff339c1f4b53e2025eefd36779eec95a1f6124b7f7204be3c8bcafabbbab3",
+    "calibrate_ts_sha256": "0bd0bc9f9c8169579203b0ce8c96abbc3e7250a3201c3a65db6370e31108898c"
   }
 }
