@@ -1,0 +1,27 @@
+{
+  "censored_fraction": 0.025,
+  "median_latency_pooled": 1000.0,
+  "period_rule_valid": true,
+  "T_r": 1000.0,
+  "P_slow_primary": 4000.0,
+  "P_fast_stress": 1000.0,
+  "per_core": {
+    "true": {
+      "median_latency": 1000.0,
+      "censored": 1,
+      "mean_baseline_hit_rate": 0.00034999999999999994,
+      "median_post_shift_accepts_2000": 1278.5
+    },
+    "shuffled": {
+      "median_latency": 1028.0,
+      "censored": 0,
+      "mean_baseline_hit_rate": 0.0006000000000000001,
+      "median_post_shift_accepts_2000": 1415.5
+    }
+  },
+  "core_latency_mannwhitney_p": 0.41825634211866425,
+  "usefulness_survival_S": 0.0004885197850512946,
+  "magnitude_verdict": "saturates: extend once downward to 25%",
+  "harmonic_peak_over_median": 1.3871106510033355,
+  "harmonic_present": false
+}
