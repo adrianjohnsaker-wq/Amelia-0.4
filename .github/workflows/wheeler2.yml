@@ -1,0 +1,46 @@
+# WHEELER-2 (experiments/wheeler2/REGISTRATION.md). The first word of experiments/wheeler2/run.trigger picks the job:
+#   calibrate  the self-test, then the calibration on the committed export of 12-18 November (results/calibration.json)
+#   analysis   after the 48th window and its drand draw: the registered analysis (results/analysis.json)
+# Runs only on branch ccr-3c76b4a7-v6pmxg, and only when run.trigger changes. No database key: the exports are committed.
+name: WHEELER-2
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths: ['experiments/wheeler2/run.trigger']
+permissions:
+  contents: write
+concurrency:
+  group: wheeler2
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: pick the job from run.trigger
+        id: pick
+        run: |
+          MODE=$(awk '{print $1}' experiments/wheeler2/run.trigger)
+          case "$MODE" in
+            calibrate|analysis) echo "mode=$MODE" >> "$GITHUB_OUTPUT" ;;
+            *) echo "unknown mode: $MODE"; exit 1 ;;
+          esac
+      - name: calibration (self-test, then the calibration on the committed export)
+        if: steps.pick.outputs.mode == 'calibrate'
+        working-directory: experiments/wheeler2
+        run: |
+          bun selftest.ts
+          bun calibrate.ts
+      - name: analysis (registered; refuses to run before the last draw is published)
+        if: steps.pick.outputs.mode == 'analysis'
+        working-directory: experiments/wheeler2
+        run: bun analysis.ts
+      - name: commit the result
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/wheeler2/results
+          git diff --cached --quiet || git commit -qm "WHEELER-2: ${{ steps.pick.outputs.mode }} result"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && break; sleep $((2**i)); done
