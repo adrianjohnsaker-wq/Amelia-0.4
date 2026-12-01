@@ -91,6 +91,8 @@
 - W2adj as the secondary check on the step count. Confirm, or ask for another adjustment before the first window.
 - The power level of 0.80 for the minimum detectable share (proposed).
 
+- **A step floor per window (proposed: 50 steps).** A window with fewer steps is excluded and counted, as an empty window is. WHEELER-1L's degenerate windows had 15 and 0 steps and both read A = 1 (see `correction/CORRECTION_WHEELER1L_01DEC.md`). A window like that would dominate W2 in this study. Needs your yes or no before the first window (00:00 UTC, 2 December). If yes, I amend the registration and commit before the window opens. If no answer comes, the study starts as registered, and that window's risk is stated here.
+
 ## Record (added after the registration commit)
 
 - **1 December 2026, 11:00 UTC.** The calibration was re-run in GitHub Actions (run 46631916460, triggered by commit a1b1c6a, which changed only `run.trigger`). It completed successfully and reproduced the local numbers exactly: 48 windows, none excluded; type I for W2 0.0512; power 0.132, 0.291, 0.541, 0.765, 0.934, 0.994; minimum detectable share 0.5; W2adj type I 0.0515; correlation of A with steps −0.327.

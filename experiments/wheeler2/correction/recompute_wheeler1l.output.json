@@ -1,0 +1,39 @@
+{
+  "schema": "WHEELER1L_RECOMPUTE_V1",
+  "note": "Post hoc recomputation of a fault correction. Not a registered result. The recorded WHEELER-1L values are in the first row.",
+  "recorded": {
+    "W1_p": 0.31283001713282843,
+    "W2_p": 0.03293417739482507,
+    "W3_p": 0.8238121799796367,
+    "reading": "NO ACCORD BEYOND CHANCE"
+  },
+  "scenarios": [
+    {
+      "scenario": "all 48 (as recorded)",
+      "windows": 48,
+      "W1_p": 0.31283,
+      "W2_p": 0.032934,
+      "W3_p": 0.823812,
+      "r_A_B": -0.5,
+      "W2_survives_holm_025": false
+    },
+    {
+      "scenario": "excluding the empty window 29",
+      "windows": 47,
+      "W1_p": 0.044196,
+      "W2_p": 0.000678,
+      "W3_p": 0.620419,
+      "r_A_B": -0.287,
+      "W2_survives_holm_025": true
+    },
+    {
+      "scenario": "excluding degenerate windows 28 and 29",
+      "windows": 46,
+      "W1_p": 0.057124,
+      "W2_p": 0.000637,
+      "W3_p": 0.89057,
+      "r_A_B": 0.286,
+      "W2_survives_holm_025": true
+    }
+  ]
+}
