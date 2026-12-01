@@ -1,0 +1,63 @@
+{
+ "steps": 9355,
+ "her": {
+  "S": 338.6542310404709,
+  "entropy_estimate": 0.10399999979053046
+ },
+ "by_background": {
+  "EPS_0.01": {
+   "sigma_exact_R_num": 0.08826,
+   "sigma_exact_R_rev": 0.00071,
+   "R_num": {
+    "S_mean": 203.67,
+    "S_95": 251.8,
+    "entropy_mean": 0.0628,
+    "entropy_95": 0.0813,
+    "her_S_below_95th": false
+   },
+   "R_rev": {
+    "S_mean": 32.59,
+    "S_95": 42.87,
+    "entropy_mean": 0.0056,
+    "entropy_95": 0.0079,
+    "her_S_below_95th": false
+   }
+  },
+  "EPS_0.02": {
+   "sigma_exact_R_num": 0.14451,
+   "sigma_exact_R_rev": 0.00138,
+   "R_num": {
+    "S_mean": 374.4,
+    "S_95": 451.64,
+    "entropy_mean": 0.1275,
+    "entropy_95": 0.1594,
+    "her_S_below_95th": true
+   },
+   "R_rev": {
+    "S_mean": 39.41,
+    "S_95": 52.97,
+    "entropy_mean": 0.0077,
+    "entropy_95": 0.011,
+    "her_S_below_95th": false
+   }
+  },
+  "EPS_0.05": {
+   "sigma_exact_R_num": 0.2426,
+   "sigma_exact_R_rev": 0.00321,
+   "R_num": {
+    "S_mean": 715.33,
+    "S_95": 793.58,
+    "entropy_mean": 0.2422,
+    "entropy_95": 0.282,
+    "her_S_below_95th": true
+   },
+   "R_rev": {
+    "S_mean": 50.01,
+    "S_95": 69.11,
+    "entropy_mean": 0.011,
+    "entropy_95": 0.0155,
+    "her_S_below_95th": false
+   }
+  }
+ }
+}

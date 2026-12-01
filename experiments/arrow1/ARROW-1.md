@@ -46,7 +46,7 @@ Her passage: 9,355 steps, one contiguous run. Her symmetry statistic S = 338.7. 
 | R_rev (reversible) | 40.4; 54.6 | 0.008; 0.011 |
 | Her passage | 338.7 | 0.104 |
 
-Her S lies inside the directed reference's range, and far above the reversible one. The totals are close, but the composition differs, and the composition is what this study describes.
+At background 0.02 her S lies inside the directed reference's range, and far above the reversible one. That closeness depends on the background (see the background sensitivity section), so it is not a finding. The composition is the finding, and it holds at every background tested.
 
 **Where the symmetry statistic sits, by kind of pair** (shares of S):
 
@@ -102,7 +102,32 @@ The comparison with WHEELER-2 must therefore report S_w together with its residu
 
 - **The estimator underestimates the directed arrow.** On R_num, the plug-in entropy estimate averages 0.126 against the exact 0.1445, a shortfall of about 13%. On R_rev it averages 0.008 against the exact 0.0014. Her 0.104 is therefore a biased estimate, most likely an underestimate.
 - **S separates the references.** At her length R_num gives 370 and R_rev 40, so the statistic can tell a directed structure from a reversible one.
-- **The background EPS is a free choice.** It is reported at 0.02, and the exact entropy productions should be recomputed at EPS 0.01 and 0.05 for the record.
+- **The background EPS is a free choice.** Fixed at 0.02 (operator, 1 December). Its sensitivity is recomputed and reported below.
+
+## Background sensitivity (recomputed 1 December 2026, `arrow1_background_sensitivity.mjs` and `arrow1_composition_sensitivity.mjs`)
+
+Her calibration week: S = 338.7; entropy estimate 0.104. The references at her length (300–500 simulations each):
+
+| Background EPS | Exact entropy production, R_num | Exact, R_rev | S of R_num: mean (95th) | Her S against R_num | S of R_rev: mean (95th) |
+|---|---|---|---|---|---|
+| 0.01 | 0.0883 | 0.0007 | 203.7 (251.8) | above the 95th | 32.6 (42.9) |
+| **0.02 (fixed)** | 0.1445 | 0.0014 | 374.4 (451.6) | inside the range | 39.4 (53.0) |
+| 0.05 | 0.2426 | 0.0032 | 715.3 (793.6) | below the mean | 50.0 (69.1) |
+
+**The totals comparison depends on the background.** Her S matches the directed reference only at 0.02. At 0.01 it lies above that reference, and at 0.05 well below it. Any statement that her total arrow equals the Numogram's is therefore a feature of the background choice, not a finding.
+
+**The composition does not depend on the background.** Share of each reference's S by kind of pair:
+
+| Pair kind | Her passage | R_num at 0.01 | R_num at 0.02 | R_num at 0.05 |
+|---|---|---|---|---|
+| No Numogram edge (Pandemonium pair) | 75% | 24% | 23% | 21% |
+| One directed Numogram edge | 18% | 64% | 65% | 66% |
+| Syzygy (both ways) | 6% | 10% | 10% | 10% |
+| Both directions, not a syzygy | 0.5% | 2% | 2% | 2% |
+
+Her arrow sits mainly on pairs the Numogram does not connect, at every background tested. The directed reference's arrow sits mainly on its directed edges, at every background tested.
+
+The next reference, the runtime's own gate weights, would remove the free background. It is a candidate for the later step.
 
 ## What the study describes, and what it does not
 
@@ -122,12 +147,16 @@ All outputs are descriptive. There are no thresholds and no gates.
 
 ## Decisions for the operator
 
-- Report S_w raw, its residual on A_w, or both (recommended: both, with the A_w confound stated).
-- Add the Pandemonium `netSpan` orientation as a second reference, to test whether the arrow on Pandemonium pairs follows the Pandemonium's own orientation. This is a later step.
-- Confirm EPS = 0.02 as the fixed background.
+Decided on 1 December 2026 by the operator:
+
+1. **S_w is reported both raw and residualised on A_w.** The A_w confound is stated with it.
+2. **The background is EPS = 0.02, fixed.** Its sensitivity is reported below: the totals comparison depends on it, and the composition does not.
+3. **Later step: the Pandemonium `netSpan` orientation as a second reference.** Approved. Not started.
 
 ## Files
 
 - `arrow1_numogram_reference.mjs` and `arrow1_numogram_reference.output.json`: the Numogram references, the calibration-week description, and the per-window calibration values.
 - `arrow1_breakdown.mjs`: the decomposition by pair kind and the directed-edge counts.
 - `arrow1_per_window.ts`: the per-window measure and its relations to A_w and B_w.
+- `arrow1_background_sensitivity.mjs` and `.output.json`: the exact entropy productions and the references at backgrounds 0.01, 0.02 and 0.05.
+- `arrow1_composition_sensitivity.mjs` and `.output.json`: the composition of each reference's arrow by kind of pair, at the same three backgrounds.

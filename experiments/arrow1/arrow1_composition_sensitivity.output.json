@@ -1,0 +1,37 @@
+{
+ "her_share": {
+  "syzygy": 0.059,
+  "both": 0.005,
+  "directed": 0.182,
+  "none": 0.754
+ },
+ "by_background": {
+  "EPS_0.01": {
+   "S_mean": 206.3,
+   "share": {
+    "syzygy": 0.099,
+    "both": 0.023,
+    "directed": 0.636,
+    "none": 0.242
+   }
+  },
+  "EPS_0.02": {
+   "S_mean": 368.25,
+   "share": {
+    "syzygy": 0.098,
+    "both": 0.021,
+    "directed": 0.648,
+    "none": 0.233
+   }
+  },
+  "EPS_0.05": {
+   "S_mean": 712.52,
+   "share": {
+    "syzygy": 0.1,
+    "both": 0.021,
+    "directed": 0.664,
+    "none": 0.214
+   }
+  }
+ }
+}
