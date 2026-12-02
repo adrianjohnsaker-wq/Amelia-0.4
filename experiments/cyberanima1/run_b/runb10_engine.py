@@ -2,7 +2,7 @@
 The variant is an in-memory patch of one line of legacy_engine.py; the source file is read, never written.
 This module does not import the engine at top level: each worker imports the engine it needs (base or patched), in its own process.
   python3 runb10_engine.py determinism -> determinism_b10.json
-  python3 runb10_engine.py test        -> run10_b.json (refuses unless V1 and V2 pass)"""
+  python3 runb10_engine.py test        -> run10_b.json (refuses unless V1, V2 and G0 pass; see SPEC_RUN10_A1.md)"""
 import hashlib, json, math, multiprocessing as mp, os, random, sys, time, types
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -10,8 +10,11 @@ from runb4_lib import last_focus_matrix, corrected, summarise
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE_DIR = os.environ.get('CYBERANIMA_ENGINE', '/home/user/cyberanima1-wt/experiments/cybergothic/can2/engine_r7')
-OLD = '(1 + 0.2 * (9 - to if self.inverted_until[z] > self.now else to))'
-NEW = '(1 + 0.2 * sum(self.field[to]))'
+# The digit worlds run with weight_mode == "uniform" (the walk picks uniformly among exits, blind to zone number and stock).
+# The variant weights the same walk by the destination's total stock, so that form follows matter. The line is patched in
+# memory, once; the source file is read, never written. (The first run 10 patched the weighted branch, which these worlds never use.)
+OLD = '([1.0] * len(exits) if self.weight_mode == "uniform" else'
+NEW = '([(1 + 0.2 * sum(self.field[to])) for to in exits] if self.weight_mode == "uniform" else'
 CAP = 2.5
 K = 2000
 N = 64
@@ -122,13 +125,27 @@ def job_det(args):
     b = run_feed(E, 68001, 68002, 'live')
     A = package(a); B = package(b)
     same = all(np.array_equal(A[w][x], B[w][x]) for w in ('P', 'Q') for x in ('k', 'z', 'f', 'i'))
-    return {'patch': patch, 'pass': bool(same)}
+    return {'patch': patch, 'pass': bool(same), 'live': A}
+
+
+def job_base_det(args):
+    import runb_engine as E          # no patch in this process: the base engine
+    return package(run_feed(E, 68001, 68002, 'live'))
 
 
 def determinism():
-    with ProcessPoolExecutor(max_workers=1, mp_context=mp.get_context('spawn')) as ex:
-        out = ex.submit(job_det, (0,)).result()
-    out['what'] = 'V2: variant live replicate 0 repeated; zone and focus arrays must match'
+    ctx = mp.get_context('spawn')
+    with ProcessPoolExecutor(max_workers=1, mp_context=ctx) as ex:
+        v = ex.submit(job_det, (0,)).result()
+    with ProcessPoolExecutor(max_workers=1, mp_context=ctx) as ex:
+        b = ex.submit(job_base_det, (0,)).result()
+    # G0 (added in amendment A1): the variant must change the trajectories. The zone sequences of the live replicate-0 run
+    # on the same seeds must differ from the base engine's.
+    differs = not all(np.array_equal(v['live'][w]['z'], b[w]['z']) for w in ('P', 'Q'))
+    out = {'patch': v['patch'], 'V2_variant_repeat_same': v['pass'], 'G0_variant_differs_from_base': bool(differs),
+           'pass': bool(v['pass'] and differs),
+           'what': ('V2: variant live replicate 0 repeated; zone and focus arrays must match. G0: the variant live zone sequence '
+                    'differs from the base engine on the same seeds (the first run 10 patch did not, and its result is void).')}
     with open(os.path.join(HERE, 'determinism_b10.json'), 'w') as f:
         json.dump(out, f, indent=1)
     print(json.dumps(out))

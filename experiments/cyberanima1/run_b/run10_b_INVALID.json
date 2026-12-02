@@ -1,0 +1,48 @@
+{
+ "what": "RUN 10 (SPEC_RUN10.md): does form follow matter? base engine against a variant with field-dependent movement; not registered with the operator",
+ "replicates": 64,
+ "seeds": "P 68001 + 2r, Q 68002 + 2r",
+ "patch": {
+  "original_sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+  "patched_sha256": "f0438f026827215b0fb240b1b1ca881d1a24cc6023048c50ec269a86d98abd78"
+ },
+ "primary_DiD_zone": {
+  "mean": 0.0,
+  "sd": 0.0,
+  "t": NaN,
+  "n": 64,
+  "positive_in": 0,
+  "p": NaN
+ },
+ "base_zone_live_minus_uncued": {
+  "mean": -0.00025429362042486713,
+  "sd": 0.003002306395673732,
+  "t": -0.6775953867767782,
+  "n": 64,
+  "positive_in": 29
+ },
+ "variant_zone_live_minus_uncued": {
+  "mean": -0.00025429362042486713,
+  "sd": 0.003002306395673732,
+  "t": -0.6775953867767782,
+  "n": 64,
+  "positive_in": 29
+ },
+ "variant_zone_live_minus_shuffled": {
+  "mean": -3.650774788767136e-05,
+  "sd": 0.002743982860924011,
+  "t": -0.10643724757195519,
+  "n": 64,
+  "positive_in": 28
+ },
+ "corrected_zone_means": {
+  "base_live": 5.0520449851426154e-05,
+  "base_uncued": 0.0003048140702762933,
+  "variant_live": 5.0520449851426154e-05,
+  "variant_uncued": 0.0003048140702762933,
+  "variant_shuffled": 8.702819773909751e-05
+ },
+ "V3_bookkeeping_and_acts_pass": true,
+ "void": false,
+ "seconds": 1717
+}
