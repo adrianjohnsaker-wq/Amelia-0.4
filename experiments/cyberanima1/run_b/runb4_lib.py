@@ -17,7 +17,7 @@ def last_focus_matrix(k, z, f, n_int=K):
 def hit_counts(rec, Lp):
     """Recipient events rec = (k, z, f). A hit: the recipient's focus equals the partner's last focus in the same zone
     during the previous interval (k - 1), where the partner harvested that zone."""
-    k, z, f = (np.asarray(a) for a in rec)
+    k, z, f = (np.asarray(a) for a in tuple(rec)[:3])   # the engine streams also carry intake, which the measure ignores
     m = k >= 1
     k = k[m] - 1; z = z[m]; f = f[m]
     fz = Lp[k, z].astype(int)

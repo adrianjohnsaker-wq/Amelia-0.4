@@ -117,10 +117,28 @@ def gate2():
     print(json.dumps({'forward': f, 'reverse': rv, 'criteria': gate, 'gate2_pass': out['gate2_pass']}, indent=1))
 
 
+def gate2_fresh():
+    """Amendment A1: Gate 2 repeated on 64 fresh isolated pairs (seeds 55101 + 2r, 55102 + 2r); criteria unchanged."""
+    from concurrent.futures import ProcessPoolExecutor as PPE
+    with PPE(max_workers=4) as ex:
+        res = list(ex.map(job, [(r, 55101 + 2 * r, 55102 + 2 * r, ('uncued',)) for r in range(64)]))
+    LP = [x['modes']['uncued']['LP'] for x in res]
+    LQ = [x['modes']['uncued']['LQ'] for x in res]
+    Cf = [corrected(res[r]['modes']['uncued']['Q'], LP, r)['corrected'] for r in range(64)]
+    Cr = [corrected(res[r]['modes']['uncued']['P'], LQ, r)['corrected'] for r in range(64)]
+    f, rv = summarise(Cf), summarise(Cr)
+    gate = {'forward_abs_mean_below_0.0005': abs(f['mean']) < 0.0005, 'forward_abs_t_below_2': abs(f['t']) < 2}
+    out = {'what': 'GATE 2 (Amendment A1): isolated calibration, 64 fresh pairs, seeds 55101 + 2r, 55102 + 2r; criteria unchanged',
+           'forward': f, 'reverse': rv, 'criteria': gate, 'gate2_pass': bool(all(gate.values())), 'C_forward': Cf}
+    with open(os.path.join(HERE, 'gate2_fresh_b4.json'), 'w') as fh:
+        json.dump(out, fh, indent=1)
+    print(json.dumps({'forward': f, 'reverse': rv, 'criteria': gate, 'gate2_pass': out['gate2_pass']}, indent=1))
+
+
 def test():
     det = json.load(open(os.path.join(HERE, 'determinism_b4.json')))
     g1 = json.load(open(os.path.join(HERE, 'gate1_b4.json')))
-    g2 = json.load(open(os.path.join(HERE, 'gate2_b4.json')))
+    g2 = json.load(open(os.path.join(HERE, 'gate2_fresh_b4.json')))
     if not det['pass']:
         raise SystemExit('refused: determinism failed')
     if not g1['gate1_pass'] or not g2['gate2_pass']:
@@ -163,4 +181,4 @@ def test():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    {'determinism': determinism, 'gate2': gate2, 'test': test}.get(cmd, lambda: print(__doc__))()
+    {'determinism': determinism, 'gate2': gate2, 'gate2_fresh': gate2_fresh, 'test': test}.get(cmd, lambda: print(__doc__))()
