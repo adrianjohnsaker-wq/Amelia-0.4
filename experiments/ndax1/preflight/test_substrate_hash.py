@@ -129,9 +129,9 @@ class Hashing(unittest.TestCase):
     def test_float_counter_guards(self):
         with self.assertRaises(TypeError):
             encode_counter("U", 1)          # int is not a float counter value
-        with self.assertRaises(TypeError):
+        with self.assertRaises(ValueError):
             encode_counter("U", float("nan"))
-        with self.assertRaises(TypeError):
+        with self.assertRaises(ValueError):
             encode_counter("U", float("inf"))
         with self.assertRaises(ValueError):
             encode_counter("zone", 0.0)     # float is not a uint64 counter value
@@ -164,3 +164,24 @@ class Hashing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class A2Guards(unittest.TestCase):
+    def test_nonfinite_feature_refused(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.assertRaises(ValueError):
+                encode_target(Target(1, (bad, 0.0, 0.0, 0.0)))
+            with self.assertRaises(ValueError):
+                encode_composite(Composite(1, (0, 0), (0.0, bad, 0.0, 0.0), 0, 1))
+
+    def test_negative_zero_canonicalised(self):
+        pos = encode_target(Target(1, (0.0, 0.5, 0.5, 0.5)))
+        neg = encode_target(Target(1, (-0.0, 0.5, 0.5, 0.5)))
+        self.assertEqual(pos, neg)
+        self.assertEqual(encode_counter("U", 0.0), encode_counter("U", -0.0))
+
+    def test_valid_values_unchanged_by_a2(self):
+        # A2 must not change bytes for non-(-0.0) finite values.
+        self.assertEqual(encode_target(Target(1, (0.1, 0.2, 0.3, 0.4))),
+                         b"\x02" + struct.pack(">Q", 1) + struct.pack(">dddd", 0.1, 0.2, 0.3, 0.4))
+

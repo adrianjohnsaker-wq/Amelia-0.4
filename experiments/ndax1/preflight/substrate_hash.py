@@ -80,6 +80,15 @@ def _check_u64(name: str, v: int) -> None:
         raise ValueError(f"{name} must be a uint64, got {v!r}")
 
 
+def _f64(v: float) -> bytes:
+    """A2: non-finite values raise; -0.0 is canonicalised to +0.0 (v + 0.0).
+    No-op on valid features: the NDAX-1 invariant (features finite, in [0,1), never -0.0)
+    means A2 leaves every valid hash unchanged. See ENCODER_FROZEN.json."""
+    if not math.isfinite(v):
+        raise ValueError(f"non-finite float refused: {v!r}")
+    return struct.pack(">d", v + 0.0)
+
+
 def _check_feature(f: Sequence[float]) -> None:
     if len(f) != 4:
         raise ValueError(f"feature must have 4 components, got {len(f)}")
@@ -102,7 +111,7 @@ def encode_composite(c: Composite) -> bytes:
         struct.pack(">B", TAG_COMPOSITE)
         + struct.pack(">Q", c.id)
         + struct.pack(">QQ", *c.parent_ids)
-        + struct.pack(">dddd", *c.feature)
+        + b"".join(_f64(x) for x in c.feature)
         + struct.pack(">Q", c.creation_step)
         + struct.pack(">B", c.alive)
     )
@@ -111,7 +120,7 @@ def encode_composite(c: Composite) -> bytes:
 def encode_target(t: Target) -> bytes:
     _check_u64("id", t.id)
     _check_feature(t.feature)
-    return struct.pack(">BQ", TAG_TARGET, t.id) + struct.pack(">dddd", *t.feature)
+    return struct.pack(">BQ", TAG_TARGET, t.id) + b"".join(_f64(x) for x in t.feature)
 
 
 def encode_counter(name: str, value) -> bytes:
@@ -122,9 +131,9 @@ def encode_counter(name: str, value) -> bytes:
         raise ValueError("counter name exceeds 255 bytes")  # guard, never truncate
     head = struct.pack(">B", len(raw)) + raw
     if name in REQUIRED_FLOAT_COUNTERS:
-        if not isinstance(value, float) or not math.isfinite(value):
-            raise TypeError(f"counter {name} must be a finite float, got {value!r}")
-        return struct.pack(">B", TAG_FLOAT_COUNTER) + head + struct.pack(">d", value)
+        if not isinstance(value, float):
+            raise TypeError(f"counter {name} must be a float, got {value!r}")
+        return struct.pack(">B", TAG_FLOAT_COUNTER) + head + _f64(value)
     _check_u64(f"counter {name}", value)
     return struct.pack(">B", TAG_COUNTER) + head + struct.pack(">Q", value)
 

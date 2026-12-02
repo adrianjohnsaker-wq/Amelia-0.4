@@ -1,6 +1,6 @@
-# Substrate-state hash for the 1c seal — FROZEN (A1)
+# Substrate-state hash for the 1c seal — FROZEN (A1+A2)
 
-Status: FROZEN (amendment A1 applied). See ENCODER_FROZEN.json for the hash of the frozen encoder. Not sealed. Every item marked OPEN must be filled by inspection or execution before the seal.
+Status: FROZEN (amendments A1+A2 applied). See ENCODER_FROZEN.json for the hash of the frozen encoder. Not sealed. Every item marked OPEN must be filled by inspection or execution before the seal.
 
 ## 1. Record layout
 
@@ -78,3 +78,10 @@ Inspection rule: any counter that mutates in anchor mode and feeds back into sta
 - Found: no composite substrate, no counters of these names, no pre-flight A/B, and no `1c` artifact. The `amelia-1.0` branch has the C1 recorder (`drift1a_c1/`) and the canonical numogram substrate (`drift1a/runtime/canonical/amelia_substrate.py`). Neither has composite records or these counters.
 
 Until the substrate and the 1c artifact are located, items 1a–1c and 2–4 cannot be filled. The seal is premature.
+
+## Float invariant (recorded from inspection)
+
+Composite and target features are computed as sums of positive uniforms reduced by fmod. Under this construction, features are finite and in [0, 1). NaN, +/-Inf and -0.0 cannot arise. Verified by inspection of `World.__init__` and `World._accept` in `experiments/ndax1/ndax1c.py` at commit `8debbeb7bb12d3f28e313c0cdc9cfcd2c37af95c`, and checked on 51,140 stored values at K = 20,000 (seed 3000, true core, 0 violations).
+
+A2 guards the encoder against a future violation: non-finite values raise, and -0.0 is canonicalised to +0.0. On valid features A2 gives the same hash as A1.
+

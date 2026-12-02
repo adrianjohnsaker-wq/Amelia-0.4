@@ -1,0 +1,28 @@
+{
+ "K": 20000,
+ "composites_created": 12759,
+ "core": "true",
+ "feature_check_off": {
+  "max": 0.9999924757004557,
+  "min": 4.5833551367557845e-06,
+  "n_composites": 12759,
+  "n_values": 51140,
+  "violations": 0
+ },
+ "feature_check_on": {
+  "max": 0.9999924757004557,
+  "min": 4.5833551367557845e-06,
+  "n_composites": 12759,
+  "n_values": 51140,
+  "violations": 0
+ },
+ "hash_identical": true,
+ "hash_off": "3e30d5bec9e5284afbc0eac4dd3ef8c9030283ea71a19d7b5642b3e864f4cb85",
+ "hash_on": "3e30d5bec9e5284afbc0eac4dd3ef8c9030283ea71a19d7b5642b3e864f4cb85",
+ "next_draws_identical": true,
+ "pass": true,
+ "probe": 100,
+ "retired": 12561,
+ "seed": 3000,
+ "wall_seconds": 20.0
+}

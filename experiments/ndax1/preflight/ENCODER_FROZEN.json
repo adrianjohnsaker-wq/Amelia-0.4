@@ -1,6 +1,10 @@
 {
+ "amendments": {
+  "A1": "zone (uint64, tag 0x03) and U (float64, tag 0x04) added; unlisted counters refused",
+  "A2": "non-finite floats raise ValueError; -0.0 canonicalised to +0.0 (v + 0.0) in features, targets and float counters; no-op on valid features (A2 hash equals A1 hash on the K=20000 run)"
+ },
  "composite_record": "tag 0x01, id u64, parent_ids 2xu64, feature 4xf64, creation_step u64, alive u8; 66 bytes",
- "counter_name_length": "uint8, guard raises above 255 bytes",
+ "counter_name_length": "uint8; guard raises above 255 bytes",
  "counters_float64_tag_0x04": [
   "U"
  ],
@@ -14,15 +18,29 @@
   "shift_count",
   "zone"
  ],
- "encoder_version": "A1",
- "float_canonicalisation": "packed as-is; NaN/inf refused for float counters; NaN payloads and -0.0 not normalised in composite/target features (must be stated in seal: they are not produced by NDAX-1 features, see note)",
+ "encoder_version": "A1+A2",
+ "float_invariant": {
+  "argument": "Inputs are finite and in [0,1). Products and sums of non-negative finite values are finite and non-negative; the sum starts from int 0, so it is +0.0 when empty, never -0.0. math.fmod(x, 1.0) for finite x >= 0 returns a value in [0, 1) with the sign of x, so +0.0 stays +0.0. By induction on creation order, every stored feature is in [0,1). No Inf or NaN operand or invalid operation is reachable.",
+  "empirical_check": "K=20000, seed 3000, true core: 51140 values checked (12759 composites, all targets, primitive features, WL/WR); 0 violations; min 4.58e-06, max 0.99999248.",
+  "inspected_at": "8debbeb7bb12d3f28e313c0cdc9cfcd2c37af95c",
+  "scope": "Verified for the true core on seed 3000. The shuffled core uses the same write sites; only the edge set differs.",
+  "statement": "Composite and target features are computed as sums of positive uniforms reduced by fmod. Under this construction, features are finite and in [0, 1). NaN, +/-Inf and -0.0 cannot arise.",
+  "write_sites": [
+   "experiments/ndax1/ndax1c.py: World.__init__ (feats, targets, WL, WR: random.random() in [0,1))",
+   "experiments/ndax1/ndax1c.py: World._accept, feat = tuple(math.fmod(sum(WL[d][k]*fL[k] + WR[d][k]*fR[k]), 1.0)) (composite features)"
+  ]
+ },
  "frozen_files_sha256": {
   "SUBSTRATE_HASH_SPEC.md": "714e8eec00a910af4c85331b45a450954c47f5222a650052b312ca555f081788",
   "ndax_adapter.py": "8aea462088199a9500ae9b7463bd2cc0817acd82c5c2a41986661cc75d472bb3",
   "ndax_preflight.py": "6ade23e4f8624894cfd5da57bf569bbba9268737d86e6dd8ce8fc02e27a317fd",
-  "substrate_hash.py": "65ac8f389c763f9c14b1d477cafe551453ff9913e45b076ac7e090d825367e67",
-  "test_substrate_hash.py": "e90bc79639e89a1b0aca1afa1f70d87e04d91381d6f44d188d51e01d855efaaf"
+  "substrate_hash.py": "b6153e8ff36a46265011c25d0cc32c4617f055fa78c6af552c2f5004174aba0b",
+  "test_substrate_hash.py": "1c0341cd0ba1af9ffef0901e9fb807416642d42917792a29ba29406cdac5ea48"
  },
+ "limitations": [
+  "Pre-flight B uses the true core only.",
+  "Seed 3000 only; it lies in the anchor-verified window 3000-3004."
+ ],
  "named_exclusions": [
   "changes",
   "created",
@@ -50,13 +68,22 @@
   "status": "PASS"
  },
  "pre_flight_B": {
-  "K": 1000,
-  "hash_off": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
-  "hash_on": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
+  "K": 20000,
+  "composites_created": 12759,
+  "core": "true",
+  "encoder": "A1+A2",
+  "hash_identical": true,
+  "hash_off": "3e30d5bec9e5284afbc0eac4dd3ef8c9030283ea71a19d7b5642b3e864f4cb85",
+  "hash_on": "3e30d5bec9e5284afbc0eac4dd3ef8c9030283ea71a19d7b5642b3e864f4cb85",
+  "next_draws_identical": true,
   "pass": true,
   "probe": 100,
+  "retired": 12561,
   "seed": 3000,
-  "seed_choice_note": "seed 3000, K=1000 chosen as the harness default; the seal should confirm the B seed."
+  "superseded": {
+   "K1000_A1_hash": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
+   "note": "K=1000 run is below W_warm=2000 and is superseded by K=20000"
+  }
  },
  "sealed_substrate_source": {
   "FullNumogram.py_sha256": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8",

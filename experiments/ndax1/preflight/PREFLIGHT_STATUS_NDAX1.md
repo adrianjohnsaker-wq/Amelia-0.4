@@ -75,10 +75,17 @@ Re-run after A1:
 
 Pre-flight B hashes are still NOT recorded. The encoder is amended but not yet frozen. Freezing it, and recording the B hashes against the frozen encoder, awaits operator confirmation.
 
-## Freeze and Pre-flight B (recorded)
+## Freeze and Pre-flight B (superseded by the A2 record below)
 
 - Encoder frozen at amendment A1. File hashes are in `ENCODER_FROZEN.json`.
 - Pre-flight B on the frozen encoder: seed 3000, K = 1000, probe 100. Hashes identical (`2d37c4a1…be302a`), next-100 draws identical. Result in `PREFLIGHT_B_RESULT.json`.
 - The B seed (3000, K = 1000) is the harness default. The seal should confirm it.
 - Pre-flight A: PASS (360/360, see above).
 - Remaining seal items: the retention-policy note (retained, dead composites excluded from composition), the named-exclusion list (already in the spec), the 1c reward line, and the seal itself. Seal not yet run.
+
+## Final pre-seal record (A1+A2, K = 20,000)
+
+- Pre-flight B, seed 3000 (in the anchor window 3000–3004), K = 20,000, probe 100, true core: hash `3e30d5bec9e5284afbc0eac4dd3ef8c9030283ea71a19d7b5642b3e864f4cb85` for both graded off and on; next-100 draws identical; **PASS**. 12,759 composites created, 12,561 retired. Recorded in `PREFLIGHT_B_RESULT_A2_K20000.json`.
+- A1-only K=20000 result: same hash (`PREFLIGHT_B_RESULT_A1_K20000.json`). K=1000 result superseded.
+- Float invariant recorded from inspection (spec, section "Float invariant"; `ENCODER_FROZEN.json`).
+- Pre-flight A: PASS, 360/360.
