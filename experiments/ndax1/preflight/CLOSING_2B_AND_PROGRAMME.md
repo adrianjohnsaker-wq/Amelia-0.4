@@ -92,6 +92,6 @@ Read these together, not as independent claims:
 - **Stage 1b** (`REPORT_1b.md`): acceptance-layer effects and the H2-reverse (shuffled core makes more connections at the same per-connection yield).
 - **Stage 1c** (`REPORT_1c.md`): the quality-layer null, under a filter confirmed to bite (strict arms cut yield 4–8×).
 - **Stage 2a** (`REPORT_2a.md`): the depth-2-capped small positive (E = +4.0%, CI [+2.8%, +5.3%]) and its inconclusive registered verdict.
-- **This document** (`c7050f37`): terminal 2b status, the code-level substrate finding, and "untested, not refuted" for the ecology hypothesis.
+- **This document** (cite the latest commit touching `CLOSING_2B_AND_PROGRAMME.md`; first version `c7050f37`, current `b34cfe56`): terminal 2b status, the code-level substrate finding, and "untested, not refuted" for the ecology hypothesis.
 - **Stage 1 confirmatory** (`REPORT.md`): superseded background. Its registered verdicts are uninformative (composition saturation), not evidence either way.
 
