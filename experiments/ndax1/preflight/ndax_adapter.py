@@ -88,6 +88,8 @@ class NDAX1Adapter(H.SubstrateAdapter):
         self.cr = random.Random(seed * 1000 + 13)
         self.t = 0
         self.graded_log = []
+        # Coverage log: observation only. Never read by the substrate or the hash.
+        self.cov = {"calls": 0, "empty_ws": 0, "live_terms": 0, "best_raised": 0}
 
     def step(self, graded):
         w = self.w
@@ -100,13 +102,23 @@ class NDAX1Adapter(H.SubstrateAdapter):
 
     def _graded_proximity(self):
         """Read-only: best proximity of any live composite to any training target.
-        Never given to the controller, never written to substrate state."""
+        Pure function of (features of the live composites, training targets).
+        No caching, no memo, no RNG, no writes to substrate state. The only
+        conditionals are the empty-working-set guard and the running-max update."""
         w = self.w
+        self.cov["calls"] += 1
+        if not w.ws:
+            self.cov["empty_ws"] += 1
+            return 0.0
         best = 0.0
         for e in w.ws:
+            self.cov["live_terms"] += 1
             f = w.efeat[e]
             dmin = min(sum((x - y) ** 2 for x, y in zip(f, g)) ** 0.5 for g in w.targets)
-            best = max(best, 1.0 - dmin / math.sqrt(C.D))
+            prox_e = 1.0 - dmin / math.sqrt(C.D)
+            if prox_e > best:
+                self.cov["best_raised"] += 1
+                best = prox_e
         return best
 
     # -- substrate-owned state (encoder input)
