@@ -1,0 +1,325 @@
+{
+ "what": "run-9 development check: living count against the cap, eight live replicates at doses 1 and 4 (not a result)",
+ "rows": [
+  {
+   "replicate": 0,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 155.54,
+    "intervals_at_or_above_180": 804,
+    "population_cap_events": 0.0,
+    "births": 1744.0,
+    "deaths": 1568.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 154.794,
+    "intervals_at_or_above_180": 849,
+    "population_cap_events": 0.0,
+    "births": 1609.0,
+    "deaths": 1429.0
+   }
+  },
+  {
+   "replicate": 0,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 173.516,
+    "intervals_at_or_above_180": 1234,
+    "population_cap_events": 0.0,
+    "births": 1478.0,
+    "deaths": 1298.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 171.396,
+    "intervals_at_or_above_180": 1122,
+    "population_cap_events": 0.0,
+    "births": 1511.0,
+    "deaths": 1331.0
+   }
+  },
+  {
+   "replicate": 1,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 175.153,
+    "intervals_at_or_above_180": 1360,
+    "population_cap_events": 0.0,
+    "births": 1223.0,
+    "deaths": 1043.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 170.2565,
+    "intervals_at_or_above_180": 891,
+    "population_cap_events": 0.0,
+    "births": 1707.0,
+    "deaths": 1532.0
+   }
+  },
+  {
+   "replicate": 1,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 174.37,
+    "intervals_at_or_above_180": 1368,
+    "population_cap_events": 0.0,
+    "births": 1276.0,
+    "deaths": 1096.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 169.614,
+    "intervals_at_or_above_180": 853,
+    "population_cap_events": 0.0,
+    "births": 1673.0,
+    "deaths": 1494.0
+   }
+  },
+  {
+   "replicate": 2,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 170.032,
+    "intervals_at_or_above_180": 1262,
+    "population_cap_events": 0.0,
+    "births": 1435.0,
+    "deaths": 1255.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 173.918,
+    "intervals_at_or_above_180": 1184,
+    "population_cap_events": 0.0,
+    "births": 1464.0,
+    "deaths": 1285.0
+   }
+  },
+  {
+   "replicate": 2,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 169.604,
+    "intervals_at_or_above_180": 1354,
+    "population_cap_events": 0.0,
+    "births": 1324.0,
+    "deaths": 1147.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 172.5,
+    "intervals_at_or_above_180": 1079,
+    "population_cap_events": 0.0,
+    "births": 1541.0,
+    "deaths": 1364.0
+   }
+  },
+  {
+   "replicate": 3,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 124,
+    "mean_alive": 29.711,
+    "intervals_at_or_above_180": 0,
+    "population_cap_events": 0.0,
+    "births": 961.0,
+    "deaths": 860.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 156.436,
+    "intervals_at_or_above_180": 581,
+    "population_cap_events": 0.0,
+    "births": 1554.0,
+    "deaths": 1381.0
+   }
+  },
+  {
+   "replicate": 3,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 133.628,
+    "intervals_at_or_above_180": 822,
+    "population_cap_events": 0.0,
+    "births": 1520.0,
+    "deaths": 1343.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 112.364,
+    "intervals_at_or_above_180": 416,
+    "population_cap_events": 0.0,
+    "births": 1624.0,
+    "deaths": 1444.0
+   }
+  },
+  {
+   "replicate": 4,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 164.245,
+    "intervals_at_or_above_180": 938,
+    "population_cap_events": 0.0,
+    "births": 1617.0,
+    "deaths": 1439.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 162.719,
+    "intervals_at_or_above_180": 1180,
+    "population_cap_events": 0.0,
+    "births": 1487.0,
+    "deaths": 1307.0
+   }
+  },
+  {
+   "replicate": 4,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 167.338,
+    "intervals_at_or_above_180": 1041,
+    "population_cap_events": 0.0,
+    "births": 1501.0,
+    "deaths": 1321.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 155.9985,
+    "intervals_at_or_above_180": 1028,
+    "population_cap_events": 0.0,
+    "births": 1448.0,
+    "deaths": 1268.0
+   }
+  },
+  {
+   "replicate": 5,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 164.3205,
+    "intervals_at_or_above_180": 1100,
+    "population_cap_events": 0.0,
+    "births": 1375.0,
+    "deaths": 1196.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 151.9635,
+    "intervals_at_or_above_180": 806,
+    "population_cap_events": 0.0,
+    "births": 1603.0,
+    "deaths": 1423.0
+   }
+  },
+  {
+   "replicate": 5,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 167.4195,
+    "intervals_at_or_above_180": 1161,
+    "population_cap_events": 0.0,
+    "births": 1343.0,
+    "deaths": 1163.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 126.4275,
+    "intervals_at_or_above_180": 724,
+    "population_cap_events": 0.0,
+    "births": 1441.0,
+    "deaths": 1261.0
+   }
+  },
+  {
+   "replicate": 6,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 171.0295,
+    "intervals_at_or_above_180": 1004,
+    "population_cap_events": 0.0,
+    "births": 1461.0,
+    "deaths": 1281.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 172.383,
+    "intervals_at_or_above_180": 1067,
+    "population_cap_events": 0.0,
+    "births": 1464.0,
+    "deaths": 1285.0
+   }
+  },
+  {
+   "replicate": 6,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 170.2345,
+    "intervals_at_or_above_180": 1197,
+    "population_cap_events": 0.0,
+    "births": 1458.0,
+    "deaths": 1278.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 170.829,
+    "intervals_at_or_above_180": 1376,
+    "population_cap_events": 0.0,
+    "births": 1210.0,
+    "deaths": 1030.0
+   }
+  },
+  {
+   "replicate": 7,
+   "dose": 1.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 168.786,
+    "intervals_at_or_above_180": 1004,
+    "population_cap_events": 0.0,
+    "births": 1444.0,
+    "deaths": 1266.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 163.3845,
+    "intervals_at_or_above_180": 1051,
+    "population_cap_events": 0.0,
+    "births": 1439.0,
+    "deaths": 1259.0
+   }
+  },
+  {
+   "replicate": 7,
+   "dose": 4.0,
+   "P": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 168.658,
+    "intervals_at_or_above_180": 988,
+    "population_cap_events": 0.0,
+    "births": 1558.0,
+    "deaths": 1378.0
+   },
+   "Q": {
+    "max_alive_at_interval_end": 180,
+    "mean_alive": 159.1425,
+    "intervals_at_or_above_180": 839,
+    "population_cap_events": 0.0,
+    "births": 1611.0,
+    "deaths": 1432.0
+   }
+  }
+ ]
+}
