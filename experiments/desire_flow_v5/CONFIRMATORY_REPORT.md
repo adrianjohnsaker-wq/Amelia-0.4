@@ -31,3 +31,29 @@ Licence: `AMENDMENT_2.md` (sealed at `b9a542ba`). Analysis: `analyze_confirm_v5.
 
 - **The Numogram's specific topology.** The shuffled topology (C5, 280) and frozen-learning Numogram (D1, 278) do as well or better than the live Numogram (C1, 260), and random processing (C6, 249) is close. H2 and H3 are not tested under this licence, and the descriptives do not favour the Numogram's structure. The claim is "processing in general", not "the Numogram specifically".
 - **Viability:** processed and flow-alone outputs are viable at similar rates (0.54 vs 0.55), so the viability criterion does not separate them. H1 is the novelty gain at comparable viability.
+
+## Post-confirmatory analysis (descriptive; computed after the run; not hypothesis tests)
+
+Paired seed bootstrap, 10 000 resamples, on the same 50 seeds (8200–8249). Recorded here as post-hoc, not as part of the sealed confirmatory set.
+
+| Contrast (novel viable per 10⁵ steps) | Mean | 95% CI |
+|---|---|---|
+| C1 − C5 (Numogram − shuffled topology) | −19.9 | [−47.7, +7.6] |
+| C1 − C6 (Numogram − random processing) | +11.4 | [−15.1, +38.2] |
+| C1 − D1 (live learning − frozen learning) | −17.6 | [−33.8, −2.6] |
+| C5 − C6 (shuffled − random) | +31.3 | [+3.7, +58.7] |
+| C1 − C2 (processing effect, for reference) | +181.5 | [+160.5, +202.3] |
+
+Distinct outputs per run: C1 288, C2 484, C5 280, C6 240, D1 288.
+
+### Reading
+
+- The processing effect over flow alone is large and positive.
+- The Numogram's specific topology adds nothing measurable over a shuffled topology of the same 29 gates, or over random processing.
+- Live learning slightly reduces novel viable output relative to frozen learning.
+- The Numogram's routing gives a bounded repertoire (288 distinct outputs against 484 for flow alone). That bound comes from a sparse fixed gate set, and a shuffled set of the same size produces the same bound (280).
+- The shuffled topology beats random routing by 31, a small but significant difference, so the structure of the gate set matters more than the particular Numogram layout.
+
+### What this changes
+
+The claim the confirmatory run supports is "processing through a sparse fixed gate set adds novel viable amalgamations to desire's flow." It does not support "the Numogram's specific topology or learning produces them."
