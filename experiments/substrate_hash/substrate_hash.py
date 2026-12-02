@@ -1,0 +1,146 @@
+"""Canonical substrate-state hash (draft encoder for the 1c seal).
+
+Encoding follows the layout agreed for the seal:
+
+  Composite record (tag 0x01), sorted by id:
+      type tag uint8 = 0x01
+      id uint64 BE
+      parent_ids 2 x uint64 BE
+      feature 4 x IEEE-754 binary64, big-endian
+      creation_step uint64 BE
+      alive uint8 (1 live, 0 dead)                       -> 66 bytes
+
+  Target record (tag 0x02), sorted by id:
+      0x02 | id uint64 BE | feature 4 x f64 BE           -> 41 bytes
+
+  Counter (tag 0x03), sorted lexicographically by name (UTF-8 bytes):
+      0x03 | name length uint8 | name UTF-8 | value uint64 BE
+
+Blocks are emitted in the order composites, targets, counters. Every record
+is self-delimiting from its tag, so the concatenation is unambiguous.
+
+OPEN CHOICES (must be fixed in the seal, not here):
+  * counter name-length width: uint8 assumed (all registered names < 256 bytes)
+  * block ordering: composites, then targets, then counters, assumed
+  * float canonicalisation: values are packed as-is; NaN payloads and -0.0 are
+    NOT normalised. The seal must state whether they can occur in the substrate.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import math
+import struct
+from dataclasses import dataclass
+from typing import Iterable, Mapping, Sequence
+
+TAG_COMPOSITE = 0x01
+TAG_TARGET = 0x02
+TAG_COUNTER = 0x03
+
+# The counter list from the seal draft. Names must match exactly.
+REQUIRED_COUNTERS = (
+    "next_composite_id",
+    "next_target_id",
+    "substrate_step",
+    "creation_attempts_total",
+    "connections_accepted_total",
+    "composite_prune_count",
+    "shift_count",
+)
+
+
+@dataclass(frozen=True)
+class Composite:
+    id: int
+    parent_ids: tuple[int, int]
+    feature: tuple[float, float, float, float]
+    creation_step: int
+    alive: int  # 1 or 0
+
+
+@dataclass(frozen=True)
+class Target:
+    id: int
+    feature: tuple[float, float, float, float]
+
+
+def _check_u64(name: str, v: int) -> None:
+    if not isinstance(v, int) or isinstance(v, bool) or not (0 <= v < 2**64):
+        raise ValueError(f"{name} must be a uint64, got {v!r}")
+
+
+def _check_feature(f: Sequence[float]) -> None:
+    if len(f) != 4:
+        raise ValueError(f"feature must have 4 components, got {len(f)}")
+    for x in f:
+        if not isinstance(x, float):
+            raise TypeError(f"feature components must be float, got {type(x).__name__}")
+
+
+def encode_composite(c: Composite) -> bytes:
+    _check_u64("id", c.id)
+    _check_u64("creation_step", c.creation_step)
+    if len(c.parent_ids) != 2:
+        raise ValueError("parent_ids must have exactly 2 entries")
+    for p in c.parent_ids:
+        _check_u64("parent_id", p)
+    _check_feature(c.feature)
+    if c.alive not in (0, 1):
+        raise ValueError("alive must be 0 or 1")
+    return (
+        struct.pack(">B", TAG_COMPOSITE)
+        + struct.pack(">Q", c.id)
+        + struct.pack(">QQ", *c.parent_ids)
+        + struct.pack(">dddd", *c.feature)
+        + struct.pack(">Q", c.creation_step)
+        + struct.pack(">B", c.alive)
+    )
+
+
+def encode_target(t: Target) -> bytes:
+    _check_u64("id", t.id)
+    _check_feature(t.feature)
+    return struct.pack(">BQ", TAG_TARGET, t.id) + struct.pack(">dddd", *t.feature)
+
+
+def encode_counter(name: str, value: int) -> bytes:
+    raw = name.encode("utf-8")
+    if len(raw) > 255:
+        raise ValueError("counter name exceeds 255 bytes")
+    _check_u64(f"counter {name}", value)
+    return struct.pack(">BB", TAG_COUNTER, len(raw)) + raw + struct.pack(">Q", value)
+
+
+def canonical_bytes(
+    composites: Iterable[Composite],
+    targets: Iterable[Target],
+    counters: Mapping[str, int],
+) -> bytes:
+    """Serialise the full state. Every composite present is included, dead or alive."""
+    comp_list = sorted(composites, key=lambda c: c.id)
+    if len({c.id for c in comp_list}) != len(comp_list):
+        raise ValueError("duplicate composite id")
+    tgt_list = sorted(targets, key=lambda t: t.id)
+    if len({t.id for t in tgt_list}) != len(tgt_list):
+        raise ValueError("duplicate target id")
+    missing = [n for n in REQUIRED_COUNTERS if n not in counters]
+    if missing:
+        raise ValueError(f"missing required counters: {missing}")
+
+    out = bytearray()
+    for c in comp_list:
+        out += encode_composite(c)
+    for t in tgt_list:
+        out += encode_target(t)
+    for name in sorted(counters, key=lambda n: n.encode("utf-8")):
+        out += encode_counter(name, counters[name])
+    return bytes(out)
+
+
+def substrate_hash(
+    composites: Iterable[Composite],
+    targets: Iterable[Target],
+    counters: Mapping[str, int],
+) -> str:
+    return hashlib.sha256(canonical_bytes(composites, targets, counters)).hexdigest()
