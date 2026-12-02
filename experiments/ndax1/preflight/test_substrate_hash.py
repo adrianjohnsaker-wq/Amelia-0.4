@@ -2,11 +2,13 @@
 
 import hashlib
 import math
+import math
 import struct
 import unittest
 
 from substrate_hash import (
     REQUIRED_COUNTERS,
+    REQUIRED_FLOAT_COUNTERS,
     Composite,
     Target,
     canonical_bytes,
@@ -17,6 +19,7 @@ from substrate_hash import (
 )
 
 COUNTERS = {n: i + 1 for i, n in enumerate(REQUIRED_COUNTERS)}
+COUNTERS.update({n: 0.25 for n in REQUIRED_FLOAT_COUNTERS})
 
 
 class Layout(unittest.TestCase):
@@ -115,6 +118,39 @@ class Hashing(unittest.TestCase):
         a = encode_target(Target(1, (0.1, 0.0, 0.0, 0.0)))
         b = encode_target(Target(1, (0.1000000000000001, 0.0, 0.0, 0.0)))
         self.assertNotEqual(a, b)
+
+    def test_float_counter_layout_and_tag(self):
+        b = encode_counter("U", 0.5)
+        self.assertEqual(b[0], 0x04)
+        self.assertEqual(b[1], 1)
+        self.assertEqual(b[2:3], b"U")
+        self.assertEqual(struct.unpack(">d", b[3:11])[0], 0.5)
+
+    def test_float_counter_guards(self):
+        with self.assertRaises(TypeError):
+            encode_counter("U", 1)          # int is not a float counter value
+        with self.assertRaises(TypeError):
+            encode_counter("U", float("nan"))
+        with self.assertRaises(TypeError):
+            encode_counter("U", float("inf"))
+        with self.assertRaises(ValueError):
+            encode_counter("zone", 0.0)     # float is not a uint64 counter value
+
+    def test_U_is_sensitive_at_adjacent_doubles(self):
+        base = substrate_hash(self.comps, self.tgts, COUNTERS)
+        for u in (1e-9, math.nextafter(0.25, 1.0)):
+            c = dict(COUNTERS); c["U"] = 0.25 + u if u == 1e-9 else u
+            self.assertNotEqual(base, substrate_hash(self.comps, self.tgts, c), u)
+
+    def test_zone_is_sensitive(self):
+        base = substrate_hash(self.comps, self.tgts, COUNTERS)
+        c = dict(COUNTERS); c["zone"] += 1
+        self.assertNotEqual(base, substrate_hash(self.comps, self.tgts, c))
+
+    def test_unlisted_counter_refused(self):
+        c = dict(COUNTERS); c["derived_ratio"] = 0.5
+        with self.assertRaises(ValueError):
+            canonical_bytes(self.comps, self.tgts, c)
 
     def test_known_answer_matches_manual_sha(self):
         expected = hashlib.sha256(

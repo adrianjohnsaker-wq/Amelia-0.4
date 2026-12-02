@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import substrate_hash as SH  # noqa: E402  (the one canonical encoder)
 
-LISTED_COUNTERS = list(SH.REQUIRED_COUNTERS)
+LISTED_COUNTERS = list(SH.REQUIRED_COUNTERS) + list(SH.REQUIRED_FLOAT_COUNTERS)
 
 
 # ------------------------------------------------------------------ adapter bridge
@@ -43,7 +43,8 @@ def _to_records(adapter):
         SH.Target(id=int(t["id"]), feature=tuple(float(v) for v in t["feature"]))
         for t in adapter.targets()
     ]
-    ctrs = {str(k): int(v) for k, v in adapter.counters().items()}
+    ctrs = {str(k): (float(v) if k in SH.REQUIRED_FLOAT_COUNTERS else int(v))
+            for k, v in adapter.counters().items()}
     return comps, targs, ctrs
 
 
@@ -156,6 +157,7 @@ class ToyAdapter(SubstrateAdapter):
         self._c = {n: 0 for n in LISTED_COUNTERS}
         self._c["next_composite_id"] = 1
         self._c["next_target_id"] = 1
+        self._c["U"] = 0.0
         self.derived_ratio = 0.0  # mutates but is derived/logged
         for _ in range(8):
             self._targ.append({"id": self._c["next_target_id"],
@@ -213,7 +215,7 @@ def self_test():
     for _ in range(50): a.step(False)
     comps, targs, ctrs = _to_records(a)
     ok_enc = (canonical_bytes(a) == SH.canonical_bytes(comps, targs, ctrs)
-              and set(ctrs) >= set(SH.REQUIRED_COUNTERS))
+              and set(ctrs) == set(LISTED_COUNTERS))
     print("encoder agreement on full counter list:", "PASS" if ok_enc else "FAIL")
     ok &= ok_enc
 

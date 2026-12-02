@@ -39,7 +39,8 @@ from typing import Iterable, Mapping, Sequence
 
 TAG_COMPOSITE = 0x01
 TAG_TARGET = 0x02
-TAG_COUNTER = 0x03
+TAG_COUNTER = 0x03          # uint64 value
+TAG_FLOAT_COUNTER = 0x04    # IEEE-754 binary64 value, big-endian (amendment A1)
 
 # The counter list from the seal draft. Names must match exactly.
 REQUIRED_COUNTERS = (
@@ -50,6 +51,12 @@ REQUIRED_COUNTERS = (
     "connections_accepted_total",
     "composite_prune_count",
     "shift_count",
+    "zone",            # amendment A1: routing state, sets N = core.N[zone] in p
+)
+
+# amendment A1: controller state that enters the acceptance probability.
+REQUIRED_FLOAT_COUNTERS = (
+    "U",               # utility EMA, enters p through gamma*U
 )
 
 
@@ -107,18 +114,25 @@ def encode_target(t: Target) -> bytes:
     return struct.pack(">BQ", TAG_TARGET, t.id) + struct.pack(">dddd", *t.feature)
 
 
-def encode_counter(name: str, value: int) -> bytes:
+def encode_counter(name: str, value) -> bytes:
+    """uint64 counter (tag 0x03) or finite float64 counter (tag 0x04).
+    Type is fixed by the name: REQUIRED_FLOAT_COUNTERS are floats, all others ints."""
     raw = name.encode("utf-8")
     if len(raw) > 255:
-        raise ValueError("counter name exceeds 255 bytes")
+        raise ValueError("counter name exceeds 255 bytes")  # guard, never truncate
+    head = struct.pack(">B", len(raw)) + raw
+    if name in REQUIRED_FLOAT_COUNTERS:
+        if not isinstance(value, float) or not math.isfinite(value):
+            raise TypeError(f"counter {name} must be a finite float, got {value!r}")
+        return struct.pack(">B", TAG_FLOAT_COUNTER) + head + struct.pack(">d", value)
     _check_u64(f"counter {name}", value)
-    return struct.pack(">BB", TAG_COUNTER, len(raw)) + raw + struct.pack(">Q", value)
+    return struct.pack(">B", TAG_COUNTER) + head + struct.pack(">Q", value)
 
 
 def canonical_bytes(
     composites: Iterable[Composite],
     targets: Iterable[Target],
-    counters: Mapping[str, int],
+    counters: Mapping[str, object],
 ) -> bytes:
     """Serialise the full state. Every composite present is included, dead or alive."""
     comp_list = sorted(composites, key=lambda c: c.id)
@@ -127,9 +141,13 @@ def canonical_bytes(
     tgt_list = sorted(targets, key=lambda t: t.id)
     if len({t.id for t in tgt_list}) != len(tgt_list):
         raise ValueError("duplicate target id")
-    missing = [n for n in REQUIRED_COUNTERS if n not in counters]
+    required = REQUIRED_COUNTERS + REQUIRED_FLOAT_COUNTERS
+    missing = [n for n in required if n not in counters]
     if missing:
         raise ValueError(f"missing required counters: {missing}")
+    extra = [n for n in counters if n not in required]
+    if extra:
+        raise ValueError(f"unlisted counters present (amend the list first): {extra}")
 
     out = bytearray()
     for c in comp_list:
@@ -144,6 +162,6 @@ def canonical_bytes(
 def substrate_hash(
     composites: Iterable[Composite],
     targets: Iterable[Target],
-    counters: Mapping[str, int],
+    counters: Mapping[str, object],
 ) -> str:
     return hashlib.sha256(canonical_bytes(composites, targets, counters)).hexdigest()

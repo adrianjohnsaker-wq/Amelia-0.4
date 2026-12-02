@@ -58,3 +58,19 @@ Also not in the record layout: `flag`, `reuse`, `depth`. They feed only the logg
 2. Confirm the exclusions in the table above, including whether `flag`/`reuse`/`depth` go in the composite record or are declared analysis-only.
 3. After the encoder is frozen, re-run the self-tests, the adapter self-test, and Pre-flight B. Record B hashes only then.
 4. Seal, then run 5100–5119 (not in this branch's scope, pending the seal).
+
+## Amendment A1 — applied to the encoder (pending operator freeze)
+
+- `zone` added as a uint64 counter (tag `0x03`).
+- `U` added as a finite float64 counter (new tag `0x04`, IEEE-754 big-endian). Its type is fixed by name: `REQUIRED_FLOAT_COUNTERS`. Integers and NaN/inf are refused for it.
+- `canonical_bytes` now refuses any counter not on the list, so an unlisted counter cannot be included silently.
+- Counter name length: uint8, guard raises above 255 bytes (unchanged).
+
+Re-run after A1:
+- Encoder tests: 19/19 pass, including U sensitivity at `1e-9` and `nextafter`, zone sensitivity, and type guards.
+- Harness self-test: all pass.
+- Real adapter, seed 3000, K = 1000: Pre-flight B passes with the amended encoder.
+- Leak test: a `U` perturbation on the graded path is now **detected** (was a false pass). A `zone` perturbation is detected.
+- Counter inspection, 1000 anchor steps: the remaining unlisted mutated counters are `changes, created, events, hits_count, ia_count, n_arch, n_pass_act, n_pass_aff, novel, sum_N, sum_d, sum_p, syz, viable_novel`. All are classified as derived or logged in the table above, and none feeds back into `p` or into composition. They must be named as excluded in the seal.
+
+Pre-flight B hashes are still NOT recorded. The encoder is amended but not yet frozen. Freezing it, and recording the B hashes against the frozen encoder, awaits operator confirmation.

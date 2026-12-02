@@ -133,6 +133,8 @@ class NDAX1Adapter(H.SubstrateAdapter):
             "connections_accepted_total": w.accepts,
             "composite_prune_count": w.n_retired,
             "shift_count": 0,            # anchor mode: no shift
+            "zone": w.zone,              # amendment A1: routing state
+            "U": float(w.U),             # amendment A1: controller EMA (float64)
         }
 
     # -- full numeric state, for the counter-inspection diff
