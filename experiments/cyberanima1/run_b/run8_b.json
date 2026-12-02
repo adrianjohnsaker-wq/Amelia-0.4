@@ -1,0 +1,64 @@
+{
+ "what": "RUN 8 (SPEC_RUN8.md): corrected stuck-versus-switched analysis for digit 9; not registered with the operator",
+ "replicates": 128,
+ "excluded_small_groups": 1,
+ "kept": 127,
+ "primary_difference_in_differences": {
+  "mean": 0.061565565446880174,
+  "sd": 0.045557579764777624,
+  "t": 15.229270086843085,
+  "n": 127,
+  "positive_in": 118,
+  "p": 1.1305081892301464e-52
+ },
+ "share_D_positive": 0.9291338582677166,
+ "within_live_switched_minus_stuck": {
+  "mean": 0.06069126928864364,
+  "sd": 0.03343288352843318,
+  "t": 20.45757940208715,
+  "n": 127,
+  "positive_in": 125
+ },
+ "within_uncued_switched_minus_stuck": {
+  "mean": -0.0008742961582365268,
+  "sd": 0.023861260048363968,
+  "t": -0.4129210819995159,
+  "n": 127,
+  "positive_in": 58
+ },
+ "live_minus_uncued_stuck": {
+  "mean": 0.009428482955864695,
+  "sd": 0.020859929637013497,
+  "t": 5.093670427176046,
+  "n": 127,
+  "positive_in": 90
+ },
+ "live_minus_uncued_switched": {
+  "mean": 0.07099404840274486,
+  "sd": 0.03832200911641084,
+  "t": 20.87735773496044,
+  "n": 127,
+  "positive_in": 123
+ },
+ "corrected_means": {
+  "live": {
+   "stuck": 0.010055969629270776,
+   "switched": 0.07074723891791442
+  },
+  "uncued": {
+   "stuck": 0.0006274866734060793,
+   "switched": -0.0002468094848304475
+  }
+ },
+ "group_sizes_median": {
+  "live": {
+   "stuck": 10313.0,
+   "switched": 441.0
+  },
+  "uncued": {
+   "stuck": 924.5,
+   "switched": 1772.0
+  }
+ },
+ "seconds": 1079
+}
