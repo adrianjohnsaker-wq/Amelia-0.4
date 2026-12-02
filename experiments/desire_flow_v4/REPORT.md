@@ -36,3 +36,20 @@ These are pilot descriptives. H1–H5 are not evaluated here.
 The pilot gate passes, but as noted above it is trivially satisfied. The confirmatory run on 8200–8249 is not run. Whether to run it on this basis is the operator's decision.
 
 Debug exposure, recorded in the registration: seeds 8100–8103 were run in debugging before the seal.
+
+## Amended pilot (seeds 8120–8139, fresh; gates per `AMENDMENT_1.md`, sealed at `771f0617`)
+
+| Gate | Result | Pass? |
+|---|---|---|
+| G-A processing detectable: C1 − C2 = +347, CI [216, 480] | lower bound > 0 | **pass** |
+| G-B topology detectable: C1 − C5 = +52, CI [18, 84] | excludes 0 | **pass** |
+| G-C viability informative: viable/event C1 0.994, C2 0.892 | both in (0.05, 0.95) | **fail** |
+| G-D output non-degenerate: min distinct (C1) 288 | ≥ 50 | pass |
+
+Fallbacks in processing runs: 0. Data: `pilot_amended_8120-8139.jsonl`; analysis: `analysis_pilot_amended.txt`.
+
+**Status: the confirmatory run on 8200–8249 is not licensed.** G-C failed. Under processing, flow-internal viability is nearly always satisfied, so it cannot discriminate processed outputs. The confirmatory run would not be informative about viability, and the amendment's rule is that it does not run.
+
+Descriptive, not inference: the topology effect is small (+52 per 10⁵), and the processing effect is large. The first pilot (8100–8119) gave topology +38; both pilots put the Numogram's advantage over a shuffled topology above zero, but by a small amount.
+
+**Operator decision needed.** The viability reference (flow-internal coupling) is the blocker. Any change to it is a new registration, not a change to this gate.
