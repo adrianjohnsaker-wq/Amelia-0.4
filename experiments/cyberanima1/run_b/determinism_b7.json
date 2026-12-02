@@ -1,0 +1,4 @@
+{
+ "what": "Z: live replicate 0 repeated; harvest and living-count arrays must match",
+ "pass": true
+}
