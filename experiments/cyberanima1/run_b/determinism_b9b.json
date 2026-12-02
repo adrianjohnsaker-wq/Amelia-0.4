@@ -1,7 +1,12 @@
 {
- "what": "Z: live dose-1 replicate 0 (seeds 69001, 69002) repeated; harvest, birth, death and blocked arrays must match. Also: the audit event leaves run 9 trajectories unchanged (seeds 67001, 67002, doses 1 and 4).",
- "repeat_same": true,
- "noninvasive_check": {
+ "what": "Gates for run 9b: G1 a live replicate repeats exactly; G2 the audit event leaves run 9 trajectories unchanged (seeds 67001, 67002, doses 1 and 4); G3 the ceiling binds at 90; G4 invariants and bookkeeping.",
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+ },
+ "G1_repeat_same": true,
+ "G2_noninvasive_vs_run9": {
   "1.0": {
    "P": true,
    "Q": true
@@ -11,5 +16,18 @@
    "Q": true
   }
  },
+ "G2_pass": true,
+ "G3_ceiling_check": {
+  "max_alive": [
+   90,
+   90
+  ],
+  "refusals": [
+   252.0,
+   527.0
+  ]
+ },
+ "G3_pass": true,
+ "G4_invariants_pass": true,
  "pass": true
 }
