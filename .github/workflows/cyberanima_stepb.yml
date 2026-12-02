@@ -1,0 +1,190 @@
+name: CYBERANIMA-1 step B (registered; RFC 3161 seal, pilot, then the run)
+
+# Registered as experiments/cyberanima1/run_b/SPEC_STEP_B_REG.md (proposed until the operator confirms its §3 and §4 and seals it).
+# Triggers, each a UTC time committed to one file on this branch:
+#   seal.stepb.trigger  RFC 3161 seal over the registration bundle (the specification, the driver, the engine, the Numogram and this workflow), once
+#   pilot.stepb.trigger DEVELOPMENT pilot in the pinned environment (Python 3.8, numpy 1.24.4, torch 1.8.1 CPU). Artifacts only; no result
+#   run.stepb.trigger   verify the seal and the sources, then the gates (determinism_stepb.json), then the test (run_stepb.json).
+#                       The test refuses unless run10b_b.json on this branch records primary_pass.
+# No database, no provider call and no secret. The engine is experiments/cybergothic/engine_r7 in this repository.
+
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths:
+      - 'experiments/cyberanima1/run_b/seal.stepb.trigger'
+      - 'experiments/cyberanima1/run_b/pilot.stepb.trigger'
+      - 'experiments/cyberanima1/run_b/run.stepb.trigger'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyberanima-stepb
+  cancel-in-progress: false
+
+env:
+  L: experiments/cyberanima1/run_b
+  SEALDIR: experiments/cyberanima1/run_b/seal_stepb
+  PIN: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9
+  CYBERANIMA_ENGINE: '${{ github.workspace }}/experiments/cybergothic/engine_r7'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  which:
+    runs-on: ubuntu-24.04
+    outputs:
+      kind: ${{ steps.k.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2, persist-credentials: false }
+      - id: k
+        run: |
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -qx "$L/seal.stepb.trigger"; then k=seal
+          elif echo "$changed" | grep -qx "$L/pilot.stepb.trigger"; then k=pilot
+          elif echo "$changed" | grep -qx "$L/run.stepb.trigger"; then k=run
+          else k=none; fi
+          echo "kind=$k" >> "$GITHUB_OUTPUT"
+
+  seal:
+    needs: which
+    if: needs.which.outputs.kind == 'seal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Seal (RFC 3161)
+        env: { PYTHONPATH: '${{ github.workspace }}/pin' }
+        run: |
+          set -euo pipefail
+          test ! -e "$SEALDIR/receipt.json"
+          python -m pip install -q -r pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); SD = pathlib.Path(os.environ['SEALDIR'])
+          sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          eng = pathlib.Path('experiments/cybergothic/engine_r7')
+          files = [str(L / n) for n in ('SPEC_STEP_B.md', 'SPEC_STEP_B_REG.md', 'stepb_engine.py', 'runb_engine.py',
+                                        'runb_lib.py', 'runb_control.py', 'runb4_lib.py')]
+          files += ['Numogram.py', 'FullNumogram.py']
+          files += sorted(str(p) for p in eng.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+          files += ['.github/workflows/cyberanima_stepb.yml']
+          b = {'schema': 'CY1_STEPB_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'run_environment': {'python': '3.8', 'numpy': '1.24.4', 'torch': '1.8.1+cpu'},
+               'engine': 'experiments/cybergothic/engine_r7',
+               'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in files]}
+          SD.mkdir(parents=True, exist_ok=True)
+          (SD / 'STEPB_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(SD / 'STEPB_BUNDLE.json')
+          Sealer().seal(SD, imprint)
+          assert Sealer().verify(SD, imprint)['status'] == 'PASS'
+          print('CY1_STEPB_SEALED', imprint, len(files), 'files')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$SEALDIR"
+          git commit -qm 'CYBERANIMA-1 step B registration sealed (RFC3161)'
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && exit 0; sleep $((2**i)); done
+          echo 'push failed after 4 attempts'; exit 1
+
+  pilot:
+    needs: which
+    if: needs.which.outputs.kind == 'pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Pinned environment (GOAL-RESPONSE-2)
+        run: |
+          python -m pip install 'numpy==1.24.4' 'torch==1.8.1+cpu' -f https://download.pytorch.org/whl/torch_stable.html
+          python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee "$L/ENV_STEPB_PILOT.txt"
+      - name: Development pilot (no result)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 stepb_engine.py pilot
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cyberanima1-stepb-pilot
+          path: |
+            experiments/cyberanima1/run_b/ENV_STEPB_PILOT.txt
+            experiments/cyberanima1/run_b/determinism_pilot.json
+            experiments/cyberanima1/run_b/PILOT_STEPB.json
+          if-no-files-found: ignore
+
+  verify:
+    needs: which
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Verify the seal and the sources
+        env: { PYTHONPATH: '${{ github.workspace }}/pin' }
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          SD = pathlib.Path(os.environ['SEALDIR'])
+          bundle = SD / 'STEPB_BUNDLE.json'
+          imprint = hashlib.sha256(bundle.read_bytes()).hexdigest()
+          assert Sealer().verify(SD, imprint)['status'] == 'PASS'
+          b = json.loads(bundle.read_text())
+          for item in b['sourceSHA256']:
+              assert hashlib.sha256(pathlib.Path(item['path']).read_bytes()).hexdigest() == item['sha256'], item['path']
+          print('CY1_STEPB_VERIFIED', imprint, len(b['sourceSHA256']), 'sources')
+          PY
+
+  run:
+    needs: [which, verify]
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Pinned environment (GOAL-RESPONSE-2)
+        run: |
+          python -m pip install 'numpy==1.24.4' 'torch==1.8.1+cpu' -f https://download.pytorch.org/whl/torch_stable.html
+          python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee "$L/ENV_STEPB.txt"
+      - name: Gates (determinism_stepb.json)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 stepb_engine.py determinism
+      - name: Test (step B)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 stepb_engine.py test
+      - name: Commit the outputs
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for f in "$L/ENV_STEPB.txt" "$L/determinism_stepb.json" "$L/run_stepb.json"; do [ -f "$f" ] && git add "$f"; done
+          git commit -qm 'CYBERANIMA-1 step B outputs (registered run on Actions)' || echo 'nothing to commit'
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && exit 0; sleep $((2**i)); done
+          echo 'push failed after 4 attempts'; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cyberanima1-stepb
+          path: |
+            experiments/cyberanima1/run_b/ENV_STEPB.txt
+            experiments/cyberanima1/run_b/determinism_stepb.json
+            experiments/cyberanima1/run_b/run_stepb.json
+          if-no-files-found: ignore

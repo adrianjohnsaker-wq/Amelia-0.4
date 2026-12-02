@@ -1,0 +1,482 @@
+[
+ {
+  "pair": 0,
+  "C": 90,
+  "feed": false,
+  "T": 65206,
+  "extinct_at": 65206,
+  "living_end": 0,
+  "reseats": 4028,
+  "stock_tail": null
+ },
+ {
+  "pair": 0,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 74,
+  "reseats": 7741,
+  "stock_tail": 0.4075149999999985
+ },
+ {
+  "pair": 0,
+  "C": 180,
+  "feed": false,
+  "T": 65206,
+  "extinct_at": 65206,
+  "living_end": 0,
+  "reseats": 4028,
+  "stock_tail": null
+ },
+ {
+  "pair": 0,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 122,
+  "reseats": 7610,
+  "stock_tail": 0.3099799999999992
+ },
+ {
+  "pair": 0,
+  "C": 360,
+  "feed": false,
+  "T": 65206,
+  "extinct_at": 65206,
+  "living_end": 0,
+  "reseats": 4028,
+  "stock_tail": null
+ },
+ {
+  "pair": 0,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 310,
+  "reseats": 7719,
+  "stock_tail": 0.2815066666666669
+ },
+ {
+  "pair": 1,
+  "C": 90,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 13,
+  "reseats": 7655,
+  "stock_tail": 0.1368299999999999
+ },
+ {
+  "pair": 1,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 90,
+  "reseats": 7689,
+  "stock_tail": 0.24544666666666656
+ },
+ {
+  "pair": 1,
+  "C": 180,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 38,
+  "reseats": 7603,
+  "stock_tail": 0.058919999999999945
+ },
+ {
+  "pair": 1,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 176,
+  "reseats": 7654,
+  "stock_tail": 0.4034166666666656
+ },
+ {
+  "pair": 1,
+  "C": 360,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 38,
+  "reseats": 7603,
+  "stock_tail": 0.058919999999999945
+ },
+ {
+  "pair": 1,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 358,
+  "reseats": 7742,
+  "stock_tail": 0.43348999999999943
+ },
+ {
+  "pair": 2,
+  "C": 90,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 26,
+  "reseats": 7710,
+  "stock_tail": 0.3994933333333331
+ },
+ {
+  "pair": 2,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 34,
+  "reseats": 7799,
+  "stock_tail": 0.32945833333333313
+ },
+ {
+  "pair": 2,
+  "C": 180,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 26,
+  "reseats": 7710,
+  "stock_tail": 0.3994933333333331
+ },
+ {
+  "pair": 2,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 130,
+  "reseats": 7859,
+  "stock_tail": 0.28997166666666596
+ },
+ {
+  "pair": 2,
+  "C": 360,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 26,
+  "reseats": 7710,
+  "stock_tail": 0.3994933333333331
+ },
+ {
+  "pair": 2,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 349,
+  "reseats": 7926,
+  "stock_tail": 0.4266633333333286
+ },
+ {
+  "pair": 3,
+  "C": 90,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 22,
+  "reseats": 7601,
+  "stock_tail": 0.20088666666666666
+ },
+ {
+  "pair": 3,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 85,
+  "reseats": 7570,
+  "stock_tail": 0.4433616666666591
+ },
+ {
+  "pair": 3,
+  "C": 180,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 38,
+  "reseats": 7708,
+  "stock_tail": 0.12043666666666665
+ },
+ {
+  "pair": 3,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 176,
+  "reseats": 7512,
+  "stock_tail": 0.35238166666666665
+ },
+ {
+  "pair": 3,
+  "C": 360,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 38,
+  "reseats": 7708,
+  "stock_tail": 0.12043666666666665
+ },
+ {
+  "pair": 3,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 356,
+  "reseats": 7478,
+  "stock_tail": 0.4314616666666629
+ },
+ {
+  "pair": 4,
+  "C": 90,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 23,
+  "reseats": 7522,
+  "stock_tail": 0.2598933333333332
+ },
+ {
+  "pair": 4,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 90,
+  "reseats": 7412,
+  "stock_tail": 0.23103833333333157
+ },
+ {
+  "pair": 4,
+  "C": 180,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 23,
+  "reseats": 7522,
+  "stock_tail": 0.2598933333333332
+ },
+ {
+  "pair": 4,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 180,
+  "reseats": 7411,
+  "stock_tail": 0.3526016666666667
+ },
+ {
+  "pair": 4,
+  "C": 360,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 23,
+  "reseats": 7522,
+  "stock_tail": 0.2598933333333332
+ },
+ {
+  "pair": 4,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 286,
+  "reseats": 7501,
+  "stock_tail": 0.37481166666666715
+ },
+ {
+  "pair": 5,
+  "C": 90,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 20,
+  "reseats": 7460,
+  "stock_tail": 0.4325099999999999
+ },
+ {
+  "pair": 5,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 34,
+  "reseats": 7510,
+  "stock_tail": 0.6672583333333292
+ },
+ {
+  "pair": 5,
+  "C": 180,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 20,
+  "reseats": 7460,
+  "stock_tail": 0.4325099999999999
+ },
+ {
+  "pair": 5,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 180,
+  "reseats": 7445,
+  "stock_tail": 0.29582000000000014
+ },
+ {
+  "pair": 5,
+  "C": 360,
+  "feed": false,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 20,
+  "reseats": 7460,
+  "stock_tail": 0.4325099999999999
+ },
+ {
+  "pair": 5,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 359,
+  "reseats": 7460,
+  "stock_tail": 0.1520783333333335
+ },
+ {
+  "pair": 6,
+  "C": 90,
+  "feed": false,
+  "T": 8144,
+  "extinct_at": 8144,
+  "living_end": 0,
+  "reseats": 397,
+  "stock_tail": null
+ },
+ {
+  "pair": 6,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 86,
+  "reseats": 7549,
+  "stock_tail": 0.2960583333333336
+ },
+ {
+  "pair": 6,
+  "C": 180,
+  "feed": false,
+  "T": 8144,
+  "extinct_at": 8144,
+  "living_end": 0,
+  "reseats": 397,
+  "stock_tail": null
+ },
+ {
+  "pair": 6,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 180,
+  "reseats": 7358,
+  "stock_tail": 0.4035249999999993
+ },
+ {
+  "pair": 6,
+  "C": 360,
+  "feed": false,
+  "T": 8144,
+  "extinct_at": 8144,
+  "living_end": 0,
+  "reseats": 397,
+  "stock_tail": null
+ },
+ {
+  "pair": 6,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 221,
+  "reseats": 7480,
+  "stock_tail": 0.34735999999999956
+ },
+ {
+  "pair": 7,
+  "C": 90,
+  "feed": false,
+  "T": 87287,
+  "extinct_at": 87287,
+  "living_end": 0,
+  "reseats": 5513,
+  "stock_tail": null
+ },
+ {
+  "pair": 7,
+  "C": 90,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 64,
+  "reseats": 7664,
+  "stock_tail": 0.3420949999999996
+ },
+ {
+  "pair": 7,
+  "C": 180,
+  "feed": false,
+  "T": 87287,
+  "extinct_at": 87287,
+  "living_end": 0,
+  "reseats": 5513,
+  "stock_tail": null
+ },
+ {
+  "pair": 7,
+  "C": 180,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 168,
+  "reseats": 7604,
+  "stock_tail": 0.25436000000000036
+ },
+ {
+  "pair": 7,
+  "C": 360,
+  "feed": false,
+  "T": 87287,
+  "extinct_at": 87287,
+  "living_end": 0,
+  "reseats": 5513,
+  "stock_tail": null
+ },
+ {
+  "pair": 7,
+  "C": 360,
+  "feed": true,
+  "T": 120960,
+  "extinct_at": null,
+  "living_end": 359,
+  "reseats": 7708,
+  "stock_tail": 0.22170333333333378
+ }
+]
