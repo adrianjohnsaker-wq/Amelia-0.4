@@ -1,0 +1,103 @@
+{
+ "what": "RUN 6 (SPEC_RUN6.md): population and survival check; focus-rule subgroup check; not registered with the operator",
+ "replicates": 64,
+ "seeds": "P 60001 + 2r, Q 60002 + 2r",
+ "tests": {
+  "S1_population": {
+   "mean": 143.01095312500001,
+   "sd": 7.554896188328376,
+   "t": 151.43657788011845,
+   "n": 64,
+   "positive_in": 64,
+   "p": 0.0,
+   "sides": "two-sided"
+  },
+  "S3_composition": {
+   "mean": 0.007241727019629862,
+   "sd": 0.07595368498814689,
+   "t": 0.7627518818353564,
+   "n": 64,
+   "positive_in": 37,
+   "p": 0.4456113827813456,
+   "sides": "two-sided"
+  },
+  "M1_mechanism": {
+   "mean": 0.02033193669534855,
+   "sd": 0.014405105327285938,
+   "t": 11.291517130019784,
+   "n": 64,
+   "positive_in": 62,
+   "p": 7.226016197420701e-30,
+   "sides": "one-sided"
+  }
+ },
+ "holm": {
+  "S1_population": {
+   "threshold": 0.016666666666666666,
+   "significant": true
+  },
+  "M1_mechanism": {
+   "threshold": 0.025,
+   "significant": true
+  },
+  "S3_composition": {
+   "threshold": 0.05,
+   "significant": false
+  }
+ },
+ "population": {
+  "alive_mean_live": 166.47686328125,
+  "alive_mean_uncued": 23.465910156249997,
+  "births_live": 2993.65625,
+  "births_uncued": 1147.921875,
+  "starvation_deaths_live": 49.296875,
+  "starvation_deaths_uncued": 59.15625,
+  "share_A_live": 0.37044385883371367,
+  "share_A_uncued": 0.3632021318140839
+ },
+ "mechanism": {
+  "effect_A": {
+   "mean": 0.02251069378686759,
+   "sd": 0.013036942278581211,
+   "t": 13.81348068026724,
+   "n": 64,
+   "positive_in": 64
+  },
+  "effect_B": {
+   "mean": 0.002178757091519037,
+   "sd": 0.008909111248756508,
+   "t": 1.9564304727461006,
+   "n": 64,
+   "positive_in": 36
+  },
+  "effect_digit6": {
+   "mean": 0.05589682321827863,
+   "sd": 0.02014612279882621,
+   "t": 22.19655812741711,
+   "n": 64,
+   "positive_in": 64
+  },
+  "effect_digit7": {
+   "mean": 0.003210993255039537,
+   "sd": 0.01453732306925007,
+   "t": 1.7670341312461075,
+   "n": 64,
+   "positive_in": 37
+  },
+  "effect_digit9": {
+   "mean": 0.011624305655313152,
+   "sd": 0.009722163305404949,
+   "t": 9.565200904494764,
+   "n": 64,
+   "positive_in": 57
+  },
+  "live_A": 0.02331185475949245,
+  "uncued_A": 0.0008011609726248604,
+  "live_B": 0.002938089735176781,
+  "uncued_B": 0.000759332643657744
+ },
+ "bookkeeping_all_pass": true,
+ "invariants_all_pass": true,
+ "void": false,
+ "seconds": 570
+}
