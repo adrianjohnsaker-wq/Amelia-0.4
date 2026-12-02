@@ -1,30 +1,27 @@
-# Seed allocation — consumed ranges and proposed amendment
+# Seed allocation — consumed ranges (verified against run files)
 
-Status: a note, not a sealed amendment. The seal's seed allocation document is not in this repository, so the amendment below is proposed for the operator to adopt or reject.
+Status: record of consumed seeds, verified from the seed fields in each run file on `origin/ccr-9657afc8-pvj8qj` and in `experiments/ndax1/pilot_5100/`. No amendment is adopted here. Nothing is licensed for a new run by this note.
 
-## Consumed ranges (from the sealed records in `origin/ccr-9657afc8-pvj8qj` and this branch)
+| Range | Run file / use | Status |
+|---|---|---|
+| 1–4 | `pilot/pilot_seeds1-4.jsonl`, `pilot_1b/` (Stage 1 pilot) | consumed |
+| 1000–1049 | `results/runs.jsonl` (Stage 1 main) | consumed |
+| 2000–2049 | `results/stage1b/runs.jsonl` (1b) | consumed |
+| 3000–3049 | `results/stage1c/runs.jsonl` (1c confirmatory); 3000–3004 also Pre-flight A and B | consumed; never reuse |
+| 3900–3903 | `stage1c/pilot_3900-3903.jsonl` (1c calibration pilot) | consumed |
+| 4000–4019 | `stage2a/pilot_4000-4019.jsonl` (2a pilot; anchor amended, valid) | consumed |
+| 5000–5079 | `stage2a/extension_5000-5079.jsonl` (2a extension) | consumed |
+| 5100–5119 | `pilot_5100/runs.jsonl` (unregistered 1c replication on `8debbeb7`) | **consumed; not the 2b pilot** |
+| 6000–6019 | `stage2b_pilot_6000-6019.jsonl` (2b recovery pilot under `RULES_2b_pilot.md`; analysis `REPORT_2b_pilot.md`, outputs degenerate) | **consumed; pilot analysis complete; not decision-grade** |
+| 7000–7019 | `stage2b_cal/calibration_7000-7019.jsonl` (2b graded calibration; Option 3 in `REPORT_2b_cal.md`) | consumed |
 
-| Range | Used for |
-|---|---|
-| 2000–2049 | 1b (per the 1c registration's "shared" reference) |
-| 3000–3004 | Pre-flight A (anchor) and Pre-flight B (seed 3000) |
-| 3000–3049 | 1c confirmatory (never reused) |
-| 3900–3903 | 1c calibration pilot |
-| 4000–4019 | 2a pilot |
-| 5000–5079 | 2a extension |
-| 5100–5119 | **Unregistered 1c replication, run on `8debbeb7`. Consumed.** |
-| 6000–6019 | **2b pilot** (`stage2b_pilot_6000-6019.jsonl`, `RULES_2b_pilot.md`) |
-| 7000–7019 | 2b calibration |
+## Corrections to the earlier allocation
 
-## Conflict to resolve before the 2b pilot
+- 5000–5019 was not a withdrawn pilot. The 2a extension used 5000–5079.
+- 6000–6019 is the 2b pilot, not a withdrawn or exploratory run. Its analysis is on record.
+- 6020–6069 is not reserved. No confirmatory 2b registration is licensed (see `REPORT_2b_pilot.md` and `REPORT_2b_cal.md`).
+- Stage 1 main seeds 1000–1049 were not in the earlier list.
 
-The operator plan keeps the confirmatory range at **6000–6049**. The repository records that **6000–6019 was used by the 2b pilot**, and `RULES_2b_pilot.md` says confirmatory seeds must be fresh. So 6000–6049 cannot stay unchanged. The confirmatory range must be redefined, and 6000–6019 must be excluded.
+## Not decided here
 
-## Proposed amendment (for adoption)
-
-- Reason: pilot range 5100–5119 consumed by an unregistered 1c replication run on `8debbeb7`. The pilot is reallocated to fresh seeds.
-- Pilot: 5100–5119 → **5200–5219**.
-- Extension: 5120–5139 → **5220–5239**.
-- Confirmatory: 6000–6049 → **not 6000–6019**. Proposed: **6020–6069**, to be confirmed.
-
-No 2b pilot has been run on any of these ranges. The 2b pilot itself is not sealed (see the calibration outcome, Option 3).
+Whether any new 2b registration is made, and on which seeds. That depends on the operator's decision on the 2b status.
