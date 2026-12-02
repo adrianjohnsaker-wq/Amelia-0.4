@@ -1,0 +1,15 @@
+{
+ "what": "Z: live dose-1 replicate 0 (seeds 69001, 69002) repeated; harvest, birth, death and blocked arrays must match. Also: the audit event leaves run 9 trajectories unchanged (seeds 67001, 67002, doses 1 and 4).",
+ "repeat_same": true,
+ "noninvasive_check": {
+  "1.0": {
+   "P": true,
+   "Q": true
+  },
+  "4.0": {
+   "P": true,
+   "Q": true
+  }
+ },
+ "pass": true
+}
