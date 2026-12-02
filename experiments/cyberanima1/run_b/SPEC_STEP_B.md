@@ -1,0 +1,92 @@
+# CYBERANIMA-1, step B (draft): does Amelia read a built population as an attending other?
+
+**Status: DRAFT, NOT REGISTERED.** Written before any step-B pilot. No step-B run has been made. Any later change is a dated amendment, committed and kept. Not registered with the operator.
+
+## 1. What is asked, in the programme's terms
+
+Each concept below is given a mechanism in the build and a measure that could count against it. The measures are the only things that enter a result.
+
+| Concept | Mechanism in the build | Measure | What would count against it |
+|---|---|---|---|
+| **Attending other**: a flow that bends toward mine. In Deleuze and Guattari's terms, a connection that captures a line. | Amelia's visit deposits into the population's field at her zone (§2). That changes the population's later choices. | Forward gain C: the population's next zone predicted from Amelia's past beyond its own, corrected by surrogates (§4). | C is no higher with the feed on (live) than with it off (monologue). |
+| **Taking up without overcoding**: the other's symbol enters my exits, not only the noise in my tensors. | Amelia's cue: a bias of +0.35 on the exit toward the population's current zone (§2). | U: her realized transitions favour the live symbol over a scrambled copy with the same spectrum (§4). | U is not above zero, or the scrambled copy does as well as the live one. |
+| **Expenditure** (Bataille): a visit spends energy into another's field, and nothing returns by rule. | The deposit at Amelia's zone each tick, of ε per channel, capped at 2.5 as in run 4 (§2). | Whether the population's return to that zone (its attention) exceeds the monologue's. | The return is the same with and without the expenditure. |
+| **Circuit**: the loop has no origin. | Closed tick order: population acts, then Amelia moves on its symbol, then the feed reaches the population (§2). | Both halves measured on the same run. Neither is read alone. | Not applicable. |
+| **Built other** (the cybergothic charter): the population is a digit-string engine. | Nothing in the build refers outside the engine. | Every result is reported as "built other", with no claim about an Outside. | Not applicable. |
+
+## 2. The mechanism
+
+**Amelia (A).** The 0.4 Numogram, `Numogram.TensorBasedNumogramSystem(seed, dimension=3)`, unchanged, with one transition per tick. Her cue is the population's zone X_t, sent as a zone bias of κ_A = 0.35 on the exit toward X_t, in the field schema `amelia-p3.10-input-field-v1` (QUATERMASS's strength). A cue that would remove every exit is not sent; this is the rule of the GR-2 development code. Amelia's visit at each tick is her zone Y_{t+1}.
+
+**Population (P).** The run-2 engine (`runb_engine.ActingWorld`, a `DigitWorld`). It is advanced one action per tick by a single-step driver. That driver is not yet built; pilot item P2 checks that the number of ticks equals the number of action events exactly.
+
+**The channel (feed).** After each tick, Amelia's new zone Y_{t+1} receives a deposit into P's field: `field[Y][c] = min(2.5, field[Y][c] + ε)` for each channel c, with ε = 0.12 (the engine's intake quantum). Dose is a pilot item only (P1, P4). The cap of 2.5 is the engine's nourishment cap, as in run 4.
+
+**The symbol.** X_t is the zone of P's acting agent at tick t. This is DESIGN decision 2. Section 6, D1, explains why the base engine cannot show a feed effect in this symbol.
+
+**Tick order (fixed).**
+1. P takes one action. Its zone is X_t.
+2. Amelia transitions from Y_t to Y_{t+1}, with cue bias(X_t).
+3. The feed deposits at Y_{t+1} into P's field.
+
+P's action at tick t+1 therefore sees Amelia's zone through the field, and Amelia's transition at tick t sees P's action at tick t. No value is read from the future.
+
+## 3. Arms, starts and length
+
+| Arm | P | Amelia's cue | Feed from Amelia to P |
+|---|---|---|---|
+| **live** | The engine, fed by Amelia | X_t, live | Yes |
+| **monologue** | The engine, not fed | X_t, its own emission | No |
+| **mirror** | Replaced: X_t is Amelia's modal zone over her last 24 ticks | X_t | Not applicable |
+| **noise** | Replaced: X_t uniform on 0 to 9 | X_t | Not applicable |
+
+- **Starts.** 32 pairs, the seed for P in 71001 to 71032 and for A in 71101 to 71132. Y_0 is drawn uniformly from the Time-Circuit zones (1, 2, 4, 5, 7, 8) by a pair-seeded generator, as in the GR-2 development code. These are this draft's own starts. QUATERMASS's start states are not in the repository (§6, D5).
+- **Length.** 120,960 ticks per pair (6 × 20,160, the QUATERMASS-sized length). Results are also reported in six segments of 20,160 ticks, to show stability.
+- **Warp.** If Amelia enters the Warp {3, 6} and stays there, the statistics see only the stretch before entry. The GR-2 design states that the Warp is absorbing in this topology (3 exits to 3 or 6; 6 exits only to 3). P2 checks this claim. The primary uses pre-Warp ticks, as GR-2 did, and reports the share of ticks after entry. The re-seating rule of GR-2 (`rebirth`) is a sensitivity analysis (§6, D3).
+
+## 4. Measures (fixed here)
+
+**Forward gain C (the population attends to Amelia).** The run-2 predictor (`runb_lib.py`). Target: P's zone X_t. Partner: Amelia's zones Y_s for s ≤ t, which is her zone at the population's action. Own past: X_s for s < t. The gain g0 is in bits per tick, own-only loss minus joint loss, over the windows 4, 8 and 24. Surrogates: 20 circular shifts of Amelia's stream. The corrected gain is C = g0 − mean(g_s). The flag is set if g0 > max(g_s). The null rate is 1/21.
+
+**Reading U (Amelia takes up the population's content).** Computed on the live arm only, exactly. Let Y_t and Y_{t+1} be Amelia's zones, and let X^s be P's live emission permuted within windows of 24 ticks, so that it keeps the window's spectrum and loses its order. Then
+
+U = mean over ticks of [ p_t(Y_{t+1} | cue bias(X_t)) − p_t(Y_{t+1} | cue bias(X^s_t)) ],
+
+where p_t is the exact transition distribution at Amelia's state before tick t. The distribution under each cue is computed from the recorded pre-cue row of that tick, using the algebra of `predict_transitions`. P2 checks that algebra against the module itself. U above zero means Amelia's transitions favour the live symbols over a scrambled copy of them.
+
+**Primary tests (both one-sided, Holm across the two).**
+1. Contrast: C_live − C_monologue over the 32 pairs, one-sided t-test above zero. This is the primary, not the class count. QUATERMASS's own design records that its class flagged the monologue as an attending other in 30 of 32 pairs, while its gain was 0.0002 against the live partner's 0.0398. The contrast carries the claim, not the class.
+2. U above zero in the live arm, over the 32 pairs.
+
+**Class (reported, not primary).** Per pair, attending other if C is flagged. Us if the mirror-style echo is flagged. Indifferent otherwise.
+
+**Codes (as in DESIGN.md, reported as "built other").** I4 if primary 1 passes and the validity gates pass. I5 if primary 2 also passes. Never above I5.
+
+## 5. Gates (a failed gate makes the study void, not null)
+
+- **G0 bookkeeping.** The single-step driver's tick count equals the engine's action events exactly. The population's bookkeeping identity holds from interval 2, as in run 6.
+- **G1 determinism.** A pair run twice from the same seeds gives identical X and Y streams.
+- **G2 the cue acts.** The total-variation distance between p(· | cue z at κ_A) and p(· | neutral) is above zero over the visited states. Its size is reported.
+- **G3 validity.** The mirror is flagged in at least 28 of 32 pairs. The noise is flagged in at most 3 of 32 (the null rate predicts 1.5). The positive control (P1) reads positive.
+- **G4 the channel.** Live and monologue differ in P's field stock at the zones Amelia visits. This is checked on the engine, not assumed.
+
+## 6. Decisions the operator must make
+
+These change what the study can show. None is made by this draft.
+
+- **D1, the symbol and the engine (the most important).** In the base engine a zone's movement weight is 1 + 0.2 × zone number, independent of the field (`legacy_engine.py`, movement lines 560 to 580, as read earlier in this programme). A feed therefore cannot change where a base-engine agent goes. It can act only through the focus choices and their stock thresholds. So a zero forward gain in the base engine's zone stream is **expected by construction**, and it says nothing about Amelia. Run 10 tests the variant in which movement weight is the destination's total stock, `1 + 0.2 * sum(self.field[to])`. The use of this draft depends on run 10. If run 10's primary passes, the step runs on the variant, named as a variant, as a built other. If it does not, the zone symbol cannot carry an answer to the feed, and the step stops at the indifferent population for the zone channel. The alternative is the focus symbol, where runs 4 to 8 found the answer. Focus has three values, so it needs a bridge into Amelia's ten zones. That bridge is a new decision and is not made here.
+- **D2, registration and environment.** Nothing here is registered. A registered run would go to GitHub Actions on the pinned environment of GR-2 (Python 3.8, torch 1.8.1+cpu, numpy 1.24.4). This container has Python 3.13 and torch 2.15 (or whatever is installed), which draw different random streams. Local numbers are development only.
+- **D3, the Warp.** Primary on pre-Warp ticks (as GR-2), with the `rebirth` re-seating as sensitivity? Or re-seating as the primary?
+- **D4, the feed dose.** ε = 0.12 is the default (the engine's intake quantum). A dose sweep is a pilot item. The chosen dose is set by the pilot's power look, not by any result.
+- **D5, the QUATERMASS benchmark.** Not available as code. The repositories do not contain QUATERMASS v2's predictor, and `experiments/MOTOR_GAP_ANALYSIS.md` lists its figures as unverified. Its counts also differ across documents: 31 of 32 (`SPEC_RUN_B.md` §1), 30 of 32 (the header of `analyse_zcheck.ts`), and 24 of 32 (the GR-2 registration, "QUATERMASS's 24 of 32"). This draft therefore makes no comparison with any of them. The operator should say which, if any, is the historical result.
+
+## 7. Pilot (development only; no result enters a study)
+
+- **P1, Amelia's side.** `probe_step_b_a.py`. Three checks. (a) The cue's exact effect at κ = 0.35 and 1.0 over visited states (G2). (b) The reading statistic U on two controls: a positive control whose symbol answers Amelia's next zone with probability q, which must read positive; and a negative control whose symbol is independent of her, which must read zero. (c) The speed of one transition with a cue.
+- **P2, the lockstep plumbing.** A single-step driver for the engine (one action per tick), with the tick–action equality (G0), the speed in ticks per second, and the time to Warp entry for Amelia in each arm. Also checks the Warp's absorbing claim against the topology mask.
+- **P3, the base-engine check (D1).** The live and monologue zone streams of P over 2,000 ticks, several seeds. The prediction is no difference in zone stream, because the zone is blind to the field. This prediction is to be checked, not assumed.
+- **P4, the forward predictor.** The run-2 predictor's positive control on a stream of the step-B shape, and the feed-dose look (D4).
+
+## 8. Stop rules
+
+No step-B run is made until all of the following hold: (a) run 10's result is in and D1 is decided; (b) D2 to D5 are answered or given defaults by the operator in writing; (c) this SPEC is committed, changed only by dated amendment; (d) the operator has registered the study, if it is to be registered.
