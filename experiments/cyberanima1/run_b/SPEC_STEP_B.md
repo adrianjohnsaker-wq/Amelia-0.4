@@ -116,3 +116,11 @@ A2's dose was one deposit per interval. The step-B lockstep deposits on every ti
 - **Saturation.** At the step-B dose the feed holds the visited zones at the engine's cap: the mean stock over the last 1,000 ticks is 2.44 to 2.47 against a cap of 2.5, where the monologue has 0.08 and 0.80. The population's living count is 14 to 38 in the monologue and 178 to 179 in the live arm. So ε = 0.12 per tick is a saturating dose, and every deposit beyond the cap is refused. That refused surplus is the same quantity as the cap refusals that run 9 counts. D4 (the dose) must therefore be settled by a dose look that reports saturation as well as the statistics; the pilot P4 includes doses of 0.12, 0.02 and 0.005 per tick, and a smaller dose is not excluded.
 
 D1 is supported for the zone-specific measure at both the low and the step-B rates. The engine choice (variant or focus) stays open until run 10 reports. D4 is open. Nothing in this amendment is a study result.
+
+## 12. Amendment A4 (correction of the base walk; made 2 December 2026, before any step-B run)
+
+The mechanism given in §6, D1 is wrong for the engine the runs use. §6 said that the base engine's zone movement weight is 1 + 0.2 × zone number. That is the legacy engine's default, `weight_mode == "weighted"`. The digit worlds run with `weight_mode == "uniform"`, so the walk picks uniformly among the exits. It is blind to zone number and to stock alike. Flights out of the Warp use the resource proxy (`self.resources`), which the field does not touch.
+
+- **What stands.** The base zone stream is field-blind by construction, as D1 concluded. The probes P3 and P3b measured the zone effect directly and found none (A2 and A3). Their conclusion does not depend on the wrong mechanism.
+- **What is corrected.** The mechanism. The base walk is uniform, not weighted by zone number. The first run 10 variant patched the weighted branch, which these worlds never run, so its result is void (`SPEC_RUN10_A1.md`).
+- **Consequence for D1.** The variant that tests whether form follows matter is run 10's, now patched on the uniform walk: exits weighted by destination stock. Its valid result decides the first branch of D1. The run is still in progress at the time of this amendment.
