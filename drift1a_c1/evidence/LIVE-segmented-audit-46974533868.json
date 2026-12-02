@@ -1,0 +1,74 @@
+{
+  "audited_commit": "eb1a2eab987888d004f5b0c81ba33487b5cb1c2d",
+  "audited_head": "0e4c4db7b9d76c199e992caf5575615b78199e48361d797fb87763686d547368",
+  "audited_ticks": 63096,
+  "checks": {
+    "openssl_timestamp": {
+      "exit_code": 0,
+      "output": "Using configuration from /usr/lib/ssl/openssl.cnf\nVerification: OK\n",
+      "status": "PASS"
+    },
+    "record_ancestry": {
+      "exit_code": 0,
+      "output": "",
+      "status": "PASS"
+    },
+    "segmented_replay": {
+      "exit_code": 0,
+      "output": "{\n  \"chunks\": 176,\n  \"digest_mismatch\": [],\n  \"exact_replay\": true,\n  \"failed\": [],\n  \"head\": \"0e4c4db7b9d76c199e992caf5575615b78199e48361d797fb87763686d547368\",\n  \"missing\": [],\n  \"planned_chunks\": 176,\n  \"planned_ticks\": 63096,\n  \"shards\": 8,\n  \"ticks\": 63096\n}\n",
+      "status": "PASS"
+    }
+  },
+  "chunk_count": 176,
+  "executed_at_unix": 1796249853.4480083,
+  "limitations": [
+    "Audit results are recorded verbatim with exit codes; a failed check is never reported as passing.",
+    "Ticks admitted after the audited commit are not covered by this audit."
+  ],
+  "method": "Genesis seal, frozen-file digests and the full chunk chain verified by the frozen Engine; each chunk then replayed exactly from the previous chunk's committed arm states (fresh genesis graphs for chunk 0), after requiring restore(snapshot) to reproduce those states.",
+  "schema": "C1-live-segmented-audit-status-1",
+  "segment_jobs": "success",
+  "shards": [
+    {
+      "first": 0,
+      "last": 29,
+      "shard": 0
+    },
+    {
+      "first": 30,
+      "last": 57,
+      "shard": 1
+    },
+    {
+      "first": 58,
+      "last": 81,
+      "shard": 2
+    },
+    {
+      "first": 82,
+      "last": 101,
+      "shard": 3
+    },
+    {
+      "first": 102,
+      "last": 120,
+      "shard": 4
+    },
+    {
+      "first": 121,
+      "last": 140,
+      "shard": 5
+    },
+    {
+      "first": 141,
+      "last": 158,
+      "shard": 6
+    },
+    {
+      "first": 159,
+      "last": 175,
+      "shard": 7
+    }
+  ],
+  "workflow_run": "46974533868"
+}
