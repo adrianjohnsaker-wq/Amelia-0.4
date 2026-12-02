@@ -2,6 +2,10 @@
 
 Source: `ndax1c.py` main at `8debbeb7bb12d3f28e313c0cdc9cfcd2c37af95c`, `--seed-start 5100 --seed-end 5120`, 4 workers. 400 rows = 20 seeds × 20 cells. Output: `runs.jsonl`.
 
+**Label.** Unregistered 1c replication on seeds 5100–5119, not the Stage 2b recovery pilot. Seeds 5100–5119 are consumed. See `README.md`.
+
+**Composition (verified).** 400 rows, 20 distinct cells. All `viab_level = moderate` and `depth_cap = uncapped`: off, deficit and random at α = 0 across three cores (9); active at α ∈ {1, 2, 4} across three cores (9); and active α = 2 with θ = 0.5 and θ = 1.5 on the true core (2). No strict or lax viability arm is present, so the narrow yield band is expected.
+
 **Configuration caveat.** No registration for seeds 5100–5119 exists in the repository. This run uses the sealed 1c main's default cells (uncapped, moderate viability). It is a raw run with no pre-registered analysis. Nothing here is a confirmatory or decision-grade result.
 
 | Cell | n | Pooled yield (ia / accepts) |
