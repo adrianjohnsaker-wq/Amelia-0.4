@@ -51,3 +51,10 @@ One-sided paired test that mean(D) > 0 at alpha = 0.05 (normal approximation). D
 ## 9. Not in this run
 
 The reverse direction, digits other than 9, doses other than 1, and any claim about the Outside.
+
+## Amendment A1 (written after Gate 4 failed; before any placebo gate or test run)
+
+- **What happened.** Gate 4 (64 isolated pairs, seeds 64001 onward) failed its absolute criterion for both groups. The stuck mean was +0.00247 (t 1.05) and the switched mean was −0.00137 (t −0.89), against |mean| < 0.0005. At 64 pairs the standard errors are about 0.0024 and 0.0015, several times the criterion, so the criterion could not separate bias from noise at this sample size. The error was mine: I set the criterion without computing the standard error of the group-level measure. The failing record is kept (`gate4_b8.json`). No test was run.
+- **Change.** The primary statistic is a difference in differences, D. D cancels any bias common to the two groups within a mode, so the gate should calibrate D itself, at the test's sample size. Gate 4 is replaced by a **placebo gate (Gate 4′)**. Each replicate has two independent uncued arms: arm A (seeds 65001 + 2r and 65002 + 2r) plays the role of live, and arm B (seeds 66001 + 2r and 66002 + 2r) plays the role of uncued, for r = 0 to 127. D_placebo is computed exactly as the primary. The gate passes if the two-sided one-sample t-test on D_placebo does not reject at 0.05 (|t| < 1.96), which controls the test's false-positive rate under no coupling.
+- **Unchanged.** The primary test and its one-sided criterion, the test seeds (63001 onward, not yet used), and the exclusion rule for small groups.
+- **Why this is not tuning.** The statistic is the primary itself, the placebo measures its size directly, and the sample size is the test's. This amendment is committed before the placebo gate is run.

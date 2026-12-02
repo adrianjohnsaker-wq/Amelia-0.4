@@ -1,0 +1,26 @@
+{
+ "what": "GATE 4: isolated calibration of the stuck and switched nulls (uncued pairs), seeds 64001 + 2r, 64002 + 2r",
+ "groups": {
+  "stuck": {
+   "summary": {
+    "mean": 0.002467817494668725,
+    "sd": 0.018801980900683204,
+    "t": 1.0500244661259293,
+    "n": 64,
+    "positive_in": 35
+   },
+   "pass": false
+  },
+  "switched": {
+   "summary": {
+    "mean": -0.0013675806519557422,
+    "sd": 0.01225837033070683,
+    "t": -0.8925040540046313,
+    "n": 64,
+    "positive_in": 30
+   },
+   "pass": false
+  }
+ },
+ "gate4_pass": false
+}

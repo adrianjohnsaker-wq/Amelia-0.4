@@ -103,13 +103,39 @@ def smoke():
         print(m, 'CS', np.round(st[m]['CS'], 4), 'CW', np.round(st[m]['CW'], 4), 'nS', st[m]['nS'], 'nW', st[m]['nW'])
 
 
+def arm_job(args):
+    r, sP, sQ, K = args
+    res = R7.run7(sP, sQ, 'uncued', K=K)
+    return {'P': res['P'], 'Q': res['Q']}
+
+
+def gate4b():
+    """Amendment A1: placebo gate on the primary statistic D, from two independent uncued arms per replicate."""
+    with ProcessPoolExecutor(max_workers=4) as ex:
+        A = list(ex.map(arm_job, [(r, 65001 + 2 * r, 65002 + 2 * r, 2000) for r in range(N)]))
+        B = list(ex.map(arm_job, [(r, 66001 + 2 * r, 66002 + 2 * r, 2000) for r in range(N)]))
+    stA = group_stats([{'uncued': A[r]} for r in range(N)], ('uncued',), N)['uncued']
+    stB = group_stats([{'uncued': B[r]} for r in range(N)], ('uncued',), N)['uncued']
+    ok = np.ones(N, bool)
+    for st in (stA, stB):
+        ok &= (st['nS'] >= MIN_GROUP) & (st['nW'] >= MIN_GROUP)
+    Dp = ((stA['CW'] - stA['CS']) - (stB['CW'] - stB['CS']))[ok]
+    s = summarise(Dp)
+    reject = abs(s['t']) >= 1.96
+    out = {'what': 'GATE 4-prime (Amendment A1): placebo calibration of the primary statistic D on two independent uncued arms; seeds 65001 + 2r, 65002 + 2r (arm A) and 66001 + 2r, 66002 + 2r (arm B)',
+           'kept': int(ok.sum()), 'placebo_D': s, 'two_sided_rejects_at_0.05': bool(reject), 'gate4b_pass': bool(not reject)}
+    with open(os.path.join(HERE, 'gate4b_b8.json'), 'w') as f:
+        json.dump(out, f, indent=1)
+    print(json.dumps(out, indent=1))
+
+
 def test():
     det = json.load(open(os.path.join(HERE, 'determinism_b8.json')))
-    g4 = json.load(open(os.path.join(HERE, 'gate4_b8.json')))
+    g4 = json.load(open(os.path.join(HERE, 'gate4b_b8.json')))
     if not det['pass']:
         raise SystemExit('refused: determinism failed')
-    if not g4['gate4_pass']:
-        raise SystemExit('refused: Gate 4 failed')
+    if not g4['gate4b_pass']:
+        raise SystemExit('refused: placebo gate 4-prime failed')
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=4) as ex:
         res = list(ex.map(job8, [(r, 63001 + 2 * r, 63002 + 2 * r, ('live', 'uncued'), 2000) for r in range(N)]))
@@ -139,4 +165,4 @@ def test():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    {'smoke': smoke, 'determinism': determinism, 'gate4': gate4, 'test': test}.get(cmd, lambda: print(__doc__))()
+    {'smoke': smoke, 'determinism': determinism, 'gate4': gate4, 'gate4b': gate4b, 'test': test}.get(cmd, lambda: print(__doc__))()
