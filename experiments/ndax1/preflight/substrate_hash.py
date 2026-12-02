@@ -19,9 +19,12 @@ Encoding follows the layout agreed for the seal:
 Blocks are emitted in the order composites, targets, counters. Every record
 is self-delimiting from its tag, so the concatenation is unambiguous.
 
-OPEN CHOICES (must be fixed in the seal, not here):
-  * counter name-length width: uint8 assumed (all registered names < 256 bytes)
-  * block ordering: composites, then targets, then counters, assumed
+Counter name length is uint8. encode_counter RAISES if the UTF-8 name exceeds
+255 bytes; it never truncates, because truncation could collide two counters.
+
+This module is the ONLY encoder. The Pre-flight harness imports it.
+
+OPEN (must be fixed in the seal, not here):
   * float canonicalisation: values are packed as-is; NaN payloads and -0.0 are
     NOT normalised. The seal must state whether they can occur in the substrate.
 """

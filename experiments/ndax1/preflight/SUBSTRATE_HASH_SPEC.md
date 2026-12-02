@@ -24,7 +24,7 @@ Rationale for the seal:
 - `alive` is a canonical field, not a filter. If the substrate prunes, it is constant 1 and costs one byte. That is not a defect.
 - Hashing all records present, not only live ones, makes Pre-flight B sensitive to perturbation of retained-but-dead state.
 
-Reference encoder: `experiments/substrate_hash/substrate_hash.py`. Its 11 self-tests pass (`python3 -m unittest test_substrate_hash` from that directory). The tests use synthetic values only.
+Reference encoder: `experiments/ndax1/preflight/substrate_hash.py`. Its 11 self-tests pass (`python3 -m unittest test_substrate_hash` from that directory; harness self-test: `python3 ndax_preflight.py`). The tests use synthetic values only.
 
 ### Encoding choices the seal must fix
 

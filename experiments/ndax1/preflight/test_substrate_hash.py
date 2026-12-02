@@ -1,6 +1,7 @@
 """Self-tests for the substrate-state encoder. Synthetic, non-registered values only."""
 
 import hashlib
+import math
 import struct
 import unittest
 
@@ -92,6 +93,28 @@ class Hashing(unittest.TestCase):
     def test_duplicate_ids_refused(self):
         with self.assertRaises(ValueError):
             canonical_bytes([self.comps[0], self.comps[0]], [], COUNTERS)
+
+    def test_counter_name_guard_raises_not_truncates(self):
+        ok = "a" * 255
+        self.assertEqual(encode_counter(ok, 1)[1], 255)
+        with self.assertRaises(ValueError):
+            encode_counter("a" * 256, 1)
+        # multi-byte: 128 * 'é' is 256 UTF-8 bytes
+        with self.assertRaises(ValueError):
+            encode_counter("é" * 128, 1)
+
+    def test_adjacent_doubles_encode_differently(self):
+        adj = math.nextafter(0.1, 2.0)
+        self.assertNotEqual(adj, 0.1)
+        a = encode_target(Target(1, (0.1, 0.0, 0.0, 0.0)))
+        b = encode_target(Target(1, (adj, 0.0, 0.0, 0.0)))
+        self.assertNotEqual(a, b)
+        self.assertEqual(a, encode_target(Target(1, (0.1, 0.0, 0.0, 0.0))))
+
+    def test_nearby_decimal_double_encodes_differently(self):
+        a = encode_target(Target(1, (0.1, 0.0, 0.0, 0.0)))
+        b = encode_target(Target(1, (0.1000000000000001, 0.0, 0.0, 0.0)))
+        self.assertNotEqual(a, b)
 
     def test_known_answer_matches_manual_sha(self):
         expected = hashlib.sha256(
