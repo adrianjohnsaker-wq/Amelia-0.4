@@ -1,0 +1,13 @@
+pilot seeds 8100-8119 (n=20)
+C1 (Full) mean novel viable per 1e5 = 1097.8
+C4 (both off) mean novel viable per 1e5 = 0.0
+PILOT GATE C1 > C4 at point estimate: True
+  C1: novel viable/1e5=  1097.8  distinct=  288.0  gates used= 29.0  viable/event=0.993
+  C2: novel viable/1e5=   654.2  distinct=  546.8  gates used=  0.0  viable/event=0.839
+  C3: novel viable/1e5=     0.0  distinct=    0.0  gates used=  0.0  viable/event=nan
+  C4: novel viable/1e5=     0.0  distinct=    0.0  gates used=  0.0  viable/event=nan
+  C5: novel viable/1e5=  1060.2  distinct=  280.9  gates used= 29.0  viable/event=0.993
+  C6: novel viable/1e5=   887.0  distinct=  242.8  gates used= 29.0  viable/event=0.993
+  D1: novel viable/1e5=  1087.0  distinct=  288.0  gates used= 29.0  viable/event=0.993
+event counts identical across processing conditions (desire on): True
+fallbacks in processing runs: 0
