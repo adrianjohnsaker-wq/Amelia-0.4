@@ -1,0 +1,154 @@
+{
+ "rule": "largest candidate dose whose mean refused share is at most 0.05",
+ "table": {
+  "0.12": {
+   "refused_share_mean": 0.7669152777779026,
+   "refused_share_by_pair": [
+    0.7536611111112429,
+    0.7625555555556828,
+    0.7801000000001179,
+    0.7713444444445667
+   ],
+   "mean_stock_tc": 2.47997,
+   "living_mean": 175.02769999999998,
+   "rows": [
+    {
+     "refused_share": 0.7536611111112429,
+     "mean_stock_tc": 2.478663111111111,
+     "living_mean": 179.7754,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7625555555556828,
+     "mean_stock_tc": 2.4791055555555555,
+     "living_mean": 165.8704,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7801000000001179,
+     "mean_stock_tc": 2.4839142222222224,
+     "living_mean": 179.0394,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7713444444445667,
+     "mean_stock_tc": 2.478197111111111,
+     "living_mean": 175.4256,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.06": {
+   "refused_share_mean": 0.5554666666668934,
+   "refused_share_by_pair": [
+    0.5504888888891134,
+    0.5518000000002253,
+    0.5631888888891187,
+    0.5563888888891161
+   ],
+   "mean_stock_tc": 2.4539961666666663,
+   "living_mean": 172.76725,
+   "rows": [
+    {
+     "refused_share": 0.5504888888891134,
+     "mean_stock_tc": 2.4544599999999996,
+     "living_mean": 174.5062,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.5518000000002253,
+     "mean_stock_tc": 2.454769111111111,
+     "living_mean": 176.4582,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.5631888888891187,
+     "mean_stock_tc": 2.459058333333333,
+     "living_mean": 175.4938,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.5563888888891161,
+     "mean_stock_tc": 2.447697222222222,
+     "living_mean": 164.6108,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.03": {
+   "refused_share_mean": 0.23583888888898158,
+   "refused_share_by_pair": [
+    0.2276666666667564,
+    0.2214222222223087,
+    0.2958666666667844,
+    0.19840000000007682
+   ],
+   "mean_stock_tc": 2.211083861111109,
+   "living_mean": 174.677,
+   "rows": [
+    {
+     "refused_share": 0.2276666666667564,
+     "mean_stock_tc": 2.0651536666666654,
+     "living_mean": 179.44,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.2214222222223087,
+     "mean_stock_tc": 2.2921147777777753,
+     "living_mean": 179.4638,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.2958666666667844,
+     "mean_stock_tc": 2.281951444444442,
+     "living_mean": 161.537,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.19840000000007682,
+     "mean_stock_tc": 2.2051155555555533,
+     "living_mean": 178.2672,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.015": {
+   "refused_share_mean": 0.031372222222234285,
+   "refused_share_by_pair": [
+    0.02560000000000953,
+    0.024022222222231205,
+    0.07060000000002764,
+    0.00526666666666877
+   ],
+   "mean_stock_tc": 1.0582645833333304,
+   "living_mean": 151.6603,
+   "rows": [
+    {
+     "refused_share": 0.02560000000000953,
+     "mean_stock_tc": 1.1329281666666646,
+     "living_mean": 179.627,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.024022222222231205,
+     "mean_stock_tc": 1.071078944444439,
+     "living_mean": 178.5698,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.07060000000002764,
+     "mean_stock_tc": 1.3982640555555539,
+     "living_mean": 68.8906,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.00526666666666877,
+     "mean_stock_tc": 0.6307871666666638,
+     "living_mean": 179.5538,
+     "ticks": 20000
+    }
+   ]
+  }
+ },
+ "chosen_by_rule": 0.015
+}
