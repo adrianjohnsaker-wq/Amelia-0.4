@@ -1,6 +1,6 @@
-# Desire as positive flow, processed by the Numogram tensor system — Registration v4 (DRAFT, not sealed)
+# Desire as positive flow, processed by the Numogram tensor system — Registration v4 (SEALED)
 
-Status: **draft. Not sealed. No pilot has been run.** Three of the six operator decisions cannot be implemented as stated at `60bc57df`. The operator must confirm the deviations below before the seal is cast.
+Status: **sealed** on operator instruction ("go ahead and seal it"). Deviations 1–3 and the gate are **recorded as implemented and are not resolved by this seal**; they stand as written below. The seal records what was run, not what was originally specified.
 
 ## Test (as the operator stated it)
 
@@ -45,6 +45,6 @@ Does Numogramic processing of desire's positive flow produce more novel, viable 
 - Confirmatory: 8200–8249.
 - Reserve: 8250–8269, for one licensed extension.
 
-## Not sealed
+## Seal
 
-Nothing here is sealed. The pilot is not run. The operator must confirm deviations 1–3 and the gate, or redirect, before the seal is cast and the pilot is licensed.
+Sealed at the commit that adds `SEAL.txt`. The pilot on 8100–8119 is the first licensed run and is recorded in `REPORT.md`. Hashes of this file and of the code are in `SEAL.txt`.
