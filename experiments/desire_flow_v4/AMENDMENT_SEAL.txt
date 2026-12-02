@@ -1,0 +1,2 @@
+557deffaed0a7039fc3f3ae5674c138d16a02bbb8a5d1b49894f2e0ac2d508d4  AMENDMENT_1.md
+8b4eb57ef9b99ab45477d2e70bd69bb0e54396d943298e3c3bd5ee7c20e37707  analyze_amended.py
