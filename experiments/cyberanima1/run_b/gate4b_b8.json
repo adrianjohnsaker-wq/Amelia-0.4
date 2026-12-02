@@ -1,0 +1,13 @@
+{
+ "what": "GATE 4-prime (Amendment A1): placebo calibration of the primary statistic D on two independent uncued arms; seeds 65001 + 2r, 65002 + 2r (arm A) and 66001 + 2r, 66002 + 2r (arm B)",
+ "kept": 128,
+ "placebo_D": {
+  "mean": -0.0008813751624341536,
+  "sd": 0.029718024523042497,
+  "t": -0.33554120188216585,
+  "n": 128,
+  "positive_in": 68
+ },
+ "two_sided_rejects_at_0.05": false,
+ "gate4b_pass": true
+}
