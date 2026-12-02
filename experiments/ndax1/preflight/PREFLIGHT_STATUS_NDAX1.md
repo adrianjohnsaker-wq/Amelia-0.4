@@ -74,3 +74,11 @@ Re-run after A1:
 - Counter inspection, 1000 anchor steps: the remaining unlisted mutated counters are `changes, created, events, hits_count, ia_count, n_arch, n_pass_act, n_pass_aff, novel, sum_N, sum_d, sum_p, syz, viable_novel`. All are classified as derived or logged in the table above, and none feeds back into `p` or into composition. They must be named as excluded in the seal.
 
 Pre-flight B hashes are still NOT recorded. The encoder is amended but not yet frozen. Freezing it, and recording the B hashes against the frozen encoder, awaits operator confirmation.
+
+## Freeze and Pre-flight B (recorded)
+
+- Encoder frozen at amendment A1. File hashes are in `ENCODER_FROZEN.json`.
+- Pre-flight B on the frozen encoder: seed 3000, K = 1000, probe 100. Hashes identical (`2d37c4a1…be302a`), next-100 draws identical. Result in `PREFLIGHT_B_RESULT.json`.
+- The B seed (3000, K = 1000) is the harness default. The seal should confirm it.
+- Pre-flight A: PASS (360/360, see above).
+- Remaining seal items: the retention-policy note (retained, dead composites excluded from composition), the named-exclusion list (already in the spec), the 1c reward line, and the seal itself. Seal not yet run.

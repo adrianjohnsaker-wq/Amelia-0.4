@@ -1,0 +1,69 @@
+{
+ "composite_record": "tag 0x01, id u64, parent_ids 2xu64, feature 4xf64, creation_step u64, alive u8; 66 bytes",
+ "counter_name_length": "uint8, guard raises above 255 bytes",
+ "counters_float64_tag_0x04": [
+  "U"
+ ],
+ "counters_uint64_tag_0x03": [
+  "next_composite_id",
+  "next_target_id",
+  "substrate_step",
+  "creation_attempts_total",
+  "connections_accepted_total",
+  "composite_prune_count",
+  "shift_count",
+  "zone"
+ ],
+ "encoder_version": "A1",
+ "float_canonicalisation": "packed as-is; NaN/inf refused for float counters; NaN payloads and -0.0 not normalised in composite/target features (must be stated in seal: they are not produced by NDAX-1 features, see note)",
+ "frozen_files_sha256": {
+  "SUBSTRATE_HASH_SPEC.md": "714e8eec00a910af4c85331b45a450954c47f5222a650052b312ca555f081788",
+  "ndax_adapter.py": "8aea462088199a9500ae9b7463bd2cc0817acd82c5c2a41986661cc75d472bb3",
+  "ndax_preflight.py": "6ade23e4f8624894cfd5da57bf569bbba9268737d86e6dd8ce8fc02e27a317fd",
+  "substrate_hash.py": "65ac8f389c763f9c14b1d477cafe551453ff9913e45b076ac7e090d825367e67",
+  "test_substrate_hash.py": "e90bc79639e89a1b0aca1afa1f70d87e04d91381d6f44d188d51e01d855efaaf"
+ },
+ "named_exclusions": [
+  "changes",
+  "created",
+  "events",
+  "hits_count",
+  "ia_count",
+  "n_arch",
+  "n_pass_act",
+  "n_pass_aff",
+  "novel",
+  "sum_N",
+  "sum_d",
+  "sum_p",
+  "syz",
+  "viable_novel"
+ ],
+ "pre_flight_A": {
+  "cores": [
+   "true",
+   "shuffled"
+  ],
+  "fields_compared": 360,
+  "mismatches": 0,
+  "seeds": "3000-3004",
+  "status": "PASS"
+ },
+ "pre_flight_B": {
+  "K": 1000,
+  "hash_off": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
+  "hash_on": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
+  "pass": true,
+  "probe": 100,
+  "seed": 3000,
+  "seed_choice_note": "seed 3000, K=1000 chosen as the harness default; the seal should confirm the B seed."
+ },
+ "sealed_substrate_source": {
+  "FullNumogram.py_sha256": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8",
+  "anchor_exact.py_sha256": "43178683c00f9ae81ef9ffd88c1c1ba9e47ac7712bfa4ca7ea4727a1a89027ae",
+  "branch": "origin/ccr-9657afc8-pvj8qj",
+  "commit": "8debbeb7bb12d3f28e313c0cdc9cfcd2c37af95c",
+  "ndax1c.py_sha256": "7fe3bafa7d71085263729c13277f2973343d4c4107c87a5db820de4f5711a4a1"
+ },
+ "target_record": "tag 0x02, id u64, feature 4xf64; 41 bytes"
+}

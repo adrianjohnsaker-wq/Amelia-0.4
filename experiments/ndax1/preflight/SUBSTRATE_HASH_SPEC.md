@@ -1,6 +1,6 @@
-# Substrate-state hash for the 1c seal — DRAFT
+# Substrate-state hash for the 1c seal — FROZEN (A1)
 
-Status: draft. Not sealed. Every item marked OPEN must be filled by inspection or execution before the seal.
+Status: FROZEN (amendment A1 applied). See ENCODER_FROZEN.json for the hash of the frozen encoder. Not sealed. Every item marked OPEN must be filled by inspection or execution before the seal.
 
 ## 1. Record layout
 
@@ -32,23 +32,32 @@ Reference encoder: `experiments/ndax1/preflight/substrate_hash.py`. Its 11 self-
 - **Block order:** composites, then targets, then counters.
 - **Float canonicalisation:** values are packed as-is. NaN payloads and `-0.0` are not normalised. The seal must state whether either can occur.
 
-## 2. Counter list
+## 2. Counter list (amendment A1 applied)
 
-Each is a uint64 under tag `0x03`, named exactly as below.
+Uint64 counters, tag `0x03`, name-length uint8 + UTF-8 name, value uint64 BE:
 
 | Counter | Why |
 |---|---|
-| `next_composite_id` | monotonic ID source |
-| `next_target_id` | monotonic ID source |
+| `next_composite_id` | monotonic ID source (= len(efeat) in NDAX-1) |
+| `next_target_id` | monotonic ID source (= number of training targets; constant in NDAX-1) |
 | `substrate_step` | drives time-dependent creation |
 | `creation_attempts_total` | denominator for acceptance |
 | `connections_accepted_total` | acceptance state |
-| `composite_prune_count` | load-bearing if substrate prunes; record 0 if not |
-| `shift_count` | 0 in anchor/pilot pre-shift; nonzero in 2b runs |
+| `composite_prune_count` | composites removed from the working set (hazard or FIFO cap) |
+| `shift_count` | 0 in anchor mode; nonzero in 2b runs |
+| `zone` | **A1.** routing state; sets `N = core.N[zone]` in the acceptance probability |
 
-Excluded by construction: RNG state, wall-clock, PID, host, paths, environment, graded-reward values, and any derived or logged statistic (ratios, moving averages, caches).
+Float64 counter, tag `0x04`, name-length uint8 + UTF-8 name + IEEE-754 binary64 BE. Must be finite:
 
-**Inspection rule (OPEN):** run the substrate for 1,000 steps in anchor mode and diff the counter set against the list above. Any substrate-owned counter that (a) mutates during the run and (b) affects substrate state or creation must be added before seal. No counter may be added after seal except by amendment. Counters that mutate but are purely derived or logged stay excluded and are named in the seal.
+| Counter | Why |
+|---|---|
+| `U` | **A1.** controller utility EMA; enters the acceptance probability through γ·U |
+
+Excluded by construction: RNG state (checked by Pre-flight B draws), wall-clock, PID, host, paths, environment, graded-reward values, and any derived or logged statistic.
+
+Named exclusions from the 1,000-step anchor-mode inspection (seed 3000, real NDAX-1): `changes, created, events, hits_count, ia_count, n_arch, n_pass_act, n_pass_aff, novel, sum_N, sum_d, sum_p, syz, viable_novel`. Each is derived from, or logs, the state above; none feeds back into the acceptance probability or composition.
+
+Inspection rule: any counter that mutates in anchor mode and feeds back into state or creation must be added by amendment before seal. Unlisted counters are refused by the encoder.
 
 ## 3. Seal-time items and status
 

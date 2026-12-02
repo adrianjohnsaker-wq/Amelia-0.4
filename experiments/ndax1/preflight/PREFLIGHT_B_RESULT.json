@@ -1,0 +1,10 @@
+{
+ "K": 1000,
+ "hash_identical": true,
+ "hash_off": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
+ "hash_on": "2d37c4a103f679f1bd4731badbefaaa7503839a4c15c9883c0a40fe9f4be302a",
+ "next_draws_identical": true,
+ "pass": true,
+ "probe": 100,
+ "seed": 3000
+}
