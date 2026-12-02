@@ -1,0 +1,220 @@
+{
+  "engine": "experiments/cybergothic/engine_r7",
+  "run_environment": {
+    "numpy": "1.24.4",
+    "python": "3.8",
+    "torch": "1.8.1+cpu"
+  },
+  "schema": "CY1_STEPB_V1",
+  "sealedAt": "2026-12-02T21:42:48Z",
+  "sourceSHA256": [
+    {
+      "path": "experiments/cyberanima1/run_b/SPEC_STEP_B.md",
+      "sha256": "2bc74685f41279a205f058d280e2fd248efe3c5922b0b99f3614a12c082de337"
+    },
+    {
+      "path": "experiments/cyberanima1/run_b/SPEC_STEP_B_REG.md",
+      "sha256": "33f2c14cb146622b06d6bae1e0013d44d0d50fff6634a8a11fcdd524bc71cff7"
+    },
+    {
+      "path": "experiments/cyberanima1/run_b/stepb_engine.py",
+      "sha256": "785d44bc904d6fb0cdbba3324476e41f797d31be085049cc888b4f753f5d6fa0"
+    },
+    {
+      "path": "experiments/cyberanima1/run_b/runb_engine.py",
+      "sha256": "f42a26e3b314d5f2db35bed9203e5d823dbc7271d8b638b127ce040b12218558"
+    },
+    {
+      "path": "experiments/cyberanima1/run_b/runb_lib.py",
+      "sha256": "a35c663cd78a25e92942ac18587a3f83cff48ae03559da0711550d788f77e4e6"
+    },
+    {
+      "path": "experiments/cyberanima1/run_b/runb_control.py",
+      "sha256": "7ce3c10bb3bc0eea0c3f17cdd1d8779b2ad25a7dda342a1082735cddd3539cad"
+    },
+    {
+      "path": "experiments/cyberanima1/run_b/runb4_lib.py",
+      "sha256": "8514a6fd16a29d5a67e32a2d539a6a87c780581200881f182c3afd7d37912acb"
+    },
+    {
+      "path": "Numogram.py",
+      "sha256": "2e341b4a139095518ba3e7390904ee590659923722f20dd2e741f68d8cdfdf83"
+    },
+    {
+      "path": "FullNumogram.py",
+      "sha256": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/PROVENANCE.md",
+      "sha256": "e303f86ab966f6c6f8a5b50698609105bc922a982bc7bee290b513a673255b3b"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/adaptive.py",
+      "sha256": "02c0988415b4cba48f80b1c6e569b66b77c22cff087f9d5893984826d49058b4"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/assemblage.py",
+      "sha256": "9d86d3e9f7b762945ab63bce630ba15f93478e1bea3ecd52c0060778bce6cd08"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/audit_cohort_archive.py",
+      "sha256": "4ca354824389df47f77ad662d3e1a08d567a7025f31606e139b090cf31baf272"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/branch_smoke.py",
+      "sha256": "1dfb7310fa5aea694d7a3d443326bb243250dea75028ef48b5c5f468e8c96378"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/checkpoint_fixture.py",
+      "sha256": "352c571165d105cffca359ccb02d28499e7b6df83ac45d8a3dad00f0f19f6dd2"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/checkpoint_worker.py",
+      "sha256": "61413616508591a5302405bb0a7925be5ce69a11993453ce0b66671ac0f25041"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/classify.py",
+      "sha256": "793ef98b33c3d8fb8e9019e6206bcd5a42a30bda449c4701501fe1f896d35493"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/cohort.py",
+      "sha256": "3241c756820e8981bc985882892f0187c5efdb98e21685c019b0d22a29eb1043"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/cohort_analysis.py",
+      "sha256": "4b35025eecef1a58b1d8d299adf147332e940fbf9f9cf1f3fd035f29db4c68fe"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/cohort_worker.py",
+      "sha256": "d858a0a523970c4f3269d59a62c378163c838d3171c20eb58e3a2b70081eeec0"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/create_example_checkpoint.py",
+      "sha256": "6282e773af8a8e61175f37d7a8da963398ef05555b7bdbbf4a630372279ba194"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/design_feasibility.py",
+      "sha256": "099812a9df2e4ddcabdddbe948cf62ca35768424e35e672f36d44109cc6626b3"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/development_pilot.py",
+      "sha256": "ab7ad2fab2af1f37946f3af0b7f454cfcd79224bce58f6bf6247885a4f65f4bb"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/digit_world.py",
+      "sha256": "4c05bf30346962a9fc9e1b1de6601ec77725ff3a77b990343024b8131693f4ab"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/experiment.py",
+      "sha256": "5974e80aaeb21ffd3dfa6e2d8496f4ebd69c0eedb8611daae9e88adb65c34b01"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/gate_checkpoint.py",
+      "sha256": "5db145a8af36450a6f28c81fa9c898ce6185941a766e9bb8db98796c70c54e6c"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/gate_invariance.py",
+      "sha256": "d77daa6578169666c7826a0b78ebd5f47fababe6118f37c2ec678706735e149c"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/gate_isolation.py",
+      "sha256": "e0f40b396627035419dff9a2fa828cc95d2a0987c8497d6dabb05b9c368c66cf"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/gate_paths.py",
+      "sha256": "805ff8ea3b6455a4f8a512283fb87a326f821112246b0495e981c267d45d8ed3"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/interventions.py",
+      "sha256": "b0c9872864d9424a9dc9e60eebd65039ba7597a0714244d0e4099df08d568ebf"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/isolation_worker.py",
+      "sha256": "56d98f82539608a29e2346b1ff6f73a89da2db06a1438ef4778d49ffa143daa0"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/legacy_engine.py",
+      "sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/local_guard.py",
+      "sha256": "378854f3807a76adbca9b4f337f54a45ff8c055a593f7a0f745085d72e259d03"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/match_nonchimeric.py",
+      "sha256": "2da05260bac0fd5ab0480af1f51a7ff110ee343aa9f439f7ca64cecb90916be1"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/nonchimeric.py",
+      "sha256": "f4beeb9c77b41e32cff91111d18c7325b3a916f6ed6a75ebe430f2984b45349f"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/observer.py",
+      "sha256": "e476d54e51583ba6035d75b501a69108c2c856874240aca60052bab994fa8c25"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/pilot_stop_screen.py",
+      "sha256": "2fa7c6a32ea4011025ec4cddf0acf95c5a89b289cbc09e052810b852f10fb375"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/portable.py",
+      "sha256": "ee3aca9bbb31d2f4078798ba64825158a42c6616912aafe2445a1be54bac27d2"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/reactor.py",
+      "sha256": "2502ee6c86f4ab956437192edb6848eba7c755f91b4daad46f763dec1d6e3d8a"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/rng_trace.py",
+      "sha256": "8f3e1c6b019cd33579df8f89b3063b71def1de1022d09e14aec0436fa1a774d0"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/seal_cohort.py",
+      "sha256": "bd90b31b28d068bcbc97d060c9786682cca10df46487c6158aea92f260d7f558"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/seccomp_lock.py",
+      "sha256": "aab1285e7209f30ae1075ad619e6fbcbe15478bf69bd63d5534832546214362f"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/shadow_cli.py",
+      "sha256": "75489aab30d6aeaece6800eba784686f96d61777cea5e072efbc436ac9c8a986"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/shadow_journal.py",
+      "sha256": "4a8682261c2cf517ab4cbe617e01698ffc9757e24a08d4d11a6e2ba80387df97"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/shadow_reference.py",
+      "sha256": "e7027546d58a6ab8a46e36fba70d6de06bc19f15b30fbef4453833b318e415e5"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/storage.py",
+      "sha256": "5a1641b831826ced59d710fc9bb3efe95053770a9e735bbf909d9ed38864963c"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/test_analysis.py",
+      "sha256": "08807a6eab414ed8677606151196d05302aac2195aeaa6badb6ae134569dfde0"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/test_nonchimeric.py",
+      "sha256": "d289bf097e4eaa47cd3db8dd343f5cafd63ad206af204e5d25c3f104abcc4aa1"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/test_observer_paths.py",
+      "sha256": "79f0fb2fb900660834657f25869ef2100b85f8a82b2e7d4d36a03b77df210436"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/topology.py",
+      "sha256": "979a844ee79d0a82e02ec1b5acb7c4c358751aeb62584a98fc76480e64cae514"
+    },
+    {
+      "path": "experiments/cybergothic/engine_r7/verify_rehearsals.py",
+      "sha256": "863450224bb9308b23a88c6891267f8f6c656f0119229f6ca8e00d56037cbc4a"
+    },
+    {
+      "path": ".github/workflows/cyberanima_stepb.yml",
+      "sha256": "068d18f500a6cbdda858b63287d4a10de3aefac27c443801bfae9e36910614ff"
+    }
+  ]
+}
