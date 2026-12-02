@@ -22,6 +22,11 @@ Sources, all on `origin/ccr-9657afc8-pvj8qj`:
 
 ## 2. The substrate finding
 
+**Primary evidence for why 2b is untestable on NDAX-1 (code fact, not inference):** the composition rule and the controllers in `ndax1c.py` (at `8debbeb7`) read only parent quantities (flow, difference, affordance, modulation N, utility U) and never read a target. Parents are drawn uniformly at random from the working set; the acceptance probability is `sigmoid(alpha·dpos + BETA·N + GAMMA·U − theta)` (line 232). A shift changes which targets count, so nothing in the substrate responds to it. This is verified from code and does not depend on the degenerate calibration outputs.
+
+The calibration report's diagnosis (Option 3) is consistent with this, but is an inference from degenerate outputs. The code fact is the stronger basis.
+
+
 The calibration report's diagnosis holds on inspection of the sealed code. The composition rule in `ndax1c.py` draws parent pairs uniformly at random from the working set. The controllers (`off`, `deficit`, `random`, `active`) choose whether to accept a connection from quantities that depend only on the parents themselves (flow, difference, affordance, modulation N, utility U). No term reads a target. Nothing in the substrate searches toward targets, so a shift changes which targets count but produces no re-acquisition dip to measure.
 
 This is consistent with 1b and 1c: per-connection yield is flat across conditions (Stage 1b, per-accept 0.100–0.104 in every cell), and the true/shuffled quality ratio is 0.997 at moderate viability (Stage 1c). It is a property of the substrate, not of the calibration.
@@ -80,3 +85,13 @@ Stated against the reports as written, not as summarised:
 - It registers nothing and licenses no run.
 - It does not seal a 2b registration.
 - It does not describe the numogram as refuted. The record supports a null at uncapped composition and an inconclusive result at depth-2 cap.
+
+## 9. Citation discipline
+
+Read these together, not as independent claims:
+- **Stage 1b** (`REPORT_1b.md`): acceptance-layer effects and the H2-reverse (shuffled core makes more connections at the same per-connection yield).
+- **Stage 1c** (`REPORT_1c.md`): the quality-layer null, under a filter confirmed to bite (strict arms cut yield 4–8×).
+- **Stage 2a** (`REPORT_2a.md`): the depth-2-capped small positive (E = +4.0%, CI [+2.8%, +5.3%]) and its inconclusive registered verdict.
+- **This document** (`c7050f37`): terminal 2b status, the code-level substrate finding, and "untested, not refuted" for the ecology hypothesis.
+- **Stage 1 confirmatory** (`REPORT.md`): superseded background. Its registered verdicts are uninformative (composition saturation), not evidence either way.
+
