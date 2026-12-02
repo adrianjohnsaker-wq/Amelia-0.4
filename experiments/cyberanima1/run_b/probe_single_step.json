@@ -1,0 +1,58 @@
+[
+ {
+  "seed_p": 73001,
+  "feed": true,
+  "ticks_done": 20000,
+  "extinct_at": null,
+  "G0_action_mismatch": 0,
+  "G0_field_harvest_not_one": 0,
+  "identity_failures_from_tick_2": 0,
+  "reseats": 1277,
+  "ticks_per_second": 4694.324688522682,
+  "log_events": 136775,
+  "living_at_end": 178,
+  "mean_stock_at_visited_zones_last_1000": 2.436713333333333
+ },
+ {
+  "seed_p": 73001,
+  "feed": false,
+  "ticks_done": 20000,
+  "extinct_at": null,
+  "G0_action_mismatch": 0,
+  "G0_field_harvest_not_one": 0,
+  "identity_failures_from_tick_2": 0,
+  "reseats": 1270,
+  "ticks_per_second": 4591.29666433196,
+  "log_events": 119232,
+  "living_at_end": 38,
+  "mean_stock_at_visited_zones_last_1000": 0.08006999999999999
+ },
+ {
+  "seed_p": 73002,
+  "feed": true,
+  "ticks_done": 20000,
+  "extinct_at": null,
+  "G0_action_mismatch": 0,
+  "G0_field_harvest_not_one": 0,
+  "identity_failures_from_tick_2": 0,
+  "reseats": 1167,
+  "ticks_per_second": 3891.7763743613805,
+  "log_events": 134023,
+  "living_at_end": 179,
+  "mean_stock_at_visited_zones_last_1000": 2.4707999999999997
+ },
+ {
+  "seed_p": 73002,
+  "feed": false,
+  "ticks_done": 20000,
+  "extinct_at": null,
+  "G0_action_mismatch": 0,
+  "G0_field_harvest_not_one": 0,
+  "identity_failures_from_tick_2": 0,
+  "reseats": 1158,
+  "ticks_per_second": 4872.8945195876395,
+  "log_events": 117095,
+  "living_at_end": 14,
+  "mean_stock_at_visited_zones_last_1000": 0.7960866666666664
+ }
+]
