@@ -54,3 +54,19 @@ My recommendation is option 1. Option 2 changes the claim, so it should be a sep
 ## Status of the aim
 
 The aim, that desire and the Numogram together give better creative output, is not supported in this model. Desire does produce flow, and the flow's own outputs are viable and partly novel. Processing through the Numogram lowers viability and does not add novelty. The processing effect on novel viable amalgamations is not distinguishable from zero.
+
+## Closure
+
+**Status: closed as a null on this model.** No further runs are licensed under this registration. The confirmatory run was not performed and is not to be run on seeds 8200–8299 under v2.
+
+**What the null covers.** Under the registered model (desire as a coupling-and-intensity flow; processing as a reweighting of desire's walk by the Numogram kernel; viability as flow-internal coupling), Numogramic processing does not add novel viable amalgamations to the flow. Its topology does not add novelty over a shuffled topology. Processing lowers viability.
+
+**What the null does not cover.**
+- Processing that creates couplings desire has not produced. That is a different claim and would need its own registration.
+- Other viability criteria, including any reference outside desire's coupling graph.
+- Other forms of desire, or other parameter settings. Sensitivity was not tested.
+- The concept of desire as productive force, or of the Numogram as processing, in general. The null is about these operationalisations only.
+
+**Citation.** Cite this report and `REGISTRATION.md` at the commit that adds this closure (`git log -1 -- experiments/desire_flow_v2/REPORT.md`). Cite the v1 records only as superseded: v1 did not test this question.
+
+**Disclosure carried forward.** A design-phase pilot on seeds 9100–9119 was run before the v2 registration was sealed. It is recorded as not for inference, and the sealed pilot used fresh seeds.
