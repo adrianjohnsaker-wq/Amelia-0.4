@@ -1,0 +1,8 @@
+{
+ "patch": {
+  "original_sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+  "patched_sha256": "f0438f026827215b0fb240b1b1ca881d1a24cc6023048c50ec269a86d98abd78"
+ },
+ "pass": true,
+ "what": "V2: variant live replicate 0 repeated; zone and focus arrays must match"
+}
