@@ -1,0 +1,6 @@
+G1 processing changes viability (Full-flow, viable/event) {"n": 20, "mean": 0.15304959113666788, "ci95": [0.09059783501262782, 0.2239690265607238], "p": 9.999000099990002e-05}
+G2 topology changes novelty (Full-shuffled, novel/event) {"n": 20, "mean": -0.015001484493997727, "ci95": [-0.022797143317480926, -0.0068263174070699924], "p": 0.0028997100289971}
+G3 viable fractions in (0.05,0.95) for flow and Full {"flow": 0.8214440542072591, "full": 0.9744936453439271}
+G4 non-degenerate outputs (min distinct >= 50) 4752
+G5 flow non-degenerate (min events >= 1000) 12517
+ALL GATES PASS: False
