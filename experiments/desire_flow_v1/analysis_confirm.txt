@@ -1,0 +1,14 @@
+hypothesis                                                                           mean                     95% CI   p_holm  verdict
+A aim: (on,eng)-(off,uni) creative rate                                            26.404           [25.944, 26.872]   0.0006  SUPPORTED
+B desire given numogram: (on,eng)-(off,eng) creative rate                          30.560           [30.340, 30.780]   0.0006  SUPPORTED
+C numogram given desire: (on,eng)-(on,uni) creative rate                          -18.020         [-18.438, -17.603]   0.0006  REVERSED
+D originality: (on,eng)-(on,uni) yield                                              0.053             [0.051, 0.056]   0.0006  SUPPORTED
+E specificity: (on,eng)-(on,shuf) creative rate                                    48.193           [46.345, 50.040]   0.0006  SUPPORTED
+F interaction: [(on,eng)-(on,uni)] - [(off,eng)-(off,uni)] creative rate          -13.864         [-14.164, -13.578]   0.0006  SUPPORTED
+
+cell desire=0 mode=engine    creative/1k=   154.6  yield=0.4685  emit/1k=  500.5  n=100
+cell desire=0 mode=uniform   creative/1k=   158.8  yield=0.4147  emit/1k=  500.5  n=100
+cell desire=0 mode=shuffled  creative/1k=   109.2  yield=0.3010  emit/1k=  500.5  n=100
+cell desire=1 mode=engine    creative/1k=   185.2  yield=0.4682  emit/1k=  794.5  n=100
+cell desire=1 mode=uniform   creative/1k=   203.2  yield=0.4148  emit/1k=  832.9  n=100
+cell desire=1 mode=shuffled  creative/1k=   137.0  yield=0.3014  emit/1k=  768.2  n=100

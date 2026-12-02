@@ -1,0 +1,6 @@
+G1 numogram bites on yield (on: engine-uniform) {"n": 20, "mean": 0.053925000000000015, "ci95": [0.049637500000000015, 0.05848750000000001], "p": 9.999000099990002e-05}
+G2 desire bites on flow (engine: on-off) {"n": 20, "mean": 293.94500000000005, "ci95": [292.21, 295.64750000000004], "p": 9.999000099990002e-05}
+G3 structure control differs (on: engine-shuffled, yield) {"n": 20, "mean": 0.1630125, "ci95": [0.1515625, 0.175125], "p": 9.999000099990002e-05}
+G4 no saturation (max distinct < 9000) {"max_distinct": 8186, "pass": true}
+G5 matched count reached (excluded runs) {"excluded": 0, "pass": true}
+ALL GATES PASS: True
