@@ -88,10 +88,21 @@ Stated against the reports as written, not as summarised:
 
 ## 9. Citation discipline
 
+Reading order (sequential, not symmetric; the scoping result follows from the sequence):
+1. **Stage 1b** → 2. **Stage 1c** → 3. **Stage 2a** → 4. **This document.**
+
 Read these together, not as independent claims:
 - **Stage 1b** (`REPORT_1b.md`): acceptance-layer effects and the H2-reverse (shuffled core makes more connections at the same per-connection yield).
 - **Stage 1c** (`REPORT_1c.md`): the quality-layer null, under a filter confirmed to bite (strict arms cut yield 4–8×).
 - **Stage 2a** (`REPORT_2a.md`): the depth-2-capped small positive (E = +4.0%, CI [+2.8%, +5.3%]) and its inconclusive registered verdict.
 - **This document** (cite the latest commit touching `CLOSING_2B_AND_PROGRAMME.md`; first version `c7050f37`, current `b34cfe56`): terminal 2b status, the code-level substrate finding, and "untested, not refuted" for the ecology hypothesis.
 - **Stage 1 confirmatory** (`REPORT.md`): superseded background. Its registered verdicts are uninformative (composition saturation), not evidence either way.
+
+## 10. Programme status: closed
+
+Programme status: **closed.** No runs are licensed. Cite `REPORT_1b.md`, `REPORT_1c.md`, `REPORT_2a.md` and this document (commit `e6afdf4b`, or the latest commit touching this file) as the complete record. Stage 1 is superseded background. The 2b hypothesis is untested, not refuted.
+
+Any continuation requires a substrate change (target-directed composition, or a connection-cost structure) and would be a separate registration on a new substrate, with its own seeds, pre-flights and calibration. It is not a Stage 3 of NDAX-1. A new programme should start cold, with its own seal discipline, and should state explicitly how its hypotheses connect to NDAX-1's results, so it does not silently inherit NDAX-1's assumptions.
+
+**2a is final at depth 2.** The +4.0% (CI [+2.8%, +5.3%]) is not extended or confirmed by any later stage or by this document. The registered verdict (inconclusive) is the final word on depth-2 composition in this programme.
 
