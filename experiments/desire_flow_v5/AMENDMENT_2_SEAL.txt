@@ -1,0 +1,2 @@
+a7965df88cff2be73a522df389f55ff813f7bde5359600d9ae22b5727be2e1ae  AMENDMENT_2.md
+d348bc45fd11d76aa56a055b2bb212995533af8eea5bc46ea69442bf48619458  analyze_confirm_v5.py
