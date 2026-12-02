@@ -1,0 +1,7 @@
+seeds 8270-8329 (n=60)
+G-A processing: C1-C2 = 187.8  CI [165.9, 208.9]  -> PASS
+G-B topology:   C1-C5 = -15.8  CI [-38.7, 6.6]  -> FAIL
+G-C viability:  viable/event C1 = 0.526, C2 = 0.540  -> PASS
+G-D output:     min distinct (C1) = 288  -> PASS
+fallbacks in processing runs: 0
+ALL AMENDED GATES PASS (confirmatory licensed): False
