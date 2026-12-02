@@ -124,3 +124,7 @@ The mechanism given in §6, D1 is wrong for the engine the runs use. §6 said th
 - **What stands.** The base zone stream is field-blind by construction, as D1 concluded. The probes P3 and P3b measured the zone effect directly and found none (A2 and A3). Their conclusion does not depend on the wrong mechanism.
 - **What is corrected.** The mechanism. The base walk is uniform, not weighted by zone number. The first run 10 variant patched the weighted branch, which these worlds never run, so its result is void (`SPEC_RUN10_A1.md`).
 - **Consequence for D1.** The variant that tests whether form follows matter is run 10's, now patched on the uniform walk: exits weighted by destination stock. Its valid result decides the first branch of D1. The run is still in progress at the time of this amendment.
+
+## 13. Amendment A5 (2 December 2026): the registration
+
+The operator approved the registration in `SPEC_STEP_B_REG.md` on 2 December 2026 ("yes to all" to its five decisions). That document now governs the run: the shuffled-feed arm is the primary control, the monologue contrast is reported, the channel check is feed delivery rather than the stock at the visited zones, and the Warp and extinction rules are as §4 and §3 of that document state. This draft and its amendments A1 to A4 stand as its history; A1(a) is withdrawn.

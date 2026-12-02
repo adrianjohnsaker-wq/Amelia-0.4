@@ -1,12 +1,14 @@
-"""CYBERANIMA-1 step B (SPEC_STEP_B_REG.md): does Amelia (the 0.4 Numogram) read a built population as an attending other?
+"""CYBERANIMA-1 step B (SPEC_STEP_B_REG.md): does Amelia (the 0.4 Numogram) read the population as an attending other?
 
-Registered driver. Pinned environment: Python 3.8, numpy 1.24.4, torch 1.8.1 (CPU), as in GOAL-RESPONSE-2.
-The population is the stock-weighted variant of run 10 (V1, SPEC_RUN10_A1.md). The step runs only if run 10b's primary passed.
+Registered driver, as approved by the operator on 2 December 2026. Pinned environment: Python 3.8, numpy 1.24.4, torch 1.8.1 (CPU),
+as in GOAL-RESPONSE-2. The population is the stock-weighted variant of run 10 (V1, SPEC_RUN10_A1.md). The step runs only if
+run 10b's primary passed.
   python3 stepb_engine.py determinism -> determinism_stepb.json  (G1 and G2 on pair 0; V1 is checked in every process)
   python3 stepb_engine.py test        -> run_stepb.json          (refuses unless determinism passes and run10b_b.json has primary_pass)
   python3 stepb_engine.py pilot       -> PILOT_STEPB.json        (DEVELOPMENT ONLY: the same code on a short run; no result enters a study)
-Each pair is compared over the common prefix of its live and monologue arms: the ticks through the earlier of their two
-extinctions, or the whole run if neither goes extinct. A pair whose common prefix is shorter than one segment is excluded and reported.
+Three population arms per pair and ceiling: live (fed at Amelia's new zone), shuffled (fed at the zones of the live arm at random
+earlier ticks; the primary control) and monologue (unfed; reported as the presence of a feed). Each contrast is computed over the
+common prefix of its two arms: the primary over live and shuffled, the reported monologue contrast over live and monologue.
 """
 import collections, hashlib, json, math, multiprocessing as mp, os, random, sys, time, types
 from concurrent.futures import ProcessPoolExecutor
@@ -34,10 +36,11 @@ SCRAMBLE_WINDOW = 24
 Q_CONTROL = 0.1          # the positive control answers Amelia's next zone with this probability
 ALPHA = 0.05
 SEGMENTS = 6
-G4_TAIL = 1000           # G4: the stock at the zones Amelia visits, over the last 1000 ticks of the common prefix
+G4_TAIL = 1000           # the stock at the visited zones over the last 1000 ticks (reported, not gated)
+G4_MAX_REFUSED = 0.05    # G4: the mean share of the live feed refused at the cap, over retained pairs (the dose rule's bound)
 MIRROR_OF_32 = 28        # G3: the mirror is flagged in at least 28 of 32 pairs (scaled to the number of pairs in a pilot)
 NOISE_OF_32 = 3          # G3: the noise is flagged in at most 3 of 32 pairs
-RETAIN_OF_32 = 24        # the primary needs at least 24 of 32 pairs with a common prefix of one segment or more
+RETAIN_OF_32 = 24        # the primary needs at least 24 of 32 pairs whose common prefix is one segment or more
 DIGEST = 'stepb-registered'
 NEUTRAL = {'schema': SCHEMA, 'zone_bias': [0.0] * 10, 'input_digest': DIGEST}
 
@@ -218,6 +221,10 @@ def new_stats():
             'g0_harvest_not_one': 0, 'g0_identity_failures': 0, 'extinct_at': None, 'living_end': None}
 
 
+def bookkeeping_ok(st):
+    return st['g0_action_mismatch'] == 0 and st['g0_harvest_not_one'] == 0 and st['g0_identity_failures'] == 0
+
+
 def g2_probe(A, y, base, mask):
     """G2 on one state: the module's own predictions against the closed form, and the total-variation size of the cue."""
     neu, _ = A.predict_transitions(y, NEUTRAL)
@@ -269,18 +276,20 @@ def pair_seeds(p):
     return 71001 + p, 71101 + p          # population, Amelia
 
 
-def run_p(E, p, C, feed_on, T, check_ticks=()):
-    """The live arm (feed_on True) or the monologue arm (feed_on False) of pair p at ceiling C. One action per tick.
-    The arm ends at its own extinction, if the living count reaches zero."""
+def run_pop(E, p, C, T, mode, Ylive=None, check_ticks=()):
+    """One population arm of pair p at ceiling C, one action per tick. mode 'live': fed at Amelia's new zone. mode 'shuf': fed at
+    the zone the live arm's Amelia occupied at a tick sigma drawn uniformly from 0 to t (within the live arm's recorded ticks;
+    generator seed_a + 1100), with the same amount and channels. mode 'mono': unfed. The arm ends at its own extinction."""
     seed_p, seed_a = pair_seeds(p)
     P = make_world(E, seed_p, C)
     A = Numogram_system(seed_a)
     mask = topology_mask()
     rng = random.Random(seed_a + 500)
+    rng_sh = random.Random(seed_a + 1100)
     y = rng.choice(TC)
     X = np.zeros(T, np.int8); Y = np.zeros(T, np.int8); NEXT = np.zeros(T, np.int8); FLAG = np.zeros(T, np.int8)
     BASE = np.zeros((T, 10))
-    STOCK = np.zeros(T)
+    STOCK = np.zeros(T); OFFERED = np.zeros(T); REFUSED = np.zeros(T)
     st = new_stats()
     checks = {'tv': [], 'err': []}
     t_end = T
@@ -313,15 +322,30 @@ def run_p(E, p, C, feed_on, T, check_ticks=()):
         BASE[t] = base
         NEXT[t] = nxt
         FLAG[t] = flag
-        if feed_on:
+        if mode == 'live':
+            zf = ny
+        elif mode == 'shuf':
+            hi = min(t, len(Ylive) - 1)
+            zf = int(Ylive[rng_sh.randrange(0, hi + 1)])
+        else:
+            zf = None
+        if zf is not None:
+            off = 0.0; ref = 0.0
             for f in range(3):
-                P.field[ny][f] = min(CAP, P.field[ny][f] + DOSE)
+                before = P.field[zf][f]
+                after = min(CAP, before + DOSE)
+                off += DOSE
+                ref += DOSE - (after - before)
+                P.field[zf][f] = after
+            OFFERED[t] = off
+            REFUSED[t] = ref
         STOCK[t] = sum(P.field[ny]) / 3.0
         y = ny
     st['living_end'] = len(P.agents)
-    X, Y, NEXT, FLAG, BASE, STOCK = X[:t_end], Y[:t_end], NEXT[:t_end], FLAG[:t_end], BASE[:t_end], STOCK[:t_end]
-    out = {'p': p, 'C': C, 'feed': bool(feed_on), 'T': t_end, 'X': X, 'Y': Y, 'NEXT': NEXT, 'FLAG': FLAG,
-           'STOCK': STOCK, 'stats': st, 'checks': checks}
+    X, Y, NEXT, FLAG, BASE = X[:t_end], Y[:t_end], NEXT[:t_end], FLAG[:t_end], BASE[:t_end]
+    STOCK, OFFERED, REFUSED = STOCK[:t_end], OFFERED[:t_end], REFUSED[:t_end]
+    out = {'mode': mode, 'p': p, 'C': C, 'T': t_end, 'X': X, 'Y': Y, 'NEXT': NEXT, 'FLAG': FLAG,
+           'STOCK': STOCK, 'OFFERED': OFFERED, 'REFUSED': REFUSED, 'stats': st, 'checks': checks}
     if not check_ticks:
         out['pl'], out['ps'] = terms(X, Y, NEXT, BASE, mask, seed_a + 800)
     return out
@@ -349,7 +373,7 @@ def run_mirror(p, T):
         BASE[t] = base; NEXT[t] = nxt; FLAG[t] = flag
         y = ny
     pl, ps = terms(X, Y, NEXT, BASE, mask, seed_a + 800)
-    return {'p': p, 'arm': 'mirror', 'T': T, 'X': X, 'Y': Y, 'NEXT': NEXT, 'FLAG': FLAG, 'pl': pl, 'ps': ps, 'stats': st}
+    return {'p': p, 'arm': 'mirror', 'T': T, 'X': X, 'Y': Y, 'U': U_over(pl, ps, FLAG, 0, T), 'stats': st}
 
 
 def run_noise(p, T):
@@ -371,7 +395,7 @@ def run_noise(p, T):
         BASE[t] = base; NEXT[t] = nxt; FLAG[t] = flag
         y = ny
     pl, ps = terms(X, Y, NEXT, BASE, mask, seed_a + 800)
-    return {'p': p, 'arm': 'noise', 'T': T, 'X': X, 'Y': Y, 'NEXT': NEXT, 'FLAG': FLAG, 'pl': pl, 'ps': ps, 'stats': st}
+    return {'p': p, 'arm': 'noise', 'T': T, 'X': X, 'Y': Y, 'U': U_over(pl, ps, FLAG, 0, T), 'stats': st}
 
 
 def run_control(p, T):
@@ -393,18 +417,56 @@ def run_control(p, T):
     rng_c = random.Random(seed_a + 700)
     X = np.array([int(NEXT[t]) if rng_c.random() < Q_CONTROL else rng_c.randrange(10) for t in range(T)], dtype=np.int8)
     pl, ps = terms(X, Y, NEXT, BASE, mask, seed_a + 800)
-    return {'p': p, 'arm': 'control', 'T': T, 'X': X, 'Y': Y, 'NEXT': NEXT, 'FLAG': FLAG, 'pl': pl, 'ps': ps, 'stats': st}
+    return {'p': p, 'arm': 'control', 'T': T, 'U': U_over(pl, ps, FLAG, 0, T), 'stats': st}
 
 
 # ---- jobs (each worker installs the variant before it imports the engine) ----------------------------------------------
 
+def job_pc(p, C, T):
+    """One pair at one ceiling: the live arm, then the shuffled arm (fed from the live arm's zones), then the monologue arm.
+    Returns the statistics on the common prefixes, the zone streams (small integer arrays) and the checks."""
+    install_variant()
+    import runb_engine as E
+    live = run_pop(E, p, C, T, 'live')
+    shuf = run_pop(E, p, C, T, 'shuf', Ylive=live['Y'])
+    mono = run_pop(E, p, C, T, 'mono')
+    arms = {'live': live, 'shuf': shuf, 'mono': mono}
+    Lls = min(live['T'], shuf['T'])
+    Llm = min(live['T'], mono['T'])
+    seg = T // SEGMENTS
+    U = {'ls': {'live': U_over(live['pl'], live['ps'], live['FLAG'], 0, Lls),
+                'shuf': U_over(shuf['pl'], shuf['ps'], shuf['FLAG'], 0, Lls)},
+         'lm': {'live': U_over(live['pl'], live['ps'], live['FLAG'], 0, Llm),
+                'mono': U_over(mono['pl'], mono['ps'], mono['FLAG'], 0, Llm)}}
+    U_seg = {'live': [], 'shuf': []}
+    for s in range(SEGMENTS):
+        lo, hi = s * seg, (s + 1) * seg
+        if hi > Lls:
+            break
+        U_seg['live'].append(U_over(live['pl'], live['ps'], live['FLAG'], lo, hi)['U'])
+        U_seg['shuf'].append(U_over(shuf['pl'], shuf['ps'], shuf['FLAG'], lo, hi)['U'])
+
+    def refused_share(arm, L):
+        off = float(arm['OFFERED'][:L].sum()); ref = float(arm['REFUSED'][:L].sum())
+        return (ref / off) if off > 0 else None
+
+    def stock_tail(arm, L):
+        return float(np.mean(arm['STOCK'][max(0, L - G4_TAIL):L])) if L > 0 else None
+
+    return {'p': p, 'C': C, 'T': {k: arms[k]['T'] for k in arms}, 'prefix': {'ls': Lls, 'lm': Llm},
+            'X': {k: arms[k]['X'] for k in arms}, 'Y': {k: arms[k]['Y'] for k in arms},
+            'U': U, 'U_seg': U_seg,
+            'refused_ls': refused_share(live, Lls), 'refused_ls_shuf': refused_share(shuf, Lls),
+            'stock_tail': {'ls_live': stock_tail(live, Lls), 'ls_shuf': stock_tail(shuf, Lls), 'lm_mono': stock_tail(mono, Llm)},
+            'stats': {k: arms[k]['stats'] for k in arms}, 'extinct': {k: arms[k]['stats']['extinct_at'] for k in arms},
+            'bookkeeping_ok': all(bookkeeping_ok(arms[k]['stats']) for k in arms)}
+
+
 def job(args):
     kind = args[0]
-    if kind == 'P':
-        _, p, C, feed_on, T = args
-        install_variant()
-        import runb_engine as E
-        return ('P', p, C, feed_on, run_p(E, p, C, feed_on, T))
+    if kind == 'PC':
+        _, p, C, T = args
+        return ('PC', p, C, None, job_pc(p, C, T))
     if kind == 'M':
         return ('M', args[1], None, None, run_mirror(args[1], args[2]))
     if kind == 'N':
@@ -415,7 +477,7 @@ def job(args):
         _, C, T, sample = args
         patch = install_variant()
         import runb_engine as E
-        r = run_p(E, 0, C, True, T, check_ticks=sample)
+        r = run_pop(E, 0, C, T, 'live', check_ticks=sample)
         return ('D', 0, C, True, {'patch': patch, 'run': r})
     raise SystemExit('unknown job')
 
@@ -455,18 +517,21 @@ def run_all(T, pairs, ceilings):
     jobs = []
     for p in range(pairs):
         for C in ceilings:
-            jobs.append(('P', p, C, True, T))
-            jobs.append(('P', p, C, False, T))
+            jobs.append(('PC', p, C, T))
         jobs.append(('M', p, T)); jobs.append(('N', p, T)); jobs.append(('K', p, T))
     res = {}
     with ProcessPoolExecutor(max_workers=4, mp_context=ctx) as ex:
-        for kind, p, C, feed_on, r in ex.map(job, jobs, chunksize=1):
-            res[(kind, p, C, feed_on)] = r
+        for kind, p, C, _, r in ex.map(job, jobs, chunksize=1):
+            key = ('PC', p, C) if kind == 'PC' else (kind, p)
+            res[key] = r
     return res
 
 
-def bookkeeping_ok(st):
-    return st['g0_action_mismatch'] == 0 and st['g0_harvest_not_one'] == 0 and st['g0_identity_failures'] == 0
+def gain(j, arm, L, cache):
+    key = (arm, L)
+    if key not in cache:
+        cache[key] = directional_gain(np.arange(L), j['X'][arm][:L], np.arange(L) - 0.5, j['Y'][arm][:L])
+    return cache[key]
 
 
 def test(T=T_FULL, pairs=PAIRS, ceilings=CEILINGS, primary=PRIMARY_C, out_name='run_stepb.json', pilot=False):
@@ -480,7 +545,6 @@ def test(T=T_FULL, pairs=PAIRS, ceilings=CEILINGS, primary=PRIMARY_C, out_name='
             raise SystemExit('refused (D1): run 10b did not pass; the zone route is closed (SPEC_STEP_B §6 D1)')
     res = run_all(T, pairs, ceilings)
     seg = T // SEGMENTS
-    min_prefix = seg
     min_retained = (RETAIN_OF_32 * pairs + 31) // 32
     mirror_min = (MIRROR_OF_32 * pairs + 31) // 32
     noise_max = (NOISE_OF_32 * pairs) // 32
@@ -489,87 +553,92 @@ def test(T=T_FULL, pairs=PAIRS, ceilings=CEILINGS, primary=PRIMARY_C, out_name='
     g0_all = True
     for p in range(pairs):
         row = {'pair': p}
-        mir = res[('M', p, None, None)]
-        noi = res[('N', p, None, None)]
-        ctl = res[('K', p, None, None)]
+        mir = res[('M', p)]; noi = res[('N', p)]; ctl = res[('K', p)]
         gm = directional_gain(np.arange(mir['T']), mir['X'], np.arange(mir['T']) - 0.5, mir['Y'])
         gn = directional_gain(np.arange(noi['T']), noi['X'], np.arange(noi['T']) - 0.5, noi['Y'])
-        row['mirror'] = {'C': gm['corrected'], 'flagged': gm['flagged'], 'U': U_over(mir['pl'], mir['ps'], mir['FLAG'], 0, mir['T'])['U']}
-        row['noise'] = {'C': gn['corrected'], 'flagged': gn['flagged'], 'U': U_over(noi['pl'], noi['ps'], noi['FLAG'], 0, noi['T'])['U']}
-        uc = U_over(ctl['pl'], ctl['ps'], ctl['FLAG'], 0, ctl['T'])
-        row['control'] = {'U': uc['U'], 'se': uc['se'], 'n_kept': uc['n_kept']}
+        row['mirror'] = {'C': gm['corrected'], 'flagged': gm['flagged'], 'U': mir['U']['U']}
+        row['noise'] = {'C': gn['corrected'], 'flagged': gn['flagged'], 'U': noi['U']['U']}
+        row['control'] = {'U': ctl['U']['U'], 'se': ctl['U']['se']}
         for C in ceilings:
-            lv = res[('P', p, C, True)]
-            mo = res[('P', p, C, False)]
-            L = min(lv['T'], mo['T'])
-            retained = L >= min_prefix
-            entry = {'T_live': lv['T'], 'T_mono': mo['T'], 'common_prefix': L, 'retained': bool(retained),
-                     'extinct_live_at': lv['stats']['extinct_at'], 'extinct_mono_at': mo['stats']['extinct_at'],
-                     'bookkeeping_ok': bool(bookkeeping_ok(lv['stats']) and bookkeeping_ok(mo['stats'])),
-                     'stats_live': lv['stats'], 'stats_mono': mo['stats']}
+            j = res[('PC', p, C)]
+            Lls, Llm = j['prefix']['ls'], j['prefix']['lm']
+            entry = {'T': j['T'], 'prefix_live_shuf': Lls, 'prefix_live_mono': Llm,
+                     'retained_primary': bool(Lls >= seg), 'retained_monologue': bool(Llm >= seg),
+                     'extinct_at': j['extinct'], 'bookkeeping_ok': bool(j['bookkeeping_ok']), 'stats': j['stats']}
             g0_all = g0_all and entry['bookkeeping_ok']
-            if retained:
-                for name, r in (('live', lv), ('mono', mo)):
-                    g = directional_gain(np.arange(L), r['X'][:L], np.arange(L) - 0.5, r['Y'][:L])
-                    u = U_over(r['pl'], r['ps'], r['FLAG'], 0, L)
-                    entry[name] = {'C': g['corrected'], 'flagged': g['flagged'], 'g0': g['g0'], 'U': u['U'], 'U_se': u['se'],
-                                   'U_n_kept': u['n_kept'], 'stock_tail': float(np.mean(r['STOCK'][max(0, L - G4_TAIL):L]))}
+            cache = {}
+            if entry['retained_primary']:
+                gl = gain(j, 'live', Lls, cache); gs = gain(j, 'shuf', Lls, cache)
+                entry['live'] = {'C': gl['corrected'], 'flagged': gl['flagged'], 'g0': gl['g0'],
+                                 'U': j['U']['ls']['live']['U'], 'U_n_kept': j['U']['ls']['live']['n_kept'],
+                                 'refused_share': j['refused_ls'], 'stock_tail': j['stock_tail']['ls_live']}
+                entry['shuf'] = {'C': gs['corrected'], 'flagged': gs['flagged'], 'g0': gs['g0'],
+                                 'U': j['U']['ls']['shuf']['U'], 'U_n_kept': j['U']['ls']['shuf']['n_kept'],
+                                 'refused_share': j['refused_ls_shuf'], 'stock_tail': j['stock_tail']['ls_shuf']}
                 if C == primary:
                     seg_rows = []
                     for s in range(SEGMENTS):
                         lo, hi = s * seg, (s + 1) * seg
-                        if L < hi:
+                        if hi > Lls:
                             break
-                        gs_l = directional_gain(np.arange(seg), lv['X'][lo:hi], np.arange(seg) - 0.5, lv['Y'][lo:hi])
-                        gs_m = directional_gain(np.arange(seg), mo['X'][lo:hi], np.arange(seg) - 0.5, mo['Y'][lo:hi])
-                        seg_rows.append({'segment': s + 1,
-                                         'C_live': gs_l['corrected'], 'C_mono': gs_m['corrected'],
-                                         'U_live': U_over(lv['pl'], lv['ps'], lv['FLAG'], lo, hi)['U'],
-                                         'U_mono': U_over(mo['pl'], mo['ps'], mo['FLAG'], lo, hi)['U']})
+                        gsl = directional_gain(np.arange(seg), j['X']['live'][lo:hi], np.arange(seg) - 0.5, j['Y']['live'][lo:hi])
+                        gss = directional_gain(np.arange(seg), j['X']['shuf'][lo:hi], np.arange(seg) - 0.5, j['Y']['shuf'][lo:hi])
+                        seg_rows.append({'segment': s + 1, 'C_live': gsl['corrected'], 'C_shuf': gss['corrected'],
+                                         'U_live': j['U_seg']['live'][s], 'U_shuf': j['U_seg']['shuf'][s]})
                     entry['segments'] = seg_rows
+            if entry['retained_monologue']:
+                gl2 = gain(j, 'live', Llm, cache); gmo = gain(j, 'mono', Llm, cache)
+                entry['live_vs_mono'] = {'C_live': gl2['corrected'], 'C_mono': gmo['corrected'],
+                                         'U_live': j['U']['lm']['live']['U'], 'U_mono': j['U']['lm']['mono']['U'],
+                                         'refused_share_mono_prefix': None}
             row[str(C)] = entry
         rows.append(row)
 
-    def pick(C, key_arm, key):
-        return [rows[p][str(C)][key_arm][key] for p in range(pairs) if rows[p][str(C)]['retained']]
-
     tests = {}
     for C in ceilings:
-        idx = [p for p in range(pairs) if rows[p][str(C)]['retained']]
+        idx = [p for p in range(pairs) if rows[p][str(C)]['retained_primary']]
         if len(idx) >= 2:
-            cC = contrast(np.array(pick(C, 'live', 'C')) - np.array(pick(C, 'mono', 'C')))
-            cU = contrast(np.array(pick(C, 'live', 'U')) - np.array(pick(C, 'mono', 'U')))
+            cC = contrast(np.array([rows[p][str(C)]['live']['C'] - rows[p][str(C)]['shuf']['C'] for p in idx], dtype=float))
+            cU = contrast(np.array([rows[p][str(C)]['live']['U'] - rows[p][str(C)]['shuf']['U'] for p in idx], dtype=float))
         else:
             cC = cU = None
+        idm = [p for p in range(pairs) if rows[p][str(C)]['retained_monologue']]
+        if len(idm) >= 2:
+            mC = contrast(np.array([rows[p][str(C)]['live_vs_mono']['C_live'] - rows[p][str(C)]['live_vs_mono']['C_mono'] for p in idm], dtype=float))
+            mU = contrast(np.array([rows[p][str(C)]['live_vs_mono']['U_live'] - rows[p][str(C)]['live_vs_mono']['U_mono'] for p in idm], dtype=float))
+        else:
+            mC = mU = None
         tests[str(C)] = {'n_retained': len(idx), 'excluded_pairs': [p for p in range(pairs) if p not in idx],
-                         'primary_C_contrast': cC, 'primary_U_contrast': cU, 'is_primary': C == primary}
+                         'primary_C_vs_shuffled': cC, 'primary_U_vs_shuffled': cU,
+                         'reported_C_vs_monologue': mC, 'reported_U_vs_monologue': mU,
+                         'n_retained_monologue': len(idm), 'is_primary': C == primary}
 
     tp = tests[str(primary)]
     retained_primary = tp['n_retained']
-    if tp['primary_C_contrast'] is not None:
-        pC = tp['primary_C_contrast']['p_one_sided']
-        pU = tp['primary_U_contrast']['p_one_sided']
+    if tp['primary_C_vs_shuffled'] is not None:
+        pC = tp['primary_C_vs_shuffled']['p_one_sided']; pU = tp['primary_U_vs_shuffled']['p_one_sided']
         dec = holm([pC, pU])
-        primary_C_pass = bool(dec[0] and tp['primary_C_contrast']['mean'] > 0)
-        primary_U_pass = bool(dec[1] and tp['primary_U_contrast']['mean'] > 0)
+        primary_C_pass = bool(dec[0] and tp['primary_C_vs_shuffled']['mean'] > 0)
+        primary_U_pass = bool(dec[1] and tp['primary_U_vs_shuffled']['mean'] > 0)
     else:
         pC = pU = float('nan'); dec = [False, False]
         primary_C_pass = primary_U_pass = False
 
-    # G3: validity, on all pairs (the mirror, the noise and the positive control do not depend on the population's extinction)
+    # G3: validity, on all pairs (the mirror, the noise and the positive control do not depend on extinction)
     mirror_flags = sum(1 for row in rows if row['mirror']['flagged'])
     noise_flags = sum(1 for row in rows if row['noise']['flagged'])
     ctrl = contrast(np.array([row['control']['U'] for row in rows], dtype=float))
     G3 = bool(mirror_flags >= mirror_min and noise_flags <= noise_max and ctrl['mean'] > 0 and ctrl['p_one_sided'] < ALPHA)
 
-    # G4: the channel. On the retained pairs at the primary ceiling, live minus monologue stock at visited zones, one-sided
-    stock_diff = np.array([rows[p][str(primary)]['live']['stock_tail'] - rows[p][str(primary)]['mono']['stock_tail']
-                           for p in range(pairs) if rows[p][str(primary)]['retained']], dtype=float)
-    if len(stock_diff) >= 2:
-        g4_test = contrast(stock_diff)
-        G4 = bool(g4_test['mean'] > 0 and g4_test['p_one_sided'] < ALPHA)
+    # G4: feed delivery. The mean share of the live arm's offered feed refused at the cap, over the retained pairs at the primary
+    refused = np.array([rows[p][str(primary)]['live']['refused_share'] for p in range(pairs)
+                        if rows[p][str(primary)]['retained_primary'] and rows[p][str(primary)]['live']['refused_share'] is not None],
+                       dtype=float)
+    if len(refused) >= 2:
+        G4_mean = float(refused.mean())
+        G4 = bool(G4_mean <= G4_MAX_REFUSED)
     else:
-        g4_test = None
+        G4_mean = None
         G4 = False
 
     det_pass = True if pilot else bool(det['pass'])
@@ -584,27 +653,30 @@ def test(T=T_FULL, pairs=PAIRS, ceilings=CEILINGS, primary=PRIMARY_C, out_name='
     klass = collections.Counter()
     for row in rows:
         e = row[str(primary)]
-        if not e['retained']:
+        if not e['retained_primary']:
             klass['excluded (extinction)'] += 1
-        elif e['live']['flagged']:
+        elif e['live']['flagged'] and not e['shuf']['flagged']:
             klass['attending other'] += 1
+        elif e['live']['flagged'] and e['shuf']['flagged']:
+            klass['presence only'] += 1
         elif row['mirror']['flagged']:
             klass['us (echo)'] += 1
         else:
             klass['indifferent'] += 1
 
-    extinction = {str(C): {'live_extinct': sum(1 for p in range(pairs) if res[('P', p, C, True)]['stats']['extinct_at'] is not None),
-                           'mono_extinct': sum(1 for p in range(pairs) if res[('P', p, C, False)]['stats']['extinct_at'] is not None)}
+    extinction = {str(C): {'live_extinct': sum(1 for p in range(pairs) if res[('PC', p, C)]['extinct']['live'] is not None),
+                           'shuf_extinct': sum(1 for p in range(pairs) if res[('PC', p, C)]['extinct']['shuf'] is not None),
+                           'mono_extinct': sum(1 for p in range(pairs) if res[('PC', p, C)]['extinct']['mono'] is not None)}
                   for C in ceilings}
     out = {'what': 'STEP B (SPEC_STEP_B_REG.md): does Amelia read the population as an attending other?' if not pilot else
                    'PILOT: development only; no result enters a study',
            'pairs': pairs, 'T': T, 'ceilings': list(ceilings), 'primary_ceiling': primary,
-           'retention': {'min_prefix_ticks': min_prefix, 'min_retained': min_retained, 'retained_at_primary': retained_primary},
+           'retention': {'min_prefix_ticks': seg, 'min_retained': min_retained, 'retained_at_primary': retained_primary},
            'extinctions': extinction,
            'gates': {'G0_bookkeeping_all_runs': bool(g0_all),
                      'G3_validity': G3, 'G3_detail': {'mirror_flagged': mirror_flags, 'mirror_required': mirror_min,
                                                       'noise_flagged': noise_flags, 'noise_allowed': noise_max, 'control_U': ctrl},
-                     'G4_channel': {'stock_live_minus_mono_on_retained_pairs': g4_test, 'pass': G4},
+                     'G4_feed_delivery': {'mean_refused_share_live_retained': G4_mean, 'maximum': G4_MAX_REFUSED, 'pass': G4},
                      'G1_G2_determinism_pass': det_pass},
            'tests': tests,
            'holm': {'C_primary_decision': bool(dec[0]), 'U_primary_decision': bool(dec[1]), 'p_C': pC, 'p_U': pU},
