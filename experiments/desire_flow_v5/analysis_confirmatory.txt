@@ -1,0 +1,12 @@
+confirmatory seeds 8200-8249 (n=50)
+H0 flow productivity: C2 mean 78.7  CI [68.2, 89.6]  p_holm 0.0002  -> SUPPORTED
+H1 processing effect: C1-C2 mean 181.5  CI [160.8, 201.9]  p_holm 0.0002  -> SUPPORTED
+
+Descriptive (not tested):
+  C1: novel viable/1e5    260.2  events/1e5  65050.9  viable/event 0.538  distinct  288.0
+  C2: novel viable/1e5     78.7  events/1e5  65050.9  viable/event 0.546  distinct  483.6
+  C3: novel viable/1e5      0.0  events/1e5      0.0  viable/event nan  distinct    0.0
+  C4: novel viable/1e5      0.0  events/1e5      0.0  viable/event nan  distinct    0.0
+  C5: novel viable/1e5    280.1  events/1e5  65050.9  viable/event 0.438  distinct  280.5
+  C6: novel viable/1e5    248.8  events/1e5  65050.9  viable/event 0.582  distinct  240.3
+  D1: novel viable/1e5    277.8  events/1e5  65050.9  viable/event 0.552  distinct  288.0
