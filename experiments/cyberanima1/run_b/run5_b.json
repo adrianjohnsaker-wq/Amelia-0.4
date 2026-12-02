@@ -1,0 +1,98 @@
+{
+ "what": "RUN 5 (SPEC_RUN5.md): delayed-feed control, intake check, dose sweep; not registered with the operator",
+ "replicates": 64,
+ "seeds": "P 59001 + 2r, Q 59002 + 2r",
+ "tests": {
+  "P1_delayed_control": {
+   "mean": 0.008373606053458979,
+   "sd": 0.004539973434458876,
+   "t": 14.755339297631,
+   "n": 64,
+   "positive_in": 62,
+   "one_sided_p_normal": 1.4212910580342187e-49
+  },
+  "P2_dose_slope": {
+   "mean": -0.0004950076796570301,
+   "sd": 0.0019018290210124388,
+   "t": -2.082238410237373,
+   "n": 64,
+   "positive_in": 24,
+   "one_sided_p_normal": 0.9813396507752462
+  },
+  "P3_fed_channel_intake": {
+   "mean": 0.0028775307652111016,
+   "sd": 0.0013603182488563569,
+   "t": 16.922691540043907,
+   "n": 64,
+   "positive_in": 64,
+   "one_sided_p_normal": 1.530578240559229e-64
+  }
+ },
+ "holm": {
+  "P3_fed_channel_intake": {
+   "threshold": 0.016666666666666666,
+   "significant": true
+  },
+  "P1_delayed_control": {
+   "threshold": 0.025,
+   "significant": true
+  },
+  "P2_dose_slope": {
+   "threshold": 0.05,
+   "significant": false
+  }
+ },
+ "corrected_forward_means": {
+  "live_0.25": 0.007147257957835048,
+  "live_0.5": 0.009970175883571372,
+  "live_1.0": 0.009730623623781964,
+  "live_2.0": 0.006954161707178359,
+  "live_4.0": 0.006180226647746406,
+  "delayed_1.0": 0.0013570175703229853,
+  "uncued": 0.0006897754076192588
+ },
+ "forward_effect_vs_uncued_by_dose": {
+  "0.25": {
+   "mean": 0.006457482550215789,
+   "sd": 0.005496420566787103,
+   "t": 9.398818699189126,
+   "n": 64,
+   "positive_in": 56
+  },
+  "0.5": {
+   "mean": 0.009280400475952112,
+   "sd": 0.005631250920437613,
+   "t": 13.184140585560577,
+   "n": 64,
+   "positive_in": 61
+  },
+  "1.0": {
+   "mean": 0.009040848216162706,
+   "sd": 0.006011887481236434,
+   "t": 12.03062864284123,
+   "n": 64,
+   "positive_in": 59
+  },
+  "2.0": {
+   "mean": 0.0062643862995591,
+   "sd": 0.006310359434269343,
+   "t": 7.941717253745542,
+   "n": 64,
+   "positive_in": 55
+  },
+  "4.0": {
+   "mean": 0.005490451240127147,
+   "sd": 0.006403715243874857,
+   "t": 6.859082305858312,
+   "n": 64,
+   "positive_in": 50
+  }
+ },
+ "intake_by_condition": {
+  "live_1.0": 0.11499723012802573,
+  "delayed_1.0": 0.11230419633688317,
+  "uncued": 0.04778404070110548
+ },
+ "invariants_all_pass": true,
+ "seconds": 1580
+}
