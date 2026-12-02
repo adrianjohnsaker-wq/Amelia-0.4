@@ -1,0 +1,193 @@
+name: Amelia C1 segmented live audit
+
+# Exact replay of the whole amelia-1.0 live record in eight parallel segments,
+# each starting from the previous chunk's committed arm states. It complements
+# the single-job independent audit, whose full replay no longer fits a hosted
+# runner's six-hour limit. Only the final evidence commit joins the recorder's
+# concurrency group, so the hourly recorder is held for minutes, not hours.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.pin.outputs.sha }}
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: amelia-1.0
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: audit_tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - name: Install frozen runtime requirements
+        run: python -m pip install -r drift1a_c1/requirements.txt
+      - name: Pin the audited record commit
+        id: pin
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Verify genesis and chunk chain, then plan segments
+        id: plan
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c1-segmented-audit"
+          python audit_tools/drift1a_c1_audit/segment_replay.py plan --shards 8 --out "$RUNNER_TEMP/c1-segmented-audit/plan.json"
+          echo "shards=$(python -c 'import json,sys;print(json.dumps([s["shard"] for s in json.load(open(sys.argv[1]))["shards"]]))' "$RUNNER_TEMP/c1-segmented-audit/plan.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c1-segmented-plan
+          path: ${{ runner.temp }}/c1-segmented-audit/plan.json
+          retention-days: 90
+
+  segment:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: audit_tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - name: Install frozen runtime requirements
+        run: python -m pip install -r drift1a_c1/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: c1-segmented-plan
+          path: ${{ runner.temp }}/plan
+      - name: Replay segment ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          python audit_tools/drift1a_c1_audit/segment_replay.py segment --plan "$RUNNER_TEMP/plan/plan.json" \
+            --shard ${{ matrix.shard }} --out "$RUNNER_TEMP/out/segment-${{ matrix.shard }}.json"
+      - name: Preserve segment result regardless of outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c1-segment-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 90
+          if-no-files-found: warn
+
+  combine:
+    needs: [plan, segment]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    concurrency:
+      group: amelia-c1-continuous
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: amelia-1.0
+          fetch-depth: 0
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: audit_tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - name: Install frozen runtime requirements
+        run: python -m pip install -r drift1a_c1/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c1-*
+          path: ${{ runner.temp }}/in
+          merge-multiple: true
+      - name: Combine segments and verify the genesis timestamp
+        id: checks
+        shell: bash
+        env:
+          AUDITED_SHA: ${{ needs.plan.outputs.sha }}
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/c1-segmented-audit";mkdir -p "$out"
+          git merge-base --is-ancestor "$AUDITED_SHA" HEAD > "$out/ancestry.log" 2>&1
+          ancestry_rc=$?
+          python audit_tools/drift1a_c1_audit/segment_replay.py combine --plan "$RUNNER_TEMP/in/plan.json" \
+            "$RUNNER_TEMP"/in/segment-*.json > "$out/combine.log" 2>&1
+          combine_rc=$?
+          seal_path="drift1a_c1/recorded_live/genesis_attempts/$(python -c 'import json;print(json.load(open("drift1a_c1/recorded_live/genesis.json"))["seal_attempt"])')/seal"
+          openssl ts -verify -queryfile "$seal_path/attempt-0000.tsq" -in "$seal_path/attempt-0000.tsr" \
+            -CAfile drift1a_c1/vendor/timing_trust/freetsa-ca.pem > "$out/openssl.log" 2>&1
+          openssl_rc=$?
+          cp "$RUNNER_TEMP/in/plan.json" "$out/"
+          echo "ancestry_rc=$ancestry_rc" >> "$GITHUB_OUTPUT"
+          echo "combine_rc=$combine_rc" >> "$GITHUB_OUTPUT"
+          echo "openssl_rc=$openssl_rc" >> "$GITHUB_OUTPUT"
+          cat "$out/combine.log" "$out/openssl.log"
+      - name: Commit audit result as a new evidence file
+        shell: bash
+        env:
+          AUDITED_SHA: ${{ needs.plan.outputs.sha }}
+          SEGMENT_RESULT: ${{ needs.segment.result }}
+          ANCESTRY_RC: ${{ steps.checks.outputs.ancestry_rc }}
+          COMBINE_RC: ${{ steps.checks.outputs.combine_rc }}
+          OPENSSL_RC: ${{ steps.checks.outputs.openssl_rc }}
+        run: |
+          set -euo pipefail
+          f="drift1a_c1/evidence/LIVE-segmented-audit-$GITHUB_RUN_ID.json"
+          python - "$f" <<'PY'
+          import json,os,sys,time
+          from pathlib import Path
+          d=Path(os.environ['RUNNER_TEMP'])/'c1-segmented-audit'
+          checks={}
+          for name,key,log in [('record_ancestry','ANCESTRY_RC','ancestry.log'),('segmented_replay','COMBINE_RC','combine.log'),('openssl_timestamp','OPENSSL_RC','openssl.log')]:
+              rc=int(os.environ[key])
+              checks[name]=dict(status='PASS' if rc==0 else 'FAIL',exit_code=rc,output=(d/log).read_text(errors='replace'))
+          plan=json.loads((d/'plan.json').read_text())
+          out=dict(schema='C1-live-segmented-audit-status-1',workflow_run=os.environ['GITHUB_RUN_ID'],
+              executed_at_unix=time.time(),audited_commit=os.environ['AUDITED_SHA'],
+              audited_ticks=plan['ticks'],audited_head=plan['head'],chunk_count=plan['chunk_count'],
+              shards=plan['shards'],segment_jobs=os.environ['SEGMENT_RESULT'],checks=checks,
+              method='Genesis seal, frozen-file digests and the full chunk chain verified by the frozen Engine; each chunk then replayed exactly from the previous chunk\'s committed arm states (fresh genesis graphs for chunk 0), after requiring restore(snapshot) to reproduce those states.',
+              limitations=['Audit results are recorded verbatim with exit codes; a failed check is never reported as passing.',
+                  'Ticks admitted after the audited commit are not covered by this audit.'])
+          Path(sys.argv[1]).write_text(json.dumps(out,indent=2,sort_keys=True)+'\n')
+          PY
+          git config user.name 'Amelia C1 auditor'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$f"
+          git commit -m "C1: record segmented exact replay and OpenSSL timestamp verification ($GITHUB_RUN_ID)"
+          for attempt in 1 2 3; do
+            git fetch origin amelia-1.0
+            if ! git rebase origin/amelia-1.0; then git rebase --abort; exit 1; fi
+            if git push origin HEAD:amelia-1.0; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+          done
+          test "$SEGMENT_RESULT" = success
+          test "$ANCESTRY_RC" -eq 0
+          test "$COMBINE_RC" -eq 0
+          test "$OPENSSL_RC" -eq 0
+      - name: Preserve raw outputs regardless of check result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Amelia-C1-segmented-audit-${{ github.run_id }}
+          path: ${{ runner.temp }}/c1-segmented-audit/
+          retention-days: 90
+          if-no-files-found: warn
