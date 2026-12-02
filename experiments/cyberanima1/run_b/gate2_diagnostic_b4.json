@@ -1,0 +1,72 @@
+{
+ "what": "Gate 2 diagnostic on the first 16 isolated calibration pairs (seeds 55001 + 2r); calibration seeds only",
+ "own_pair_mean_hit_rate": 0.3335362753023067,
+ "other_pair_mean_hit_rate": 0.334769473132834,
+ "difference_own_minus_other": -0.0012331978305273328,
+ "by_seed_distance": {
+  "1": {
+   "n": 31,
+   "mean_hit_rate": 0.3346663817532899
+  },
+  "3": {
+   "n": 29,
+   "mean_hit_rate": 0.3349906304561144
+  },
+  "5": {
+   "n": 27,
+   "mean_hit_rate": 0.33444855350372016
+  },
+  "7": {
+   "n": 25,
+   "mean_hit_rate": 0.33439230561766636
+  },
+  "9": {
+   "n": 23,
+   "mean_hit_rate": 0.334958052877757
+  },
+  "11": {
+   "n": 21,
+   "mean_hit_rate": 0.3346418080866873
+  },
+  "13": {
+   "n": 19,
+   "mean_hit_rate": 0.3336281476884185
+  },
+  "15": {
+   "n": 17,
+   "mean_hit_rate": 0.3352446121974874
+  },
+  "17": {
+   "n": 15,
+   "mean_hit_rate": 0.3353594141528226
+  },
+  "19": {
+   "n": 13,
+   "mean_hit_rate": 0.33509447775180223
+  },
+  "21": {
+   "n": 11,
+   "mean_hit_rate": 0.33502669756050013
+  },
+  "23": {
+   "n": 9,
+   "mean_hit_rate": 0.336967985642345
+  },
+  "25": {
+   "n": 7,
+   "mean_hit_rate": 0.3317431607396519
+  },
+  "27": {
+   "n": 5,
+   "mean_hit_rate": 0.3338229956162765
+  },
+  "29": {
+   "n": 3,
+   "mean_hit_rate": 0.33291044091244215
+  },
+  "31": {
+   "n": 1,
+   "mean_hit_rate": 0.33766946164093725
+  }
+ }
+}
