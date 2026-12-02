@@ -1,0 +1,26 @@
+{
+ "what": "GATE 3: isolated calibration of the group nulls (uncued pairs), seeds 61001 + 2r, 61002 + 2r; criteria as Gate 2",
+ "groups": {
+  "A": {
+   "summary": {
+    "mean": -0.0002225384488899534,
+    "sd": 0.006999454822973569,
+    "t": -0.2543494652292507,
+    "n": 64,
+    "positive_in": 32
+   },
+   "pass": true
+  },
+  "B": {
+   "summary": {
+    "mean": -0.00026562214206461276,
+    "sd": 0.004626396137094669,
+    "t": -0.45931586348145426,
+    "n": 64,
+    "positive_in": 32
+   },
+   "pass": true
+  }
+ },
+ "gate3_pass": true
+}
