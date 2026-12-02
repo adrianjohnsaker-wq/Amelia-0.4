@@ -1,0 +1,756 @@
+{
+ "what": "PILOT: development only; no result enters a study",
+ "pairs": 2,
+ "T": 3000,
+ "ceilings": [
+  90,
+  180,
+  360
+ ],
+ "primary_ceiling": 180,
+ "retention": {
+  "min_prefix_ticks": 500,
+  "min_retained": 2,
+  "retained_at_primary": 2
+ },
+ "extinctions": {
+  "90": {
+   "live_extinct": 0,
+   "shuf_extinct": 0,
+   "mono_extinct": 0
+  },
+  "180": {
+   "live_extinct": 0,
+   "shuf_extinct": 0,
+   "mono_extinct": 0
+  },
+  "360": {
+   "live_extinct": 0,
+   "shuf_extinct": 0,
+   "mono_extinct": 0
+  }
+ },
+ "gates": {
+  "G0_bookkeeping_all_runs": true,
+  "G3_validity": true,
+  "G3_detail": {
+   "mirror_flagged": 2,
+   "mirror_required": 2,
+   "noise_flagged": 0,
+   "noise_allowed": 0,
+   "control_U": {
+    "mean": 0.005387229377876791,
+    "sd": 0.0003396374139583519,
+    "t": 22.43184212544491,
+    "n": 2,
+    "positive_in": 2,
+    "p_one_sided": 0.014180702287146688
+   }
+  },
+  "G4_feed_delivery": {
+   "mean_refused_share_live_retained": 2.102998845024921e-16,
+   "maximum": 0.05,
+   "pass": true
+  },
+  "G1_G2_determinism_pass": true
+ },
+ "tests": {
+  "90": {
+   "n_retained": 2,
+   "excluded_pairs": [],
+   "primary_C_vs_shuffled": {
+    "mean": -0.0024318656100762435,
+    "sd": 0.0019071343783360689,
+    "t": -1.8033219718052318,
+    "n": 2,
+    "positive_in": 0,
+    "p_one_sided": 0.8388345721951793
+   },
+   "primary_U_vs_shuffled": {
+    "mean": -2.4704237761011684e-05,
+    "sd": 0.000503067731527391,
+    "t": -0.06944804029397385,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.5220705609938803
+   },
+   "reported_C_vs_monologue": {
+    "mean": -0.0013244801525321291,
+    "sd": 0.002436758779385894,
+    "t": -0.7686841269027771,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.708605054251549
+   },
+   "reported_U_vs_monologue": {
+    "mean": -0.00034181567943942115,
+    "sd": 0.0011502554814122913,
+    "t": -0.42025478470355254,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.6266378540062651
+   },
+   "n_retained_monologue": 2,
+   "is_primary": false
+  },
+  "180": {
+   "n_retained": 2,
+   "excluded_pairs": [],
+   "primary_C_vs_shuffled": {
+    "mean": -0.0024139488042655565,
+    "sd": 0.0019324725681079476,
+    "t": -1.7665653806455324,
+    "n": 2,
+    "positive_in": 0,
+    "p_one_sided": 0.8360394066828168
+   },
+   "primary_U_vs_shuffled": {
+    "mean": 0.00015347344867814162,
+    "sd": 0.00025108643085287977,
+    "t": 0.8644203983765765,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.27310664277287366
+   },
+   "reported_C_vs_monologue": {
+    "mean": -0.0013244801525321291,
+    "sd": 0.002436758779385894,
+    "t": -0.7686841269027771,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.708605054251549
+   },
+   "reported_U_vs_monologue": {
+    "mean": -0.00034181567943942115,
+    "sd": 0.0011502554814122913,
+    "t": -0.42025478470355254,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.6266378540062651
+   },
+   "n_retained_monologue": 2,
+   "is_primary": true
+  },
+  "360": {
+   "n_retained": 2,
+   "excluded_pairs": [],
+   "primary_C_vs_shuffled": {
+    "mean": -0.0024139488042655565,
+    "sd": 0.0019324725681079476,
+    "t": -1.7665653806455324,
+    "n": 2,
+    "positive_in": 0,
+    "p_one_sided": 0.8360394066828168
+   },
+   "primary_U_vs_shuffled": {
+    "mean": 0.00015347344867814162,
+    "sd": 0.00025108643085287977,
+    "t": 0.8644203983765765,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.27310664277287366
+   },
+   "reported_C_vs_monologue": {
+    "mean": -0.0013244801525321291,
+    "sd": 0.002436758779385894,
+    "t": -0.7686841269027771,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.708605054251549
+   },
+   "reported_U_vs_monologue": {
+    "mean": -0.00034181567943942115,
+    "sd": 0.0011502554814122913,
+    "t": -0.42025478470355254,
+    "n": 2,
+    "positive_in": 1,
+    "p_one_sided": 0.6266378540062651
+   },
+   "n_retained_monologue": 2,
+   "is_primary": false
+  }
+ },
+ "holm": {
+  "C_primary_decision": false,
+  "U_primary_decision": false,
+  "p_C": 0.8360394066828168,
+  "p_U": 0.27310664277287366
+ },
+ "primary_C_pass": false,
+ "primary_U_pass": false,
+ "void": false,
+ "code": "none",
+ "class_counts_primary": {
+  "us (echo)": 2
+ },
+ "rows": [
+  {
+   "pair": 0,
+   "mirror": {
+    "C": 0.11785131806342226,
+    "flagged": true,
+    "U": -0.0016580764794375626
+   },
+   "noise": {
+    "C": 0.0012028510978632397,
+    "flagged": false,
+    "U": 0.0009132400053881313
+   },
+   "control": {
+    "U": 0.005147069459322177,
+    "se": 0.0005850571349495012
+   },
+   "90": {
+    "T": {
+     "live": 3000,
+     "shuf": 3000,
+     "mono": 3000
+    },
+    "prefix_live_shuf": 3000,
+    "prefix_live_mono": 3000,
+    "retained_primary": true,
+    "retained_monologue": true,
+    "extinct_at": {
+     "live": null,
+     "shuf": null,
+     "mono": null
+    },
+    "bookkeeping_ok": true,
+    "stats": {
+     "live": {
+      "reseats": 164,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 74
+     },
+     "shuf": {
+      "reseats": 174,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 90
+     },
+     "mono": {
+      "reseats": 187,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 86
+     }
+    },
+    "live": {
+     "C": -0.0025704049056368868,
+     "flagged": false,
+     "g0": -0.020653443375808787,
+     "U": 0.0005138585922142968,
+     "U_n_kept": 2836,
+     "refused_share": 6.09594679261776e-17,
+     "stock_tail": 0.41949999999999976
+    },
+    "shuf": {
+     "C": -0.0014870869471160682,
+     "flagged": false,
+     "g0": -0.020907320739132713,
+     "U": 0.0008942854343344602,
+     "U_n_kept": 2826,
+     "refused_share": -3.649344201314173e-18,
+     "stock_tail": 0.24577666666666642
+    },
+    "live_vs_mono": {
+     "C_live": -0.0025704049056368868,
+     "C_mono": 0.00047712390391486253,
+     "U_live": 0.0005138585922142968,
+     "U_mono": 0.0016690277226573459,
+     "refused_share_mono_prefix": null
+    }
+   },
+   "180": {
+    "T": {
+     "live": 3000,
+     "shuf": 3000,
+     "mono": 3000
+    },
+    "prefix_live_shuf": 3000,
+    "prefix_live_mono": 3000,
+    "retained_primary": true,
+    "retained_monologue": true,
+    "extinct_at": {
+     "live": null,
+     "shuf": null,
+     "mono": null
+    },
+    "bookkeeping_ok": true,
+    "stats": {
+     "live": {
+      "reseats": 164,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 74
+     },
+     "shuf": {
+      "reseats": 174,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 109
+     },
+     "mono": {
+      "reseats": 187,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 86
+     }
+    },
+    "live": {
+     "C": -0.0025704049056368868,
+     "flagged": false,
+     "g0": -0.020653443375808787,
+     "U": 0.0005138585922142968,
+     "U_n_kept": 2836,
+     "refused_share": 6.09594679261776e-17,
+     "stock_tail": 0.41949999999999976
+    },
+    "shuf": {
+     "C": -0.0015229205587374423,
+     "flagged": false,
+     "g0": -0.021118859489095025,
+     "U": 0.0005379300614561536,
+     "U_n_kept": 2826,
+     "refused_share": -1.3363795666784297e-17,
+     "stock_tail": 0.2500049999999997
+    },
+    "segments": [
+     {
+      "segment": 1,
+      "C_live": -0.002358672541121952,
+      "C_shuf": 0.006461436140863287,
+      "U_live": 0.0035338610980669457,
+      "U_shuf": 0.0018932002812096784
+     },
+     {
+      "segment": 2,
+      "C_live": 0.0028569913921917475,
+      "C_shuf": 0.009132337859696228,
+      "U_live": 0.0016895926915854696,
+      "U_shuf": 4.9013661395773734e-05
+     },
+     {
+      "segment": 3,
+      "C_live": -0.0025096704384342736,
+      "C_shuf": 0.0070992048817946005,
+      "U_live": -0.0011152739288405437,
+      "U_shuf": 0.002015004970387654
+     },
+     {
+      "segment": 4,
+      "C_live": -0.0005384323306416722,
+      "C_shuf": 0.00685411938244794,
+      "U_live": -0.00026128819378993693,
+      "U_shuf": 0.0002614827921404614
+     },
+     {
+      "segment": 5,
+      "C_live": 0.0012198585926360903,
+      "C_shuf": 0.004746810262287578,
+      "U_live": 0.0007162280561482712,
+      "U_shuf": -0.0005466215236474246
+     },
+     {
+      "segment": 6,
+      "C_live": 0.002803235737028502,
+      "C_shuf": 0.0029145166790897764,
+      "U_live": -0.0014445887006409373,
+      "U_shuf": -0.0004787639095905924
+     }
+    ],
+    "live_vs_mono": {
+     "C_live": -0.0025704049056368868,
+     "C_mono": 0.00047712390391486253,
+     "U_live": 0.0005138585922142968,
+     "U_mono": 0.0016690277226573459,
+     "refused_share_mono_prefix": null
+    }
+   },
+   "360": {
+    "T": {
+     "live": 3000,
+     "shuf": 3000,
+     "mono": 3000
+    },
+    "prefix_live_shuf": 3000,
+    "prefix_live_mono": 3000,
+    "retained_primary": true,
+    "retained_monologue": true,
+    "extinct_at": {
+     "live": null,
+     "shuf": null,
+     "mono": null
+    },
+    "bookkeeping_ok": true,
+    "stats": {
+     "live": {
+      "reseats": 164,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 74
+     },
+     "shuf": {
+      "reseats": 174,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 109
+     },
+     "mono": {
+      "reseats": 187,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 86
+     }
+    },
+    "live": {
+     "C": -0.0025704049056368868,
+     "flagged": false,
+     "g0": -0.020653443375808787,
+     "U": 0.0005138585922142968,
+     "U_n_kept": 2836,
+     "refused_share": 6.09594679261776e-17,
+     "stock_tail": 0.41949999999999976
+    },
+    "shuf": {
+     "C": -0.0015229205587374423,
+     "flagged": false,
+     "g0": -0.021118859489095025,
+     "U": 0.0005379300614561536,
+     "U_n_kept": 2826,
+     "refused_share": -1.3363795666784297e-17,
+     "stock_tail": 0.2500049999999997
+    },
+    "live_vs_mono": {
+     "C_live": -0.0025704049056368868,
+     "C_mono": 0.00047712390391486253,
+     "U_live": 0.0005138585922142968,
+     "U_mono": 0.0016690277226573459,
+     "refused_share_mono_prefix": null
+    }
+   }
+  },
+  {
+   "pair": 1,
+   "mirror": {
+    "C": 0.14287724345620112,
+    "flagged": true,
+    "U": -0.001731516362637464
+   },
+   "noise": {
+    "C": 0.003453350038481285,
+    "flagged": false,
+    "U": 0.0003026968561981991
+   },
+   "control": {
+    "U": 0.005627389296431404,
+    "se": 0.0005731512487477519
+   },
+   "90": {
+    "T": {
+     "live": 3000,
+     "shuf": 3000,
+     "mono": 3000
+    },
+    "prefix_live_shuf": 3000,
+    "prefix_live_mono": 3000,
+    "retained_primary": true,
+    "retained_monologue": true,
+    "extinct_at": {
+     "live": null,
+     "shuf": null,
+     "mono": null
+    },
+    "bookkeeping_ok": true,
+    "stats": {
+     "live": {
+      "reseats": 182,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 59
+     },
+     "shuf": {
+      "reseats": 205,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 59
+     },
+     "mono": {
+      "reseats": 186,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 45
+     }
+    },
+    "live": {
+     "C": -0.0006979245911853619,
+     "flagged": false,
+     "g0": -0.010768922548646932,
+     "U": 0.0018825763917188472,
+     "U_n_kept": 2818,
+     "refused_share": 3.5964030107880664e-16,
+     "stock_tail": 0.3123149999999994
+    },
+    "shuf": {
+     "C": 0.0030824886704463065,
+     "flagged": false,
+     "g0": -0.0057449606516871985,
+     "U": 0.0015515580251207071,
+     "U_n_kept": 2795,
+     "refused_share": 8.285039321265234e-16,
+     "stock_tail": 0.5510199999999977
+    },
+    "live_vs_mono": {
+     "C_live": -0.0006979245911853619,
+     "C_mono": -0.001096493095672853,
+     "U_live": 0.0018825763917188472,
+     "U_mono": 0.0014110386201546404,
+     "refused_share_mono_prefix": null
+    }
+   },
+   "180": {
+    "T": {
+     "live": 3000,
+     "shuf": 3000,
+     "mono": 3000
+    },
+    "prefix_live_shuf": 3000,
+    "prefix_live_mono": 3000,
+    "retained_primary": true,
+    "retained_monologue": true,
+    "extinct_at": {
+     "live": null,
+     "shuf": null,
+     "mono": null
+    },
+    "bookkeeping_ok": true,
+    "stats": {
+     "live": {
+      "reseats": 182,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 59
+     },
+     "shuf": {
+      "reseats": 205,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 59
+     },
+     "mono": {
+      "reseats": 186,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 45
+     }
+    },
+    "live": {
+     "C": -0.0006979245911853619,
+     "flagged": false,
+     "g0": -0.010768922548646932,
+     "U": 0.0018825763917188472,
+     "U_n_kept": 2818,
+     "refused_share": 3.5964030107880664e-16,
+     "stock_tail": 0.3123149999999994
+    },
+    "shuf": {
+     "C": 0.0030824886704463065,
+     "flagged": false,
+     "g0": -0.0057449606516871985,
+     "U": 0.0015515580251207071,
+     "U_n_kept": 2795,
+     "refused_share": 8.285039321265234e-16,
+     "stock_tail": 0.5510199999999977
+    },
+    "segments": [
+     {
+      "segment": 1,
+      "C_live": -0.004964051568795452,
+      "C_shuf": 0.0059806144966211075,
+      "U_live": 0.002429052297544926,
+      "U_shuf": 0.0028227569895691055
+     },
+     {
+      "segment": 2,
+      "C_live": 0.005472384916581172,
+      "C_shuf": -0.00450448049945678,
+      "U_live": 0.0010868601000903317,
+      "U_shuf": 0.002364652418897307
+     },
+     {
+      "segment": 3,
+      "C_live": 0.02161998392672066,
+      "C_shuf": 0.018162489603447095,
+      "U_live": 0.002821041575542469,
+      "U_shuf": 0.001909182313537776
+     },
+     {
+      "segment": 4,
+      "C_live": 0.0028663430568610926,
+      "C_shuf": -0.010997728515373215,
+      "U_live": 0.0019656175091434863,
+      "U_shuf": 0.00013834492816074424
+     },
+     {
+      "segment": 5,
+      "C_live": 0.0030379297684159437,
+      "C_shuf": -2.7540559007839527e-05,
+      "U_live": 0.001153370200004554,
+      "U_shuf": 0.0019360624469343334
+     },
+     {
+      "segment": 6,
+      "C_live": 0.011785568314857615,
+      "C_shuf": 0.009101647353949652,
+      "U_live": 0.0018651867558878387,
+      "U_shuf": 0.0001446020424600466
+     }
+    ],
+    "live_vs_mono": {
+     "C_live": -0.0006979245911853619,
+     "C_mono": -0.001096493095672853,
+     "U_live": 0.0018825763917188472,
+     "U_mono": 0.0014110386201546404,
+     "refused_share_mono_prefix": null
+    }
+   },
+   "360": {
+    "T": {
+     "live": 3000,
+     "shuf": 3000,
+     "mono": 3000
+    },
+    "prefix_live_shuf": 3000,
+    "prefix_live_mono": 3000,
+    "retained_primary": true,
+    "retained_monologue": true,
+    "extinct_at": {
+     "live": null,
+     "shuf": null,
+     "mono": null
+    },
+    "bookkeeping_ok": true,
+    "stats": {
+     "live": {
+      "reseats": 182,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 59
+     },
+     "shuf": {
+      "reseats": 205,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 59
+     },
+     "mono": {
+      "reseats": 186,
+      "cue_not_sent": 0,
+      "fallback_transition": 0,
+      "g0_action_mismatch": 0,
+      "g0_harvest_not_one": 0,
+      "g0_identity_failures": 0,
+      "extinct_at": null,
+      "living_end": 45
+     }
+    },
+    "live": {
+     "C": -0.0006979245911853619,
+     "flagged": false,
+     "g0": -0.010768922548646932,
+     "U": 0.0018825763917188472,
+     "U_n_kept": 2818,
+     "refused_share": 3.5964030107880664e-16,
+     "stock_tail": 0.3123149999999994
+    },
+    "shuf": {
+     "C": 0.0030824886704463065,
+     "flagged": false,
+     "g0": -0.0057449606516871985,
+     "U": 0.0015515580251207071,
+     "U_n_kept": 2795,
+     "refused_share": 8.285039321265234e-16,
+     "stock_tail": 0.5510199999999977
+    },
+    "live_vs_mono": {
+     "C_live": -0.0006979245911853619,
+     "C_mono": -0.001096493095672853,
+     "U_live": 0.0018825763917188472,
+     "U_mono": 0.0014110386201546404,
+     "refused_share_mono_prefix": null
+    }
+   }
+  }
+ ],
+ "environment": null,
+ "seconds": 24
+}

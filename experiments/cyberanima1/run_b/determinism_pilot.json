@@ -1,0 +1,35 @@
+{
+ "patch": {
+  "original_sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+  "patched_sha256": "00c5668daeddcb299862811e57a8d70ffec0e1960a63a8ab60a59bfd16228025"
+ },
+ "T": 3000,
+ "C": 180,
+ "seeds": {
+  "population": 71001,
+  "amelia": 71101
+ },
+ "G1_repeat_identical": true,
+ "G2_cue_acts": {
+  "mean_total_variation": 0.016733989853163562,
+  "max_abs_closed_form_error": 6.687398790283794e-08,
+  "states_checked": 1500,
+  "pass": true
+ },
+ "G0_pair0_stats": {
+  "reseats": 164,
+  "cue_not_sent": 0,
+  "fallback_transition": 0,
+  "g0_action_mismatch": 0,
+  "g0_harvest_not_one": 0,
+  "g0_identity_failures": 0,
+  "extinct_at": null,
+  "living_end": 74
+ },
+ "environment": {
+  "python": "3.8.18",
+  "numpy": "1.24.4",
+  "torch": "1.8.1+cpu"
+ },
+ "pass": true
+}
