@@ -1,0 +1,102 @@
+name: Cyberanimism engine_r7 V2 development pilot
+
+on:
+  push:
+    branches:
+      - cyberanimism-aim-20261203
+    paths:
+      - experiments/cyberanimism_aim/engine-r7-v2.trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyberanimism-engine-r7-v2
+  cancel-in-progress: false
+
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pilot branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Pin Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run balanced-history and paired-probe pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/cyberanimism_aim/engine_r7_v2
+          python --version | tee experiments/cyberanimism_aim/engine_r7_v2/PILOT_ENV.txt
+          python experiments/cyberanimism_aim/engine_r7_v2_pilot.py --out experiments/cyberanimism_aim/engine_r7_v2
+
+      - name: Write provenance manifest
+        if: always()
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, platform, sys
+          root = pathlib.Path('.')
+          engine = root / 'experiments/cybergothic/engine_r7'
+          result = root / 'experiments/cyberanimism_aim/engine_r7_v2'
+          files = sorted(engine.glob('*.py')) + [
+              engine / 'PROVENANCE.md',
+              root / 'experiments/cyberanimism_aim/engine_r7_v2_pilot.py',
+              root / 'experiments/cyberanimism_aim/REGISTRATION_ENGINE_R7_V2.md',
+          ]
+          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in files if p.exists()}
+          result.mkdir(parents=True, exist_ok=True)
+          for p in sorted(result.iterdir()):
+              if p.is_file() and p.name != 'CYBERANIMISM_ENGINE_R7_V2_MANIFEST.json':
+                  hashes[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
+          manifest = {
+              'schema': 'CYBERANIMISM_ENGINE_R7_V2_MANIFEST_V1',
+              'repository': 'adrianjohnsaker-wq/Amelia-0.4',
+              'branch': 'cyberanimism-aim-20261203',
+              'source_commit': os.environ.get('SOURCE_COMMIT'),
+              'python': sys.version.split()[0],
+              'platform': platform.platform(),
+              'seed_range': [62001, 62064],
+              'sha256': hashes,
+          }
+          (result / 'CYBERANIMISM_ENGINE_R7_V2_MANIFEST.json').write_text(
+              json.dumps(manifest, sort_keys=True, indent=2) + '\n')
+          PY
+
+      - name: Preserve summary and manifest on pilot branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add experiments/cyberanimism_aim/engine_r7_v2/PILOT_ENV.txt \
+            experiments/cyberanimism_aim/engine_r7_v2/CYBERANIMISM_ENGINE_R7_V2_2026-12-03.json \
+            experiments/cyberanimism_aim/engine_r7_v2/CYBERANIMISM_ENGINE_R7_V2_MANIFEST.json 2>/dev/null || true
+          git commit -m 'Record cyberanimism engine r7 V2 development pilot' || echo 'No pilot summary files to commit'
+          git push origin HEAD:cyberanimism-aim-20261203 || echo 'Pilot summary commit was not pushed'
+
+      - name: Upload full pilot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyberanimism-engine-r7-v2-development-pilot
+          path: |
+            experiments/cyberanimism_aim/engine_r7_v2/PILOT_ENV.txt
+            experiments/cyberanimism_aim/engine_r7_v2/CYBERANIMISM_ENGINE_R7_V2_2026-12-03.json
+            experiments/cyberanimism_aim/engine_r7_v2/CYBERANIMISM_ENGINE_R7_V2_RAW_2026-12-03.jsonl.gz
+            experiments/cyberanimism_aim/engine_r7_v2/CYBERANIMISM_ENGINE_R7_V2_MANIFEST.json
+          if-no-files-found: warn
