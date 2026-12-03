@@ -1,0 +1,12 @@
+seeds 8330-8389 (n=60), cells per seed: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'D1']
+H2 C1 - C5 (novel viable per event): -0.00068  95% CI [-0.00102, -0.00034]
+Verdict: REVERSED: shuffled topology does better
+
+Descriptive (not tested):
+  C1 - C2: +0.00233  [+0.00198, +0.00267]
+  C1 - C6: +0.00024  [-0.00016, +0.00065]
+  C5 - C6: +0.00092  [+0.00052, +0.00132]
+  mean per event C1: 0.00379
+  mean per event C2: 0.00146
+  mean per event C5: 0.00447
+  mean per event C6: 0.00355
