@@ -1,0 +1,13 @@
+items per cell: 1000
+fb1_inf1: return 0.5360 (sd 0.2670)  breadth 10.35 (sd 4.69)  length 16.88  absorbed 0.745  steps 16.88
+fb1_inf0: return 0.5325 (sd 0.2710)  breadth 10.31 (sd 4.67)  length 16.92  absorbed 0.747  steps 16.92
+fb0_inf1: return 0.5368 (sd 0.2666)  breadth 10.37 (sd 4.70)  length 16.90  absorbed 0.745  steps 16.90
+fb0_inf0: return 0.5339 (sd 0.2701)  breadth 10.33 (sd 4.68)  length 16.95  absorbed 0.747  steps 16.95
+
+Non-inertness checks (paired by seed; mean and 95% bootstrap CI of item-level differences):
+  P1 feedback | info       -0.0007  [-0.0019, +0.0000]
+  P1 feedback | no info    -0.0014  [-0.0031, -0.0000]
+  P2 info | feedback       +0.0035  [-0.0047, +0.0119]
+  P2 info | no feedback    +0.0029  [-0.0049, +0.0116]
+
+Sizing input (SD of item-level double difference, mean withheld): 0.0198

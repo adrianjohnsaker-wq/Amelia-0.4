@@ -1,0 +1,4 @@
+walks identical, feedback on vs off (info on):   0.945
+walks identical, feedback on vs off (info off):  0.948
+walks identical, info on vs off (feedback on):   0.627
+walks identical, info on vs off (feedback off):  0.629
