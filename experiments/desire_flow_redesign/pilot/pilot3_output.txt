@@ -1,0 +1,20 @@
+items per cell: 1000
+f0_i0: gate-return 0.2339 (sd 0.1872)  zone-return 0.4928  breadth 10.00  length 14.99  absorbed 0.838
+f0_i1: gate-return 0.2378 (sd 0.1883)  zone-return 0.4976  breadth 10.07  length 15.20  absorbed 0.826
+f1_i0: gate-return 0.2343 (sd 0.1897)  zone-return 0.4901  breadth 9.95  length 14.99  absorbed 0.825
+f1_i1: gate-return 0.2388 (sd 0.1909)  zone-return 0.4956  breadth 10.03  length 15.24  absorbed 0.804
+fk1_i0: gate-return 0.2622 (sd 0.2068)  zone-return 0.5186  breadth 10.22  length 16.33  absorbed 0.782
+
+M1 feedback changes walks: info absent 0.187, info present 0.195  (gate >= 0.20 both)
+M2 info changes walks: feedback off 0.303, feedback on 0.295  (gate >= 0.20 both)
+M3 primary SD > 0 in every cell: True
+PILOT 2 GATE: FAIL
+
+Non-inertness context on the primary (paired by seed, item-level mean and 95% bootstrap CI):
+  feedback | info present            +0.0010  [-0.0028, +0.0048]
+  feedback | info absent             +0.0004  [-0.0036, +0.0048]
+  info | feedback on                 +0.0045  [-0.0014, +0.0101]
+  info | feedback off                +0.0039  [-0.0020, +0.0097]
+  dose: kappa 13.6 vs 1 | feedback on, info absent -0.0280  [-0.0420, -0.0144]
+
+Sizing input (item-level SD of the double difference, mean withheld): 0.0604
