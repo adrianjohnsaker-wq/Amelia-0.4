@@ -44,6 +44,7 @@ jobs:
         shell: bash
         env:
           SOURCE_COMMIT: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -67,9 +68,10 @@ jobs:
               'repository': 'adrianjohnsaker-wq/Amelia-0.4',
               'branch': 'cyberanimism-aim-20261203',
               'source_commit': os.environ.get('SOURCE_COMMIT'),
+              'run_id': os.environ.get('RUN_ID'),
               'python': sys.version.split()[0],
               'platform': platform.platform(),
-              'seed_range': [62001, 62064],
+              'seed_range': [62101, 62164],
               'sha256': hashes,
           }
           (result / 'CYBERANIMISM_ENGINE_R7_V2_MANIFEST.json').write_text(
