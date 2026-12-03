@@ -1,0 +1,92 @@
+name: Cyberanimism PFM calibration v3
+
+on:
+  push:
+    branches:
+      - cyberanimism-aim-20261203
+    paths:
+      - experiments/cyberanimism_aim/pfm-calibration.trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyberanimism-pfm-calibration
+  cancel-in-progress: false
+
+jobs:
+  calibration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout calibration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Pin Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+
+      - name: Run the PFM calibration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python --version | tee PFM_CALIBRATION_ENV.txt
+          sha256sum ProcessFieldMemory.py cyberanimism_pfm_calibration_v3.py
+          python cyberanimism_pfm_calibration_v3.py
+
+      - name: Write provenance manifest
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, pathlib, platform, sys
+          files = [
+              'ProcessFieldMemory.py',
+              'cyberanimism_pfm_calibration_v3.py',
+              'CYBERANIMISM_PFM_CALIBRATION_2026-12-03.json',
+          ]
+          hashes = {}
+          for name in files:
+              path = pathlib.Path(name)
+              if path.exists():
+                  hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+          pathlib.Path('CYBERANIMISM_PFM_CALIBRATION_MANIFEST.json').write_text(
+              json.dumps({
+                  'schema': 'CYBERANIMISM_PFM_CALIBRATION_MANIFEST_V1',
+                  'repository': 'adrianjohnsaker-wq/Amelia-0.4',
+                  'branch': 'cyberanimism-aim-20261203',
+                  'source_commit': '${{ github.sha }}',
+                  'python': sys.version.split()[0],
+                  'platform': platform.platform(),
+                  'sha256': hashes,
+              }, sort_keys=True, indent=2) + '\n'
+          )
+          PY
+
+      - name: Preserve calibration result on branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PFM_CALIBRATION_ENV.txt CYBERANIMISM_PFM_CALIBRATION_2026-12-03.json CYBERANIMISM_PFM_CALIBRATION_MANIFEST.json 2>/dev/null || true
+          git commit -m 'Record CYBERANIMISM PFM calibration v3' || echo 'No result files to commit'
+          git push origin HEAD:cyberanimism-aim-20261203 || echo 'Result commit was not pushed'
+
+      - name: Upload calibration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyberanimism-pfm-calibration-v3
+          path: |
+            PFM_CALIBRATION_ENV.txt
+            CYBERANIMISM_PFM_CALIBRATION_2026-12-03.json
+            CYBERANIMISM_PFM_CALIBRATION_MANIFEST.json
+          if-no-files-found: warn
