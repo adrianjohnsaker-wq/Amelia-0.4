@@ -1,0 +1,10 @@
+seeds 8390-8449 (n=60), cells: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'D1']
+H-open C7 - C1 (novel viable per event): +0.01118  95% CI [+0.01061, +0.01172]   paired SD 0.00222
+Verdict: SUPPORTED: opening the gates raises novelty per event
+
+Descriptive (not tested):
+  C7 - C2: +0.01400  [+0.01342, +0.01458]
+  C1 - C2: +0.00282  [+0.00248, +0.00314]
+  mean per event C1: 0.00405
+  mean per event C2: 0.00123
+  mean per event C7: 0.01523

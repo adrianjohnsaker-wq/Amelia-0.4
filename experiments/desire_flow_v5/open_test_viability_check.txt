@@ -1,0 +1,4 @@
+Post-hoc descriptive (same records; not registered as tests)
+C1: viable/event 0.5223  novel/event 0.0222  novel viable/event 0.00405  distinct outputs 288.0  gates used 29.0
+C2: viable/event 0.4895  novel/event 0.0389  novel viable/event 0.00123  distinct outputs 503.9  gates used 0.0
+C7: viable/event 0.5232  novel/event 0.1032  novel viable/event 0.01523  distinct outputs 1336.8  gates used 50.0
