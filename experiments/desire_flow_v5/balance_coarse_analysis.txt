@@ -1,0 +1,16 @@
+seeds 8450-8569 (n=120), cells: ['C1', 'C7', 'L10', 'L19']
+
+Test 1: intermediate balance (exact novelty)
+  A1 L10 - C1 (balance vs orange): +0.00430  95% CI [+0.00402, +0.00460]  -> SUPPORTED
+  A2 L10 - C7 (balance vs open): -0.00756  95% CI [-0.00800, -0.00710]  -> REVERSED
+
+Test 2: coarse novelty, open vs orange
+  B1 zone-set novelty (primary): +0.00089  95% CI [+0.00080, +0.00098]  -> ROBUST
+  B2 gate-set novelty (secondary): +0.01055  95% CI [+0.01015, +0.01093]  -> ROBUST
+  reference exact novelty: +0.01186  95% CI [+0.01141, +0.01231]  -> ROBUST
+
+Descriptive (not tested)
+  C1: viable/event 0.5253  exact nvp/event 0.00421  zone-set nvp/event 0.00103  gate-set nvp/event 0.00352  distinct 288  gates 29.0
+  L10: viable/event 0.5477  exact nvp/event 0.00851  zone-set nvp/event 0.00130  gate-set nvp/event 0.00720  distinct 653  gates 39.0
+  L19: viable/event 0.5195  exact nvp/event 0.01436  zone-set nvp/event 0.00173  gate-set nvp/event 0.01248  distinct 1258  gates 48.0
+  C7: viable/event 0.5228  exact nvp/event 0.01607  zone-set nvp/event 0.00192  gate-set nvp/event 0.01406  distinct 1338  gates 50.0
