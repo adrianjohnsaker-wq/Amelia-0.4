@@ -1,0 +1,38 @@
+{
+  "schema": "C1-operational-amendment-closure-1",
+  "amendment": "O2",
+  "registration": "drift1a_c1/evidence/LIVE-2026-12-03-operational-amendment-O2.json",
+  "registration_commit": "a1c87a3e",
+  "date_utc": "2026-12-03",
+  "status": "CLOSED_OPERATIONALLY_VERIFIED",
+  "workflow_commit": "a68eb258169d0b3efc052cd08a8c765a01481493",
+  "post_amendment_runs": [
+    {"workflow_run": "47021834839", "event": "workflow_dispatch", "admitted_ticks": 1440, "first_tick": 63096, "last_tick": 64535, "admission_seconds": 1249, "lease_completed": true, "incidents": 0, "backlog_after_ticks": 1932},
+    {"workflow_run": "47038697481", "event": "workflow_dispatch", "admitted_ticks": 1440, "first_tick": 64536, "last_tick": 65975, "admission_seconds": 949, "lease_completed": true, "incidents": 0, "backlog_after_ticks": 619},
+    {"workflow_run": "47081755343", "event": "workflow_dispatch", "admitted_ticks": 910, "first_tick": 65976, "last_tick": 66885, "admission_seconds": 761, "lease_completed": true, "incidents": 0, "backlog_after_ticks": 12}
+  ],
+  "total_new_ticks": 3790,
+  "backlog_cleared_at_utc": "2026-12-03T10:14:06Z",
+  "backlog_cleared_note": "The third run admitted fewer ticks than the 1,440 ceiling, i.e. every round published before it started; the 12 remaining were published while it ran. Its last tick was received 12.5 minutes after publication and is not labelled catch-up.",
+  "post_amendment_audit": {
+    "workflow": "Amelia C1 segmented live audit",
+    "workflow_run": "47085122989",
+    "evidence": "drift1a_c1/evidence/LIVE-segmented-audit-47085122989.json",
+    "audited_commit": "70e0d867af13c5a90aa67cc8b15d12482cd50cdc",
+    "replay_ticks": 66886,
+    "chunks": 179,
+    "replay_head": "103a28dfc3b5ef85b3bf6b01cb0ec37ce246c0279d37e349e8be524e399c2575",
+    "replay_exact": true,
+    "openssl_timestamp_verification": "PASS"
+  },
+  "review_conditions_met": [
+    "One live invocation with --max-ticks 1440 admitted 1,440 ticks in 20 min 49 s",
+    "All three post-amendment leases have matching completions; no incident was appended",
+    "Segmented live audit of the post-amendment branch state: exact_replay true, OpenSSL Verification: OK",
+    "Backlog cleared at 2026-12-03T10:14:06Z"
+  ],
+  "frozen_substrate_changed": false,
+  "existing_record_changed": false,
+  "protocol_input_sequence_changed": false,
+  "scope": "Operational capacity and record reproducibility only; no claim of scientific causal effect. The ceiling does not make scheduled runs hourly; a later backlog remains possible if runs are more than 24 hours apart."
+}
