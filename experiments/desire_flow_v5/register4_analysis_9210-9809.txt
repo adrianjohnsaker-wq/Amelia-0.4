@@ -1,0 +1,17 @@
+Seeds 9210-9809 (n=600)
+  C1: cost/event 8.68  nvp/event 0.00398  viable/event 0.5163
+  C2: cost/event 0.00  nvp/event 0.00137  viable/event 0.5043
+  C5: cost/event 9.10  nvp/event 0.00462  viable/event 0.4612
+  C7: cost/event 13.59  nvp/event 0.01549  viable/event 0.5227
+  CC: cost/event 30.00  nvp/event 0.07963  viable/event 0.1631
+PRIMARY marginal economy E (novel viable gained per 1000 gate evaluations):
+  E(C1) mean 0.300  E(C5) 0.356  E(C7) 1.038  E(CC) 2.608
+  E(C1) - E(C7) = -0.738  97.5% CI [-0.754, -0.722]  -> C1 LESS economical
+  E(C1) - E(CC) = -2.308  97.5% CI [-2.322, -2.295]  -> C1 LESS economical
+ECONOMY CLAIM: REFUTED (canonical topology is less economical than at least one comparator)
+SECONDARY (descriptive): total nvp per 1000 gate evaluations, and E for C5
+  C1: total nvp per 1000 evals 0.459
+  C5: total nvp per 1000 evals 0.508
+  C7: total nvp per 1000 evals 1.139
+  CC: total nvp per 1000 evals 2.654
+  E(C5) - E(C1): +0.056 (descriptive; shuffled vs canonical marginal economy)
