@@ -138,9 +138,29 @@ def analyze(sub, eps, R, out, files):
     print(json.dumps(res, indent=1, default=float))
 
 
+
+RARE = 1023   # pooled code for rare (zone, clock) strata; 1023 is unreachable as a real clock (zones have <= 4 out-gates)
+POOL_MIN = 50
+
+def apply_pool(D):
+    """Pooling rule (registered): strata (zone, clock) with < POOL_MIN items are pooled into one RARE code, per zone.
+    Applied once to the observed data before any shuffle, so shuffles permute pooled labels."""
+    items = {}
+    for i, z, c in zip(D["r_item"].tolist(), D["zone"].tolist(), D["mask"].tolist()):
+        items.setdefault((z, c), set()).add(i)
+    pre = sorted((len(v), (k[0], k[1])) for k, v in items.items())
+    rare = {k for k, v in items.items() if len(v) < POOL_MIN}
+    D["mask"] = np.array([RARE if (z, c) in rare else c for z, c in zip(D["zone"].tolist(), D["mask"].tolist())], dtype=np.int64)
+    post = {}
+    for i, z, c in zip(D["r_item"].tolist(), D["zone"].tolist(), D["mask"].tolist()):
+        post.setdefault((z, c), set()).add(i)
+    post_sizes = sorted(len(v) for v in post.values())
+    return dict(pre_min=pre[0][0], pre_strata_below=[(n, k) for n, k in pre if n < POOL_MIN], post_min=post_sizes[0], post_strata=len(post))
+
 def reps(files, r0, r1, out):
     """Resumable replicate block [r0, r1). Per-replicate seeds: 20260301 + r. Saves arrays to out (npz)."""
     D = load(files)
+    apply_pool(D)
     info_row = D["info_item"][D["r_item"]].astype(np.int64)
     M_obs = cell_values(D, info_row, D["mask"])
     obs, MA, MB, MC, Ir = [], [], [], [], []
@@ -162,6 +182,7 @@ def reps(files, r0, r1, out):
 def assemble(json_out, meta_files, parts):
     """Merge replicate blocks and compute the registered statistics."""
     D = load(meta_files)
+    pool_report = apply_pool(D)
     N = len(D["info_item"]); rows = len(D["zone"])
     absorbed = D["absorb_item"][D["absorb_item"] >= 0]
     censored = float(np.mean(D["absorb_item"] < 0))
@@ -184,7 +205,7 @@ def assemble(json_out, meta_files, parts):
     p_two = float((1 + np.sum(np.abs(Ir - med) >= abs(T_obs - med))) / (R + 1))
     lo, hi = np.quantile(Ir, 0.025), np.quantile(Ir, 0.975)
     def q(a, p): return float(np.quantile(a, p))
-    res = dict(N=N, rows=rows, R=R,
+    res = dict(N=N, rows=rows, R=R, pooling=pool_report,
                absorbed_frac=float(len(absorbed) / N), censored_at_L=censored,
                absorption_quantiles={str(p): q(absorbed, p) for p in (0.05, 0.25, 0.5, 0.75, 0.95)} if len(absorbed) else None,
                walk_screen_ge2=screen, strata=len(eff), strata_n_ge50=int(np.sum(eff >= 50)),
