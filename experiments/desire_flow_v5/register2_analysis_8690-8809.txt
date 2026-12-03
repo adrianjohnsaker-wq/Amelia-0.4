@@ -1,0 +1,18 @@
+Seeds 8690-8809 (n=120)
+Outcome dnvp = nvp(C5) - nvp(C1): mean +0.00051, paired SD 0.00152
+PRIMARY  (Q, CI rule, not Holm)
+  rho(dQ, dnvp) = -0.096  95% CI [-0.265, +0.071]  mean dQ -0.0394  -> NOT RESOLVED
+SECONDARY (Holm across Q, CYC, L, C)
+  Q: rho = -0.096  95% CI [-0.265, +0.071]  p = 0.2718  Holm p = 1.0000  mean dQ -0.0394  -> NOT SUPPORTED
+  CYC: rho = -0.090  95% CI [-0.270, +0.093]  p = 0.3354  Holm p = 1.0000  mean dCYC -6.1917  -> NOT SUPPORTED
+  L: rho = -0.001  95% CI [-0.179, +0.181]  p = 0.9965  Holm p = 1.0000  mean dL -0.0188  -> NOT SUPPORTED
+  C: rho = -0.024  95% CI [-0.198, +0.152]  p = 0.7863  Holm p = 1.0000  mean dC +0.0537  -> NOT SUPPORTED
+DESCRIPTIVE (not tested)
+  C1: Q 0.190  L 2.108  C 0.443  CYC 27.0  nvp/event 0.00394  viable/event 0.5163
+  C5: Q 0.150  L 2.089  C 0.497  CYC 20.8  nvp/event 0.00445  viable/event 0.4534
+  C7: Q 0.148  L 1.649  C 0.802  CYC 87.0  nvp/event 0.01555  viable/event 0.5195
+  CC: Q 0.000  L 1.000  C 1.000  CYC 1545.0  nvp/event 0.07963  viable/event 0.1636
+  Spearman viable/event vs Q (pooled C1+C5, n=240): +0.371
+  Spearman viable/event vs L (pooled C1+C5, n=240): +0.213
+  Spearman viable/event vs C (pooled C1+C5, n=240): -0.169
+  Spearman viable/event vs CYC (pooled C1+C5, n=240): +0.391
