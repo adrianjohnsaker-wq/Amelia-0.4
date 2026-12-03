@@ -1,0 +1,9 @@
+seeds 8570-8689 (n=120), cells: ['C1', 'C2', 'C5', 'C7', 'CC']
+H1 CC - C7 (complete - open): +0.06369  95% CI [+0.06290, +0.06450]  -> SUPPORTED (first cell beats second)
+Secondary CC - C1 (complete - orange): +0.07554  95% CI [+0.07481, +0.07628]  -> SUPPORTED (first cell beats second)
+Descriptive:
+  C1: nvp/event 0.00397  viable/event 0.5177  distinct 288  gate evals/routed step 2.89
+  C2: nvp/event 0.00139  viable/event 0.4967  distinct 517  gate evals/routed step 0.00
+  C5: nvp/event 0.00452  viable/event 0.4492  distinct 280  gate evals/routed step 3.03
+  C7: nvp/event 0.01582  viable/event 0.5269  distinct 1338  gate evals/routed step 4.53
+  CC: nvp/event 0.07950  viable/event 0.1632  distinct 7218  gate evals/routed step 10.00
