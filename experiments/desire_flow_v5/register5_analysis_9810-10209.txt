@@ -1,0 +1,13 @@
+Seeds 9810-10209 (n=400)
+  A1 nvp(RO)-nvp(C7): mean +0.00042  98.75% CI [+0.00003, +0.00082]  margin +/-0.00155  -> WITHIN margin
+  A2 via(RO)-via(C7): mean -0.03402  98.75% CI [-0.04127, -0.02668]  margin +/-0.052  -> WITHIN margin
+  B1 nvp(RC)-nvp(C1): mean -0.00010  98.75% CI [-0.00026, +0.00006]  margin +/-0.00039  -> WITHIN margin
+  B2 via(RC)-via(C1): mean +0.03052  98.75% CI [+0.02000, +0.04104]  margin +/-0.0516  -> WITHIN margin
+CLAIM open outcome explained by out-degree: SUPPORTED
+CLAIM canonical outcome explained by out-degree: SUPPORTED
+DESCRIPTIVE (means over seeds)
+  RC: nvp/event 0.00395  viable/event 0.5511
+  RO: nvp/event 0.01580  viable/event 0.4865
+  C1: nvp/event 0.00405  viable/event 0.5205
+  C7: nvp/event 0.01538  viable/event 0.5205
+  C5: nvp/event 0.00448  viable/event 0.4595

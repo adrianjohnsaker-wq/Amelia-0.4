@@ -1,6 +1,6 @@
 # Paper blueprint (corrected against the claims audit)
 
-Status: drafted after Registers 1–4 were analysed and after Register 5 (fan-out-only controls, seeds 9810–10209, sealed in `b5a37491`) was launched. Register 5 results are **not** included. This blueprint is bound by `FINDINGS_CLAIMS_AUDIT.md`. Every empirical number is tied to the register document it comes from. Interpretation is confined to Act III.
+Status: Registers 1–5 analysed. Register 5 (fan-out-only controls, seeds 9810–10209, sealed in `b5a37491`) is included in section 2.7. This blueprint is bound by `FINDINGS_CLAIMS_AUDIT.md`. Every empirical number is tied to the register document it comes from. Interpretation is confined to Act III.
 
 ## Language rules for the manuscript
 
@@ -83,9 +83,13 @@ Write: "Descriptively, novelty is at its plateau by β = 0.25, on a five-point g
 
 Across seeds 8690–8809, the change in modularity, cycles, path length and clustering between the shuffled and canonical topologies does not predict the seed-level change in novelty: ρ = −0.096 for modularity, CI [−0.265, +0.071]. The three secondaries are also null after Holm correction. At the registered power, a true ρ of 0.25 would be detected with probability about 0.79 (corrected from the 0.9 in the registration). Write "no association was detected at the registered power," not "the metrics do not matter."
 
-### 2.7 Fan-out-only controls (Register 5, pending)
+### 2.7 Fan-out-only controls (Register 5)
 
-Sealed in `REGISTER_5_FANOUT.md` (`b5a37491`). Seeds 9810–10209. Results are pending.
+Sealed in `REGISTER_5_FANOUT.md` (`b5a37491`), analysed in `REGISTER_5_RESULT.md`. Seeds 9810–10209 (n = 400).
+
+- Novelty is reproduced by out-degree within the registered 10% margin: random graphs with the canonical out-degrees give 0.00395 novel viable per event against 0.00405 for canonical (CI includes 0); random graphs with the open out-degrees give 0.01580 against 0.01538 for open.
+- Viability is reproduced only within the margin, and not as equality. Random graphs with canonical out-degrees are more viable than canonical (0.551 vs 0.521, CI [+0.020, +0.041]). Random graphs with open out-degrees are less viable than open (0.487 vs 0.521, CI [−0.041, −0.027]). Report both gaps with the margin; do not write 'explained' for viability.
+- The shuffle's novelty gain is not reproduced by random targets (shuffled 0.00448 vs random canonical-degree 0.00395). It is associated with in-degree preservation, which Register 5 did not test.
 
 Decision rules, fixed before the run: a comparison counts as "explained by out-degree" only if its 98.75% CI lies inside a margin of 10% of the reference value. Two claims are tested: (1) open outcome explained by open out-degree (RO vs C7, both outcomes); (2) canonical outcome explained by canonical out-degree (RC vs C1, both outcomes). Until the analysis is written and committed, the manuscript may describe the design and the registered rules, and nothing else.
 
@@ -93,14 +97,14 @@ Decision rules, fixed before the run: a comparison counts as "explained by out-d
 
 *This section reads the results. It does not add to them, and no claim here should be cited as a finding.*
 
-- **The canonical Numogram as a conservative stratum.** Relative to the shuffle, the canonical wiring gives less novelty and more viability. Read this as a conservative configuration that keeps viable structure at the cost of novelty. This is a reading of the trade-off in 2.3, not a demonstration of a philosophical claim.
+- **The canonical Numogram as a conservative stratum.** Relative to the shuffle, the canonical wiring gives less novelty and more viability (2.3). Relative to random graphs with the same out-degree, it gives less viability (2.7). The conservative reading therefore holds only against the in- and out-degree-preserving shuffle. A reading that the canonical wiring is special for viability is contradicted by the random controls and must not be used.
 - **Deterritorialisation.** Rewiring the canonical wiring is read as a deterritorialising move. On the β grid it moves the system into a plateau, with the transition region in (0, 0.25]. The plateau's viability is lower. Keep the reading separate from the measured transition.
 - **The Body without Organs.** The complete graph maximises novelty (about 0.080 per event) and minimises viability (0.163). In Deleuze and Guattari's terms it can be read as an un-gated body without organs. This is a reading. The measured content is the novelty and viability numbers in 2.5.
 - **Viability and novelty as a frontier.** Across the topologies tested, novelty and viability trade off. Viability is a modelling choice (section Act I), so the frontier is a frontier of this measure.
 
 ## Open items before submission
 
-1. Register 5 result (pending). If the canonical claim is not supported, Act II 2.3 must say so.
+1. Register 5 is analysed (2.7). Viability claims must carry the margin and the CIs, and the conservative-stratum reading is limited accordingly.
 2. A registered break-point test for the transition region in (0, 0.25]. This is not registered and must not be claimed until it is.
 3. A statement of sensitivity to the viability definition and to the processing parameters (the v5 parameter set is pinned, but robustness is untested).
 4. Generalisation: the results are for one model. Other substrates are untested.
