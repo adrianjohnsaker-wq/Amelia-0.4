@@ -22,3 +22,7 @@ Not registered; nothing sealed. The operator approved the progress on 1 December
 ## Decision needed before the richer look
 
 What the richer emission is measured with. (a) A vector-valued measure on the per-interval zone histogram, named as a different measure. (b) The per-action stream on a lockstep clock, with QUATERMASS v2's predictor as the design specifies, which needs its own synthetic positive control first. Recommendation: (b). Nothing has been built for either option.
+
+## Bataille essay, read against the engine (3 December)
+
+Not registered. The essay's four claims, the engine lines behind each, the measured results they touch, and the decisions they raise are in `BATAILLE_INTEGRATION.md`. Three points carry most of it. The engine already has return circuits for its expenditure (reinjection, the meltdown vault, archive reconstitution). The registered regime is scarcity, not excess. The syzygy–infection pairing is an initial condition that the matrix rewrites about 3,000 times per run. The registered run also uses two zone partitions (hybrid for the population, canonical Warp for Amelia), which needs an operator decision.
