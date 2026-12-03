@@ -1,0 +1,34 @@
+{
+  "schema": "C1-operational-amendment-1",
+  "amendment": "O2",
+  "date_utc": "2026-12-03",
+  "status": "REGISTERED_PENDING_VERIFICATION",
+  "reason": "GitHub scheduled runs of the hourly recorder now start 6.6 to 20.2 hours apart (last eight: 2026-11-29T02:11Z to 2026-12-02T17:30Z), while each run admits at most 480 ticks (8 hours of rounds). At the 2026-12-02T17:36Z append, 63,096 ticks were recorded against about 65,900 due; at registration the backlog is about 3,260 ticks (about 54 hours).",
+  "previous_max_ticks": 480,
+  "new_max_ticks": 1440,
+  "new_max_ticks_basis": "The upper bound already enforced by the genesis-frozen drift1a_c1/cli.py (max-ticks must be 1..1440).",
+  "previous_observe_timeout_minutes": 50,
+  "new_observe_timeout_minutes": 120,
+  "timeout_basis": "Recent 480-tick admissions took 5.3 to 10.7 minutes, so 1,440 ticks are expected to take about 16 to 32 minutes, plus any weekly report generation. A job timeout during admission could leave the recorder lease unfinished, and an unfinished lease blocks later runs until manually reconciled.",
+  "change_scope": ".github/workflows/drift1a-c1.yml on main, observe job only",
+  "workflow_commit": "a68eb258169d0b3efc052cd08a8c765a01481493",
+  "genesis_digest": "baf03bf19a953d6b9cb4523239138e0a6cae4771f68b45cbf36a03f65acf969b",
+  "frozen_substrate_changed": false,
+  "existing_record_changed": false,
+  "protocol_input_sequence_changed": false,
+  "record_format_changed": false,
+  "prior_audit": {
+    "workflow_run": "46974533868",
+    "audited_ticks": 63096,
+    "audited_head": "0e4c4db7b9d76c199e992caf5575615b78199e48361d797fb87763686d547368",
+    "exact_replay": true,
+    "openssl_timestamp_verification": "PASS"
+  },
+  "review_conditions": [
+    "Observe one live invocation using --max-ticks 1440; record admitted count, cursor and admission duration",
+    "Confirm its lease has a matching completion and no incident was appended",
+    "Run the segmented live audit on the post-amendment branch state; confirm exact_replay true and OpenSSL Verification: OK",
+    "Compare the remaining backlog against the currently due tick and record when the backlog is cleared"
+  ],
+  "note": "The ceiling bounds one invocation; it is not a promise that 1,440 ticks will be available, nor proof that scheduled jobs will run on any cadence. Rounds are still admitted strictly in order and never skipped; only recorded receipt lag is affected. No live run or post-amendment replay is claimed in this registration."
+}
