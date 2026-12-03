@@ -1,0 +1,15 @@
+seeds 8200-8209; source-zone blocks with n>=5 and k>=2: 90
+conditional entropy H(to|from), normalised by log(k): mean 0.999
+share of a source's routing on its top-2 destinations: mean 0.696
+destinations per source: mean 3.1
+pooled over seeds, per source zone: destinations used and top-2 share
+  zone 0: 2 destinations, top-2 share 1.00, n=34208
+  zone 1: 4 destinations, top-2 share 0.51, n=59965
+  zone 2: 4 destinations, top-2 share 0.51, n=29018
+  zone 3: 2 destinations, top-2 share 1.00, n=59957
+  zone 4: 3 destinations, top-2 share 0.67, n=25786
+  zone 5: 3 destinations, top-2 share 0.67, n=31721
+  zone 6: 1 destinations, top-2 share 1.00, n=39180
+  zone 7: 4 destinations, top-2 share 0.51, n=40258
+  zone 8: 3 destinations, top-2 share 0.67, n=29247
+  zone 9: 3 destinations, top-2 share 0.67, n=40789

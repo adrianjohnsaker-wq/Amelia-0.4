@@ -1,0 +1,5 @@
+seeds 8200-8209 (n=10)
+normalised edge entropy   (1 = uniform over 29 gates): 0.964
+normalised destination entropy (1 = uniform over 10 zones): 0.957
+distinct gates used per run: 29.0 of 29
+novel viable per event (same run): 0.00355
