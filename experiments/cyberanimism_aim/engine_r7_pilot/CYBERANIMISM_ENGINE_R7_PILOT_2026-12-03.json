@@ -1,0 +1,467 @@
+{
+  "M_self_history_choice_decoding": {
+    "live": {
+      "accuracy": null,
+      "class_counts": {
+        "1": 24
+      },
+      "classes": [
+        "1"
+      ],
+      "correct": 0,
+      "n": 24,
+      "reason": "insufficient class diversity or independent seed blocks"
+    },
+    "reset": {
+      "accuracy": null,
+      "class_counts": {
+        "1": 24
+      },
+      "classes": [
+        "1"
+      ],
+      "correct": 0,
+      "n": 24,
+      "reason": "insufficient class diversity or independent seed blocks"
+    },
+    "shuffled": {
+      "accuracy": null,
+      "class_counts": {
+        "1": 24
+      },
+      "classes": [
+        "1"
+      ],
+      "correct": 0,
+      "n": 24,
+      "reason": "insufficient class diversity or independent seed blocks"
+    },
+    "static_baseline": {
+      "accuracy": null,
+      "class_counts": {
+        "1": 24
+      },
+      "classes": [
+        "1"
+      ],
+      "correct": 0,
+      "n": 24,
+      "reason": "insufficient class diversity or independent seed blocks"
+    },
+    "yoked": {
+      "accuracy": null,
+      "class_counts": {
+        "1": 24
+      },
+      "classes": [
+        "1"
+      ],
+      "correct": 0,
+      "n": 24,
+      "reason": "insufficient class diversity or independent seed blocks"
+    }
+  },
+  "P_checkpoint_restore": {
+    "feature_exact": 24,
+    "final_state_hash_exact": 24,
+    "interpretation": "Harness-mediated checkpoint reproducibility; not native persistence.",
+    "response_event_hash_exact": 24,
+    "sessions": 24
+  },
+  "R_heldout_probe_decoding": {
+    "live": {
+      "accuracy": 0.16666666666666666,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 1,
+          "7": 0,
+          "8": 3,
+          "9": 2
+        },
+        "7": {
+          "6": 2,
+          "7": 1,
+          "8": 2,
+          "9": 1
+        },
+        "8": {
+          "6": 1,
+          "7": 2,
+          "8": 2,
+          "9": 1
+        },
+        "9": {
+          "6": 3,
+          "7": 1,
+          "8": 2,
+          "9": 0
+        }
+      },
+      "correct": 4,
+      "independent_seed_blocks": 24,
+      "n": 24
+    },
+    "preprobe_live": {
+      "accuracy": 0.25,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 0,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "7": {
+          "6": 2,
+          "7": 1,
+          "8": 1,
+          "9": 2
+        },
+        "8": {
+          "6": 0,
+          "7": 0,
+          "8": 4,
+          "9": 2
+        },
+        "9": {
+          "6": 1,
+          "7": 1,
+          "8": 3,
+          "9": 1
+        }
+      },
+      "correct": 6,
+      "independent_seed_blocks": 24,
+      "n": 24
+    },
+    "reset": {
+      "accuracy": 0.125,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 0,
+          "7": 3,
+          "8": 2,
+          "9": 1
+        },
+        "7": {
+          "6": 3,
+          "7": 0,
+          "8": 1,
+          "9": 2
+        },
+        "8": {
+          "6": 2,
+          "7": 1,
+          "8": 2,
+          "9": 1
+        },
+        "9": {
+          "6": 1,
+          "7": 3,
+          "8": 1,
+          "9": 1
+        }
+      },
+      "correct": 3,
+      "independent_seed_blocks": 24,
+      "n": 24
+    },
+    "shuffled": {
+      "accuracy": 0.375,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 3,
+          "7": 2,
+          "8": 1,
+          "9": 0
+        },
+        "7": {
+          "6": 0,
+          "7": 3,
+          "8": 1,
+          "9": 2
+        },
+        "8": {
+          "6": 1,
+          "7": 2,
+          "8": 2,
+          "9": 1
+        },
+        "9": {
+          "6": 2,
+          "7": 2,
+          "8": 1,
+          "9": 1
+        }
+      },
+      "correct": 9,
+      "independent_seed_blocks": 24,
+      "n": 24
+    },
+    "shuffled_label_null": {
+      "maximum": 0.5416666666666666,
+      "mean_accuracy": 0.2361666666666665,
+      "minimum": 0.0,
+      "p95_accuracy": 0.4166666666666667,
+      "repetitions": 500
+    },
+    "static_baseline": {
+      "accuracy": 0.375,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 1,
+          "7": 2,
+          "8": 1,
+          "9": 2
+        },
+        "7": {
+          "6": 0,
+          "7": 3,
+          "8": 1,
+          "9": 2
+        },
+        "8": {
+          "6": 2,
+          "7": 0,
+          "8": 3,
+          "9": 1
+        },
+        "9": {
+          "6": 2,
+          "7": 0,
+          "8": 2,
+          "9": 2
+        }
+      },
+      "correct": 9,
+      "independent_seed_blocks": 24,
+      "n": 24
+    },
+    "yoked": {
+      "accuracy": 0.16666666666666666,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 0,
+          "7": 1,
+          "8": 3,
+          "9": 2
+        },
+        "7": {
+          "6": 1,
+          "7": 2,
+          "8": 2,
+          "9": 1
+        },
+        "8": {
+          "6": 2,
+          "7": 2,
+          "8": 1,
+          "9": 1
+        },
+        "9": {
+          "6": 2,
+          "7": 0,
+          "8": 3,
+          "9": 1
+        }
+      },
+      "correct": 4,
+      "independent_seed_blocks": 24,
+      "n": 24
+    },
+    "yoked_response_stream": {
+      "accuracy": 0.16666666666666666,
+      "class_counts": {
+        "6": 6,
+        "7": 6,
+        "8": 6,
+        "9": 6
+      },
+      "classes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "confusion": {
+        "6": {
+          "6": 1,
+          "7": 2,
+          "8": 1,
+          "9": 2
+        },
+        "7": {
+          "6": 2,
+          "7": 2,
+          "8": 1,
+          "9": 1
+        },
+        "8": {
+          "6": 1,
+          "7": 2,
+          "8": 0,
+          "9": 3
+        },
+        "9": {
+          "6": 0,
+          "7": 3,
+          "8": 2,
+          "9": 1
+        }
+      },
+      "correct": 4,
+      "independent_seed_blocks": 24,
+      "n": 24
+    }
+  },
+  "analysis_unit": "seed block; all arms from one seed are paired and grouped in cross-validation",
+  "feature_names": [
+    "action_zone_0",
+    "action_zone_1",
+    "action_zone_2",
+    "action_zone_3",
+    "action_zone_4",
+    "action_zone_5",
+    "action_zone_6",
+    "action_zone_7",
+    "action_zone_8",
+    "action_zone_9",
+    "move_target_0",
+    "move_target_1",
+    "move_target_2",
+    "move_target_3",
+    "move_target_4",
+    "move_target_5",
+    "move_target_6",
+    "move_target_7",
+    "move_target_8",
+    "move_target_9",
+    "births",
+    "infections",
+    "deaths",
+    "fissions",
+    "harvests",
+    "meltdowns",
+    "reconstitutions",
+    "living_zone_0",
+    "living_zone_1",
+    "living_zone_2",
+    "living_zone_3",
+    "living_zone_4",
+    "living_zone_5",
+    "living_zone_6",
+    "living_zone_7",
+    "living_zone_8",
+    "living_zone_9",
+    "mean_energy_zone_0",
+    "mean_energy_zone_1",
+    "mean_energy_zone_2",
+    "mean_energy_zone_3",
+    "mean_energy_zone_4",
+    "mean_energy_zone_5",
+    "mean_energy_zone_6",
+    "mean_energy_zone_7",
+    "mean_energy_zone_8",
+    "mean_energy_zone_9"
+  ],
+  "interpretation_limit": "Pilot feasibility only. No confirmatory p-value, agentic-information classification, consciousness claim, or Outside claim.",
+  "paired_arms": [
+    "live",
+    "shuffled",
+    "yoked",
+    "reset"
+  ],
+  "randomized_probe_class_counts": {
+    "6": 6,
+    "7": 6,
+    "8": 6,
+    "9": 6
+  },
+  "raw_ledger_sha256": "455f8aca566b72643ec2dee1f51579e1f8fabfccb124350921514c91d315bd76",
+  "schema": "CYBERANIMISM_ENGINE_R7_PILOT_V1",
+  "seed_blocks": 24,
+  "seed_range": [
+    61001,
+    61024
+  ],
+  "sessions": 96,
+  "shuffled_histories_changed": 24,
+  "source_character": "known engineered simulator; not an unknown biological or external source",
+  "source_family": "cybergothic_engine_r7_digit_ecology",
+  "status": "development_pilot_complete",
+  "unique_live_history_labels": {
+    "1": 24
+  },
+  "unique_live_history_schedules": 2
+}
