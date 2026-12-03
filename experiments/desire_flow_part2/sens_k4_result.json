@@ -1,0 +1,39 @@
+{
+ "N": 30000,
+ "rows": 526003,
+ "R": 1000,
+ "absorbed_frac": 0.7191,
+ "censored_at_L": 0.2809,
+ "absorption_quantiles": {
+  "0.05": 2.0,
+  "0.25": 6.0,
+  "0.5": 11.0,
+  "0.75": 19.0,
+  "0.95": 26.0
+ },
+ "walk_screen_ge2": 1.0,
+ "strata": 54,
+ "strata_n_ge50": 54,
+ "strata_n_min": 837,
+ "strata_n_median": 5507.0,
+ "M_obs": 0.022583859060414414,
+ "I_info_clock_given_zone": 0.006917537036259651,
+ "M_A_mean": 0.021495103494104602,
+ "M_B_mean": 0.00018167739854418137,
+ "M_C_mean": 0.00018229631592951725,
+ "I_obs_mean": 0.0010893744836951496,
+ "I_obs_sd_over_replicates": 3.656621054569908e-05,
+ "I_null_quantiles": {
+  "0.025": -7.915150354696983e-05,
+  "0.25": -2.315017353560298e-05,
+  "0.5": 3.457355457769099e-06,
+  "0.75": 3.12200161187446e-05,
+  "0.975": 8.069124725288386e-05
+ },
+ "I_null_mean": 3.113423408188082e-06,
+ "I_null_sd": 4.045359459182382e-05,
+ "I_null_skew": -0.06230694054146869,
+ "T_obs_centred": 0.0010859171282373806,
+ "p_two_sided": 0.000999000999000999,
+ "decision": "codetermination detected as a property of the registered coupling"
+}
