@@ -94,7 +94,9 @@ jobs:
   observe:
     if: vars.DRIFT_C1_ENABLE_LIVE == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.action != 'validate'))
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    # Operational amendment O2 (2026-12-03): 50 -> 120 minutes, so 1,440 ticks and a
+    # weekly report fit without a timeout leaving the recorder lease unfinished.
+    timeout-minutes: 120
     permissions:
       contents: write
     env:
@@ -127,8 +129,9 @@ jobs:
         run: |
           set -euo pipefail
           # Operational catch-up amendment O1 (2026-10-18): 120 -> 480 ticks per invocation.
+          # Operational catch-up amendment O2 (2026-12-03): 480 -> 1440, the frozen CLI's maximum.
           # No change to genesis, frozen code, input sequence or record format.
-          python -m drift1a_c1.cli "$REQUESTED_ACTION" --max-ticks 480 2>&1 | tee "$RUNNER_TEMP/c1-observation.log"
+          python -m drift1a_c1.cli "$REQUESTED_ACTION" --max-ticks 1440 2>&1 | tee "$RUNNER_TEMP/c1-observation.log"
       - name: Preserve state before attempting repository persistence
         if: always()
         uses: actions/upload-artifact@v4
