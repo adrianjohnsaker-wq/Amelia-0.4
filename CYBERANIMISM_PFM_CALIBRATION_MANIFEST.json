@@ -1,0 +1,13 @@
+{
+  "branch": "cyberanimism-aim-20261203",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.34",
+  "python": "3.8.18",
+  "repository": "adrianjohnsaker-wq/Amelia-0.4",
+  "schema": "CYBERANIMISM_PFM_CALIBRATION_MANIFEST_V1",
+  "sha256": {
+    "CYBERANIMISM_PFM_CALIBRATION_2026-12-03.json": "c35ae69dc1487e8d17aa428d52ec2bb8ad08d82ff4dbc0bbfa7ccbda6cc18cfe",
+    "ProcessFieldMemory.py": "bf2bf2139b2babfbfc1079efc1cb735713adfd8c643caa022f024f97a3b5c267",
+    "cyberanimism_pfm_calibration_v3.py": "5c84b2064ba798cab5d5101e8f0f38d5c225ee3a36030b9a1ec7fd59329afd9e"
+  },
+  "source_commit": "dfa6d529081ff76526e38c57bfd732f4a24a028f"
+}
