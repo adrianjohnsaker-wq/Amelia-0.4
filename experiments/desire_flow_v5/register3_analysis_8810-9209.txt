@@ -1,0 +1,9 @@
+Seeds 8810-9209 (n=400)
+PRIMARY: mean slope of nvp on beta = +0.000391 per unit beta, 97.5% CI [+0.000267, +0.000515]  -> SUPPORTED (slope > 0)
+SECONDARY A: mean nvp(W100) - nvp(W00) = +0.000544, 97.5% CI [+0.000405, +0.000683]  -> SUPPORTED (endpoint > 0)
+DESCRIPTIVE along the path (means over seeds)
+  beta 0.0   nvp/event 0.00403  viable/event 0.5169  accepted swaps    0.0  edges changed 0.000  Q 0.190  L 2.108  C 0.443  CYC 27.0
+  beta 0.25  nvp/event 0.00455  viable/event 0.4621  accepted swaps   45.6  edges changed 0.570  Q 0.151  L 2.101  C 0.488  CYC 20.6
+  beta 0.5   nvp/event 0.00459  viable/event 0.4562  accepted swaps   92.6  edges changed 0.588  Q 0.148  L 2.088  C 0.489  CYC 20.6
+  beta 0.75  nvp/event 0.00444  viable/event 0.4493  accepted swaps  139.0  edges changed 0.584  Q 0.149  L 2.100  C 0.481  CYC 20.6
+  beta 1.0   nvp/event 0.00457  viable/event 0.4620  accepted swaps  185.4  edges changed 0.583  Q 0.148  L 2.090  C 0.488  CYC 20.7
