@@ -23,7 +23,7 @@ from digit_world import DigitWorld
 from pilot_stop_screen import create_world
 from reactor import digest
 
-SEEDS = list(range(62001, 62065))
+SEEDS = list(range(62101, 62165))
 HISTORY_ZONES = (1, 2, 4, 5)
 PROBE_ZONES = (6, 7, 8, 9)
 BASE_TIME = 20.0
@@ -380,7 +380,7 @@ def analyze(histories, probes, assigned_ids, donor_ids, baseline_by_seed):
               "probe_status": "sham"} for p in pairs],
             "probe_status")
     checkpoint_rows = [p["checkpoint_restore"] for p in probes
-                       if p["condition"] == "live" and p["active"]
+                       if p["condition"] == "live"
                        and p["checkpoint_restore"] is not None]
     return {
         "M_history_memory": memory,
@@ -482,11 +482,21 @@ def main():
             })
         print("probes", seed, flush=True)
 
+    # Preserve the full session ledger before running the slower classifiers.
+    # If an analysis step fails, the already-completed source sessions remain auditable.
+    raw_path = out_dir / "CYBERANIMISM_ENGINE_R7_V2_RAW_2026-12-03.jsonl.gz"
+    with raw_path.open("wb") as raw_file:
+        with gzip.GzipFile(filename="", fileobj=raw_file, mode="wb", mtime=0) as zipped:
+            for row in raw_records:
+                zipped.write((json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode())
+    raw_hash = hashlib.sha256(raw_path.read_bytes()).hexdigest()
+
     analysis = analyze(histories, probes_out, assigned_ids,
                        {s: assigned_ids[donor_for[s]] for s in SEEDS},
                        baseline_by_seed)
     summary = {
         "schema": "CYBERANIMISM_ENGINE_R7_V2_DEVELOPMENT_PILOT",
+        "execution_repair": "fresh-seed rerun after V2 analysis reducer KeyError; endpoints unchanged",
         "status": "development_pilot_complete",
         "source_family": "cybergothic_engine_r7_digit_ecology",
         "source_character": "known engineered simulator; distinct from Amelia PFM, not an unknown biological or external source",
@@ -519,13 +529,6 @@ def main():
         )
     }
     summary_path = out_dir / "CYBERANIMISM_ENGINE_R7_V2_2026-12-03.json"
-    summary_path.write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
-    raw_path = out_dir / "CYBERANIMISM_ENGINE_R7_V2_RAW_2026-12-03.jsonl.gz"
-    with raw_path.open("wb") as raw_file:
-        with gzip.GzipFile(filename="", fileobj=raw_file, mode="wb", mtime=0) as zipped:
-            for row in raw_records:
-                zipped.write((json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode())
-    raw_hash = hashlib.sha256(raw_path.read_bytes()).hexdigest()
     summary["raw_ledger_sha256"] = raw_hash
     summary_path.write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
     print(json.dumps({
