@@ -1,0 +1,14 @@
+{
+ "seeds": {
+  "P": 70001,
+  "Q": 70002
+ },
+ "patch": {
+  "original_sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+  "patched_sha256": "00c5668daeddcb299862811e57a8d70ffec0e1960a63a8ab60a59bfd16228025"
+ },
+ "V2_variant_repeat_same": true,
+ "G0_variant_differs_from_base": true,
+ "pass": true,
+ "what": "V2: the variant live run of replicate 0 is repeated; zone and focus arrays must match. G0: the variant live zone sequence differs from the base engine on the same seeds (SPEC_RUN10_A1.md)."
+}

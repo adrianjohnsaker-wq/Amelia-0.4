@@ -1,0 +1,55 @@
+{
+ "what": "RUN 10b (SPEC_RUN10B.md): does form follow matter? Run 10 design on fresh seeds, 350 replicates; not a rescue of run 10.",
+ "replicates": 350,
+ "seeds": {
+  "P": "70001 + 2r",
+  "Q": "70002 + 2r",
+  "r": "0 to 349"
+ },
+ "K_intervals": 2000,
+ "patch": {
+  "original_sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+  "patched_sha256": "00c5668daeddcb299862811e57a8d70ffec0e1960a63a8ab60a59bfd16228025"
+ },
+ "primary_DiD_zone": {
+  "mean": 0.0006136437673946929,
+  "sd": 0.00431716407395547,
+  "t": 2.659204857387389,
+  "n": 350,
+  "positive_in": 185,
+  "p_one_sided": 0.004096764060550944
+ },
+ "base_zone_live_minus_uncued": {
+  "mean": -0.0001706411077844668,
+  "sd": 0.002992894749012943,
+  "t": -1.0666605660616857,
+  "n": 350,
+  "positive_in": 162
+ },
+ "variant_zone_live_minus_uncued": {
+  "mean": 0.0004430026596102261,
+  "sd": 0.0032702981050968145,
+  "t": 2.53427076129201,
+  "n": 350,
+  "positive_in": 192
+ },
+ "variant_zone_live_minus_shuffled": {
+  "mean": 0.00042022228698857444,
+  "sd": 0.0020106461063678902,
+  "t": 3.9100063885388394,
+  "n": 350,
+  "positive_in": 203
+ },
+ "corrected_zone_means": {
+  "base_live": -4.324719496994597e-06,
+  "base_uncued": 0.00016631638828747223,
+  "variant_live": 0.00045422068261274007,
+  "variant_uncued": 1.1218023002514002e-05,
+  "variant_shuffled": 3.399839562416561e-05
+ },
+ "V3_bookkeeping_acts_and_ranges_pass": true,
+ "void": false,
+ "primary_pass": true,
+ "decision": "matter shapes form in the variant (primary passes)",
+ "seconds": 16842
+}
