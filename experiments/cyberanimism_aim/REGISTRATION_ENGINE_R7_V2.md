@@ -13,7 +13,7 @@ V2 separates the three AIM components. It uses a balanced set of ordered input h
 ## Source and provenance
 
 - Source: `experiments/cybergothic/engine_r7`, an event-driven digit ecology. It is mechanism-distinct from Amelia's `ProcessFieldMemory.py`, but remains a known engineered simulator.
-- Run 64 independent seed blocks, 62001–62064. Each block generates four matched history arms from a fresh pre-interaction checkpoint; paired arms are not counted as independent seeds.
+- Run 64 independent seed blocks per execution. The first execution used seeds 62001–62064 but failed during post-run analysis; its data are excluded. The repaired execution uses fresh seeds 62101–62164. Each block generates four matched history arms from a fresh pre-interaction checkpoint; paired arms are not counted as independent seeds.
 - Python 3.11; no archived event ledger is replayed as a source session.
 - Each seed is assigned once to one of eight balanced four-step schedules. Across these schedules every intervention zone appears exactly twice in every position. The class assignment is randomized before source runs.
 - The randomized held-out probe is balanced across zones 6–9 and is the same zone for all matched arms within a seed block.
@@ -59,3 +59,10 @@ For every seed and history arm, compare the active response against its sham con
 ## Cross-family status
 
 PFM v3 is the first source family and showed exact harness-checkpoint restoration and direct intervention decoding, but no live-history advantage over shuffled controls. Engine r7 V2 is a distinct second source family, giving a cross-family opportunity to ask whether history and intervention effects generalize across different mechanisms. This development pilot does not itself establish a cross-family positive result or a validated agentic-information class.
+
+
+## Execution repair history
+
+The first V2 workflow run [47100196374](https://github.com/adrianjohnsaker-wq/Amelia-0.4/actions/runs/47100196374) completed all 64 history blocks and 512 paired active/sham continuations for seeds 62001–62064. The post-simulation reducer then raised `KeyError: 'active'` while summarizing checkpoint rows. Since the raw ledger was written only after analysis, that execution preserved the environment and failure manifest but no measurement ledger or outcome summary. It is excluded from P, M, and R. Its 2,855-byte failure artifact has digest `263b5c8e943c92c65d9ffb55725d538abf7200f0114a0312434b590351a7b97f`.
+
+The repair removes the erroneous field lookup and writes the compressed raw ledger before running the classifiers. It keeps the registered histories, controls, feature map, probe schedule, classifier, and permutation scheme unchanged. The rerun uses fresh seeds 62101–62164. The failed run produced no outcome summary, and its measurements were not used to alter the assay.
