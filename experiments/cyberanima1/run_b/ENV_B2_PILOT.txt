@@ -1,0 +1,1 @@
+python 3.8.18 torch 1.8.1+cpu numpy 1.24.4 Linux-7.0.0-1018-aws-x86_64-with-glibc2.34
