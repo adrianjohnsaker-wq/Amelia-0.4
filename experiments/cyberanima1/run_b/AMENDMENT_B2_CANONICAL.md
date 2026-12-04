@@ -1,6 +1,6 @@
 # CYBERANIMA-1, step B2: the population on the canonical partition (amendment, approved)
 
-**Status: approved by the operator on 4 December 2026 (decisions (a), (b) and (c) in §5). Not sealed and not run. Before the seal the operator reads the development probe (§6b) and gives the go-ahead (§7). Nothing in the sealed step B bundle (`seal_stepb/`, 2 December) is changed.**
+**Status: approved by the operator on 4 December 2026 (decisions (a), (b) and (c) in §5). Not sealed and not run. The development probe ran on 4 December (§6c), and the operator then fixed the dose-rule engine as V1, with DOSE 0.015 (§6c, decision). Before the seal the operator gives the go-ahead (§7). Nothing in the sealed step B bundle (`seal_stepb/`, 2 December) is changed.**
 
 ## 1. The record
 
@@ -49,7 +49,7 @@ Two consequences follow.
 
 **(b) D1 precondition: run 10b on the canonical partition.** Approved: rerun run 10b on the canonical partition, as its own registered run, because D1 gates the engine the step runs on. Run 10b ran on `hybrid` (`run10b_b.json`: `primary_pass: true`, 350 replicates, `seconds` 16,842), because its workflow sets no `CG_TOPOLOGY`. The rerun is run 10bc (`AMENDMENT_10BC_CANONICAL.md`; workflow `cyberanima10bc.yml`; result `run10bc_b.json`). The B2 test's D1 check reads `run10bc_b.json` and refuses unless it records `topology: canonical` and `primary_pass: true`. The hybrid run 10b stays on record. It is not the gate for B2.
 
-**(c) Retention and dose: probe before the seal.** Approved: a development probe on the canonical partition before the seal (§6b). The reason: on canonical the unfed arm dies more (§6), and the live and shuffled arms have not been measured there. Fewer than 24 retained pairs voids the study, and the seal fixes the design. So any change to a registered value that the probe motivates, in particular DOSE, is written into this amendment, with the probe result that motivated it, before the seal.
+**(c) Retention and dose: probe before the seal.** Approved: a development probe on the canonical partition before the seal (§6b). The reason: on canonical the unfed arm dies more (§6), and the live and shuffled arms have not been measured there. Fewer than 24 retained pairs voids the study, and the seal fixes the design. So any change to a registered value that the probe motivates, in particular DOSE, is written into this amendment, with the probe result that motivated it, before the seal. The probe ran (§6c). The operator then fixed the dose-rule engine as V1, the engine the arms run under, and DOSE stays 0.015; this was decided after the probe, and §6c gives the reason.
 
 ## 6. Development checks (not evidence; no study result)
 
@@ -84,11 +84,13 @@ The registered look sets no partition, so it ran on the engine default, hybrid, 
 
 0.03 sits at 5.4% under V1, just over the bound, so the rule's choice of 0.015 over 0.03 is close to the limit.
 
+**Decision (4 December, the operator, after the probe).** The dose rule is read under V1, the engine the arms run under, and DOSE stays 0.015. The reason: the arms and the G4 gate both run under V1, and B1 ran at 0.015 under V1, so B2 differs from B1 only in the partition. The plain reading is recorded above and does not govern. It was chosen with both readings already computed, and this section says so.
+
 ## 7. Order after approval
 
 1. Commit and push the approved text, the driver, the probe and the workflows, with the B2 workflow in `.github/workflows/` (4 December).
-2. Pilot: push `pilot.stepb2.trigger`. Development only; artifacts; no result.
-3. Probe: push `probe.stepb2.trigger` (§6b). Development only. The operator reads the results.
+2. Pilot: done (run 47343633585; passed; development only, no result).
+3. Probe: done (run 47344005627; §6c). The operator has read the results and fixed the engine reading.
 4. The operator's go-ahead to seal, on the text as it then stands. Any change from §6b is written into this amendment first.
 5. Run 10bc: push `seal10bc.trigger` (RFC 3161 over its bundle), after the operator has read `AMENDMENT_10BC_CANONICAL.md`; then push `run10bc.trigger` once the seal is verified.
 6. Seal B2: push `seal.stepb2.trigger` (RFC 3161 over the B2 bundle, which includes this amendment as it stands, `stepb2_engine.py` and `run10bc_b.json`).
