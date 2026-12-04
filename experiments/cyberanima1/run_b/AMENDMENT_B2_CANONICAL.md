@@ -49,14 +49,14 @@ Two consequences follow.
 
 Recommendation: (ii). D1 is a gate on the engine the step runs on.
 
-**(b) Development evidence measured on hybrid.** The dose (D4, from `probe_dose_look.py`), the extinction figures (§4 of the registration) and the shuffle probe (§12) were all measured on `hybrid`. §6 below gives two development checks on canonical; neither is evidence for the study. Recommendation: before sealing, read the B2 pilot's G4 and extinction figures. If they differ materially from the hybrid figures, re-measure the dose on canonical first.
+**(b) Development evidence measured on hybrid.** The dose (D4, from `probe_dose_look.py`), the extinction figures (§4 of the registration) and the shuffle probe (§12) were all measured on `hybrid`. §6 below gives the development checks on canonical; neither is evidence for the study. The unfed die-off on canonical is higher (§6), and that is the main risk to retention. The live and shuffled arms on canonical have not been measured, and fewer than 24 of 32 retained pairs voids the study. Options: (i) run a full-length canonical development probe of the live and shuffled arms on Actions before sealing, about the length of B1's run (its `seconds` field: 15,141); development only, not evidence; or (ii) seal B2 on the pilot alone and accept the risk of a void. Recommendation: (i). The seal fixes the design, and the run is a single test. Re-measure the dose in the same probe, since D4 was derived on hybrid.
 
 **(c) How the two runs are reported.** Recommendation: report B1 in full as the registered run on the hybrid partition, and report B2 as its own registered run on the canonical partition. Neither is pooled with the other and neither is replaced. The study's claim is the one B2 supports, if B2 runs.
 
 ## 6. Development checks (not evidence; no study result)
 
 - **Smoke test, population only** (2 pairs, seeds 71001 and 71002, 4,000 actions, ceiling 180, no Amelia). Both partitions ran without error. The hybrid populations end with 60 and 45 living agents; the canonical ones with 17 and 15. Neither population goes extinct in that window. The difference in size shows that the switch reaches the population.
-- **Unfed arm, full length** (120,960 ticks, 32 pairs, ceiling 180, the registered population seeds, no Amelia). Under `hybrid` this should reproduce B1's unfed extinctions if the unfed population does not depend on Amelia. [PENDING: result to be filled in.]
+- **Unfed arm, full length** (120,960 ticks, 32 pairs, ceiling 180, the registered population seeds, no Amelia; a development script kept outside the repository). Under `hybrid` the harness reproduces B1's unfed extinction tick for all 32 pairs. That confirms the unfed arm does not depend on Amelia's computation, and that the harness is faithful for that arm. Under `canonical`, 14 of 32 pairs go extinct, against 9 under `hybrid`. Three canonical pairs go extinct before 20,160 ticks (pairs 5, 24 and 4, at 10,095, 18,109 and 18,773); `hybrid` has two such pairs (6 and 11). The other eleven canonical extinctions fall between 50,414 and 115,901 ticks. The live and shuffled arms need Amelia's harness, which is not available in this environment, so their canonical extinction is unknown.
 
 ## 7. Order after approval
 
