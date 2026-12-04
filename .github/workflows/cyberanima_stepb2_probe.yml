@@ -1,0 +1,69 @@
+name: CYBERANIMA-1 step B2 development probe (canonical; no result; not sealed)
+
+# DEVELOPMENT ONLY (experiments/cyberanima1/run_b/AMENDMENT_B2_CANONICAL.md, section 6b; approved 4 December 2026): the canonical live
+# and shuffled arms at full length, and the dose rule re-measured on the canonical partition, before the B2 seal. Started by committing
+# a UTC time to experiments/cyberanima1/run_b/probe.stepb2.trigger on this branch. The PROBE_B2_*.json records are committed for the
+# operator to read. They are not evidence, enter no study and are not in the registered bundle.
+# No database, no provider call and no secret. The engine is experiments/cybergothic/engine_r7 in this repository.
+
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths:
+      - 'experiments/cyberanima1/run_b/probe.stepb2.trigger'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyberanima-stepb2-probe
+  cancel-in-progress: false
+
+env:
+  L: experiments/cyberanima1/run_b
+  CYBERANIMA_ENGINE: '${{ github.workspace }}/experiments/cybergothic/engine_r7'
+  PYTHONDONTWRITEBYTECODE: '1'
+  CG_TOPOLOGY: 'canonical'
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.8' }
+      - name: Pinned environment (GOAL-RESPONSE-2)
+        run: |
+          python -m pip install 'numpy==1.24.4' 'torch==1.8.1+cpu' -f https://download.pytorch.org/whl/torch_stable.html
+          python -c "import sys,platform,torch,numpy; print('python',sys.version.split()[0],'torch',torch.__version__,'numpy',numpy.__version__,platform.platform())" | tee "$L/ENV_PROBE_B2.txt"
+      - name: Smoke (2 pairs, 3,000 ticks; the code path only)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 probe_b2_canonical.py smoke
+      - name: Dose rule on canonical, V1 engine (the engine the arms run under)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 probe_b2_canonical.py dose V1
+      - name: Dose rule on canonical, plain engine (the engine the registered look ran under)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 probe_b2_canonical.py dose plain
+      - name: Live and shuffled arms, full length, primary ceiling
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 probe_b2_canonical.py pairs
+      - name: Commit the development record (no result)
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for f in "$L/ENV_PROBE_B2.txt" "$L/PROBE_B2_smoke.json" "$L/PROBE_B2_dose_V1.json" "$L/PROBE_B2_dose_plain.json" "$L/PROBE_B2_pairs.json"; do [ -f "$f" ] && git add "$f"; done
+          git commit -qm 'CYBERANIMA-1 step B2 development probe record (canonical; development only, no result)' || echo 'nothing to commit'
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && exit 0; sleep $((2**i)); done
+          echo 'push failed after 4 attempts'; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cyberanima1-b2-probe
+          path: |
+            experiments/cyberanima1/run_b/ENV_PROBE_B2.txt
+            experiments/cyberanima1/run_b/PROBE_B2_*.json
+          if-no-files-found: ignore

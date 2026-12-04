@@ -1,13 +1,14 @@
-# DRAFT (B2, AMENDMENT_B2_CANONICAL.md): the population on the canonical zone partition. It stays in run_b until the operator
-# approves; then it moves to .github/workflows/cyberanima_stepb2.yml. Nothing under .github/workflows changes until then.
+# CYBERANIMA-1 step B2: the population on the canonical zone partition (run_b/AMENDMENT_B2_CANONICAL.md, approved 4 December 2026).
+# It amends the sealed step B registration (run_b/SPEC_STEP_B_REG.md, 2 December) for the partition. Its run waits for run 10b on the
+# canonical partition (run_b/AMENDMENT_10BC_CANONICAL.md; result run10bc_b.json).
 name: CYBERANIMA-1 step B2 (registered; RFC 3161 seal, pilot, then the run)
 
-# Registered as experiments/cyberanima1/run_b/SPEC_STEP_B_REG.md (proposed until the operator confirms its §3 and §4 and seals it).
 # Triggers, each a UTC time committed to one file on this branch:
-#   seal.stepb2.trigger  RFC 3161 seal over the registration bundle (the specification, the driver, the engine, the Numogram and this workflow), once
+#   seal.stepb2.trigger  RFC 3161 seal over the registration bundle (the specifications, the driver, the engine, the Numogram and this workflow), once
 #   pilot.stepb2.trigger DEVELOPMENT pilot in the pinned environment (Python 3.8, numpy 1.24.4, torch 1.8.1 CPU). Artifacts only; no result
 #   run.stepb2.trigger   verify the seal and the sources, then the gates (determinism_b2.json), then the test (run_b2.json).
-#                       The test refuses unless run10b_b.json on this branch records primary_pass.
+#                       The test refuses unless run10bc_b.json on this branch records topology canonical and primary_pass (D1).
+# CG_TOPOLOGY is canonical in every job. The development probe is a separate workflow (cyberanima_stepb2_probe.yml), not sealed.
 # No database, no provider call and no secret. The engine is experiments/cybergothic/engine_r7 in this repository.
 
 on:
@@ -75,7 +76,7 @@ jobs:
           sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
           eng = pathlib.Path('experiments/cybergothic/engine_r7')
           files = [str(L / n) for n in ('SPEC_STEP_B.md', 'SPEC_STEP_B_REG.md', 'AMENDMENT_B2_CANONICAL.md', 'stepb2_engine.py', 'runb_engine.py',
-                                        'runb_lib.py', 'runb_control.py', 'runb4_lib.py')]
+                                        'runb_lib.py', 'runb_control.py', 'runb4_lib.py', 'run10bc_b.json')]
           files += ['Numogram.py', 'FullNumogram.py']
           files += sorted(str(p) for p in eng.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
           files += ['.github/workflows/cyberanima_stepb2.yml']

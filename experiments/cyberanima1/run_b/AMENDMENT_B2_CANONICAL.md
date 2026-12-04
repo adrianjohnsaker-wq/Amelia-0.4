@@ -1,6 +1,6 @@
-# CYBERANIMA-1, step B2: the population on the canonical partition (amendment, proposed)
+# CYBERANIMA-1, step B2: the population on the canonical partition (amendment, approved)
 
-**Status: proposed on 4 December 2026, for the operator's decision. Not sealed, not triggered, not run. Nothing in the sealed step B bundle (`seal_stepb/`, 2 December) is changed.**
+**Status: approved by the operator on 4 December 2026 (decisions (a), (b) and (c) in §5). Not sealed and not run. Before the seal the operator reads the development probe (§6b) and gives the go-ahead (§7). Nothing in the sealed step B bundle (`seal_stepb/`, 2 December) is changed.**
 
 ## 1. The record
 
@@ -11,9 +11,9 @@
 
 ## 2. The decision and what it does to the record
 
-On 4 December the operator decided that the population uses the canonical partition, as Amelia does. This amendment is the proposed way to apply that decision.
+On 4 December the operator decided that the population uses the canonical partition, as Amelia does. This amendment applies that decision.
 
-B1 is a completed, sealed run, so it is not changed or re-labelled, and its result stands. A canonical population is therefore a second registered run, B2. B2 is registered after B1's result is known. That is disclosed here, and both runs are to be reported (§5c).
+B1 is a completed, sealed run, so it is not changed or re-labelled, and its result stands. A canonical population is therefore a second registered run, B2. B2 is registered after B1's result is known. That is disclosed here, and both runs are to be reported (§5a).
 
 ## 3. What the canonical partition changes (read from `topology.py`; no run)
 
@@ -28,46 +28,59 @@ B1 is a completed, sealed run, so it is not changed or re-labelled, and its resu
 
 Two consequences follow.
 
-- Under canonical the furnace is the Warp. Amelia is re-seated out of 3 and 6, so her feed lands only in recycling and birth zones. Under hybrid, two of her six Time-Circuit zones (7 and 8) are furnace zones.
+- Under canonical the furnace is the Warp. Amelia's re-seating (`step_amelia`: a landing in 3 or 6 is moved to a Time-Circuit zone) keeps her feed out of the furnace. Under hybrid the re-seating covers 3 and 6, which are recycle zones there, so her feed can land in the furnace zones 7, 8 and 9; two of her six Time-Circuit zones (7 and 8) are furnace zones under hybrid.
 - The family-based readings in `BATAILLE_INTEGRATION.md` (§3.1 and §3.2) hold for `hybrid`. Under `canonical` the infective family holds two of the five syzygies.
 
 ## 4. B2: what changes and what does not
 
 **Changes.** Each is in a new file or in the workflow copy. B1's files are not edited.
 
-1. `CG_TOPOLOGY: 'canonical'` in the top-level environment of the workflow (pilot, determinism and test).
-2. `run_b/stepb2_engine.py`, a copy of `stepb_engine.py` with three changes. It refuses to run unless `topology.MODE == 'canonical'`. It writes the partition into each output as `topology`. Its outputs carry the suffix `_b2` (`determinism_b2.json`, `run_b2.json`, `determinism_pilot_b2.json`, `PILOT_B2.json`), so B1's outputs on the branch are not overwritten.
-3. `run_b/DRAFT_cyberanima_stepb2.yml`, a copy of `cyberanima_stepb.yml` with the triggers `seal.stepb2.trigger`, `pilot.stepb2.trigger` and `run.stepb2.trigger`; the outputs above and `ENV_B2*.txt`; the seal directory `seal_stepb2/`; the schema `CY1_STEPB2_V1`; a bundle list that adds this amendment and `stepb2_engine.py`; and `CG_TOPOLOGY`. On approval it moves to `.github/workflows/cyberanima_stepb2.yml`.
+1. `CG_TOPOLOGY: 'canonical'` in the top-level environment of the workflow (pilot, determinism and test), and of the probe workflow.
+2. `run_b/stepb2_engine.py`, a copy of `stepb_engine.py` with these changes. It refuses to run unless `topology.MODE == 'canonical'`. It writes the partition into each output as `topology`. Its outputs carry the suffix `_b2` (`determinism_b2.json`, `run_b2.json`, `determinism_pilot_b2.json`, `PILOT_B2.json`), so B1's outputs on the branch are not overwritten. Its D1 check reads the canonical run 10b, `run10bc_b.json`, not the hybrid `run10b_b.json` (§5b).
+3. `.github/workflows/cyberanima_stepb2.yml`, a copy of `cyberanima_stepb.yml` with the triggers `seal.stepb2.trigger`, `pilot.stepb2.trigger` and `run.stepb2.trigger`; the outputs above and `ENV_B2*.txt`; the seal directory `seal_stepb2/`; the schema `CY1_STEPB2_V1`; a bundle list that adds this amendment, `stepb2_engine.py` and `run10bc_b.json` (the D1 input; the B2 seal is made after run 10bc has run, so the seal binds the gate's evidence); and `CG_TOPOLOGY`. It was drafted in `run_b/` and moved into `.github/workflows/` on approval (4 December).
+4. `run_b/probe_b2_canonical.py` and `.github/workflows/cyberanima_stepb2_probe.yml`: the development probe of §6b, started by `probe.stepb2.trigger`. Not in the registered bundle; no result.
+5. Run 10b on the canonical partition, as its own registration: `run_b/AMENDMENT_10BC_CANONICAL.md`, `run_b/runb10bc_engine.py` and `run_b/DRAFT_cyberanima10bc.yml` (§5b).
 
-**Unchanged.** The seeds (population 71001 + p, Amelia 71101 + p, p = 0 to 31); the arms and ceilings (90, 180, 360; primary 180); DOSE 0.015, KAPPA 0.35 and CAP 2.5; the Warp and Time-Circuit sets; the statistics; the gates G0 to G4 and their thresholds; the retention rule (at least 24 of 32 pairs with a prefix of at least 20,160 ticks); the extinction rule; and the D1 check, which reads `run10b_b.json` as it stands.
+**Unchanged.** The seeds (population 71001 + p, Amelia 71101 + p, p = 0 to 31); the arms and ceilings (90, 180, 360; primary 180); DOSE 0.015, KAPPA 0.35 and CAP 2.5 (subject to §5c); the Warp and Time-Circuit sets; the statistics; the gates G0 to G4 and their thresholds; the retention rule (at least 24 of 32 pairs with a prefix of at least 20,160 ticks); the extinction rule; and the role of D1, which is that the step runs only after run 10b's primary passes on the partition the step runs on.
 
-## 5. Decisions needed before B2 is sealed
+## 5. Decisions (approved by the operator, 4 December 2026)
 
-**(a) D1, the precondition.** Step B runs only if run 10b's primary passed. It did: `run10b_b.json` records `primary_pass: true` over 350 replicates (its `seconds` field: 16,842). But run 10b ran on `hybrid`, because its workflow sets no `CG_TOPOLOGY`. The options are:
-- (i) accept run 10b as the gate for B2, and state the deviation; or
-- (ii) run 10b on the canonical partition first, as its own registered run, and gate B2 on that.
+**(a) Approve B2.** Approved. B2 is a second registered run. It is reported beside B1 (hybrid partition), with neither pooled with the other and neither replacing it. The study's claim is the one B2 supports, if B2 runs.
 
-Recommendation: (ii). D1 is a gate on the engine the step runs on.
+**(b) D1 precondition: run 10b on the canonical partition.** Approved: rerun run 10b on the canonical partition, as its own registered run, because D1 gates the engine the step runs on. Run 10b ran on `hybrid` (`run10b_b.json`: `primary_pass: true`, 350 replicates, `seconds` 16,842), because its workflow sets no `CG_TOPOLOGY`. The rerun is run 10bc (`AMENDMENT_10BC_CANONICAL.md`; workflow `cyberanima10bc.yml`; result `run10bc_b.json`). The B2 test's D1 check reads `run10bc_b.json` and refuses unless it records `topology: canonical` and `primary_pass: true`. The hybrid run 10b stays on record. It is not the gate for B2.
 
-**(b) Development evidence measured on hybrid.** The dose (D4, from `probe_dose_look.py`), the extinction figures (§4 of the registration) and the shuffle probe (§12) were all measured on `hybrid`. §6 below gives the development checks on canonical; neither is evidence for the study. The unfed die-off on canonical is higher (§6), and that is the main risk to retention. The live and shuffled arms on canonical have not been measured, and fewer than 24 of 32 retained pairs voids the study. Options: (i) run a full-length canonical development probe of the live and shuffled arms on Actions before sealing, about the length of B1's run (its `seconds` field: 15,141); development only, not evidence; or (ii) seal B2 on the pilot alone and accept the risk of a void. Recommendation: (i). The seal fixes the design, and the run is a single test. Re-measure the dose in the same probe, since D4 was derived on hybrid.
-
-**(c) How the two runs are reported.** Recommendation: report B1 in full as the registered run on the hybrid partition, and report B2 as its own registered run on the canonical partition. Neither is pooled with the other and neither is replaced. The study's claim is the one B2 supports, if B2 runs.
+**(c) Retention and dose: probe before the seal.** Approved: a development probe on the canonical partition before the seal (§6b). The reason: on canonical the unfed arm dies more (§6), and the live and shuffled arms have not been measured there. Fewer than 24 retained pairs voids the study, and the seal fixes the design. So any change to a registered value that the probe motivates, in particular DOSE, is written into this amendment, with the probe result that motivated it, before the seal.
 
 ## 6. Development checks (not evidence; no study result)
 
 - **Smoke test, population only** (2 pairs, seeds 71001 and 71002, 4,000 actions, ceiling 180, no Amelia). Both partitions ran without error. The hybrid populations end with 60 and 45 living agents; the canonical ones with 17 and 15. Neither population goes extinct in that window. The difference in size shows that the switch reaches the population.
-- **Unfed arm, full length** (120,960 ticks, 32 pairs, ceiling 180, the registered population seeds, no Amelia; a development script kept outside the repository). Under `hybrid` the harness reproduces B1's unfed extinction tick for all 32 pairs. That confirms the unfed arm does not depend on Amelia's computation, and that the harness is faithful for that arm. Under `canonical`, 14 of 32 pairs go extinct, against 9 under `hybrid`. Three canonical pairs go extinct before 20,160 ticks (pairs 5, 24 and 4, at 10,095, 18,109 and 18,773); `hybrid` has two such pairs (6 and 11). The other eleven canonical extinctions fall between 50,414 and 115,901 ticks. The live and shuffled arms need Amelia's harness, which is not available in this environment, so their canonical extinction is unknown.
+- **Unfed arm, full length** (120,960 ticks, 32 pairs, ceiling 180, the registered population seeds, no Amelia; a development script kept outside the repository). Under `hybrid` the harness reproduces B1's unfed extinction tick for all 32 pairs. That confirms the unfed arm does not depend on Amelia's computation, and that the harness is faithful for that arm. Under `canonical`, 14 of 32 pairs go extinct, against 9 under `hybrid`. Three canonical pairs go extinct before 20,160 ticks (pairs 5, 24 and 4, at 10,095, 18,109 and 18,773); `hybrid` has two such pairs (6 and 11). The other eleven canonical extinctions fall between 50,414 and 115,901 ticks. The live and shuffled arms need Amelia's harness. Their canonical extinction is unknown until the probe (§6b) measures it on the pinned environment.
+
+## 6b. The probe, before the seal (approved 4 December; development only)
+
+`probe_b2_canonical.py`, run on Actions in the pinned environment (Python 3.8, numpy 1.24.4, torch 1.8.1 CPU) by committing `probe.stepb2.trigger` (workflow `cyberanima_stepb2_probe.yml`). Its records are `ENV_PROBE_B2.txt` and `PROBE_B2_*.json`. They are development only, enter no study and are not in the registered bundle.
+
+- `smoke`: 2 pairs, 3,000 ticks. Checks the code path.
+- `dose V1` and `dose plain`: `probe_dose_look.py`'s own rule and run, on the canonical partition: four candidate doses (0.12, 0.06, 0.03, 0.015), four development pairs (population seeds 73001 to 73004, Amelia seeds 73101 to 73104), 20,000 ticks, the last 5,000 measured. The rule: the largest candidate whose mean refused share is at most 5%. Two engines. `plain` is the engine the registered look ran under, which has no V1 variant. `V1` is the engine the arms run under. The registered D4 (0.015) was measured with `plain`, so the probe measures both. If the rule picks different doses under the two, the operator sees it before the seal.
+- `pairs`: the live and shuffled arms, full length (120,960 ticks), 32 pairs, the registered seeds, ceiling 180, under V1. It reports, per pair, the common prefix (retention), each arm's extinction tick, and the live arm's refused share of the offered feed over the prefix (G4). It also reports, for information only, the live-minus-shuffled C and U.
+
+Before the seal the operator reads: retention (at least 24 of 32 needed); G4 (mean refused share at most 5%); and the dose the rule picks under each engine. The probe records its own run time. B1's run took 15,141 s with three arms at three ceilings; this probe runs two arms at one ceiling.
 
 ## 7. Order after approval
 
-Following §10 of `SPEC_STEP_B_REG.md`, applied to B2:
-
-1. Commit the amendment, the driver and the workflow (moved into `.github/workflows/`), and push.
+1. Commit and push the approved text, the driver, the probe and the workflows, with the B2 workflow in `.github/workflows/` (4 December).
 2. Pilot: push `pilot.stepb2.trigger`. Development only; artifacts; no result.
-3. Seal: push `seal.stepb2.trigger`. RFC 3161 over the B2 bundle.
-4. Run: push `run.stepb2.trigger`, once decision (a) is made.
+3. Probe: push `probe.stepb2.trigger` (§6b). Development only. The operator reads the results.
+4. The operator's go-ahead to seal, on the text as it then stands. Any change from §6b is written into this amendment first.
+5. Run 10bc: push `seal10bc.trigger` (RFC 3161 over its bundle), after the operator has read `AMENDMENT_10BC_CANONICAL.md`; then push `run10bc.trigger` once the seal is verified.
+6. Seal B2: push `seal.stepb2.trigger` (RFC 3161 over the B2 bundle, which includes this amendment as it stands, `stepb2_engine.py` and `run10bc_b.json`).
+7. Run B2: push `run.stepb2.trigger`, once `run10bc_b.json` records `topology: canonical` and `primary_pass: true` (D1).
+
+Each push that starts a seal or a run is outward-facing and needs the operator's word.
 
 ## 8. Notes
 
 - The header of `SPEC_STEP_B_REG.md` still reads "not yet sealed". The file was sealed on 2 December. It is in the sealed bundle, so it is not edited here.
 - The B1 workflow and its trigger names are unchanged. B1's sources still match its bundle (checked on 4 December).
+- The first version of §5 (4 December, before the decisions) lettered them differently. The lettering here is the one put to the operator: (a) approve B2, (b) the D1 precondition, (c) retention and dose.
+- On 4 December, before any seal, the B2 seal bundle was extended to include `run10bc_b.json`, the D1 input (§4, item 3). The first draft of the B2 workflow did not include it. The §3 wording on Amelia's feed was corrected on the same day against `step_amelia` (the re-seat covers the Warp zones 3 and 6 only).

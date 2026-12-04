@@ -1,10 +1,10 @@
 """CYBERANIMA-1 step B2, the canonical partition (AMENDMENT_B2_CANONICAL.md; stepb_engine.py with the changes listed there): does Amelia (the 0.4 Numogram) read the population as an attending other?
 
-B2 copy of the registered driver (approved 2 December 2026), with the three changes in AMENDMENT_B2_CANONICAL.md section 4. Pinned environment: Python 3.8, numpy 1.24.4, torch 1.8.1 (CPU),
+B2 copy of the registered driver (approved 2 December 2026), with the changes in AMENDMENT_B2_CANONICAL.md section 4 and the D1 check of its section 5b. Pinned environment: Python 3.8, numpy 1.24.4, torch 1.8.1 (CPU),
 as in GOAL-RESPONSE-2. The population is the stock-weighted variant of run 10 (V1, SPEC_RUN10_A1.md). The step runs only if
-run 10b's primary passed.
+run 10b, on the canonical partition (run10bc_b.json; AMENDMENT_10BC_CANONICAL.md), passed its primary.
   python3 stepb2_engine.py determinism -> determinism_b2.json  (G1 and G2 on pair 0; V1 is checked in every process)
-  python3 stepb2_engine.py test        -> run_b2.json          (refuses unless determinism passes and run10b_b.json has primary_pass)
+  python3 stepb2_engine.py test        -> run_b2.json          (refuses unless determinism passes and run10bc_b.json records topology canonical and primary_pass)
   python3 stepb2_engine.py pilot       -> PILOT_B2.json        (DEVELOPMENT ONLY: the same code on a short run; no result enters a study)
 Three population arms per pair and ceiling: live (fed at Amelia's new zone), shuffled (fed at the zones of the live arm at random
 earlier ticks; the primary control) and monologue (unfed; reported as the presence of a feed). Each contrast is computed over the
@@ -541,15 +541,31 @@ def gain(j, arm, L, cache):
     return cache[key]
 
 
+# D1 (SPEC_STEP_B_REG §9; AMENDMENT_B2_CANONICAL.md §5b): the step runs only if run 10b's primary passed on the canonical partition,
+# the partition the step runs on. The input is run 10bc (AMENDMENT_10BC_CANONICAL.md), not the hybrid run 10b.
+D1_FILE = 'run10bc_b.json'
+
+
+def d1_gate(path=None):
+    path = path or os.path.join(HERE, D1_FILE)
+    if not os.path.exists(path):
+        raise SystemExit(f'refused (D1): {os.path.basename(path)} is absent; run 10b on the canonical partition has not run')
+    r10 = json.load(open(path))
+    if r10.get('topology') != 'canonical':
+        raise SystemExit(f"refused (D1): {os.path.basename(path)} records topology {r10.get('topology')!r}, not canonical")
+    if not r10.get('primary_pass'):
+        raise SystemExit('refused (D1): run 10b on the canonical partition did not pass; the zone route is closed (SPEC_STEP_B §6 D1)')
+    return r10
+
+
 def test(T=T_FULL, pairs=PAIRS, ceilings=CEILINGS, primary=PRIMARY_C, out_name='run_b2.json', pilot=False):
     t0 = time.time()
+    d1 = None
     if not pilot:
         det = json.load(open(os.path.join(HERE, 'determinism_b2.json')))
         if not det['pass']:
             raise SystemExit('refused (G1, G2): determinism failed')
-        r10 = json.load(open(os.path.join(HERE, 'run10b_b.json')))
-        if not r10.get('primary_pass'):
-            raise SystemExit('refused (D1): run 10b did not pass; the zone route is closed (SPEC_STEP_B §6 D1)')
+        d1 = d1_gate()
     res = run_all(T, pairs, ceilings)
     seg = T // SEGMENTS
     min_retained = (RETAIN_OF_32 * pairs + 31) // 32
@@ -689,6 +705,7 @@ def test(T=T_FULL, pairs=PAIRS, ceilings=CEILINGS, primary=PRIMARY_C, out_name='
            'holm': {'C_primary_decision': bool(dec[0]), 'U_primary_decision': bool(dec[1]), 'p_C': pC, 'p_U': pU},
            'primary_C_pass': primary_C_pass, 'primary_U_pass': primary_U_pass,
            'void': bool(void), 'code': codes,
+           'D1': None if pilot else {'file': D1_FILE, 'topology': d1['topology'], 'primary_pass': d1['primary_pass']},
            'class_counts_primary': dict(klass),
            'rows': rows, 'environment': environment() if not pilot else None,
            'seconds': round(time.time() - t0)}
