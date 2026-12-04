@@ -1,6 +1,6 @@
 # CYBERANIMA-1, step B2: the population on the canonical partition (amendment, approved)
 
-**Status: approved by the operator on 4 December 2026 (decisions (a), (b) and (c) in §5). Not sealed and not run. The development probe ran on 4 December (§6c), and the operator then fixed the dose-rule engine as V1, with DOSE 0.015 (§6c, decision). Before the seal the operator gives the go-ahead (§7). Nothing in the sealed step B bundle (`seal_stepb/`, 2 December) is changed.**
+**Status: approved by the operator on 4 December 2026 (decisions (a), (b) and (c) in §5). Not sealed and not run. The development probe ran on 4 December (§6c), and the operator then fixed the dose-rule engine as V1, with DOSE 0.015 (§6c, decision). The operator gave the go-ahead to seal and to run on 4 December and approved §5d. The seal waits for run 10bc's result (§5d, §7). Nothing in the sealed step B bundle (`seal_stepb/`, 2 December) is changed.**
 
 ## 1. The record
 
@@ -54,6 +54,8 @@ Two consequences follow.
 ## 5d. What run 10bc's result does to B2 (fixed before the run 10bc trigger, 4 December 2026)
 
 Committed before `run10bc.trigger` is pushed, so the order is in the history. This section is not part of the sealed run 10bc registration (`run_b/seal10bc/`: receipt PASS, imprint `4552adfd…`, bot commit 6d7075a). It does not change that registration, and it is not in the 10bc bundle. It governs B2 only.
+
+**Approved by the operator on 4 December 2026, after the run 10bc trigger.** The text above was committed before the trigger, and the approval does not change it.
 
 - **Pass.** `run10bc_b.json` records `topology: canonical` and `primary_pass: true`. The D1 gate passes. B2 may then be sealed, after the operator's word (§7).
 - **Null on canonical.** `primary_pass: false`. A void run also has `primary_pass: false`, because `primary_pass` requires `V3_bookkeeping_acts_and_ranges_pass` (`runb10bc_engine.py:273`). The D1 gate refuses, and B2 is not run. The null is reported as run 10bc's result on the canonical partition. It is not a reason to change the gate, the dose or the partition.
@@ -112,6 +114,8 @@ Numbers are taken from the files named. This is development material, not a stud
 **The probe's environment.** The probe ran in the B2 pinned environment (Python 3.8.18, numpy 1.24.4, torch 1.8.1+cpu; `ENV_PROBE_B2.txt`), with two arms at one ceiling. Run 10bc runs in the run 10 environment (Python 3.13, numpy 2.5.3, no torch). The probe's times do not predict run 10bc's runtime (§5d).
 
 ## 7. Order after approval
+
+**Status, 4 December 2026.** Steps 1 to 3 are done. Step 4, the operator's go-ahead to seal, is given, and §5d is approved. Step 5: run 10bc is running (trigger 5ebcfa3, workflow run 47387705456; `verify` passed; the run job is in progress). Step 6, the B2 seal, cannot be pushed until `run10bc_b.json` is on the branch, because the seal's bundle includes it. The run 10bc job commits that file when it finishes. Step 7, the B2 run, follows the seal's receipt and the D1 check (`topology: canonical`, `primary_pass: true`). If run 10bc does not pass, §5d applies: B2 is not run, and the operator is asked before any seal.
 
 1. Commit and push the approved text, the driver, the probe and the workflows, with the B2 workflow in `.github/workflows/` (4 December).
 2. Pilot: done (run 47343633585; passed; development only, no result).
