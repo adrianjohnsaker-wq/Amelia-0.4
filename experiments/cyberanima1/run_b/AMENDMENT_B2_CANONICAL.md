@@ -66,6 +66,24 @@ Two consequences follow.
 
 Before the seal the operator reads: retention (at least 24 of 32 needed); G4 (mean refused share at most 5%); and the dose the rule picks under each engine. The probe records its own run time. B1's run took 15,141 s with three arms at three ceilings; this probe runs two arms at one ceiling.
 
+## 6c. Probe result (4 December; development only; no study result)
+
+Run on Actions in the pinned environment (Python 3.8.18, torch 1.8.1+cpu, numpy 1.24.4): run 47344005627 on commit 2484e13. The records are `PROBE_B2_*.json` and `ENV_PROBE_B2.txt` (committed in 39e8cfb). Times: smoke 2 s; dose V1 28 s; dose plain 26 s; pairs 1,084 s; the job 19.5 minutes.
+
+- **Retention** (live and shuffled arms under V1, canonical, ceiling 180, full length, 32 pairs, registered seeds): 31 pairs retained, 24 needed. The pair not retained is pair 29, whose shuffled arm went extinct at tick 4,096, below the 20,160-tick prefix. The live arm went extinct in 0 of 32 pairs, the shuffled arm in 1 of 32. Bookkeeping passes in all 32.
+- **G4** (live arm, retained pairs): mean refused share 0.10%, limit 5%. The largest single pair is 0.70%.
+- **Information only, no result**: live minus shuffled over the retained pairs. C: mean −0.000003, t −0.09, one-sided p 0.53, n 31. U: mean −0.000008, t −0.54, p 0.70, n 31.
+- **Dose rule under V1** (the engine the arms run under): mean refused share 72.8% at 0.12, 46.8% at 0.06, 5.4% at 0.03, effectively 0% at 0.015. The rule picks **0.015**, the registered DOSE.
+- **Dose rule under plain** (the engine the registered look ran under): 76.2% at 0.12, 53.8% at 0.06, 19.7% at 0.03, 9.8% at 0.015 (by pair, 2.0% to 23.0%). No candidate passes the 5% bound, so the rule picks none.
+
+The registered look sets no partition, so it ran on the engine default, hybrid, where (as its own figures show) 0.015 refused 3% under plain.
+
+**Reading, for the operator's decision under §5c.** The arms run under V1, and G4 is measured under V1, so the V1 reading is the one that bears on the registered arms. It supports DOSE 0.015 on canonical, with G4 far below its limit. The plain reading is the one the D4 look used; on canonical it fails at 0.015. The two readings disagree, and both were computed before any decision.
+
+**Recommendation:** read the rule under V1 and keep DOSE 0.015. B1 ran at 0.015 under V1 with G4 at 0.28%, so keeping the dose means B2 differs from B1 only in the partition. If this reading is chosen, the amendment should say that it was chosen after the probe, and why. If the operator reads the rule under plain instead, no candidate in the registered grid passes on canonical. That needs a new look at smaller doses before the seal, and DOSE would no longer match B1.
+
+0.03 sits at 5.4% under V1, just over the bound, so the rule's choice of 0.015 over 0.03 is close to the limit.
+
 ## 7. Order after approval
 
 1. Commit and push the approved text, the driver, the probe and the workflows, with the B2 workflow in `.github/workflows/` (4 December).
