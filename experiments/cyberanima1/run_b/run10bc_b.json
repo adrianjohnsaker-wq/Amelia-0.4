@@ -1,0 +1,56 @@
+{
+ "topology": "canonical",
+ "what": "RUN 10bc (AMENDMENT_10BC_CANONICAL.md; SPEC_RUN10B.md unchanged): run 10b on the canonical partition. Does form follow matter? Run 10 design on fresh seeds, 350 replicates; not a rescue of run 10.",
+ "replicates": 350,
+ "seeds": {
+  "P": "70001 + 2r",
+  "Q": "70002 + 2r",
+  "r": "0 to 349"
+ },
+ "K_intervals": 2000,
+ "patch": {
+  "original_sha256": "2472c39ff63fa3ae6e07d1410642d9493b742ac14e129c986f378eaf45ffb0de",
+  "patched_sha256": "00c5668daeddcb299862811e57a8d70ffec0e1960a63a8ab60a59bfd16228025"
+ },
+ "primary_DiD_zone": {
+  "mean": 0.0004180840662928008,
+  "sd": 0.004568334900251513,
+  "t": 1.7121416983361037,
+  "n": 350,
+  "positive_in": 195,
+  "p_one_sided": 0.04387943114231263
+ },
+ "base_zone_live_minus_uncued": {
+  "mean": 0.00014478847271117622,
+  "sd": 0.0033147412971204593,
+  "t": 0.8171812064339848,
+  "n": 350,
+  "positive_in": 178
+ },
+ "variant_zone_live_minus_uncued": {
+  "mean": 0.0005628725390039769,
+  "sd": 0.0030918652971535583,
+  "t": 3.4058343280920673,
+  "n": 350,
+  "positive_in": 197
+ },
+ "variant_zone_live_minus_shuffled": {
+  "mean": 0.0005477888432287273,
+  "sd": 0.002096880487279241,
+  "t": 4.887350957990412,
+  "n": 350,
+  "positive_in": 214
+ },
+ "corrected_zone_means": {
+  "base_live": -1.2037932765584276e-06,
+  "base_uncued": -0.00014599226598773464,
+  "variant_live": 0.0005698262957378771,
+  "variant_uncued": 6.953756733900045e-06,
+  "variant_shuffled": 2.2037452509149742e-05
+ },
+ "V3_bookkeeping_acts_and_ranges_pass": true,
+ "void": false,
+ "primary_pass": true,
+ "decision": "matter shapes form in the variant (primary passes)",
+ "seconds": 17129
+}
