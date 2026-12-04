@@ -1,0 +1,164 @@
+# DRAFT (run 10bc, AMENDMENT_10BC_CANONICAL.md): run 10b on the canonical zone partition. It stays in run_b until the operator reads
+# AMENDMENT_10BC_CANONICAL.md and gives the go-ahead. Before the seal it moves to .github/workflows/cyberanima10bc.yml.
+name: CYBERANIMA-1 run 10bc (run 10b on the canonical partition; registered; RFC 3161 seal, then the run)
+
+# Registered as experiments/cyberanima1/run_b/AMENDMENT_10BC_CANONICAL.md (SPEC_RUN10B.md unchanged). Started by committing a UTC time
+# to one trigger file on this branch:
+#   seal10bc.trigger  RFC 3161 seal over the registration bundle (the specifications, the driver, the engine and this workflow), once
+#   run10bc.trigger   verify the seal and the sources, then the gates (determinism_b10bc.json), then the test (run10bc_b.json)
+# CG_TOPOLOGY is canonical; the driver refuses otherwise. No database, no provider call and no secret. The engine is
+# experiments/cybergothic/engine_r7 in this repository.
+
+on:
+  push:
+    branches: [ccr-3c76b4a7-v6pmxg]
+    paths:
+      - 'experiments/cyberanima1/run_b/seal10bc.trigger'
+      - 'experiments/cyberanima1/run_b/run10bc.trigger'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyberanima10bc
+  cancel-in-progress: false
+
+env:
+  L: experiments/cyberanima1/run_b
+  SEALDIR: experiments/cyberanima1/run_b/seal10bc
+  PIN: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9
+  CG_TOPOLOGY: 'canonical'
+
+jobs:
+  which:
+    runs-on: ubuntu-24.04
+    outputs:
+      kind: ${{ steps.k.outputs.kind }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2, persist-credentials: false }
+      - id: k
+        run: |
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -qx "$L/seal10bc.trigger"; then k=seal
+          elif echo "$changed" | grep -qx "$L/run10bc.trigger"; then k=run
+          else k=none; fi
+          echo "kind=$k" >> "$GITHUB_OUTPUT"
+
+  seal:
+    needs: which
+    if: needs.which.outputs.kind == 'seal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Seal (RFC 3161)
+        env: { PYTHONPATH: '${{ github.workspace }}/pin' }
+        run: |
+          set -euo pipefail
+          test ! -e "$SEALDIR/receipt.json"
+          python -m pip install -q -r pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          L = pathlib.Path(os.environ['L']); SD = pathlib.Path(os.environ['SEALDIR'])
+          sha = lambda f: hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()
+          eng = pathlib.Path('experiments/cybergothic/engine_r7')
+          files = [str(L / n) for n in ('SPEC_RUN10.md', 'SPEC_RUN10_A1.md', 'SPEC_RUN10B.md', 'AMENDMENT_10BC_CANONICAL.md',
+                                        'runb10bc_engine.py', 'runb_engine.py', 'runb_lib.py', 'runb_control.py', 'runb4_lib.py')]
+          files += sorted(str(p) for p in eng.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+          files += ['.github/workflows/cyberanima10bc.yml']
+          b = {'schema': 'CY1_RUN10BC_V1', 'sealedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'run_environment': {'python': '3.13', 'numpy': '2.5.3'}, 'engine': 'experiments/cybergothic/engine_r7',
+               'topology': 'canonical', 'sourceSHA256': [{'path': f, 'sha256': sha(f)} for f in files]}
+          SD.mkdir(parents=True, exist_ok=True)
+          (SD / 'RUN10BC_BUNDLE.json').write_text(json.dumps(b, sort_keys=True, indent=2) + '\n')
+          imprint = sha(SD / 'RUN10BC_BUNDLE.json')
+          Sealer().seal(SD, imprint)
+          assert Sealer().verify(SD, imprint)['status'] == 'PASS'
+          print('CY1_RUN10BC_SEALED', imprint, len(files), 'files')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$SEALDIR"
+          git commit -qm 'CYBERANIMA-1 run 10bc registration sealed (RFC3161)'
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && exit 0; sleep $((2**i)); done
+          echo 'push failed after 4 attempts'; exit 1
+
+  verify:
+    needs: which
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: f1875b5eea5339eb1ac73e50b5df6b103d0cabe9, path: pin, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Verify the seal and the sources
+        env: { PYTHONPATH: '${{ github.workspace }}/pin', SEALDIR: 'experiments/cyberanima1/run_b/seal10bc' }
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r pin/drift1a_c1/requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from drift1a_c1.beacon import Sealer
+          SD = pathlib.Path(os.environ['SEALDIR'])
+          bundle = SD / 'RUN10BC_BUNDLE.json'
+          imprint = hashlib.sha256(bundle.read_bytes()).hexdigest()
+          assert Sealer().verify(SD, imprint)['status'] == 'PASS'
+          b = json.loads(bundle.read_text())
+          for item in b['sourceSHA256']:
+              assert hashlib.sha256(pathlib.Path(item['path']).read_bytes()).hexdigest() == item['sha256'], item['path']
+          print('CY1_RUN10BC_VERIFIED', imprint, len(b['sourceSHA256']), 'sources')
+          PY
+
+  run:
+    needs: [which, verify]
+    if: needs.which.outputs.kind == 'run'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      CYBERANIMA_ENGINE: '${{ github.workspace }}/experiments/cybergothic/engine_r7'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Environment (pinned numpy)
+        run: |
+          python -m pip install -q 'numpy==2.5.3'
+          python -c "import sys,platform,numpy; print('python',sys.version.split()[0],'numpy',numpy.__version__,platform.platform())" | tee "$L/ENV10BC.txt"
+          python -c "import numpy; assert numpy.__version__ == '2.5.3'"
+      - name: Gates (determinism_b10bc.json)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 runb10bc_engine.py determinism
+      - name: Test (run 10bc)
+        working-directory: experiments/cyberanima1/run_b
+        run: python3 runb10bc_engine.py test
+      - name: Commit the outputs
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for f in "$L/ENV10BC.txt" "$L/determinism_b10bc.json" "$L/run10bc_b.json"; do [ -f "$f" ] && git add "$f"; done
+          git commit -qm 'CYBERANIMA-1 run 10bc outputs (registered run on Actions)' || echo 'nothing to commit'
+          for i in 1 2 3 4; do git pull -q --rebase origin ccr-3c76b4a7-v6pmxg && git push -q origin HEAD:ccr-3c76b4a7-v6pmxg && exit 0; sleep $((2**i)); done
+          echo 'push failed after 4 attempts'; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cyberanima1-run10bc
+          path: |
+            experiments/cyberanima1/run_b/ENV10BC.txt
+            experiments/cyberanima1/run_b/determinism_b10bc.json
+            experiments/cyberanima1/run_b/run10bc_b.json
+          if-no-files-found: ignore
