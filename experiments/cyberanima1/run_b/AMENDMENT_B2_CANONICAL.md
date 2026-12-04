@@ -51,6 +51,15 @@ Two consequences follow.
 
 **(c) Retention and dose: probe before the seal.** Approved: a development probe on the canonical partition before the seal (§6b). The reason: on canonical the unfed arm dies more (§6), and the live and shuffled arms have not been measured there. Fewer than 24 retained pairs voids the study, and the seal fixes the design. So any change to a registered value that the probe motivates, in particular DOSE, is written into this amendment, with the probe result that motivated it, before the seal. The probe ran (§6c). The operator then fixed the dose-rule engine as V1, the engine the arms run under, and DOSE stays 0.015; this was decided after the probe, and §6c gives the reason.
 
+## 5d. What run 10bc's result does to B2 (fixed before the run 10bc trigger, 4 December 2026)
+
+Committed before `run10bc.trigger` is pushed, so the order is in the history. This section is not part of the sealed run 10bc registration (`run_b/seal10bc/`: receipt PASS, imprint `4552adfd…`, bot commit 6d7075a). It does not change that registration, and it is not in the 10bc bundle. It governs B2 only.
+
+- **Pass.** `run10bc_b.json` records `topology: canonical` and `primary_pass: true`. The D1 gate passes. B2 may then be sealed, after the operator's word (§7).
+- **Null on canonical.** `primary_pass: false`. A void run also has `primary_pass: false`, because `primary_pass` requires `V3_bookkeeping_acts_and_ranges_pass` (`runb10bc_engine.py:273`). The D1 gate refuses, and B2 is not run. The null is reported as run 10bc's result on the canonical partition. It is not a reason to change the gate, the dose or the partition.
+- **No result.** A timeout, or any failure that leaves no `run10bc_b.json`, is an incomplete run. The D1 gate refuses, and B2 is not run. No re-run is pre-registered. A repeat, or a different job layout, needs its own registration, committed and sealed before its trigger. The incomplete run is reported as incomplete.
+- **Timing.** The run job's limit is 355 minutes. The comparator is run 10b's run job, which took 282.4 minutes on Actions (run 46973742787; the same workflow family, Python 3.13, numpy 2.5.3). That leaves a margin of 72.6 minutes. Canonical runtime has not been measured against hybrid, and the probe does not measure it (§6d). The margin is a live risk, and the no-result rule above governs a timeout.
+
 ## 6. Development checks (not evidence; no study result)
 
 - **Smoke test, population only** (2 pairs, seeds 71001 and 71002, 4,000 actions, ceiling 180, no Amelia). Both partitions ran without error. The hybrid populations end with 60 and 45 living agents; the canonical ones with 17 and 15. Neither population goes extinct in that window. The difference in size shows that the switch reaches the population.
@@ -86,6 +95,22 @@ The registered look sets no partition, so it ran on the engine default, hybrid, 
 
 **Decision (4 December, the operator, after the probe).** The dose rule is read under V1, the engine the arms run under, and DOSE stays 0.015. The reason: the arms and the G4 gate both run under V1, and B1 ran at 0.015 under V1, so B2 differs from B1 only in the partition. The plain reading is recorded above and does not govern. It was chosen with both readings already computed, and this section says so.
 
+## 6d. Findings from the probe and B1, recorded before the B2 seal (4 December 2026)
+
+Numbers are taken from the files named. This is development material, not a study result.
+
+**Dose–partition coupling (plain engine).** The refused share at one dose depends on the partition. At DOSE 0.015 under the plain engine: hybrid 3.14%, which passes (`probe_dose_look.json`, the registered look); canonical 9.81%, which fails (`PROBE_B2_dose_plain.json`). On canonical under plain, no candidate dose passes. Under V1 on canonical, 0.015 is effectively 0% and 0.03 is 5.45% (`PROBE_B2_dose_V1.json`). The hybrid dose table under V1 has not been run. B1's own G4 under V1 at 0.015 was 0.28% (`run_stepb.json`, on the retained pairs).
+
+**Principle.** The dose rule is read under the engine the arms execute. It was adopted after the probe showed that the two readings differ (§6c), and it is stated here before the B2 seal and before any B2 result. The plain reading stays on record and does not govern. Applied to B1, the principle would need a V1 dose table on hybrid, which has not been run; B1's DOSE was read under plain.
+
+**Probe extinctions.** The live arm went extinct in 0 of 32 pairs. The shuffled arm went extinct in 1 pair (pair 29, at tick 4,096). Pair 29 is the pair not retained. B1 also excluded pair 29, at both ceilings 90 and 180 (`run_stepb.json`).
+
+**Contrast signs (information only).** Live minus shuffled, at the primary ceiling 180. B1 (hybrid, 30 retained pairs): C mean +6.4e−7, one-sided p 0.49, positive in 9 of 30 pairs; U mean −7.2e−6, p 0.68, positive in 18 of 30. Probe (canonical, 31 retained pairs): C mean −3.0e−6, p 0.53, positive in 18 of 31; U mean −8.3e−6, p 0.70, positive in 14 of 31. The means are small against their standard deviations (B1 C: 6e−7 against 2.6e−4; U: 7e−6 against 9e−5). Neither sign is evidence.
+
+**Partition and the spec.** The spec names the canonical Warp {3, 6} and Time-Circuit sets for Amelia (§3). It names no partition for the population. B1's population ran on the engine default, hybrid. B2 puts the population on the partition the spec names for Amelia, so that both run on one partition. That is a consistency choice, made after B1's result (§2). It is not a test of a population partition the spec names.
+
+**The probe's environment.** The probe ran in the B2 pinned environment (Python 3.8.18, numpy 1.24.4, torch 1.8.1+cpu; `ENV_PROBE_B2.txt`), with two arms at one ceiling. Run 10bc runs in the run 10 environment (Python 3.13, numpy 2.5.3, no torch). The probe's times do not predict run 10bc's runtime (§5d).
+
 ## 7. Order after approval
 
 1. Commit and push the approved text, the driver, the probe and the workflows, with the B2 workflow in `.github/workflows/` (4 December).
@@ -104,3 +129,4 @@ Each push that starts a seal or a run is outward-facing and needs the operator's
 - The B1 workflow and its trigger names are unchanged. B1's sources still match its bundle (checked on 4 December).
 - The first version of §5 (4 December, before the decisions) lettered them differently. The lettering here is the one put to the operator: (a) approve B2, (b) the D1 precondition, (c) retention and dose.
 - On 4 December, before any seal, the B2 seal bundle was extended to include `run10bc_b.json`, the D1 input (§4, item 3). The first draft of the B2 workflow did not include it. The §3 wording on Amelia's feed was corrected on the same day against `step_amelia` (the re-seat covers the Warp zones 3 and 6 only).
+- On 4 December, before the run 10bc trigger, §5d, §6d and a root `.gitignore` (`__pycache__/`) were committed. The 10bc seal (commit 6d7075a) predates them and is unchanged. §5d governs B2 only.
