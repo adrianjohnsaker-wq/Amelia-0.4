@@ -1,6 +1,6 @@
 # CYBERANIMA-1: status (1 December 2026)
 
-Not registered; nothing sealed. The operator approved the progress on 1 December.
+As of 1 December: not registered; nothing sealed. Step B was sealed on 2 December and run on 3 December; the last section has the record. The operator approved the progress on 1 December.
 
 ## Checked in this repository
 
@@ -23,6 +23,8 @@ Not registered; nothing sealed. The operator approved the progress on 1 December
 
 What the richer emission is measured with. (a) A vector-valued measure on the per-interval zone histogram, named as a different measure. (b) The per-action stream on a lockstep clock, with QUATERMASS v2's predictor as the design specifies, which needs its own synthetic positive control first. Recommendation: (b). Nothing has been built for either option.
 
-## Bataille essay, read against the engine (3 December)
+## Step B, the Bataille reading and the partition (3–4 December)
 
-Not registered. The essay's four claims, the engine lines behind each, the measured results they touch, and the decisions they raise are in `BATAILLE_INTEGRATION.md`. Three points carry most of it. The engine already has return circuits for its expenditure (reinjection, the meltdown vault, archive reconstitution). The registered regime is scarcity, not excess. The syzygy–infection pairing is an initial condition that the matrix rewrites about 3,000 times per run. The registered run also uses two zone partitions (hybrid for the population, canonical Warp for Amelia), which needs an operator decision.
+Step B was sealed on 2 December (`seal_stepb`, commit dfc4b4e; the 52 sources match the bundle) and run on Actions on 3 December. Attempt 1 was cancelled; attempt 2 completed (`run_stepb.json`). Neither primary passes (C: Holm p = 0.49; U: p = 0.68), and the validity gates pass. The population ran on the engine's default `hybrid` partition, because no workflow sets `CG_TOPOLOGY`. On 4 December the operator decided that the population uses the canonical partition too. The sealed run cannot change, so the canonical population is proposed as a second registered run, B2 (`run_b/AMENDMENT_B2_CANONICAL.md`). B2 is not sealed and not run.
+
+The essay's four claims, the engine lines behind each, the measured results they touch, and the decisions they raise are in `BATAILLE_INTEGRATION.md`. Three points carry most of it. The engine already has return circuits for its expenditure (reinjection, the meltdown vault, archive reconstitution). The registered regime is scarcity, not excess. The syzygy–infection pairing is an initial condition that the matrix rewrites about 3,000 times per run. The registered run used two zone partitions. The operator has since decided on the canonical partition for the population (B2 proposed).
