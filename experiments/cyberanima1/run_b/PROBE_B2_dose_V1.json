@@ -1,0 +1,164 @@
+{
+ "topology": "canonical",
+ "engine": "V1 (the arms run under it)",
+ "what": "DEVELOPMENT PROBE, no result enters a study: the probe_dose_look.py rule and run, re-measured on canonical",
+ "rule": "largest candidate dose whose mean refused share is at most 0.05 (probe_dose_look.py)",
+ "table": {
+  "0.12": {
+   "refused_share_mean": 0.7275944444445903,
+   "refused_share_by_pair": [
+    0.7279055555557012,
+    0.7306055555556996,
+    0.7223722222223707,
+    0.7294944444445892
+   ],
+   "mean_stock_tc": 2.4686808888888887,
+   "living_mean": 179.1848,
+   "rows": [
+    {
+     "refused_share": 0.7279055555557012,
+     "mean_stock_tc": 2.4685933333333336,
+     "living_mean": 177.617,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7306055555556996,
+     "mean_stock_tc": 2.4682244444444446,
+     "living_mean": 179.6626,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7223722222223707,
+     "mean_stock_tc": 2.4697706666666663,
+     "living_mean": 179.6502,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7294944444445892,
+     "mean_stock_tc": 2.468135111111111,
+     "living_mean": 179.8094,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.06": {
+   "refused_share_mean": 0.46833055555574654,
+   "refused_share_by_pair": [
+    0.4816777777779744,
+    0.4700777777779695,
+    0.4584111111112979,
+    0.4631555555557445
+   ],
+   "mean_stock_tc": 2.4254890555555555,
+   "living_mean": 178.40664999999998,
+   "rows": [
+    {
+     "refused_share": 0.4816777777779744,
+     "mean_stock_tc": 2.4275902222222223,
+     "living_mean": 179.6222,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.4700777777779695,
+     "mean_stock_tc": 2.4290395555555553,
+     "living_mean": 175.7304,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.4584111111112979,
+     "mean_stock_tc": 2.4132688888888887,
+     "living_mean": 178.508,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.4631555555557445,
+     "mean_stock_tc": 2.4320575555555557,
+     "living_mean": 179.766,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.03": {
+   "refused_share_mean": 0.054455555555574506,
+   "refused_share_by_pair": [
+    0.04371111111112568,
+    0.06286666666668869,
+    0.05566666666668649,
+    0.055577777777797155
+   ],
+   "mean_stock_tc": 1.834213333333329,
+   "living_mean": 179.44655,
+   "rows": [
+    {
+     "refused_share": 0.04371111111112568,
+     "mean_stock_tc": 1.8374087777777728,
+     "living_mean": 179.452,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.06286666666668869,
+     "mean_stock_tc": 1.9325038888888835,
+     "living_mean": 179.8274,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.05566666666668649,
+     "mean_stock_tc": 1.804933999999996,
+     "living_mean": 179.5194,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.055577777777797155,
+     "mean_stock_tc": 1.7620066666666636,
+     "living_mean": 178.9874,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.015": {
+   "refused_share_mean": -2.285902948411355e-16,
+   "refused_share_by_pair": [
+    -1.4491494424209867e-16,
+    -2.8964485131342646e-16,
+    -2.5143467554922973e-16,
+    -2.2836670825978734e-16
+   ],
+   "mean_stock_tc": 0.33481455555555545,
+   "living_mean": 134.345,
+   "rows": [
+    {
+     "refused_share": -1.4491494424209867e-16,
+     "mean_stock_tc": 0.4012096666666668,
+     "living_mean": 179.5272,
+     "ticks": 20000
+    },
+    {
+     "refused_share": -2.8964485131342646e-16,
+     "mean_stock_tc": 0.27962155555555557,
+     "living_mean": 97.9364,
+     "ticks": 20000
+    },
+    {
+     "refused_share": -2.5143467554922973e-16,
+     "mean_stock_tc": 0.34091633333333304,
+     "living_mean": 140.9412,
+     "ticks": 20000
+    },
+    {
+     "refused_share": -2.2836670825978734e-16,
+     "mean_stock_tc": 0.3175106666666665,
+     "living_mean": 118.9752,
+     "ticks": 20000
+    }
+   ]
+  }
+ },
+ "chosen_by_rule": 0.015,
+ "registered_dose_hybrid": 0.015,
+ "environment": {
+  "python": "3.8.18",
+  "numpy": "1.24.4",
+  "torch": "1.8.1+cpu"
+ },
+ "seconds": 28
+}

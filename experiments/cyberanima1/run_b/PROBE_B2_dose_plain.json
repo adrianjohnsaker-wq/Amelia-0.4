@@ -1,0 +1,164 @@
+{
+ "topology": "canonical",
+ "engine": "plain (no V1; as the registered look ran)",
+ "what": "DEVELOPMENT PROBE, no result enters a study: the probe_dose_look.py rule and run, re-measured on canonical",
+ "rule": "largest candidate dose whose mean refused share is at most 0.05 (probe_dose_look.py)",
+ "table": {
+  "0.12": {
+   "refused_share_mean": 0.7617180555556831,
+   "refused_share_by_pair": [
+    0.7565611111112414,
+    0.7684833333334574,
+    0.7610444444445724,
+    0.7607833333334615
+   ],
+   "mean_stock_tc": 2.477775388888889,
+   "living_mean": 146.7857,
+   "rows": [
+    {
+     "refused_share": 0.7565611111112414,
+     "mean_stock_tc": 2.4764406666666665,
+     "living_mean": 150.912,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7684833333334574,
+     "mean_stock_tc": 2.4800251111111113,
+     "living_mean": 170.803,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7610444444445724,
+     "mean_stock_tc": 2.477256,
+     "living_mean": 86.2474,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.7607833333334615,
+     "mean_stock_tc": 2.4773797777777777,
+     "living_mean": 179.1804,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.06": {
+   "refused_share_mean": 0.5378805555557752,
+   "refused_share_by_pair": [
+    0.526988888889104,
+    0.5388333333335533,
+    0.5478888888891127,
+    0.5378111111113307
+   ],
+   "mean_stock_tc": 2.454405388888889,
+   "living_mean": 155.5996,
+   "rows": [
+    {
+     "refused_share": 0.526988888889104,
+     "mean_stock_tc": 2.452631777777778,
+     "living_mean": 176.4326,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.5388333333335533,
+     "mean_stock_tc": 2.451315777777778,
+     "living_mean": 161.5862,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.5478888888891127,
+     "mean_stock_tc": 2.458463777777778,
+     "living_mean": 104.5902,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.5378111111113307,
+     "mean_stock_tc": 2.455210222222222,
+     "living_mean": 179.7894,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.03": {
+   "refused_share_mean": 0.19678888888896484,
+   "refused_share_by_pair": [
+    0.1909777777778517,
+    0.20295555555563424,
+    0.23106666666675613,
+    0.16215555555561734
+   ],
+   "mean_stock_tc": 2.2692587777777744,
+   "living_mean": 161.34474999999998,
+   "rows": [
+    {
+     "refused_share": 0.1909777777778517,
+     "mean_stock_tc": 2.2809511111111074,
+     "living_mean": 179.4452,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.20295555555563424,
+     "mean_stock_tc": 2.234853111111108,
+     "living_mean": 161.9652,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.23106666666675613,
+     "mean_stock_tc": 2.3610722222222194,
+     "living_mean": 124.9648,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.16215555555561734,
+     "mean_stock_tc": 2.2001586666666637,
+     "living_mean": 179.0038,
+     "ticks": 20000
+    }
+   ]
+  },
+  "0.015": {
+   "refused_share_mean": 0.09811111111115003,
+   "refused_share_by_pair": [
+    0.22980000000009243,
+    0.029488888888899726,
+    0.11271111111115589,
+    0.020444444444452106
+   ],
+   "mean_stock_tc": 1.5946206527777746,
+   "living_mean": 66.94785,
+   "rows": [
+    {
+     "refused_share": 0.22980000000009243,
+     "mean_stock_tc": 2.1809861666666657,
+     "living_mean": 11.3638,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.029488888888899726,
+     "mean_stock_tc": 1.2265221666666617,
+     "living_mean": 99.8528,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.11271111111115589,
+     "mean_stock_tc": 1.8573922777777763,
+     "living_mean": 13.342,
+     "ticks": 20000
+    },
+    {
+     "refused_share": 0.020444444444452106,
+     "mean_stock_tc": 1.113581999999995,
+     "living_mean": 143.2328,
+     "ticks": 20000
+    }
+   ]
+  }
+ },
+ "chosen_by_rule": null,
+ "registered_dose_hybrid": 0.015,
+ "environment": {
+  "python": "3.8.18",
+  "numpy": "1.24.4",
+  "torch": "1.8.1+cpu"
+ },
+ "seconds": 26
+}

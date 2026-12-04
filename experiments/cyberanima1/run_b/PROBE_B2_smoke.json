@@ -1,0 +1,77 @@
+{
+ "topology": "canonical",
+ "engine": "V1 (the arms run under it)",
+ "what": "DEVELOPMENT PROBE, no result enters a study: live and shuffled arms on the canonical partition",
+ "T": 3000,
+ "pairs": 2,
+ "ceiling": 180,
+ "min_prefix_ticks": 500,
+ "min_retained": 2,
+ "retained": 2,
+ "retention_ok": true,
+ "extinct_live": 0,
+ "extinct_shuf": 0,
+ "G4_mean_refused_share_live_retained": 1.116699325602137e-15,
+ "G4_maximum": 0.05,
+ "G4_would_pass": true,
+ "information_only": {
+  "C_live_minus_shuf": {
+   "mean": 0.0030602189082810007,
+   "sd": 0.002012160174670322,
+   "t": 2.1508243421181206,
+   "n": 2,
+   "positive_in": 2,
+   "p_one_sided": 0.1385305972070147
+  },
+  "U_live_minus_shuf": {
+   "mean": -0.0004928999468000078,
+   "sd": 0.00012104432269167303,
+   "t": -5.758764840488476,
+   "n": 2,
+   "positive_in": 0,
+   "p_one_sided": 0.9452717467781341
+  }
+ },
+ "rows": [
+  {
+   "pair": 0,
+   "T_live": 3000,
+   "T_shuf": 3000,
+   "prefix": 3000,
+   "retained": true,
+   "extinct_live": null,
+   "extinct_shuf": null,
+   "bookkeeping_ok": true,
+   "refused_share_live": 9.645062526431051e-16,
+   "C_live": 0.0015908731357652493,
+   "C_shuf": -4.65336681728587e-05,
+   "flagged_live": false,
+   "flagged_shuf": false,
+   "U_live": 0.0008212626438067402,
+   "U_shuf": 0.0012285713292073334
+  },
+  {
+   "pair": 1,
+   "T_live": 3000,
+   "T_shuf": 3000,
+   "prefix": 3000,
+   "retained": true,
+   "extinct_live": null,
+   "extinct_shuf": null,
+   "bookkeeping_ok": true,
+   "refused_share_live": 1.268892398561169e-15,
+   "C_live": -0.0025580817471313085,
+   "C_shuf": -0.007041112759755202,
+   "flagged_live": false,
+   "flagged_shuf": false,
+   "U_live": 0.0011135464720936595,
+   "U_shuf": 0.001692037680293082
+  }
+ ],
+ "environment": {
+  "python": "3.8.18",
+  "numpy": "1.24.4",
+  "torch": "1.8.1+cpu"
+ },
+ "seconds": 2
+}
