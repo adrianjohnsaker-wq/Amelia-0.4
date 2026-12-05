@@ -31,7 +31,7 @@ Use this file to locate everything needed to check a figure in the manuscript. C
 | Register | Seeds | Registration (seal) | Analyser | Result document and commit | Per-seed data |
 |---|---|---|---|---|---|
 | R1 complete-graph control | 8570–8689 | `a4e6a9c0b7939f12128e193c4fc82f001f128f97` | `analyze_register1.py` (`5421271262adb77b46bdc20ddd770b09c6028da1`) | `REGISTER_1_RESULT.md` `f807e5095581508ef030858a492586be8782ff1a` | `register1_8570-8689.jsonl` |
-| R1 topology test (H2) | 8330–8389 | `136b990f7386a9b3c874798a4b6898046ea9822f` | `analyze_topology_test.py` | `TOPOLOGY_TEST_RESULT.md` `849e74c652c91caa41aafd6650c12b53aefc9c12` | **[per-seed file for 8330–8389 not located in the repository; to be identified before submission]** |
+| R1 topology test (H2) | 8330–8389 | `136b990f7386a9b3c874798a4b6898046ea9822f` | `analyze_topology_test.py` | `TOPOLOGY_TEST_RESULT.md` `849e74c652c91caa41aafd6650c12b53aefc9c12` | `topology_test_8330-8389.jsonl` (analysis: `topology_test_analysis.txt`; both committed in `849e74c652c91caa41aafd6650c12b53aefc9c12`) |
 | Open-topology test (H-open) | 8390–8449 | `97488d49e912c25cb1c8fc676d6c1a424770fac0` | `analyze_open_test.py` | `TOPOLOGY_OPEN_TEST_RESULT.md` `4a5e559115d488eddf0c5c18698f78050e32e3c8` | `open_test_8390-8449.jsonl` |
 | R2 topological mechanism | 8690–8809 | `be2e92b880c861b9c2c920b069a44d69010f962d` | `analyze_register2.py` (`4fc20b506ffe98e49ed0de4a7950dd9ac990b971`) | `REGISTER_2_RESULT.md` `c34485cff2941e1ee35f1b287ffa1dc772462bec` | `register2_8690-8809.jsonl` |
 | R3 rewiring sweep | 8810–9209 | `c700bef305f257ebdc28e470fa2c31a42a3333e9` | `analyze_register3.py` | `REGISTER_3_RESULT.md` `23852b0260253ef9d4a867fb651fffc6ab02368a` | `register3_8810-9209.jsonl` |

@@ -32,7 +32,19 @@ Exact point estimates and interval bounds are given in each result document. The
 
 ## 4. Multiplicity
 
-- R2: Holm step-down across the four metrics (modularity, cycles, path length, clustering). A secondary is supported only if its Holm-adjusted interval excludes 0 in the predicted direction.
+- R2: Holm step-down across the four metrics (modularity Q, cycles CYC, path length L, clustering C). A secondary is supported only if its Holm-adjusted p-value is below 0.05 with ρ < 0 (the analyser's implementation of "Holm-adjusted CI excludes 0"; see `REGISTER_2_RESULT.md`).
+  - Per-metric p-value: two-sided bootstrap over seeds, 10 000 resamples, `random.Random(12345)`: p = min(1, 2·min((#{ρ* ≤ 0} + 1)/(B + 1), (#{ρ* ≥ 0} + 1)/(B + 1))).
+  - Holm adjustment: sort the raw p-values ascending; for the k-th (k = 0…3) multiply by (4 − k) and cap at 1; take the running maximum over the sorted sequence (the standard step-down monotonicity).
+  - Exact values (seeds 8690–8809, n = 120, reproduced by `analyze_register2.py`):
+
+    | Metric | ρ | 95% CI | raw p | raw × (4 − k) | Holm p |
+    |---|---|---|---|---|
+    | Q (primary metric, reported on the Holm family) | −0.096 | [−0.265, +0.071] | 0.2718 | 1.087 → 1 | 1.0000 |
+    | CYC | −0.090 | [−0.270, +0.093] | 0.3354 | 1.006 → 1 | 1.0000 |
+    | C | −0.024 | [−0.198, +0.152] | 0.7863 | 1.573 → 1 | 1.0000 |
+    | L | −0.001 | [−0.179, +0.181] | 0.9965 | 0.9965 | 1.0000 (running maximum) |
+
+    No secondary is supported. The L value is 0.9965 before monotonicity and 1.0000 after it. Under the standard step-down, the earlier steps carry the maximum of 1.0.
 - R3: two tests, each at 97.5%. The family-wise level is 0.05.
 - R5: four comparisons, each at 98.75%. The family-wise level is 0.05.
 - R6: one primary (β₅₀) at 95%. F(0.02) and β₉₀ are descriptive and carry no inference.
