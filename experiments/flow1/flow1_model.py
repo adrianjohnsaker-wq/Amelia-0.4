@@ -1,0 +1,535 @@
+"""FLOW-1, stage 0: a driven-dissipative lattice with a switchable release.   DEVELOPMENT ONLY.
+
+Nothing here is registered, sealed or run for a result. It is the standalone model that stage 0 of the design note asks for
+("Virulence as released flow: design note for an experimental model"), written with neutral vocabulary and with every energy
+quantity an integer, so the accounts balance exactly and a test can say so with ``==``.
+
+What is modelled
+----------------
+A torus of L x L cells. Each cell holds a form level k in 0..max_level and so holds bound energy k*e (e quanta per level).
+Energy exists in four ledger lines that make up the note's three accounts:
+    bound  = form in the cells (+ the bodies of loops, if body_q > 0, and the stores of loops: both are "held")
+    flow   = free energy in the cells' pools
+    heat   = everything that has been dissipated, cumulative, never returned
+The total of all lines after t ticks equals the starting total plus t times the constant influx. Nothing can raise or lower the
+influx, and nothing leaves heat.
+
+One tick, in this order (the contract that test G0 checks):
+  1. influx   n_in cells (uniform, with replacement) each gain one form level; a cell at max_level cannot hold it, and the
+              surplus goes to heat (the ceiling).                                   [substrate: the same in every arm]
+  2. ambient  `ambient` quanta are placed straight into the flow at uniform cells.  [substrate: the same in every arm]
+  3. breakdown each cell loses one form level with probability  b*(k/max_level)**gamma  plus  cascade * (neighbours that broke
+              down on the previous tick). Each event frees e quanta.                [substrate: the same in every arm]
+  4. release  of each freed e, rel_q go to the flow and e - rel_q to heat. WHERE they enter the flow is the arm:
+                R  at the cell that broke down;
+                N  nowhere: all e go to heat (rel_q is taken as 0);
+                S  at the cell of another breakdown event of the same run (the sites are permuted over the whole run, so every
+                   site receives, over the run, exactly the energy it would have received in R; the times are unchanged; and
+                   no event is released at its own site).
+  5. uptake   every loop captures quanta from the pools of its own cell and its four neighbours. A quantum is captured with
+              probability kappa per claimant; a quantum claimed by several loops goes to one of them uniformly.
+  6. cap      store above s_max is lost to heat.
+  7. share    loops joined by links form an assemblage and share their stores equally (remainders go to random members).
+  8. upkeep   every loop pays m quanta to heat. A loop that cannot pay in full pays what it has and dies. A dead loop stays dead:
+              its store is zero, its body (if any) goes to heat, or to the flow at its cell if `recycle` is on (the return-circuit
+              variant), and its links dissolve.
+  9. links    a loop whose store is at least s_link may join an adjacent unlinked loop (probability q_link), at link_cost paid
+              to heat by the loop with the larger store.
+ 10. births   (revision R1, off by default) a loop whose store is at least s_div may place a child on an empty adjacent cell
+              (probability q_birth), paying birth_cost to heat, s_child to the child and body_q for the child's body.
+ 11. decay    every free quantum is lost to heat with probability flow_decay.
+
+Revisions to the design note's candidate model, all switchable and all recorded in README.md
+  ambient   a baseline flow common to every arm, so the heat arm N has something to live on. Without it N is starvation by
+            construction (see README, finding 1). ambient = 0 gives the note's pure model.
+  births    the note's loops can only die. births = True lets the population renew. births = False is the note as written.
+  The note's "ceiling on total bound energy" is realised cell by cell (max_level); its sum is the total ceiling.
+  The note's K (top form level) is called max_level here, because the note also uses K for the retention count in G6.
+
+Randomness: numpy Generator(PCG64) streams from SeedSequence([seed, stream]); no stream is shared between the substrate, the
+displacement, the initial placement and the loops. Every arm of a seed reads the same substrate and starts its loop stream
+from the same state. Bit-for-bit repeats are only claimed for a fixed numpy version.
+"""
+from __future__ import annotations
+
+import hashlib
+from dataclasses import dataclass, replace
+
+import numpy as np
+
+ARMS = ("R", "N", "S")
+_S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS = 0, 1, 2, 3
+FIELD = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))          # a loop's receptive field: its cell and the four neighbours
+NEIGHBOURS = ((-1, 0), (1, 0), (0, -1), (0, 1))
+SERIES = ("n_alive", "total_store", "n_assem", "largest", "released", "uptake", "deaths", "births", "formed",
+          "flow_total", "heat", "held")
+
+
+def _rng(seed, stream):
+    return np.random.Generator(np.random.PCG64(np.random.SeedSequence([int(seed), int(stream)])))
+
+
+@dataclass(frozen=True)
+class Params:
+    # lattice and substrate
+    L: int = 8                 # side of the torus; N = L*L cells
+    e: int = 10                # quanta per form level
+    max_level: int = 5         # top form level (the design note's K)
+    init_level: int = 2        # every cell starts here
+    n_in: int = 2              # form-level raises per tick (the constant influx to the cells, n_in*e quanta)
+    b: float = 0.25            # breakdown probability at the top level
+    gamma: float = 1.0         # steepness of the rise with level
+    cascade: float = 0.0       # added breakdown probability per neighbour that broke down on the previous tick
+    ambient: int = 0           # quanta per tick placed straight into the flow (the same in every arm)
+    # release and flow
+    rel_q: int = 6             # of each freed e, how many go to the flow in arms R and S (eta = rel_q / e)
+    flow_decay: float = 0.2    # per quantum, per tick, loss of free flow to heat
+    # loops
+    n0: int = 12               # loops at the start
+    s0: int = 20               # their starting store
+    s_max: int = 40            # store ceiling; surplus goes to heat
+    kappa: float = 0.5         # per quantum capture probability for a claimant
+    m: int = 1                 # upkeep per tick
+    body_q: int = 0            # quanta bound in a loop's body
+    recycle: bool = False      # the return-circuit variant: a dead loop's body goes to the flow instead of heat
+    # links
+    link_on: bool = True
+    s_link: int = 16
+    link_cost: int = 2
+    q_link: float = 0.05
+    # births (revision R1)
+    birth: bool = False
+    s_div: int = 30
+    birth_cost: int = 2
+    s_child: int = 10
+    q_birth: float = 0.05
+    # horizon
+    T: int = 3000
+
+    @property
+    def N(self):
+        return self.L * self.L
+
+    def with_(self, **kw):
+        return replace(self, **kw)
+
+    def validate(self):
+        def need(ok, msg):
+            if not ok:
+                raise ValueError("Params: " + msg)
+        need(self.L >= 3, "L must be at least 3 so a loop's five cells are distinct")
+        need(self.e >= 1 and self.max_level >= 1, "e and max_level must be positive")
+        need(0 <= self.init_level <= self.max_level, "init_level out of range")
+        need(0 <= self.rel_q <= self.e, "rel_q must lie in 0..e")
+        need(self.n_in >= 0 and self.ambient >= 0, "influx quantities must be non-negative")
+        for name in ("b", "cascade", "flow_decay", "kappa", "q_link", "q_birth"):
+            need(0.0 <= getattr(self, name) <= 1.0, name + " must lie in [0, 1]")
+        need(self.gamma > 0, "gamma must be positive")
+        need(0 <= self.n0 <= self.N, "n0 must lie in 0..N")
+        need(self.m >= 1, "m must be at least 1, or loops could not die")
+        need(0 <= self.s0 <= self.s_max, "s0 must lie in 0..s_max")
+        need(self.body_q >= 0, "body_q must be non-negative")
+        need(self.T >= 1, "T must be positive")
+        if self.link_on:
+            need(self.s_link >= 4 * self.link_cost + self.m, "s_link must cover four link costs plus upkeep (a loop has four edges)")
+            need(self.s_link <= self.s_max, "s_link above s_max could never be reached")
+        if self.birth:
+            need(self.s_div >= self.birth_cost + self.s_child + self.body_q + self.m, "s_div must cover the birth outlay plus upkeep")
+            need(self.s_div <= self.s_max and self.s_child <= self.s_max, "s_div and s_child must not exceed s_max")
+        return self
+
+
+# --------------------------------------------------------------------------------------------------------------------------
+# the substrate: the part of a seed that no arm can change
+# --------------------------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Substrate:
+    seed: int
+    params: Params
+    ev_ptr: np.ndarray        # events of tick t are ev_cell[ev_ptr[t]:ev_ptr[t+1]]
+    ev_cell: np.ndarray       # flat cell index of each breakdown event
+    disp_cell: np.ndarray     # the site arm S releases at, event by event
+    amb_ptr: np.ndarray
+    amb_cell: np.ndarray      # one quantum each
+    overflow_q: np.ndarray    # quanta lost at the ceiling, per tick
+    bound_cells: np.ndarray   # form energy in the cells after each tick
+    mean_level: np.ndarray    # mean form level after each tick
+    start_cells: np.ndarray   # where the loops start
+    bound0: int
+    digest: str
+    n_unmoved: int = 0        # events whose displaced site is still their own (0 unless one site holds over half the events)
+
+
+def displace(cells, rng, max_rounds=400):
+    """A random permutation of the event sites, repaired so that no event keeps its own site. That is possible only when no site
+    holds more than half the events; otherwise the repair is best effort and the caller reads the number left unmoved."""
+    cells = np.asarray(cells)
+    n = len(cells)
+    if n == 0:
+        return cells.copy()
+    disp = cells[rng.permutation(n)]
+    for _ in range(max_rounds):
+        same = np.flatnonzero(disp == cells)
+        if not len(same):
+            break
+        partners = rng.integers(0, n, size=len(same))
+        for j, q in zip(same, partners):
+            disp[j], disp[q] = disp[q], disp[j]
+    return disp
+
+
+def make_substrate(p: Params, seed: int) -> Substrate:
+    p.validate()
+    N, T = p.N, p.T
+    rng, rng_disp, rng_place = _rng(seed, _S_SUBSTRATE), _rng(seed, _S_DISPLACE), _rng(seed, _S_PLACE)
+    k = np.full(N, p.init_level, dtype=np.int64)
+    ev_ptr = np.zeros(T + 1, dtype=np.int64)
+    amb_ptr = np.zeros(T + 1, dtype=np.int64)
+    overflow = np.zeros(T, dtype=np.int64)
+    bound = np.zeros(T, dtype=np.int64)
+    mean_level = np.zeros(T)
+    ev_chunks, amb_chunks = [], []
+    nbr = np.empty((N, 4), dtype=np.int64)
+    for c in range(N):
+        x, y = divmod(c, p.L)
+        for j, (dx, dy) in enumerate(NEIGHBOURS):
+            nbr[c, j] = ((x + dx) % p.L) * p.L + (y + dy) % p.L
+    prev = np.zeros(N, dtype=np.int64)
+    for t in range(T):
+        if p.n_in:
+            cnt = np.bincount(rng.integers(0, N, size=p.n_in), minlength=N)
+            add = np.minimum(cnt, p.max_level - k)
+            k += add
+            overflow[t] = int((cnt - add).sum()) * p.e
+        if p.ambient:
+            amb_chunks.append(rng.integers(0, N, size=p.ambient))
+        prob = p.b * (k / p.max_level) ** p.gamma
+        if p.cascade:
+            prob = prob + p.cascade * prev[nbr].sum(axis=1)
+        ev = (rng.random(N) < np.minimum(prob, 1.0)) & (k > 0)
+        k -= ev
+        prev = ev.astype(np.int64)
+        cells = np.flatnonzero(ev)
+        ev_chunks.append(cells)
+        ev_ptr[t + 1] = ev_ptr[t] + len(cells)
+        amb_ptr[t + 1] = amb_ptr[t] + (p.ambient if p.ambient else 0)
+        bound[t] = p.e * int(k.sum())
+        mean_level[t] = k.mean()
+    ev_cell = np.concatenate(ev_chunks).astype(np.int64) if ev_chunks else np.empty(0, np.int64)
+    amb_cell = np.concatenate(amb_chunks).astype(np.int64) if amb_chunks else np.empty(0, np.int64)
+    disp_cell = displace(ev_cell, rng_disp)
+    start = np.sort(rng_place.choice(N, size=p.n0, replace=False)).astype(np.int64) if p.n0 else np.empty(0, np.int64)
+    h = hashlib.sha256()
+    arrays = (ev_ptr, ev_cell, disp_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start)
+    for a in arrays:
+        h.update(np.ascontiguousarray(a).tobytes())
+        a.setflags(write=False)               # no arm may change what every arm shares
+    return Substrate(seed, p, ev_ptr, ev_cell, disp_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start,
+                     p.e * p.init_level * N, h.hexdigest(), int((disp_cell == ev_cell).sum()))
+
+
+# --------------------------------------------------------------------------------------------------------------------------
+# one arm of one seed
+# --------------------------------------------------------------------------------------------------------------------------
+
+class World:
+    def __init__(self, sub: Substrate, arm: str):
+        if arm not in ARMS:
+            raise ValueError("arm must be one of " + repr(ARMS))
+        p = sub.params
+        self.p, self.sub, self.arm = p, sub, arm
+        L = p.L
+        self.rng = _rng(sub.seed, _S_LOOPS)
+        self.t = 0
+        self.f = np.zeros((L, L), np.int64)
+        self.occ = np.zeros((L, L), bool)
+        self.s = np.zeros((L, L), np.int64)
+        self.lnk = [np.zeros((L, L), bool), np.zeros((L, L), bool)]     # [0]: (x,y)-(x,y+1)   [1]: (x,y)-(x+1,y)
+        self.lb = [np.full((L, L), -1, np.int64), np.full((L, L), -1, np.int64)]
+        self.heat = 0
+        self.link_lifetimes = []
+        self.series = {name: np.zeros(p.T, np.int64) for name in SERIES}
+        self.occ.reshape(-1)[sub.start_cells] = True
+        self.s[self.occ] = p.s0
+        self._dirty = True
+        self._eq = None
+        self.n_assem, self.largest = 0, 0
+        self.initial_total = sub.bound0 + p.n0 * (p.s0 + p.body_q)
+        self._relabel()
+
+    # ---- ledger -----------------------------------------------------------------------------------------------------
+    def accounts(self):
+        p = self.p
+        bound = int(self.sub.bound0 if self.t == 0 else self.sub.bound_cells[self.t - 1])
+        held = int(self.s.sum()) + p.body_q * int(self.occ.sum())
+        flow = int(self.f.sum())
+        total = bound + held + flow + self.heat
+        expected = self.initial_total + self.t * (p.n_in * p.e + p.ambient)
+        return {"bound": bound, "held": held, "flow": flow, "heat": self.heat, "total": total, "expected": expected}
+
+    def check_ledger(self):
+        a = self.accounts()
+        if a["total"] != a["expected"] or min(a["bound"], a["held"], a["flow"], a["heat"]) < 0:
+            raise AssertionError("ledger broken at tick %d: %r" % (self.t, a))
+        return a
+
+    # ---- hand-built starts (tests, and any experiment that needs a declared initial state) ------------------------------
+    def reset_loops(self, stores):
+        """Replace the loops by {flat cell index: store}. Declares a new starting state: the starting total is recomputed."""
+        p = self.p
+        self.occ[:] = False
+        self.s[:] = 0
+        for c, v in stores.items():
+            self.occ.reshape(-1)[c] = True
+            self.s.reshape(-1)[c] = v
+        for i in (0, 1):
+            self.lnk[i][:] = False
+            self.lb[i][:] = -1
+        self.f[:] = 0
+        self.heat = 0
+        self.initial_total = self.sub.bound0 + int(self.s.sum()) + p.body_q * len(stores)
+        self._dirty = True
+        self._relabel()
+
+    # ---- one tick ---------------------------------------------------------------------------------------------------
+    def step(self):
+        p, sub, t, N = self.p, self.sub, self.t, self.p.N
+        if t >= p.T:
+            raise RuntimeError("horizon reached")
+        fv = self.f.reshape(-1)
+        # 1-3: the substrate's tick (the arm reads it, never writes it)
+        self.heat += int(sub.overflow_q[t])
+        a, b = int(sub.ev_ptr[t]), int(sub.ev_ptr[t + 1])
+        n_ev = b - a
+        c, d = int(sub.amb_ptr[t]), int(sub.amb_ptr[t + 1])
+        if d > c:
+            fv += np.bincount(sub.amb_cell[c:d], minlength=N)
+        # 4: release
+        rel = 0 if self.arm == "N" else p.rel_q
+        released = n_ev * rel
+        if released:
+            sites = (sub.ev_cell if self.arm == "R" else sub.disp_cell)[a:b]
+            fv += np.bincount(sites, minlength=N) * rel
+        self.heat += n_ev * p.e - released
+        # 5: uptake
+        uptake = self._uptake() if (p.kappa > 0 and self.occ.any() and self.f.any()) else 0
+        # 6, 7: cap, share
+        self._cap()
+        self._equalise()
+        # 8: upkeep and death
+        deaths = self._upkeep()
+        # 9, 10: links, births
+        formed = self._link_formation() if p.link_on else 0
+        births = self._births() if p.birth else 0
+        # 11: decay
+        if p.flow_decay > 0 and self.f.any():
+            dec = self.rng.binomial(self.f, p.flow_decay)
+            self.f -= dec
+            self.heat += int(dec.sum())
+        if self._dirty:
+            self._relabel()
+        # record
+        ser = self.series
+        n_alive = int(self.occ.sum())
+        ser["n_alive"][t] = n_alive
+        ser["total_store"][t] = int(self.s.sum())
+        ser["n_assem"][t] = self.n_assem
+        ser["largest"][t] = self.largest
+        ser["released"][t] = released
+        ser["uptake"][t] = uptake
+        ser["deaths"][t] = deaths
+        ser["births"][t] = births
+        ser["formed"][t] = formed
+        ser["flow_total"][t] = int(self.f.sum())
+        ser["heat"][t] = self.heat
+        ser["held"][t] = int(self.s.sum()) + p.body_q * n_alive
+        self.t = t + 1
+
+    # ---- mechanisms -------------------------------------------------------------------------------------------------
+    def _uptake(self):
+        p, L = self.p, self.p.L
+        occ = self.occ
+        slots = np.stack([np.roll(occ, shift=(-dx, -dy), axis=(0, 1)) for dx, dy in FIELD], axis=-1)   # slots[x,y,j] = occ at (x,y)+FIELD[j]
+        claimants = slots.sum(axis=-1)
+        p_cap = 1.0 - (1.0 - p.kappa) ** claimants
+        cap = self.rng.binomial(self.f, p_cap)
+        pv = slots / np.maximum(claimants, 1)[..., None]
+        pv[claimants == 0, 0] = 1.0
+        alloc = self.rng.multinomial(cap, pv)                      # alloc[x,y,j]: quanta of pool (x,y) given to the loop at (x,y)+FIELD[j]
+        got = np.zeros((L, L), np.int64)
+        for j, (dx, dy) in enumerate(FIELD):
+            got += np.roll(alloc[..., j], shift=(dx, dy), axis=(0, 1))
+        self.s += got
+        self.f -= cap
+        return int(cap.sum())
+
+    def _cap(self):
+        over = np.maximum(self.s - self.p.s_max, 0)
+        n = int(over.sum())
+        if n:
+            self.s -= over
+            self.heat += n
+
+    def _equalise(self):
+        if self._dirty:
+            self._relabel()
+        if self._eq is None:
+            return
+        cells, cid, size = self._eq
+        sv = self.s.reshape(-1)
+        tot = np.rint(np.bincount(cid, weights=sv[cells], minlength=len(size))).astype(np.int64)
+        base, rem = tot // size, tot % size
+        key = self.rng.random(len(cells))
+        order = np.lexsort((key, cid))
+        sorted_cid = cid[order]
+        starts = np.searchsorted(sorted_cid, np.arange(len(size)))
+        pos = np.arange(len(order)) - starts[sorted_cid]
+        give = np.zeros(len(cells), np.int64)
+        give[order] = (pos < rem[sorted_cid]).astype(np.int64)
+        sv[cells] = base[cid] + give
+
+    def _upkeep(self):
+        p = self.p
+        occ, s = self.occ, self.s
+        short = occ & (s < p.m)
+        pay = np.where(occ, np.minimum(s, p.m), 0)
+        self.heat += int(pay.sum())
+        s -= pay
+        n_dead = int(short.sum())
+        if n_dead:
+            if p.body_q:
+                if p.recycle:
+                    self.f += short.astype(np.int64) * p.body_q
+                else:
+                    self.heat += n_dead * p.body_q
+            occ &= ~short
+            self._prune_links()
+        return n_dead
+
+    def _prune_links(self):
+        occ = self.occ
+        ends = (occ & np.roll(occ, -1, axis=1), occ & np.roll(occ, -1, axis=0))
+        for i in (0, 1):
+            gone = self.lnk[i] & ~ends[i]
+            if gone.any():
+                self.link_lifetimes.extend((self.t - self.lb[i][gone]).tolist())
+                self.lnk[i] &= ends[i]
+                self.lb[i][gone] = -1
+        self._dirty = True
+
+    def _link_formation(self):
+        p = self.p
+        occ, s = self.occ, self.s
+        formed = 0
+        for i, ax in ((0, 1), (1, 0)):
+            occ2, s2 = np.roll(occ, -1, axis=ax), np.roll(s, -1, axis=ax)
+            cand = occ & occ2 & ~self.lnk[i] & (np.maximum(s, s2) >= p.s_link)
+            if not cand.any():
+                continue
+            take = cand & (self.rng.random(cand.shape) < p.q_link)
+            if not take.any():
+                continue
+            first_pays = s >= s2
+            s -= (take & first_pays).astype(np.int64) * p.link_cost
+            s -= np.roll((take & ~first_pays).astype(np.int64) * p.link_cost, 1, axis=ax)
+            n = int(take.sum())
+            self.heat += n * p.link_cost
+            self.lnk[i] |= take
+            self.lb[i][take] = self.t
+            formed += n
+        if formed:
+            self._dirty = True
+        return formed
+
+    def _births(self):
+        p, L = self.p, self.p.L
+        elig = self.occ & (self.s >= p.s_div) & (self.rng.random((L, L)) < p.q_birth)
+        ids = np.flatnonzero(elig)
+        if not len(ids):
+            return 0
+        self.rng.shuffle(ids)
+        occf, sf = self.occ.reshape(-1), self.s.reshape(-1)
+        born = 0
+        for c in ids:
+            x, y = divmod(int(c), L)
+            empties = [q for q in (((x + dx) % L) * L + (y + dy) % L for dx, dy in NEIGHBOURS) if not occf[q]]
+            if not empties:
+                continue
+            child = empties[int(self.rng.integers(len(empties)))]
+            occf[child] = True
+            sf[child] = p.s_child
+            sf[c] -= p.birth_cost + p.s_child + p.body_q
+            self.heat += p.birth_cost
+            born += 1
+        if born:
+            self._dirty = True
+        return born
+
+    def _relabel(self):
+        """Assemblages are the connected components of the link graph over the living loops."""
+        L = self.p.L
+        cells = np.flatnonzero(self.occ.reshape(-1))
+        par = {int(c): int(c) for c in cells}
+
+        def find(a):
+            while par[a] != a:
+                par[a] = par[par[a]]
+                a = par[a]
+            return a
+        for arr, dx, dy in ((self.lnk[0], 0, 1), (self.lnk[1], 1, 0)):
+            for x, y in zip(*np.nonzero(arr)):
+                ra = find(int(x) * L + int(y))
+                rb = find(((int(x) + dx) % L) * L + (int(y) + dy) % L)
+                if ra != rb:
+                    par[ra] = rb
+        self._dirty = False
+        if not len(cells):
+            self.n_assem, self.largest, self._eq = 0, 0, None
+            return
+        roots = np.array([find(int(c)) for c in cells])
+        uniq, cid = np.unique(roots, return_inverse=True)
+        size = np.bincount(cid)
+        self.n_assem, self.largest = len(uniq), int(size.max())
+        multi = size[cid] > 1
+        if not multi.any():
+            self._eq = None
+            return
+        u, cid2 = np.unique(cid[multi], return_inverse=True)
+        self._eq = (cells[multi], cid2, size[u])
+
+
+@dataclass
+class Run:
+    arm: str
+    seed: int
+    params: Params
+    series: dict
+    link_lifetimes: np.ndarray        # links that dissolved: ticks they stood
+    link_open_ages: np.ndarray        # links still standing at the horizon: their age
+    final: dict
+    digest: str
+
+
+def run_arm(sub: Substrate, arm: str, check: bool = False) -> Run:
+    w = World(sub, arm)
+    if check:
+        w.check_ledger()
+    for _ in range(sub.params.T):
+        w.step()
+        if check:
+            w.check_ledger()
+    ages = np.concatenate([(w.t - w.lb[i][w.lnk[i]]) for i in (0, 1)]) if w.t else np.empty(0, np.int64)
+    life = np.array(w.link_lifetimes, dtype=np.int64)
+    h = hashlib.sha256()
+    for name in SERIES:
+        h.update(w.series[name].tobytes())
+    h.update(life.tobytes())
+    h.update(np.sort(ages).tobytes())
+    final = dict(w.accounts(), n_alive=int(w.occ.sum()), n_assem=w.n_assem, largest=w.largest)
+    return Run(arm, sub.seed, sub.params, w.series, life, ages, final, h.hexdigest())
+
+
+def run_arms(p: Params, seed: int, arms=ARMS, check: bool = False):
+    sub = make_substrate(p, seed)
+    return sub, {a: run_arm(sub, a, check=check) for a in arms}
