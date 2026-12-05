@@ -1,0 +1,12 @@
+{
+ "K": 4,
+ "T": 20000,
+ "_note": "v5 parameters as pinned in flow5.PARAMS. Zones N=10. Desire: sigmoid(b0 + b1*I). Numogram learning_rate = lr.",
+ "b0": -1.0,
+ "b1": 0.1,
+ "eps": 0.05,
+ "gam": 0.5,
+ "kappa": 1.0,
+ "lam": 0.02,
+ "lr": 0.01
+}

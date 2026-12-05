@@ -1,0 +1,607 @@
+{
+ "description": "Complete graph (CC): all 100 directed pairs including self-loops; canonical weights where defined, else 0.0. Constructed by flow8.complete_edges().",
+ "n_edges": 100,
+ "self_loops": 10,
+ "edges": [
+  {
+   "from": 0,
+   "to": 0,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  },
+  {
+   "from": 0,
+   "to": 1,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 7,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 0,
+   "to": 9,
+   "weight": 0.8648,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "weight": 0.43499999999999994,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "weight": 0.7215999999999999,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 1,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": true
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "weight": 0.3479,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "weight": 0.6068,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 1,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "weight": 0.7832,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 7,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": true
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "weight": 0.507,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "weight": 0.49770000000000003,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": true
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 1,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": true
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 7,
+   "weight": 0.0,
+   "self_loop": true
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "weight": 0.731,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 0,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": true
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "weight": 0.8281000000000001,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 0,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "weight": 0.783,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 2,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 3,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 4,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 5,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 6,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 7,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 8,
+   "weight": 0.0,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 9,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  }
+ ]
+}

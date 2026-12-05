@@ -1,0 +1,181 @@
+{
+ "description": "Canonical Orange Numogram, 29 gates (weights from Numogram.MinimalBaseNumogram.TRANSITION_MATRIX).",
+ "n_edges": 29,
+ "self_loops": 4,
+ "edges": [
+  {
+   "from": 0,
+   "to": 0,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  },
+  {
+   "from": 0,
+   "to": 9,
+   "weight": 0.8648,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  },
+  {
+   "from": 1,
+   "to": 2,
+   "weight": 0.43499999999999994,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 7,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 1,
+   "to": 8,
+   "weight": 0.7215999999999999,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "weight": 0.3479,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 2,
+   "to": 7,
+   "weight": 0.6068,
+   "self_loop": false
+  },
+  {
+   "from": 3,
+   "to": 3,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  },
+  {
+   "from": 3,
+   "to": 6,
+   "weight": 0.7832,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "weight": 0.507,
+   "self_loop": false
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "weight": 0.49770000000000003,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 4,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 6,
+   "to": 3,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 2,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 5,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "weight": 0.731,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 1,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 7,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "weight": 0.8281000000000001,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 0,
+   "weight": 0.6363272727272726,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 1,
+   "weight": 0.783,
+   "self_loop": false
+  },
+  {
+   "from": 9,
+   "to": 9,
+   "weight": 0.6363272727272726,
+   "self_loop": true
+  }
+ ]
+}
