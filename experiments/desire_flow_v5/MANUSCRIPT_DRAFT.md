@@ -123,6 +123,8 @@ Descriptively, each single swap applied alone lowers viability by a similar amou
 
 The result does not identify a swap as the carrier of the viability drop. The drop is not confined to the first swap, and additivity across swaps was not tested, because the single swaps were applied to the canonical topology rather than in sequence.
 
+The paper therefore claims a response that is localized, at the resolution of the grid, along the tested rewiring path (II.8), without assigning it to a single initiating edge (II.9). The isolated single-swap profiles remain descriptive.
+
 ---
 
 ## III. Interlude: the diagram as a compromise **[THEORY — interpretation, not a finding]**
