@@ -25,7 +25,7 @@ Status: Registers 1–5 analysed. Register 5 (fan-out-only controls, seeds 9810�
 | C7 | open (canonical plus 21 second-order relation edges) | higher fan-out |
 | CC | complete graph (100 edges) | maximal connectivity |
 | W-path | β-rewiring from C1 (β = 0) to C5 (β = 1) | dose path (Register 3) |
-| RC, RO | out-degree-matched random graphs (canonical, open) | fan-out-only controls (Register 5, running) |
+| RC, RO | out-degree-matched random graphs (canonical, open) | fan-out-only controls (Register 5, analysed) |
 
 **Outcomes.** Novel viable amalgamations per event (novelty, registered outcome). Viable per event (viability, reported with every novelty result). Gate evaluations per event (cost, Register 4).
 
@@ -62,7 +62,7 @@ Degree-preserving shuffle of the canonical wiring (C5 − C1) raises novel viabl
 
 Viable per event falls under the shuffle: canonical 0.516–0.517 in each register; shuffled 0.449–0.462 across registers and seed sets. Report this trade-off in the same table as the novelty result.
 
-Out-degree is preserved by the shuffle, so the shuffle result shows that the canonical gap is not explained by out-degree alone. Register 5 (fan-out-only controls) is the test of whether out-degree alone reproduces the canonical outcome. Its result is pending; do not claim a conclusion before it is analysed.
+Out-degree is preserved by the shuffle, so the shuffle result shows that the canonical gap is not explained by out-degree alone. Register 5 (fan-out-only controls) tests whether out-degree alone reproduces the canonical outcome (section 2.7).
 
 ### 2.4 The rewiring path (Register 3)
 
@@ -73,6 +73,8 @@ On seeds 8810–9209 (n = 400), five β values from canonical (0) to shuffled (1
 - At β = 0.25 the realised change is 57% of canonical non-loop edges (46 accepted swaps of 185 possible at β = 1).
 
 Write: "Descriptively, novelty is at its plateau by β = 0.25, on a five-point grid. A transition region lies in (0, 0.25]. The grid does not locate a break point and no discontinuity was tested." Do not write "step function", "ceiling", or "threshold value".
+
+Register 6 (seeds 10210–11009, n = 800) locates the half-rise point at β₅₀ = 0.032, CI [0.019, 0.047], which is SHARP at the registered resolution. Half the rise is complete between β = 0.02 and 0.05; the fraction at β = 0.02 is 0.36. The result does not show a discontinuity. See `REGISTER_6_RESULT.md`.
 
 ### 2.5 Open and complete topologies (Registers 1 and 4)
 
@@ -105,7 +107,7 @@ Decision rules, fixed before the run: a comparison counts as "explained by out-d
 ## Open items before submission
 
 1. Register 5 is analysed (2.7). Viability claims must carry the margin and the CIs, and the conservative-stratum reading is limited accordingly.
-2. A registered break-point test for the transition region in (0, 0.25]. This is not registered and must not be claimed until it is.
+2. Register 6 is complete: SHARP at grid resolution, β₅₀ = 0.032, CI [0.019, 0.047] (`REGISTER_6_RESULT.md`). A test of discontinuity inside (0.02, 0.05) would need a finer grid and a registered change-point model. It is not registered and must not be claimed.
 3. A statement of sensitivity to the viability definition and to the processing parameters (the v5 parameter set is pinned, but robustness is untested).
 4. Generalisation: the results are for one model. Other substrates are untested.
 5. The commit trailer and attribution follow the repository's rules, and the paper should not name a model in its artefacts.

@@ -1,0 +1,17 @@
+Seeds 10210-11009 (n=800)
+Pooled mean nvp: b=0: 0.00400, b=0.02: 0.00417, b=0.05: 0.00434, b=0.1: 0.00446, b=0.15: 0.00452, b=0.2: 0.00449, b=0.25: 0.00443, plateau b=1: 0.00448
+Rise fraction F(b): 0: 0.000, 0.02: 0.361, 0.05: 0.703, 0.1: 0.963, 0.15: 1.092, 0.2: 1.024, 0.25: 0.907
+PRIMARY beta50 (half-rise): 0.0322  95% bootstrap CI [0.0186, 0.0469]  (defined in 10000/10000 draws)
+DECISION: SHARP (half the rise completed by 0.05)
+SECONDARY F(0.02) = 0.361  95% CI [0.186, 0.537]
+SECONDARY beta90: 0.0879  95% CI [0.0494, 0.1381]  (defined in 9884/10000 draws)
+DESCRIPTIVE viable per event along the grid (mean over seeds)
+  b=0: 0.5183, b=0.02: 0.4722, b=0.05: 0.4597, b=0.1: 0.4576, b=0.15: 0.4586, b=0.2: 0.4587, b=0.25: 0.4549, b=1: 0.4558
+DESCRIPTIVE realised rewiring along the grid (mean over seeds)
+  beta 0.0   accepted swaps    0.0   canonical non-loop edges changed 0.000
+  beta 0.02  accepted swaps    3.7   canonical non-loop edges changed 0.235
+  beta 0.05  accepted swaps    9.2   canonical non-loop edges changed 0.423
+  beta 0.1   accepted swaps   18.4   canonical non-loop edges changed 0.534
+  beta 0.15  accepted swaps   27.6   canonical non-loop edges changed 0.565
+  beta 0.2   accepted swaps   36.9   canonical non-loop edges changed 0.579
+  beta 0.25  accepted swaps   46.1   canonical non-loop edges changed 0.577

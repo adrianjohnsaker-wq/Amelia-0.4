@@ -1,7 +1,7 @@
 # Deterritorialising the Diagram
 *Sparse routing, desire-flow and the novelty of canonical wiring*
 
-Working draft v0.1. Status: Registers 1–5 analysed; Register 6 sealed (`be30cde4`) and running (seeds 10210–11009, 400 of 800 seeds banked). Empirical sentences follow `PAPER_BLUEPRINT_CORRECTED.md` and the register result documents. Sections marked **[THEORY — interpretation, not a finding]** are a reading of the results and are not supported by the experiments on their own.
+Working draft v0.2. Status: Registers 1–6 analysed. Register 6 sealed (`be30cde4`), completed on seeds 10210–11009; result in `REGISTER_6_RESULT.md`. Empirical sentences follow `PAPER_BLUEPRINT_CORRECTED.md` and the register result documents. Sections marked **[THEORY — interpretation, not a finding]** are a reading of the results and are not supported by the experiments on their own.
 
 Conventions. Register numbers are in brackets, for example [R3]. Sealed commits are listed in the appendix. Figures are per event unless stated. "nvp" is novel viable amalgamations per event; "viable" is viable amalgamations per event.
 
@@ -104,19 +104,13 @@ Viability is not reproduced in the same way. Canonical-degree random graphs are 
 
 The shuffle's novelty advantage (0.00448) is not reproduced by random targets with canonical out-degrees (0.00395). Register 5 did not test in-degree, so the association of that advantage with in-degree preservation remains a candidate explanation. It is not a result.
 
-### II.8 Rupture-test: Register 6 **[E]** [R6] — *pending*
+### II.8 Break-point test: Register 6 **[E]** [R6]
 
-Register 6 tests where the half-rise point β₅₀ falls on the rewiring path. The rule was fixed before the run. SHARP means the 95% CI for β₅₀ ends at or below 0.05. GRADUAL means it starts at or above 0.075. UNRESOLVED means neither.
+Register 6 located the half-rise point β₅₀ on the rewiring path. The rule was fixed before the run: SHARP if the 95% CI for β₅₀ ends at or below 0.05; GRADUAL if it starts at or above 0.075; UNRESOLVED otherwise.
 
-On the registered path, the realised change is about 0.24 of canonical non-loop edges by β = 0.02, about 0.42 by β = 0.05, and about 0.53 by β = 0.10 (structural, computed from the path before any outcome data). Any break point is therefore a break on this path, in nominal β, and must be read with the realised change beside it.
+On seeds 10210–11009 (n = 800), β₅₀ = 0.032, 95% CI [0.019, 0.047]. The verdict is **SHARP** at the registered resolution: half of the novelty rise is complete between β = 0.02 and β = 0.05, and 96% of it by β = 0.10 (F(0.10) = 0.963). The fraction of the rise at β = 0.02 is 0.36, CI [0.19, 0.54]. Half the rise therefore corresponds to about a third of the realised canonical edge change (about 0.31 of non-loop edges, derived by interpolation between β = 0.02 and 0.05).
 
-*When Register 6 is analysed, keep the one paragraph that matches the verdict and delete the others.*
-
-**If SHARP.** On the registered path, half the novelty rise is complete by β = 0.05 [R6]. At the grid's resolution, the response is sharp. The experiment locates the transition; it does not identify a mechanism.
-
-**If GRADUAL.** Half the novelty rise is not complete before β = 0.075 [R6]. The response is spread across the region (0, 0.25] at the registered resolution. No discontinuity is claimed.
-
-**If UNRESOLVED.** The registered grid does not separate sharp from gradual at the stated resolution [R6]. The transition interval (0, 0.25] is reported as bounded, and no location is claimed.
+The verdict is a location at the grid's resolution. It does not show a discontinuity: at β = 0.02 the rise is partial, and the data are compatible with a steep continuous ramp across (0.02, 0.05) as well as with a jump inside that interval. The CI's upper bound (0.047) lies close to the threshold (0.05). Mean viable per event falls from 0.518 to 0.472 in the first step, to β = 0.02, and then stays near 0.46. The viability drop is reported with the novelty result.
 
 ---
 
@@ -134,7 +128,7 @@ A compromise formation is one way to name this. The canonical wiring is less nov
 
 Rewiring the diagram can be read as a deterritorialising move: the codes that bind zones to their exits are loosened, one swap at a time. On the registered path the loosening has a visible effect early. By β = 0.25 the novelty plateau is reached on the five-point grid, and most of the realised edge change has already happened [II.4].
 
-The reading that follows from this is that deterritorialisation is not a gradient to be climbed. It is a change of regime. Whether the change is a sharp threshold or a steep continuous curve is exactly what Register 6 was built to ask [II.8]. The paper does not decide the question in the prose. The verdict does.
+The reading that follows from this is that deterritorialisation is not a gradient to be climbed. It is a change of regime. Register 6 locates the half-rise point between β = 0.02 and β = 0.05 [II.8]. That is sharp at the grid's resolution. It does not decide between a discontinuity and a steep continuous rise, and the paper does not claim to decide it.
 
 Two cautions belong in this section. First, the β axis is the attempt count on the swap stream, not a property of the diagram. A threshold in β is a threshold on this path. Second, a plateau is not a ceiling: the complete graph reaches much higher novelty [II.5], and the diagram's rewirings are not all the ways a diagram can be changed.
 
@@ -153,7 +147,7 @@ This reading is a way of seeing the numbers, not a result. The measured content 
 These limits apply to every claim above.
 
 1. One model, one parameter set, and one viability definition. Other substrates are untested.
-2. The break-point test (Register 6) locates a transition on one nested path per seed. Other paths between the topologies are not tested, and a discontinuity below the grid resolution cannot be separated from a steep curve.
+2. The break-point test (Register 6) locates the half-rise point between β = 0.02 and 0.05 on one nested path per seed. Whether the rise there is a discontinuity or a steep continuous ramp is not tested. Other paths between the topologies are not tested.
 3. The random controls keep out-degree and self-loops, not in-degree. The shuffle keeps in-degree. Whether in-degree is the cause of the shuffle's advantage is not tested.
 4. Gate evaluations are a proxy for processing work. They are not energy, time or memory. The energy question is open.
 5. The metric results (II.6) are null at the registered power. They rule out only associations of about that size or larger.
@@ -170,6 +164,6 @@ These limits apply to every claim above.
 | R3 | rewiring sweep | 8810–9209 | c700bef3 | REGISTER_3_RESULT.md (23852b02) |
 | R4 | cost of processing | 9210–9809 | ba489191 | REGISTER_4_RESULT.md (159566e5) |
 | R5 | fan-out-only controls | 9810–10209 | b5a37491 | REGISTER_5_RESULT.md (0f6eb0f7) |
-| R6 | break-point test | 10210–11009 | be30cde4 | pending |
+| R6 | break-point test | 10210–11009 | be30cde4 | REGISTER_6_RESULT.md (SHARP at grid resolution) |
 | — | corrected blueprint | — | 79105b77 | PAPER_BLUEPRINT_CORRECTED.md |
 | — | claims audit | — | 70e1cb13 | FINDINGS_CLAIMS_AUDIT.md |
