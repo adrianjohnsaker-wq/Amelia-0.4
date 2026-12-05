@@ -13,7 +13,7 @@ The point estimate leans toward the spread reading: the first swap alone carries
 | Quantity | Mean | 95% CI |
 |---|---|---|
 | Δcum = v(B02) − v(C1), n = 400 | −0.0418 | [−0.0493, −0.0345] |
-| Δ1 = v(S1) − v(C1), n = 395 | −0.0167 | [−0.0224, −0.0111] |
+| Δ1 = v(S1) − v(C1), n = 400 (descriptive, valid for all seeds) | −0.0167 | [−0.0224, −0.0111] |
 | D = Δ1 − ½Δcum, n = 395 | +0.0046 | [−0.0008, +0.0101] |
 
 The ratio of mean Δ1 to mean Δcum is 0.40. This is a descriptive ratio. It was not registered as an estimand and has no interval.

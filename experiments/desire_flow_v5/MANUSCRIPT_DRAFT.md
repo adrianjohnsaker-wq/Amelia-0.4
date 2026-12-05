@@ -1,7 +1,7 @@
 # Deterritorialising the Diagram
 *Sparse routing, desire-flow and the novelty of canonical wiring*
 
-Working draft v0.2. Status: Registers 1–6 analysed. Register 6 sealed (`be30cde4`), completed on seeds 10210–11009; result in `REGISTER_6_RESULT.md`. Empirical sentences follow `PAPER_BLUEPRINT_CORRECTED.md` and the register result documents. Sections marked **[THEORY — interpretation, not a finding]** are a reading of the results and are not supported by the experiments on their own.
+Working draft v0.3. Status: Registers 1–7 analysed. Register 7 sealed (`bf192e8a`), completed on seeds 11010–11409 (verdict UNRESOLVED; result in `REGISTER_7_RESULT.md`, commit `4f87773f`). Register 6 sealed (`be30cde4`), completed on seeds 10210–11009; result in `REGISTER_6_RESULT.md`. Empirical sentences follow `PAPER_BLUEPRINT_CORRECTED.md` and the register result documents. Sections marked **[THEORY — interpretation, not a finding]** are a reading of the results and are not supported by the experiments on their own.
 
 Conventions. Register numbers are in brackets, for example [R3]. Sealed commits are listed in the appendix. Figures are per event unless stated. "nvp" is novel viable amalgamations per event; "viable" is viable amalgamations per event.
 
@@ -42,6 +42,7 @@ Viability is defined by the v5 criterion on desire's own coupling graph: each ad
 | CC | complete graph (100 edges) | maximal connectivity |
 | W-path | rewiring from C1 (β = 0) to C5 (β = 1) | dose path [R3, R6] |
 | RC, RO | out-degree-matched random graphs | fan-out-only controls [R5] |
+| S1–S6 | single accepted swaps applied alone to C1 | first-swap ablation [R7] |
 
 ### I.4 Discipline **[E]**
 
@@ -112,6 +113,16 @@ On seeds 10210–11009 (n = 800), β₅₀ = 0.032, 95% CI [0.019, 0.047]. The v
 
 The verdict is a location at the grid's resolution. It does not show a discontinuity: at β = 0.02 the rise is partial, and the data are compatible with a steep continuous ramp across (0.02, 0.05) as well as with a jump inside that interval. The CI's upper bound (0.047) lies close to the threshold (0.05). Mean viable per event falls from 0.518 to 0.472 in the first step, to β = 0.02, and then stays near 0.46. The viability drop is reported with the novelty result.
 
+### II.9 First-swap ablation: Register 7 **[E]** [R7]
+
+The β = 0.02 prefix of the rewiring path contains about 3.7 accepted swaps. Register 7 asked whether the first accepted swap, applied alone to the canonical topology, carries at least half of the viability drop that the prefix produces. The rule was fixed before the run. Let D = Δ1 − ½Δcum, where Δ1 is the first swap's viability change and Δcum is the prefix's. SUPPORTED if the 95% CI for D lies wholly below zero; REFUTED (spread) if it lies wholly above zero; UNRESOLVED otherwise.
+
+On seeds 11010–11409 (n = 400; 395 analysable), the verdict is **UNRESOLVED**. D = +0.0046, CI [−0.0008, +0.0101]. The first swap alone lowers viability by 0.0167 (CI [−0.0224, −0.0111]), against a prefix drop of 0.0418 (CI [−0.0493, −0.0345]). The ratio is about 0.40. The point estimate leans toward the spread reading, but the interval includes both readings. The sample does not decide between them.
+
+Descriptively, each single swap applied alone lowers viability by a similar amount: between 0.014 and 0.020 for k = 1 to 6, on the valid seeds for each k (valid on 68.5% to 100% of seeds). Novelty changes from single swaps are small (point estimates below 0.0002 per event). They were not registered as tests, are uncorrected, and are not claimed.
+
+The result does not identify a swap as the carrier of the viability drop. The drop is not confined to the first swap, and additivity across swaps was not tested, because the single swaps were applied to the canonical topology rather than in sequence.
+
 ---
 
 ## III. Interlude: the diagram as a compromise **[THEORY — interpretation, not a finding]**
@@ -130,7 +141,7 @@ Rewiring the diagram can be read as a deterritorialising move: the codes that bi
 
 The reading that follows from this is that deterritorialisation is not a gradient to be climbed. It is a change of regime. Register 6 locates the half-rise point between β = 0.02 and β = 0.05 [II.8]. That is sharp at the grid's resolution. It does not decide between a discontinuity and a steep continuous rise, and the paper does not claim to decide it.
 
-Two cautions belong in this section. First, the β axis is the attempt count on the swap stream, not a property of the diagram. A threshold in β is a threshold on this path. Second, a plateau is not a ceiling: the complete graph reaches much higher novelty [II.5], and the diagram's rewirings are not all the ways a diagram can be changed.
+Three cautions belong in this section. First, the β axis is the attempt count on the swap stream, not a property of the diagram. A threshold in β is a threshold on this path. Second, a plateau is not a ceiling: the complete graph reaches much higher novelty [II.5], and the diagram's rewirings are not all the ways a diagram can be changed. Third, the viability drop at β = 0.02 is not carried by the first swap alone under the registered rule, and each single swap lowers viability by a similar amount [II.9]. A story in which one swap breaks the form is not supported.
 
 ---
 
@@ -152,6 +163,7 @@ These limits apply to every claim above.
 4. Gate evaluations are a proxy for processing work. They are not energy, time or memory. The energy question is open.
 5. The metric results (II.6) are null at the registered power. They rule out only associations of about that size or larger.
 6. Novelty is the registered outcome. Viability is reported throughout because the trade-off is real, and no result here should be quoted without it.
+7. The first-swap ablation (II.9) is unresolved. The paper does not identify a swap as the carrier of the viability drop. Additivity across swaps, and single-swap effects in sequence, are not tested.
 
 ---
 
@@ -165,5 +177,6 @@ These limits apply to every claim above.
 | R4 | cost of processing | 9210–9809 | ba489191 | REGISTER_4_RESULT.md (159566e5) |
 | R5 | fan-out-only controls | 9810–10209 | b5a37491 | REGISTER_5_RESULT.md (0f6eb0f7) |
 | R6 | break-point test | 10210–11009 | be30cde4 | REGISTER_6_RESULT.md (SHARP at grid resolution) |
+| R7 | first-swap ablation | 11010–11409 | bf192e8a | REGISTER_7_RESULT.md (UNRESOLVED; result commit 4f87773f) |
 | — | corrected blueprint | — | 79105b77 | PAPER_BLUEPRINT_CORRECTED.md |
 | — | claims audit | — | 70e1cb13 | FINDINGS_CLAIMS_AUDIT.md |
