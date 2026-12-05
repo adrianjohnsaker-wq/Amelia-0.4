@@ -7,9 +7,12 @@ G1 repeat        the same seed gives identical output (in-process and in a fresh
 G2 conservation  the accounts balance exactly every tick (integers: the tolerance is zero) and heat never decreases
 G3 mortality     with capture off every loop dies within a bound, the dead stay dead, and nothing returns from them except
                  through the accounts
-G4 equal energy  R and S release the same total, at the same times, with the same per-site totals; N releases none to the flow
+G4 equal energy  R, S and P release the same total at the same times; P also keeps R's per-site totals and S does not (it ignores
+                 them); N releases none to the flow
+Then: the first version's outputs reproduced bit for bit at geo = 0, the geography, and the forks and their perturbations.
 Mechanism tests build a hand-made state and check one rule against a number worked out by hand.
 """
+import hashlib
 import os
 import subprocess
 import sys
@@ -21,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import flow1_model as fm                      # noqa: E402
-from flow1_model import ARMS, Params, World, make_substrate, run_arm   # noqa: E402
+from flow1_model import ALL_ARMS, ARMS, Params, World, make_substrate, run_arm   # noqa: E402
 
 SEEDS = (700001, 700002, 700003)
 
@@ -33,6 +36,7 @@ VARIANTS = {
     "bodies": dict(ambient=6, n_in=4, birth=True, q_birth=0.2, body_q=3),
     "recycle": dict(ambient=6, n_in=4, birth=True, q_birth=0.2, body_q=3, recycle=True),
     "cascade": dict(ambient=4, n_in=4, cascade=0.15, gamma=2.0),
+    "geo": dict(ambient=4, n_in=4, geo=0.8, cascade=0.15, birth=True, q_birth=0.1),
     "ceiling": dict(n_in=30, max_level=2, init_level=2),
     "no_influx": dict(n_in=0, ambient=0),
 }
@@ -118,9 +122,9 @@ def test_g1_different_seeds_differ():
 def test_g1_arms_read_one_substrate_and_cannot_change_it():
     p = Params(T=300, ambient=4, n_in=3)
     sub = make_substrate(p, SEEDS[0])
-    for a in (sub.ev_ptr, sub.ev_cell, sub.disp_cell, sub.amb_cell, sub.overflow_q, sub.bound_cells, sub.start_cells):
+    for a in (sub.ev_ptr, sub.ev_cell, sub.perm_cell, sub.unif_cell, sub.amb_cell, sub.overflow_q, sub.bound_cells, sub.start_cells):
         assert not a.flags.writeable
-    runs = [run_arm(sub, arm) for arm in ARMS]
+    runs = [run_arm(sub, arm) for arm in ALL_ARMS]
     assert make_substrate(p, SEEDS[0]).digest == sub.digest
     # the same form is lost in every arm: the form energy left in the cells is a property of the substrate
     assert len({r.final["bound"] for r in runs}) == 1
@@ -131,7 +135,7 @@ def test_g1_arms_read_one_substrate_and_cannot_change_it():
 # ---------------------------------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("name", sorted(VARIANTS))
-@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("arm", ALL_ARMS)
 def test_g2_accounts_balance_exactly_every_tick(name, arm):
     p = Params(T=350, **VARIANTS[name])
     sub = make_substrate(p, SEEDS[1])
@@ -205,27 +209,55 @@ def test_g3_run_down_with_no_influx_everything_dies():
 # G4 equal energy
 # ---------------------------------------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("variant", ["default", "cascade", "ceiling"])
-def test_g4_R_and_S_release_the_same_energy_at_the_same_times_and_N_releases_none(variant):
+@pytest.mark.parametrize("variant", ["default", "cascade", "ceiling", "geo"])
+def test_g4_R_S_and_P_release_the_same_energy_at_the_same_times_and_N_releases_none(variant):
     p = Params(T=400, **VARIANTS[variant])
     for seed in SEEDS:
         sub = make_substrate(p, seed)
-        r, n, s = (run_arm(sub, a) for a in ("R", "N", "S"))
-        assert (r.series["released"] == s.series["released"]).all()
+        r, n, s, q = (run_arm(sub, a) for a in ("R", "N", "S", "P"))
+        assert (r.series["released"] == s.series["released"]).all() and (r.series["released"] == q.series["released"]).all()
         assert int(r.series["released"].sum()) == p.rel_q * len(sub.ev_cell)
         assert (n.series["released"] == 0).all()
-        # S keeps every site's total over the run and moves each event to another site
-        assert (np.sort(sub.disp_cell) == np.sort(sub.ev_cell)).all()
-        assert sub.n_unmoved == 0 and (sub.disp_cell != sub.ev_cell).all()
-        assert (np.bincount(sub.disp_cell, minlength=p.N) == np.bincount(sub.ev_cell, minlength=p.N)).all()
+        assert len(sub.unif_cell) == len(sub.perm_cell) == len(sub.ev_cell)
 
 
-@pytest.mark.parametrize("variant", ["default", "cascade"])
+@pytest.mark.parametrize("variant", ["default", "cascade", "ceiling", "geo"])
+def test_g4_P_keeps_every_sites_total_and_moves_every_event_off_its_own_site(variant):
+    p = Params(T=400, **VARIANTS[variant])
+    for seed in SEEDS:
+        sub = make_substrate(p, seed)
+        assert (np.sort(sub.perm_cell) == np.sort(sub.ev_cell)).all()
+        assert sub.n_unmoved == 0 and (sub.perm_cell != sub.ev_cell).all()
+        assert (np.bincount(sub.perm_cell, minlength=p.N) == np.bincount(sub.ev_cell, minlength=p.N)).all()
+
+
+def test_g4_S_ignores_the_site_totals():
+    """With geography the events, and so R's releases, pile up in the hot rows. S must not: its sites are uniform over the lattice
+    and independent of where the events were. (P, which keeps the site totals, would pass none of these.)"""
+    p = Params(T=3000, n_in=3, ambient=8, geo=0.8)
+    sub = make_substrate(p, SEEDS[0])
+    n = len(sub.ev_cell)
+    hot = [7, 0, 1]                                        # cos(2 pi row / 8) > 0
+    share_r = np.bincount(sub.ev_cell // p.L, minlength=p.L)[hot].sum() / n
+    share_s = np.bincount(sub.unif_cell // p.L, minlength=p.L)[hot].sum() / n
+    assert share_r > 0.55 and abs(share_s - 3 / 8) < 0.03
+    cnt = np.bincount(sub.unif_cell, minlength=p.N)
+    assert ((cnt - n / p.N) ** 2 / (n / p.N)).sum() < 120                    # chi-square against uniform, 63 df (mean 63, sd 11)
+    assert not (cnt == np.bincount(sub.ev_cell, minlength=p.N)).all()        # R's per-site totals are not S's
+    table = np.zeros((p.L, p.L))                                             # independence of the event's own row:
+    np.add.at(table, (sub.ev_cell // p.L, sub.unif_cell // p.L), 1)          # chi-square on the 8 x 8 table, 49 df (mean 49, sd 10)
+    expected = np.outer(table.sum(axis=1), table.sum(axis=0)) / n
+    assert ((table - expected) ** 2 / expected).sum() < 95
+    own = int((sub.unif_cell == sub.ev_cell).sum())
+    assert abs(own - n / p.N) < 5 * np.sqrt(n / p.N)                         # about 1 event in 64 lands on its own cell, as chance says
+
+
+@pytest.mark.parametrize("variant", ["default", "cascade", "geo"])
 def test_g4_each_arm_deposits_at_its_own_sites(variant):
     """No loops, no ambient flow and no decay, so the flow pools are exactly the deposits made so far."""
     p = Params(T=120, n0=0, ambient=0, flow_decay=0.0, **{k: v for k, v in VARIANTS[variant].items() if k != "ambient"})
     sub = make_substrate(p, SEEDS[0])
-    for arm, sites in (("R", sub.ev_cell), ("S", sub.disp_cell), ("N", None)):
+    for arm, sites in (("R", sub.ev_cell), ("S", sub.unif_cell), ("P", sub.perm_cell), ("N", None)):
         w = World(sub, arm)
         for t in range(p.T):
             w.step()
@@ -239,15 +271,15 @@ def test_g4_N_puts_nothing_into_the_flow_from_breakdown():
     p = Params(T=200, n0=0)                               # no loops and no ambient flow: the flow can only come from the release
     sub = make_substrate(p, SEEDS[0])
     assert run_arm(sub, "N").series["flow_total"].max() == 0
-    assert run_arm(sub, "R").series["flow_total"].max() > 0
-    assert run_arm(sub, "S").series["flow_total"].max() > 0
+    for arm in ("R", "S", "P"):
+        assert run_arm(sub, arm).series["flow_total"].max() > 0
 
 
-def test_g4_displacement_is_well_mixed():
-    """Events at one site must not all be sent to a few others: S is a shuffle of where the energy lands, not a fixed relabelling."""
+def test_g4_P_displacement_is_well_mixed():
+    """Events at one site must not all be sent to a few others: P is a shuffle of where the energy lands, not a fixed relabelling."""
     sub = make_substrate(Params(T=4000), SEEDS[0])
     table = np.zeros((64, 64), np.int64)
-    np.add.at(table, (sub.ev_cell, sub.disp_cell), 1)
+    np.add.at(table, (sub.ev_cell, sub.perm_cell), 1)
     rows = table.sum(axis=1)
     assert (np.diag(table) == 0).all()
     busy = rows >= 40
@@ -270,6 +302,223 @@ def test_g4_displace_keeps_the_multiset_and_moves_every_event_when_that_is_possi
     # one site holding more than half the events cannot be fully displaced; the shortfall is visible, not hidden
     cells = np.array([5, 5, 5, 4, 5, 4, 2])
     assert (fm.displace(cells, rng) == cells).sum() >= 1
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the first version, and geography
+# ---------------------------------------------------------------------------------------------------------------------------
+
+# Recorded from the first version of this module (commit c3c33f3) under numpy 2.5.3, seed 700001: the first 16 hex digits of the
+# digest of the substrate's first-version arrays and of arms R, N and S of that version (its S is the arm called P here).
+FIRST_VERSION = {
+    "default": (dict(T=300), "730c2f629885382d", "df945e525d7ef7a5", "b0c019b8a56f7fe7", "d9ce60c03e988ded"),
+    "ambient_births": (dict(T=400, ambient=8, n_in=3, birth=True, q_birth=0.05, body_q=2),
+                       "b07531c708138e63", "c66863c85e16fa4c", "59f5ddf265d2a555", "3452d597b5a657b1"),
+    "cascade": (dict(T=400, ambient=6, n_in=3, gamma=2.0, cascade=0.15, birth=True, q_birth=0.05),
+                "f52b0196b9ba129d", "0445b8cad043ee3b", "85336190da591757", "2a2b5185be3fed34"),
+}
+
+
+def first_version_digest(sub):
+    h = hashlib.sha256()
+    for a in (sub.ev_ptr, sub.ev_cell, sub.perm_cell, sub.amb_ptr, sub.amb_cell, sub.overflow_q, sub.bound_cells, sub.mean_level,
+              sub.start_cells):
+        h.update(np.ascontiguousarray(a).tobytes())
+    return h.hexdigest()
+
+
+@pytest.mark.skipif(np.__version__ != "2.5.3", reason="the digests were recorded under numpy 2.5.3; repeats are claimed for one version")
+@pytest.mark.parametrize("case", sorted(FIRST_VERSION))
+def test_geo_zero_reproduces_the_first_version_bit_for_bit(case):
+    kw, substrate, r, n, p_old = FIRST_VERSION[case]
+    sub = make_substrate(Params(**kw), 700001)
+    assert first_version_digest(sub)[:16] == substrate
+    for arm, want in (("R", r), ("N", n), ("P", p_old)):
+        assert run_arm(sub, arm).digest[:16] == want
+
+
+def test_influx_weights():
+    assert np.allclose(fm.influx_weights(Params()), 1 / 64)
+    w = fm.influx_weights(Params(geo=0.6)).reshape(8, 8)
+    assert w.sum() == pytest.approx(1.0) and (w == w[:, :1]).all()           # the weight depends on the row alone
+    assert w[0, 0] == w.max() and w[4, 0] == w.min() and w[1, 0] == pytest.approx(w[7, 0])
+    assert w[0, 0] / w[4, 0] == pytest.approx(1.6 / 0.4)                    # (1 + geo) / (1 - geo)
+    assert w[2, 0] == pytest.approx(1 / 64) and w[6, 0] == pytest.approx(1 / 64)      # cos = 0 a quarter of the way round: the mean
+
+
+def test_geography_clusters_the_events_in_the_hot_rows_and_leaves_the_loops_start_alone():
+    def hot_cold(sub, L=8):
+        per_row = np.bincount(sub.ev_cell // L, minlength=L)
+        return per_row[[7, 0, 1]].mean() / per_row[[3, 4, 5]].mean()
+    flat = make_substrate(Params(T=3000, n_in=3, ambient=8), SEEDS[0])
+    hilly = make_substrate(Params(T=3000, n_in=3, ambient=8, geo=0.8), SEEDS[0])
+    assert 0.85 < hot_cold(flat) < 1.2 and hot_cold(hilly) > 3.0
+    assert (flat.start_cells == hilly.start_cells).all()                    # where the loops start does not depend on the geography
+    assert abs(np.diff(hilly.ev_ptr).mean() - 3.0) < 0.15                   # the number of events is fixed by the influx: about n_in per tick
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# forks and their perturbations (the viability index is built on these)
+# ---------------------------------------------------------------------------------------------------------------------------
+
+FORK_P = dict(T=500, ambient=8, n_in=3, birth=True, q_birth=0.05, body_q=2, geo=0.6, cascade=0.1)
+
+
+def advance(w, n):
+    for _ in range(n):
+        w.step()
+    return w
+
+
+def finish(w):
+    while w.t < w.p.T:
+        w.step()
+    return w
+
+
+@pytest.mark.parametrize("arm", ALL_ARMS)
+def test_fork_without_a_replicate_continues_exactly_and_leaves_the_original_alone(arm):
+    sub = make_substrate(Params(**FORK_P), SEEDS[0])
+    ref = run_arm(sub, arm)
+    w = advance(World(sub, arm), 300)
+    before = {k: v.copy() for k, v in w.series.items()}
+    f = finish(w.fork("none"))
+    for k in fm.SERIES:
+        assert (f.series[k] == ref.series[k]).all()
+        assert (w.series[k] == before[k]).all()                           # running the fork wrote nothing into the original
+    snap = (int(w.s.sum()), int(w.f.sum()), int(w.heat), w.t, w.occ.copy(), w.f.copy(), w.s.copy())
+    finish(w.fork("cull", 7))                                             # a disturbed fork, run to the end, must leave it alone too
+    assert (int(w.s.sum()), int(w.f.sum()), int(w.heat), w.t) == snap[:4]
+    assert (w.occ == snap[4]).all() and (w.f == snap[5]).all() and (w.s == snap[6]).all()
+    for k in fm.SERIES:
+        assert (w.series[k] == before[k]).all()
+    finish(w)
+    for k in fm.SERIES:
+        assert (w.series[k] == ref.series[k]).all()                       # and the original still ends exactly where an unforked run does
+
+
+def test_forking_during_a_run_changes_nothing_about_the_run():
+    sub = make_substrate(Params(**FORK_P), SEEDS[0])
+    for arm in ("R", "S", "N"):
+        plain = run_arm(sub, arm)
+        forked = run_arm(sub, arm, fork_at=250, m=2)
+        assert forked.digest == plain.digest
+        assert forked.fork_at == 250 and (forked.forks is None) == (plain.series["n_alive"][249] == 0)
+
+
+def test_run_arm_forks_every_kind_m_times_and_only_while_a_loop_is_alive():
+    p = Params(T=120, kappa=0.0, n0=4, s0=5)                  # four loops, no capture: all dead by tick 6
+    sub = make_substrate(p, SEEDS[0])
+    r = run_arm(sub, "R", fork_at=3, m=2)
+    assert r.forks == {k: [False, False] for k in fm.PERTURBATIONS}
+    assert run_arm(sub, "R", fork_at=10, m=2).forks is None
+    # the fork is made at the tick asked for, not before or after: after 5 ticks the loops are alive with empty stores, after 6 they are dead
+    assert run_arm(sub, "R", fork_at=5, m=1).forks is not None and run_arm(sub, "R", fork_at=6, m=1).forks is None
+    assert run_arm(sub, "R", fork_at=5, m=1).fork_at == 5
+
+
+def test_fork_rejects_an_unknown_kind():
+    w = World(make_substrate(Params(T=20), SEEDS[0]), "R")
+    with pytest.raises(ValueError):
+        w.fork("explode")
+
+
+@pytest.mark.parametrize("kind", fm.PERTURBATIONS)
+@pytest.mark.parametrize("arm", ["R", "S", "N"])
+def test_every_perturbation_keeps_the_accounts_exact(kind, arm):
+    sub = make_substrate(Params(**FORK_P), SEEDS[1])
+    w = advance(World(sub, arm), 200)
+    before = w.accounts()
+    f = w.fork(kind, 3)
+    a = f.check_ledger()
+    assert a["total"] == before["total"] and f.heat >= w.heat             # quanta moved to heat; none made, none destroyed
+    while f.t < f.p.T:
+        f.step()
+        f.check_ledger()
+
+
+def test_forks_of_different_kinds_do_not_share_a_stream():
+    w = advance(World(make_substrate(Params(**FORK_P), SEEDS[0]), "R"), 100)
+    first_draws = {k: w.fork(k, 1).rng.random() for k in ("none", "starve", "thin", "shift")}        # kinds that draw nothing at birth
+    assert len(set(first_draws.values())) == 4
+    assert w.fork("none", 1).rng.random() == w.fork("none", 1).rng.random() != w.fork("none", 2).rng.random()
+
+
+def test_a_fork_with_a_replicate_number_has_its_own_stream_and_the_same_one_every_time():
+    sub = make_substrate(Params(**FORK_P), SEEDS[0])
+    w = advance(World(sub, "R"), 200)
+    a, b, c = (finish(w.fork("none", j)) for j in (1, 1, 2))
+    assert (a.series["n_alive"] == b.series["n_alive"]).all() and (a.series["uptake"] == b.series["uptake"]).all()
+    assert not (a.series["uptake"] == c.series["uptake"]).all()
+
+
+def test_cull_removes_each_loop_with_probability_one_half_and_books_what_it_removes():
+    p = Params(L=12, n0=100, T=10, n_in=0, ambient=0, init_level=0, flow_decay=0.0, body_q=2)
+    w = World(make_substrate(p, 1), "R")
+    fractions = []
+    for j in range(40):
+        f = w.fork("cull", j)
+        gone = 100 - int(f.occ.sum())
+        fractions.append(gone / 100)
+        a = f.check_ledger()
+        assert a["heat"] == gone * (p.s0 + p.body_q) and a["flow"] == 0       # the stores and bodies of the culled went to heat, nothing else
+        assert (f.s[~f.occ] == 0).all()
+    assert abs(np.mean(fractions) - 0.5) < 0.03                    # sd of the mean over 40 forks of 100 loops: 0.008
+    assert 0.25 < min(fractions) and max(fractions) < 0.75         # each fork has sd 0.05: not all-or-nothing
+    r = World(make_substrate(p.with_(recycle=True), 1), "R").fork("cull", 0)                      # with recycle the bodies go to the flow
+    gone = 100 - int(r.occ.sum())
+    a = r.check_ledger()
+    assert a["flow"] == gone * p.body_q and a["heat"] == gone * p.s0
+
+
+def test_cull_dissolves_the_links_of_the_dead():
+    w = isolated(m=1)
+    w.reset_loops({cell(3, 3): 9, cell(3, 4): 9, cell(3, 5): 9})
+    for y in (3, 4):                                       # a chain of three: (3,3)-(3,4) and (3,4)-(3,5)
+        w.lnk[0][3, y] = True
+        w.lb[0][3, y] = 0
+    w._dirty = True
+    w._relabel()
+    assert w.n_assem == 1 and w.largest == 3
+    dead = np.zeros((8, 8), bool)
+    dead[3, 4] = True                                      # remove the middle loop: both links go with it
+    assert w._kill(dead) == 1
+    w._relabel()
+    assert not w.lnk[0].any() and w.occ.sum() == 2 and w.n_assem == 2 and w.check_ledger()["heat"] == 9
+
+
+def test_starve_halves_every_store_rounding_down_and_books_the_rest():
+    w = isolated()
+    w.reset_loops({cell(1, 1): 7, cell(2, 2): 20, cell(3, 3): 1, cell(4, 4): 0})
+    f = w.fork("starve", 0)
+    assert [int(f.s[1, 1]), int(f.s[2, 2]), int(f.s[3, 3]), int(f.s[4, 4])] == [3, 10, 0, 0]
+    a = f.check_ledger()
+    assert a["heat"] == 4 + 10 + 1 and a["held"] == 13 and f.occ.sum() == 4         # a loop at zero is starved, not yet dead
+
+
+def test_thin_keeps_each_quantum_of_release_and_ambient_with_probability_one_half_and_books_the_rest():
+    p = Params(T=300, n0=0, ambient=40, flow_decay=0.0, n_in=3)           # no loops and no decay: the pools hold what was kept
+    sub = make_substrate(p, SEEDS[0])
+    offered = 40 * 300 + p.rel_q * len(sub.ev_cell)
+    whole = finish(World(sub, "R"))
+    assert int(whole.f.sum()) == offered                                   # an unthinned world keeps everything
+    f = finish(World(sub, "R").fork("thin", 0))
+    assert abs(int(f.f.sum()) - offered / 2) < 5 * (offered / 4) ** 0.5    # binomial sd = sqrt(offered / 4)
+    a = f.check_ledger()
+    dropped = offered - int(f.f.sum())
+    assert a["heat"] == int(sub.overflow_q.sum()) + len(sub.ev_cell) * (p.e - p.rel_q) + dropped      # what was not kept is in heat
+    n = finish(World(sub, "N").fork("thin", 0))
+    assert abs(int(n.f.sum()) - 40 * 300 / 2) < 5 * (40 * 300 / 4) ** 0.5  # N has no release to thin, but its ambient flow is thinned
+
+
+def test_shift_moves_every_release_site_half_the_lattice_along_the_rows():
+    p = Params(T=120, n0=0, ambient=0, flow_decay=0.0, geo=0.6)
+    sub = make_substrate(p, SEEDS[0])
+    a = finish(World(sub, "R"))
+    b = finish(World(sub, "R").fork("shift", 0))
+    assert a.f.sum() > 0 and b.f.sum() == a.f.sum()
+    assert (b.f == np.roll(a.f, p.L // 2, axis=0)).all() and not (b.f == a.f).all()
+    assert finish(World(sub, "N").fork("shift", 0)).f.sum() == 0                      # nothing to move in the heat arm
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -408,6 +657,6 @@ def test_free_flow_decays_to_heat():
 
 def test_params_reject_nonsense():
     for bad in (dict(rel_q=11), dict(L=2), dict(m=0), dict(kappa=1.5), dict(s_link=5), dict(s0=50, s_max=40),
-                dict(birth=True, s_div=5)):
+                dict(birth=True, s_div=5), dict(geo=1.0), dict(geo=-0.1)):
         with pytest.raises(ValueError):
             Params(**bad).validate()

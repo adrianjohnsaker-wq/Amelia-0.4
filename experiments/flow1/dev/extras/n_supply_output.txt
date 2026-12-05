@@ -1,0 +1,6 @@
+done in 55s
+heat arm N: runs with a loop alive at T, and mean lifetime (censored at T), 30 seeds per supply
+                   amb 4   amb 8   amb 12  amb 16
+n_in=2              0      32   0      51   0     116   0     811
+n_in=3              0      31   0      51   0     135   0     771
+n_in=4              0      31   0      51   0     111   0     928

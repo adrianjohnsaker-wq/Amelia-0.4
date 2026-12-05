@@ -1,0 +1,132 @@
+{
+ "rule": "SR-1",
+ "dev_only": true,
+ "params": {
+  "L": 8,
+  "e": 10,
+  "max_level": 5,
+  "init_level": 2,
+  "b": 0.25,
+  "gamma": 1.0,
+  "rel_q": 6,
+  "flow_decay": 0.2,
+  "n0": 8,
+  "s0": 20,
+  "s_max": 40,
+  "kappa": 0.5,
+  "m": 1,
+  "body_q": 0,
+  "link_on": true,
+  "s_link": 16,
+  "link_cost": 2,
+  "q_link": 0.05,
+  "birth": true,
+  "s_div": 30,
+  "birth_cost": 2,
+  "s_child": 10,
+  "q_birth": 0.02,
+  "T": 6000,
+  "geo": 0.6,
+  "cascade": 0.1,
+  "n_in": 3,
+  "ambient": 12
+ },
+ "chosen": {
+  "geo": 0.6,
+  "cascade": 0.1,
+  "n_in": 3,
+  "ambient": 12
+ },
+ "evidence": {
+  "geo": {
+   "0.4": 1.9321783036685036,
+   "0.6": 2.8244963302565695,
+   "0.8": 4.503376348779469
+  },
+  "cascade": {
+   "0.05": 0.09257716095612592,
+   "0.1": 0.1711545885419854,
+   "0.15": 0.23687214289210626,
+   "0.2": 0.29238303565373375
+  },
+  "supply": {
+   "n_in=2 ambient=4": 0.0,
+   "n_in=2 ambient=8": 0.0,
+   "n_in=2 ambient=12": 0.016666666666666666,
+   "n_in=2 ambient=16": 0.7,
+   "n_in=3 ambient=4": 0.0,
+   "n_in=3 ambient=8": 0.16666666666666666,
+   "n_in=3 ambient=12": 0.6,
+   "n_in=3 ambient=16": 0.9666666666666667,
+   "n_in=4 ambient=4": 0.4166666666666667,
+   "n_in=4 ambient=8": 0.8166666666666667,
+   "n_in=4 ambient=12": 0.95,
+   "n_in=4 ambient=16": 0.9833333333333333
+  }
+ },
+ "check_seeds": [
+  700501,
+  200
+ ],
+ "fork_h": 1000,
+ "fork_reps": 4,
+ "window": 500,
+ "rule_text": {
+  "version": "SR-1",
+  "reference_supply": {
+   "n_in": 3,
+   "ambient": 8
+  },
+  "geo_grid": [
+   0.4,
+   0.6,
+   0.8
+  ],
+  "hot_cold_min": 2.5,
+  "cascade_grid": [
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25
+  ],
+  "follow_excess_min": 0.15,
+  "branching_max": 0.8,
+  "supply_grid": {
+   "n_in": [
+    2,
+    3,
+    4
+   ],
+   "ambient": [
+    4,
+    8,
+    12,
+    16
+   ]
+  },
+  "alive_range": [
+   0.5,
+   0.85
+  ],
+  "alive_target": 0.65,
+  "substrate_seeds": [
+   700001,
+   100
+  ],
+  "supply_seeds": [
+   700001,
+   60
+  ],
+  "check_seeds": [
+   700501,
+   200
+  ],
+  "fork_h": 1000,
+  "fork_reps": 4,
+  "window": 500
+ },
+ "seconds": 248.2,
+ "numpy": "2.5.3",
+ "correction": "The first write of this file chose n_in=2, ambient=16. In the 60 selection seeds arm R had a loop alive at the horizon in 0.70 of them at n_in=2/ambient=16 and in 0.60 at n_in=3/ambient=12, so the two are exactly 0.05 from the target 0.65, and rounding error in the subtraction (0.7-0.65 is a hair smaller than 0.65-0.6), not the rule, picked the first. The rule's own tie-break (lower ambient, then lower n_in) gives n_in=3, ambient=12. The comparison was corrected (distances rounded to 9 places, and tested in test_flow1_probe.py) and the choice recomputed from the evidence stored here, on 5 December 2026, before any run at the frozen setting on check seeds."
+}

@@ -1,0 +1,3 @@
+done in 117s
+geo=0.0 cascade=0    alive at T  R  56  S  63 | R-S mean  -100.2 (SE 205.2) R longer 31 shorter 34 p=0.6257
+geo=0.6 cascade=0    alive at T  R  78  S  64 | R-S mean  +120.5 (SE 206.2) R longer 28 shorter 19 p=0.5617

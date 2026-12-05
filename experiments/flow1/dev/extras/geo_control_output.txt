@@ -1,0 +1,9 @@
+22:06:18
+done in 580s
+geo=0.0  alive at T  R  52  S  61  P  65 | R-S mean  -393.2 (SE 229.3) R longer 28 shorter 41 p=0.0896 | R-P mean  -486.2 (SE 221.1) p=0.030
+geo=0.3  alive at T  R  57  S  58  P  54 | R-S mean  -106.0 (SE 223.9) R longer 33 shorter 34 p=0.6370 | R-P mean   +53.9 (SE 219.3) p=0.806
+geo=0.6  alive at T  R  75  S  57  P  70 | R-S mean  +398.1 (SE 226.7) R longer 38 shorter 19 p=0.0817 | R-P mean    -5.5 (SE 189.2) p=0.977
+geo=0.8  alive at T  R  73  S  55  P  85 | R-S mean  +351.9 (SE 237.1) R longer 41 shorter 19 p=0.1412 | R-P mean  -296.3 (SE 196.5) p=0.136
+22:15:59
+
+[exited with code 0]

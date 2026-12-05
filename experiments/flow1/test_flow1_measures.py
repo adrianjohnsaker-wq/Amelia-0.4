@@ -5,6 +5,7 @@ Run from this directory:   python3 -m pytest -q -p no:cacheprovider test_flow1_m
 import math
 import os
 import sys
+from math import comb
 from types import SimpleNamespace
 
 import numpy as np
@@ -123,3 +124,159 @@ def test_rank_correlation_on_known_cases():
     # ties share their average rank: ranks [0.5, 0.5, 2, 3] against [0, 1, 2, 3] give 4.5 / sqrt(4.5 * 5)
     assert fx.rank_correlation([1, 1, 2, 3], [1, 2, 3, 4]) == pytest.approx(4.5 / math.sqrt(22.5), abs=1e-12)
     assert math.isnan(fx.rank_correlation([1, 1, 1], [1, 2, 3]))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# lifetime and the paired comparison
+# ---------------------------------------------------------------------------------------------------------------------------
+
+def test_lifetime_is_the_first_empty_tick_or_the_horizon():
+    assert fx.lifetime([3, 2, 1, 0, 0]) == 3
+    assert fx.lifetime([3, 2, 1, 1, 1]) == 5                 # a loop alive at the end: censored at the horizon
+    assert fx.lifetime([0, 0, 0]) == 0
+
+
+def test_signflip_test_exact_cases_worked_by_hand():
+    r = fx.signflip_test([1.0] * 10)
+    assert r["p"] == pytest.approx(1 / 1024) and r["exact"] and r["positive"] == 10 and r["negative"] == 0
+    assert fx.signflip_test([1.0] * 10, "two-sided")["p"] == pytest.approx(2 / 1024)
+    assert fx.signflip_test([1.0] * 10, "less")["p"] == 1.0
+    assert fx.signflip_test([0, 0, 0])["p"] == 1.0
+    z = fx.signflip_test([1.0] * 9 + [0.0])
+    assert z["p"] == pytest.approx(1 / 512) and z["n_nonzero"] == 9 and z["n"] == 10       # a zero carries no sign: it is left out of the flipping
+    # d = [3, -1, 1]: the sums over the 8 sign patterns of (3, 1, 1) are 5, 3, 3, 1, -1, -3, -3, -5, and the observed sum is 3
+    assert fx.signflip_test([3, -1, 1])["p"] == pytest.approx(3 / 8)
+    assert fx.signflip_test([3, -1, 1], "two-sided")["p"] == pytest.approx(6 / 8)
+    with pytest.raises(ValueError):
+        fx.signflip_test([1.0, 2.0], "sideways")
+
+
+def test_signflip_test_monte_carlo_never_reports_a_p_value_of_zero():
+    r = fx.signflip_test([1.0] * 20, "greater", n_mc=1000)             # 20 non-zero differences: past the exact limit, so Monte Carlo
+    assert not r["exact"] and r["p"] == pytest.approx(1 / 1001)       # no flip pattern as extreme was drawn: (0 + 1) / (1000 + 1), not 0
+
+
+def test_signflip_test_monte_carlo_agrees_with_the_binomial_value():
+    d = [1.0] * 25 + [-1.0] * 15                             # the sum of 40 random signs is 2k - 40 with k ~ Binomial(40, 1/2); observed 10
+    exact = sum(comb(40, k) for k in range(25, 41)) / 2 ** 40
+    r = fx.signflip_test(d, "greater", n_mc=100000)
+    assert not r["exact"] and abs(r["p"] - exact) < 0.005
+    two = fx.signflip_test(d, "two-sided", n_mc=100000)
+    assert abs(two["p"] - 2 * exact) < 0.01
+    assert r["mean"] == pytest.approx(0.25) and r["n"] == 40
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the viability index
+# ---------------------------------------------------------------------------------------------------------------------------
+
+def test_viability_index_profile_and_breadth_on_a_made_up_fork_table():
+    forks = {"none": [True] * 4, "cull": [True, True, False, False], "starve": [True] * 4, "thin": [False] * 4,
+             "shift": [True, False, False, False]}
+    v = fx.viability_index(forks)
+    assert v["profile"]["cull"] == 0.5 and v["profile"]["shift"] == 0.25 and v["base"] == 1.0
+    assert v["vi"] == pytest.approx((0.5 + 1.0 + 0.0 + 0.25) / 4)           # "none" is the baseline, not part of the index
+    assert v["breadth"] == 2                                                 # cull (0.5) and starve (1.0) reach one half; thin and shift do not
+
+
+def test_classes_by_viability_and_the_threshold_proposal():
+    assert fx.classify_v(False, 1.0, 0.8) == "extinct"
+    assert fx.classify_v(True, 0.8, 0.8) == "creative" and fx.classify_v(True, 0.79, 0.8) == "captured"
+    assert fx.suggest_tau_v([0.0, 0.25, 0.5, 0.75, 1.0], q=0.5) == (0.5, 5)
+    assert fx.suggest_tau_v([float("nan"), 0.4], q=0.9) == (0.4, 1)
+    assert fx.suggest_tau_v([], 0.9) == (None, 0)
+
+
+def _place_control(arm, m=6):
+    """Nine loops in the three hot rows of a lattice whose breakdowns are almost all in those rows, with no ambient flow: in arm R the
+    loops live on the release at their own cells, so moving the release half the lattice away must kill them and nothing else must."""
+    p = fm.Params(T=600, n_in=5, ambient=0, geo=0.95, n0=0, kappa=0.5)
+    w = fm.World(fm.make_substrate(p, 700003), arm)
+    w.reset_loops({r * 8 + c: 30 for r in (7, 0, 1) for c in (1, 4, 6)})
+    for _ in range(200):
+        w.step()
+    assert w.occ.sum() == 9
+    return fx.viability_index(fm.run_forks(w, fm.PERTURBATIONS, m=m))
+
+
+def _plain_control(**kw):
+    p = fm.Params(T=300, n0=0, **kw)
+    w = fm.World(fm.make_substrate(p, 700003), "R")
+    w.reset_loops({r * 8 + c: 30 for r in range(0, 8, 2) for c in range(0, 8, 2)})
+    for _ in range(100):
+        w.step()
+    return fx.viability_index(fm.run_forks(w, fm.PERTURBATIONS, m=4))
+
+
+def test_viability_controls_with_a_known_answer():
+    doomed = _plain_control(n_in=3, ambient=8, kappa=0.0)                      # nothing can be captured: no loop outlives its store
+    assert doomed["vi"] == 0.0 and doomed["base"] == 0.0 and doomed["breadth"] == 0
+    rich = _plain_control(n_in=4, ambient=100, kappa=0.5)                      # a flow far above need: nothing kills it
+    assert rich["vi"] == 1.0 and rich["base"] == 1.0 and rich["breadth"] == 4
+    # a population that lives on a flow at one place: the undisturbed future is safe, moving the flow away kills it, and so the profile shows it
+    r, s = _place_control("R"), _place_control("S")
+    assert r["profile"]["none"] >= 0.9 and r["profile"]["shift"] <= 0.1 and r["profile"]["thin"] >= 0.9
+    # S releases at uniform sites, so shifting them changes nothing that matters; the same loops are instead short of flow when it is halved
+    assert s["profile"]["shift"] >= 0.9 and s["profile"]["thin"] <= 0.2
+
+
+def test_run_measures_records_lifetime_and_the_viability_index_of_a_forked_run():
+    p = fm.Params(T=600, ambient=8, n_in=3, birth=True, q_birth=0.05, geo=0.6, cascade=0.1)
+    sub = fm.make_substrate(p, 700002)
+    run = fm.run_arm(sub, "R", fork_at=450, m=2)
+    out = fx.run_measures(run, sub, window=200)
+    assert out["lifetime"] == fx.lifetime(run.series["n_alive"]) == 600
+    assert run.forks is not None and set(out["vi_profile"]) == set(fm.PERTURBATIONS) and 0.0 <= out["vi"] <= 1.0
+    assert out["fork_at"] == 450 and out["n_alive_t0"] == int(run.series["n_alive"][449])
+    plain = fx.run_measures(fm.run_arm(sub, "R"), sub, window=200)
+    assert "vi" not in plain and plain["lifetime"] == 600
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# substrate descriptors for the selection rule
+# ---------------------------------------------------------------------------------------------------------------------------
+
+def test_substrate_stats_on_a_hand_built_substrate():
+    sub = SimpleNamespace(params=fm.Params(L=4, T=5, n0=0), ev_ptr=np.arange(6), ev_cell=np.array([0, 1, 10, 10, 2]))
+    st = fx.substrate_stats(sub)
+    # one event per tick, at cells 0, 1, 10, 10, 2. Of the four that have a previous tick: the event at cell 1 has a neighbour (cell 0)
+    # that broke the tick before; the one at cell 10 has none (cell 1 is not next to it); the second one at cell 10 follows only a break
+    # of its own cell, which is not a neighbour; the one at cell 2 has none (cell 10 is not next to it). So 1 of 4.
+    assert st["follow"] == pytest.approx(0.25)
+    assert st["per_tick"] == pytest.approx(1.0) and st["fano"] == pytest.approx(0.0)
+    # rows 0 (cos 1) and 2 (cos -1) are the hot and the cold row; rows 1 and 3 are neither. Three events in row 0 (cells 0, 1, 2), two in row 2.
+    assert st["hot_cold"] == pytest.approx(1.5)
+
+
+def test_substrate_stats_respond_to_geography_and_to_the_cascade_separately():
+    base = dict(T=3000, n_in=3, ambient=8)
+    flat = fx.substrate_stats(fm.make_substrate(fm.Params(**base), 700001))
+    hilly = fx.substrate_stats(fm.make_substrate(fm.Params(geo=0.8, **base), 700001))
+    cascading = fx.substrate_stats(fm.make_substrate(fm.Params(cascade=0.15, **base), 700001))
+    assert 0.85 < flat["hot_cold"] < 1.2 and abs(flat["follow_excess"]) < 0.03 and 2.9 < flat["per_tick"] < 3.1
+    assert hilly["hot_cold"] > 3.0 and abs(hilly["follow_excess"]) < 0.03          # geography does not look like a cascade
+    assert cascading["follow_excess"] > 0.15 and 0.85 < cascading["hot_cold"] < 1.2        # and a cascade does not look like geography
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# G5 as a gate
+# ---------------------------------------------------------------------------------------------------------------------------
+
+def test_first_difference_series_bins_the_differences_and_refuses_unusable_input():
+    x = np.cumsum(np.tile([1, 2, 3, 4], 300))
+    s = fx.first_difference_series(x, window=1000)
+    assert len(s) == 1000 and set(s.tolist()) == {0, 1, 2, 3} and np.bincount(s).tolist() == [250] * 4
+    assert fx.first_difference_series(np.arange(500), window=1000) is None          # too short
+    assert fx.first_difference_series(np.arange(2000), window=1000) is None         # the differences do not vary
+
+
+def test_g5_gate_passes_a_correct_measure_and_fails_when_nothing_is_planted_or_series_are_too_few():
+    rng = np.random.default_rng(3)
+    series = [_markov(1000, rng) for _ in range(40)]
+    g = fx.g5_gate(series)
+    assert g["evaluated"] and g["n"] == 32 and g["planted"] >= 28 and g["noise"] <= 4 and g["passed"] is True
+    nothing = fx.g5_gate(series, q=0.0)                      # nothing planted: the "planted" series are noise, which cannot be found
+    assert nothing["evaluated"] and nothing["planted"] < 28 and nothing["passed"] is False
+    few = fx.g5_gate(series[:20])
+    assert few["evaluated"] is False and few["passed"] is None and few["n_usable"] == 20
+    assert fx.g5_gate([None] * 5 + series[:31])["evaluated"] is False                # unusable entries are skipped, 31 are not 32

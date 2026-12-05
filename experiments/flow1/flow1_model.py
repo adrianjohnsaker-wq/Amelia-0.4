@@ -23,9 +23,13 @@ One tick, in this order (the contract that test G0 checks):
   4. release  of each freed e, rel_q go to the flow and e - rel_q to heat. WHERE they enter the flow is the arm:
                 R  at the cell that broke down;
                 N  nowhere: all e go to heat (rel_q is taken as 0);
-                S  at the cell of another breakdown event of the same run (the sites are permuted over the whole run, so every
-                   site receives, over the run, exactly the energy it would have received in R; the times are unchanged; and
-                   no event is released at its own site).
+                S  at a cell drawn uniformly over the lattice, independently for each event: the same energy at the same times as
+                   R, but where it is released says nothing about where the breakdown was, and the per-site totals are not kept.
+                   This is the arm that tests PLACE.
+                P  (a diagnostic, not one of the three arms; it was S in the first version of this module) at the cell of another
+                   breakdown event of the same run: the sites are permuted over the whole run, so every site receives, over the run,
+                   exactly the energy it would have received in R, at the same times, and no event is released at its own site.
+                   This tests PAIRING of a release with its breakdown, which is not the same thing as place.
   5. uptake   every loop captures quanta from the pools of its own cell and its four neighbours. A quantum is captured with
               probability kappa per claimant; a quantum claimed by several loops goes to one of them uniformly.
   6. cap      store above s_max is lost to heat.
@@ -45,28 +49,46 @@ Revisions to the design note's candidate model, all switchable and all recorded 
   births    the note's loops can only die. births = True lets the population renew. births = False is the note as written.
   The note's "ceiling on total bound energy" is realised cell by cell (max_level); its sum is the total ceiling.
   The note's K (top form level) is called max_level here, because the note also uses K for the retention count in G6.
+  geo       (revision R2) geography. The influx is not uniform: a raise is offered to a cell with weight 1 + geo*cos(2*pi*row/L), so
+            the rows near row 0 receive more and the rows near row L/2 less, and breakdown follows the form, so the events cluster in
+            the same rows. geo = 0 is the first version and reproduces its substrates and its R, N and permutation runs bit for bit.
+            The ambient flow stays uniform.
 
-Randomness: numpy Generator(PCG64) streams from SeedSequence([seed, stream]); no stream is shared between the substrate, the
-displacement, the initial placement and the loops. Every arm of a seed reads the same substrate and starts its loop stream
-from the same state. Bit-for-bit repeats are only claimed for a fixed numpy version.
+Forks (for the viability index). World.fork(kind, replicate) copies the whole state at the current tick, gives the copy its own loop
+stream, and perturbs it:
+  cull    every loop is lost with probability 1/2 (store to heat; body to heat, or to the flow at its cell if `recycle` is on)
+  starve  every store is halved, rounded down; what is removed goes to heat
+  thin    from then on each quantum of release and of ambient flow is kept with probability 1/2; the rest goes to heat
+  shift   from then on every release site is moved L//2 rows along the lattice
+Every perturbation keeps the accounts exact: what leaves a store or a flow enters heat, so the total is unchanged. A fork never
+touches the world it was copied from, and fork("none") without a replicate number is an exact continuation of it.
+
+Randomness: numpy Generator(PCG64) streams from SeedSequence([seed, stream, ...]); no stream is shared between the substrate, the
+displacement, the initial placement, the loops, the uniform release sites and the forks. Every arm of a seed reads the same
+substrate and starts its loop stream from the same state. Bit-for-bit repeats are only claimed for a fixed numpy version.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 from dataclasses import dataclass, replace
 
 import numpy as np
 
-ARMS = ("R", "N", "S")
-_S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS = 0, 1, 2, 3
+ARMS = ("R", "N", "S")                       # the three arms of the design
+ALL_ARMS = ARMS + ("P",)                     # P, the permutation arm of the first version, is kept as a diagnostic
+_S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS, _S_UNIFORM, _S_FORK = 0, 1, 2, 3, 4, 5
+PERTURBATIONS = ("none", "cull", "starve", "thin", "shift")
+BATTERY = PERTURBATIONS[1:]                  # the perturbations the viability index is taken over; "none" is its baseline and is
+                                             # forked too, so a run that is forked has five kinds of fork
 FIELD = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))          # a loop's receptive field: its cell and the four neighbours
 NEIGHBOURS = ((-1, 0), (1, 0), (0, -1), (0, 1))
 SERIES = ("n_alive", "total_store", "n_assem", "largest", "released", "uptake", "deaths", "births", "formed",
           "flow_total", "heat", "held")
 
 
-def _rng(seed, stream):
-    return np.random.Generator(np.random.PCG64(np.random.SeedSequence([int(seed), int(stream)])))
+def _rng(seed, *stream):
+    return np.random.Generator(np.random.PCG64(np.random.SeedSequence([int(seed)] + [int(s) for s in stream])))
 
 
 @dataclass(frozen=True)
@@ -77,6 +99,7 @@ class Params:
     max_level: int = 5         # top form level (the design note's K)
     init_level: int = 2        # every cell starts here
     n_in: int = 2              # form-level raises per tick (the constant influx to the cells, n_in*e quanta)
+    geo: float = 0.0           # geography of the influx: a raise lands on a cell with weight 1 + geo*cos(2*pi*row/L); 0 is uniform
     b: float = 0.25            # breakdown probability at the top level
     gamma: float = 1.0         # steepness of the rise with level
     cascade: float = 0.0       # added breakdown probability per neighbour that broke down on the previous tick
@@ -124,6 +147,7 @@ class Params:
         need(self.n_in >= 0 and self.ambient >= 0, "influx quantities must be non-negative")
         for name in ("b", "cascade", "flow_decay", "kappa", "q_link", "q_birth"):
             need(0.0 <= getattr(self, name) <= 1.0, name + " must lie in [0, 1]")
+        need(0.0 <= self.geo < 1.0, "geo must lie in [0, 1) so that every cell can receive influx")
         need(self.gamma > 0, "gamma must be positive")
         need(0 <= self.n0 <= self.N, "n0 must lie in 0..N")
         need(self.m >= 1, "m must be at least 1, or loops could not die")
@@ -149,7 +173,8 @@ class Substrate:
     params: Params
     ev_ptr: np.ndarray        # events of tick t are ev_cell[ev_ptr[t]:ev_ptr[t+1]]
     ev_cell: np.ndarray       # flat cell index of each breakdown event
-    disp_cell: np.ndarray     # the site arm S releases at, event by event
+    perm_cell: np.ndarray     # the site arm P releases at, event by event (the event sites, permuted over the run)
+    unif_cell: np.ndarray     # the site arm S releases at, event by event (uniform over the lattice, independent of ev_cell)
     amb_ptr: np.ndarray
     amb_cell: np.ndarray      # one quantum each
     overflow_q: np.ndarray    # quanta lost at the ceiling, per tick
@@ -158,7 +183,16 @@ class Substrate:
     start_cells: np.ndarray   # where the loops start
     bound0: int
     digest: str
-    n_unmoved: int = 0        # events whose displaced site is still their own (0 unless one site holds over half the events)
+    n_unmoved: int = 0        # events whose permuted site (arm P) is still their own (0 unless one site holds over half the events)
+
+
+def influx_weights(p: Params):
+    """Probability that one raise of the influx lands on each cell: uniform when geo = 0, otherwise proportional to
+    1 + geo*cos(2*pi*row/L) with row = cell // L (the hot rows are those near row 0, the cold rows those near row L/2)."""
+    if p.geo == 0.0:
+        return np.full(p.N, 1.0 / p.N)
+    w = 1.0 + p.geo * np.cos(2.0 * np.pi * (np.arange(p.N) // p.L) / p.L)
+    return w / w.sum()
 
 
 def displace(cells, rng, max_rounds=400):
@@ -196,9 +230,16 @@ def make_substrate(p: Params, seed: int) -> Substrate:
         for j, (dx, dy) in enumerate(NEIGHBOURS):
             nbr[c, j] = ((x + dx) % p.L) * p.L + (y + dy) % p.L
     prev = np.zeros(N, dtype=np.int64)
+    if p.geo:
+        cdf = np.cumsum(influx_weights(p))
+        cdf[-1] = 1.0
     for t in range(T):
         if p.n_in:
-            cnt = np.bincount(rng.integers(0, N, size=p.n_in), minlength=N)
+            if p.geo:
+                hit = np.minimum(np.searchsorted(cdf, rng.random(p.n_in), side="right"), N - 1)
+            else:
+                hit = rng.integers(0, N, size=p.n_in)                  # the first version's draw, unchanged
+            cnt = np.bincount(hit, minlength=N)
             add = np.minimum(cnt, p.max_level - k)
             k += add
             overflow[t] = int((cnt - add).sum()) * p.e
@@ -218,15 +259,18 @@ def make_substrate(p: Params, seed: int) -> Substrate:
         mean_level[t] = k.mean()
     ev_cell = np.concatenate(ev_chunks).astype(np.int64) if ev_chunks else np.empty(0, np.int64)
     amb_cell = np.concatenate(amb_chunks).astype(np.int64) if amb_chunks else np.empty(0, np.int64)
-    disp_cell = displace(ev_cell, rng_disp)
+    perm_cell = displace(ev_cell, rng_disp)
+    unif_cell = _rng(seed, _S_UNIFORM).integers(0, N, size=len(ev_cell)).astype(np.int64)
     start = np.sort(rng_place.choice(N, size=p.n0, replace=False)).astype(np.int64) if p.n0 else np.empty(0, np.int64)
     h = hashlib.sha256()
-    arrays = (ev_ptr, ev_cell, disp_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start)
+    # the first version's arrays come first and in their old order, the uniform sites last: a test recomputes the old digest from
+    # the first nine to show that geo = 0 leaves them as they were
+    arrays = (ev_ptr, ev_cell, perm_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start, unif_cell)
     for a in arrays:
         h.update(np.ascontiguousarray(a).tobytes())
         a.setflags(write=False)               # no arm may change what every arm shares
-    return Substrate(seed, p, ev_ptr, ev_cell, disp_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start,
-                     p.e * p.init_level * N, h.hexdigest(), int((disp_cell == ev_cell).sum()))
+    return Substrate(seed, p, ev_ptr, ev_cell, perm_cell, unif_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start,
+                     p.e * p.init_level * N, h.hexdigest(), int((perm_cell == ev_cell).sum()))
 
 
 # --------------------------------------------------------------------------------------------------------------------------
@@ -235,12 +279,15 @@ def make_substrate(p: Params, seed: int) -> Substrate:
 
 class World:
     def __init__(self, sub: Substrate, arm: str):
-        if arm not in ARMS:
-            raise ValueError("arm must be one of " + repr(ARMS))
+        if arm not in ALL_ARMS:
+            raise ValueError("arm must be one of " + repr(ALL_ARMS))
         p = sub.params
         self.p, self.sub, self.arm = p, sub, arm
         L = p.L
         self.rng = _rng(sub.seed, _S_LOOPS)
+        self.sites = {"R": sub.ev_cell, "S": sub.unif_cell, "P": sub.perm_cell}.get(arm)      # N releases nowhere
+        self.thin = 1.0           # perturbations, set only on a fork: the share of future release and ambient flow that is kept,
+        self.shift = 0            # and the number of cells added (mod N) to every release site
         self.t = 0
         self.f = np.zeros((L, L), np.int64)
         self.occ = np.zeros((L, L), bool)
@@ -304,13 +351,15 @@ class World:
         n_ev = b - a
         c, d = int(sub.amb_ptr[t]), int(sub.amb_ptr[t + 1])
         if d > c:
-            fv += np.bincount(sub.amb_cell[c:d], minlength=N)
+            fv += self._thinned(np.bincount(sub.amb_cell[c:d], minlength=N))
         # 4: release
         rel = 0 if self.arm == "N" else p.rel_q
         released = n_ev * rel
         if released:
-            sites = (sub.ev_cell if self.arm == "R" else sub.disp_cell)[a:b]
-            fv += np.bincount(sites, minlength=N) * rel
+            sites = self.sites[a:b]
+            if self.shift:
+                sites = (sites + self.shift) % N
+            fv += self._thinned(np.bincount(sites, minlength=N) * rel)
         self.heat += n_ev * p.e - released
         # 5: uptake
         uptake = self._uptake() if (p.kappa > 0 and self.occ.any() and self.f.any()) else 0
@@ -345,6 +394,66 @@ class World:
         ser["heat"][t] = self.heat
         ser["held"][t] = int(self.s.sum()) + p.body_q * n_alive
         self.t = t + 1
+
+    # ---- forks: a copy of the world at this tick, perturbed ---------------------------------------------------------------
+    def _thinned(self, deposit):
+        """What reaches the pools of a deposit: all of it, unless this world is a thinned fork, whose dropped quanta go to heat."""
+        if self.thin >= 1.0:
+            return deposit
+        kept = self.rng.binomial(deposit, self.thin)
+        self.heat += int((deposit - kept).sum())
+        return kept
+
+    def _kill(self, mask):
+        """Remove the loops in `mask` at once. Stores go to heat; a body goes to heat or, with `recycle`, to the flow at its cell,
+        exactly as at a death by upkeep; the links of the dead dissolve."""
+        n = int(mask.sum())
+        if not n:
+            return 0
+        self.heat += int(self.s[mask].sum())
+        self.s[mask] = 0
+        if self.p.body_q:
+            if self.p.recycle:
+                self.f += mask.astype(np.int64) * self.p.body_q
+            else:
+                self.heat += n * self.p.body_q
+        self.occ &= ~mask
+        self._prune_links()
+        return n
+
+    def _clone(self):
+        w = object.__new__(World)
+        w.__dict__.update(self.__dict__)                   # the substrate, parameters and arm are shared: they are read-only
+        w.f, w.occ, w.s = self.f.copy(), self.occ.copy(), self.s.copy()
+        w.lnk = [a.copy() for a in self.lnk]
+        w.lb = [a.copy() for a in self.lb]
+        w.link_lifetimes = list(self.link_lifetimes)
+        w.series = {k: v.copy() for k, v in self.series.items()}
+        w.rng = copy.deepcopy(self.rng)
+        return w
+
+    def fork(self, kind="none", replicate=None):
+        """A copy of this world at this tick, perturbed as `kind` says (see the module docstring). `replicate` None keeps the loop
+        stream where it is, so fork("none") continues exactly as this world would; a number gives the copy a stream of its own
+        (the same seed, tick, kind and replicate always give the same stream). This world is not changed."""
+        if kind not in PERTURBATIONS:
+            raise ValueError("kind must be one of " + repr(PERTURBATIONS))
+        w = self._clone()
+        if replicate is not None:
+            w.rng = _rng(self.sub.seed, _S_FORK, self.t, PERTURBATIONS.index(kind), replicate)
+        if kind == "cull":
+            w._kill(w.occ & (w.rng.random(w.occ.shape) < 0.5))
+        elif kind == "starve":
+            half = w.s // 2
+            w.heat += int((w.s - half).sum())
+            w.s = half
+        elif kind == "thin":
+            w.thin = 0.5
+        elif kind == "shift":
+            w.shift = (self.p.L // 2) * self.p.L
+        if w._dirty:
+            w._relabel()
+        return w
 
     # ---- mechanisms -------------------------------------------------------------------------------------------------
     def _uptake(self):
@@ -509,13 +618,40 @@ class Run:
     link_open_ages: np.ndarray        # links still standing at the horizon: their age
     final: dict
     digest: str
+    forks: dict | None = None         # {kind: [did a loop survive to the horizon, one entry per replicate]} when forked (not hashed)
+    fork_at: int | None = None
 
 
-def run_arm(sub: Substrate, arm: str, check: bool = False) -> Run:
+def run_forks(world: World, kinds=PERTURBATIONS, m: int = 4, check: bool = False):
+    """From the present state of `world` (which is not changed), run m forks of each kind to the horizon. Returns
+    {kind: [True if a loop is alive at the horizon, per replicate]}. With check, the accounts are tested every tick of every fork."""
+    out = {}
+    for kind in kinds:
+        res = []
+        for j in range(m):
+            f = world.fork(kind, j)
+            if check:
+                f.check_ledger()
+            while f.t < f.p.T:
+                f.step()
+                if check:
+                    f.check_ledger()
+            res.append(bool(f.occ.any()))
+        out[kind] = res
+    return out
+
+
+def run_arm(sub: Substrate, arm: str, check: bool = False, fork_at: int | None = None, kinds=PERTURBATIONS, m: int = 4) -> Run:
+    """Run one arm to the horizon. With fork_at = t0, the state after t0 ticks is forked (m replicates of each kind) and the forks are
+    run to the horizon before the run goes on; the forks use streams of their own, so the run itself, and its digest, are the same
+    with or without them. No forks are made if no loop is alive at t0."""
     w = World(sub, arm)
+    forks = None
     if check:
         w.check_ledger()
     for _ in range(sub.params.T):
+        if fork_at is not None and w.t == fork_at and w.occ.any():
+            forks = run_forks(w, kinds, m, check)
         w.step()
         if check:
             w.check_ledger()
@@ -527,7 +663,7 @@ def run_arm(sub: Substrate, arm: str, check: bool = False) -> Run:
     h.update(life.tobytes())
     h.update(np.sort(ages).tobytes())
     final = dict(w.accounts(), n_alive=int(w.occ.sum()), n_assem=w.n_assem, largest=w.largest)
-    return Run(arm, sub.seed, sub.params, w.series, life, ages, final, h.hexdigest())
+    return Run(arm, sub.seed, sub.params, w.series, life, ages, final, h.hexdigest(), forks, fork_at)
 
 
 def run_arms(p: Params, seed: int, arms=ARMS, check: bool = False):

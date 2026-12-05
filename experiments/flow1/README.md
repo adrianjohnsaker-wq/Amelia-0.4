@@ -1,85 +1,334 @@
-# FLOW-1, stage 0 (5 December 2026): DEVELOPMENT ONLY
+# FLOW-1, stage 0, second version (5 December 2026): DEVELOPMENT ONLY
 
-Nothing in this folder is registered, sealed or evidence for a claim. No existing file in the repository was changed (git shows only
-this new folder), and nothing was committed or pushed. Seeds 700001–700999 are development seeds; a registered run must use others
-(`flow1_probe.py` refuses any seed outside that range).
+Nothing in this folder is registered, sealed or evidence for a claim. The first version (arms R, N and a permutation arm that was then
+called S) is committed and pushed as `c3c33f3`. This second version builds the operator's five decisions of 5 December on top of it; it
+is tested and probed on development seeds and is not committed. No existing file outside this folder was changed. Seeds 700001–700999
+are development seeds; a registered run must use others (`flow1_probe.py` refuses any seed outside that range).
+
+**Naming.** The first version's third arm, which permutes the run's breakdown sites, is now called **P** and kept as a diagnostic: it
+tests whether a release has to be paired with its own breakdown. **S** is now the arm that releases at uniform random sites: it tests
+place. Probe files written before the change are relabelled on reading, and findings 1–8 below (first version) say P where they used to
+say S.
 
 This is stage 0 of the design note "Virulence as released flow: design note for an experimental model" (a Claude Doc): a standalone
-model with neutral vocabulary, the gate tests for G0–G4, the measures, and a development probe. The vocabulary is form, release,
-flow, loop, link, assemblage, site and heat.
+model with neutral vocabulary, the gate tests for G0–G4, the measures, and a development probe. The vocabulary is form, release, flow,
+loop, link, assemblage, site and heat.
 
 ## Run it
 
 ```
-python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py      # 82 tests, about 6 s
-python3 mutation_check.py                                                          # 25 planted bugs against the suite, about 35 s
+python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py test_flow1_probe.py    # 157 tests, about 30 s
+python3 mutation_check.py                                                  # 93 planted bugs against the suite, about 6 minutes
+python3 flow1_probe.py select --out dev/frozen_params.json                 # the pre-declared rule SR-1 on the selection seeds (4 minutes)
+python3 flow1_probe.py primary --out dev/primary.json                      # the frozen setting on 200 check seeds, four arms (about 8 minutes)
+python3 flow1_probe.py primary-report dev/primary.json                     # P1, P2, viability index, class mix, G5 gate
+python3 flow1_probe.py g5gate dev/primary.json
+# the first version's sweeps (the files in dev/ were written by these; S in them is the permutation arm, shown as P)
 python3 flow1_probe.py sweep E --seeds 32 --T 6000 --window 1000 --out dev/confirm_E.json
-python3 flow1_probe.py show dev/sweep_A.json                                       # alive counts, loops, uptake per setting and arm
-python3 flow1_probe.py report dev/confirm_E.json --cg A                            # class counts under proposed thresholds
-python3 flow1_probe.py size dev/confirm_E.json                                     # reachable states against population size
-python3 flow1_probe.py contrasts dev/sweep_*.json dev/confirm_E.json              # R-minus-S contrasts, lifetimes
-python3 flow1_probe.py survival "E4 n_in=3 amb=24" --seeds 16 --T 24000            # does survival plateau?
-python3 flow1_probe.py g5 "E4 n_in=3 amb=24" --seeds 32 --T 6000 --window 1000 --difference     # measure controls
+python3 flow1_probe.py show dev/sweep_A.json                               # alive counts, loops, uptake per setting and arm
+python3 flow1_probe.py report dev/confirm_E.json --cg A                    # class counts under proposed thresholds (diagnostic now)
+python3 flow1_probe.py size dev/confirm_E.json                             # reachable states against population size
+python3 flow1_probe.py contrasts dev/sweep_*.json dev/confirm_E.json       # R-minus-P contrasts, lifetimes
+python3 flow1_probe.py survival "E4 n_in=3 amb=24" --seeds 16 --T 24000    # does survival plateau?
+python3 flow1_probe.py g5 "E4 n_in=3 amb=24" --seeds 32 --T 6000 --window 1000 --difference     # measure controls (first version)
 ```
 
 Environment of the development runs: Python 3.13.18, numpy 2.5.3. Bit-for-bit repeats are claimed only for a fixed numpy version.
-Most figures below are printed by one of the commands above from the files in `dev/` (`show dev/sweep_A.json` for finding 1, and the
-stored `dev/survival_E1.json` to `survival_E4.json` for finding 4). The measure controls (finding 6) are recomputed by the `g5`
-command, and the synthetic dependence rates come from `test_flow1_measures._flag_counts`.
+The figures of the first version below are printed by the sweep commands from the files in `dev/` (`show dev/sweep_A.json` for finding
+1, the stored `dev/survival_E1.json` to `survival_E4.json` for finding 4, the `g5` command for finding 6; the synthetic dependence
+rates come from `test_flow1_measures._flag_counts`). The figures of the second version come from `dev/frozen_params.json` (selection)
+and `dev/primary.json` (primary development run).
 
 | File | What it is |
 |---|---|
-| `flow1_model.py` | The model. Integer energy quanta, so the accounts balance exactly. The tick order is in its docstring. |
-| `flow1_measures.py` | Macro-states, reachable states, capture index, classes, new couplings, dependence (lagged information against 20 circular shifts), rank correlation. Proposes thresholds; sets none. |
-| `test_flow1.py` | G0–G4 and one hand-checked test per mechanism (71 tests). |
-| `test_flow1_measures.py` | The measures on cases with known answers (11 tests). |
-| `mutation_check.py` | Plants 25 deliberate bugs one at a time in a scratch copy of the model and runs `test_flow1.py` on each. |
-| `flow1_probe.py` | The development probe: sweeps, class report, survival curves, measure controls, and the summaries cited below. |
-| `dev/*.json` | The development outputs cited below. |
+| `flow1_model.py` | The model. Integer energy quanta, so the accounts balance exactly. The tick order is in its docstring. Geography, cascade, the four arms, and forks (`World.fork`, `run_forks`) for the viability index. |
+| `flow1_measures.py` | Lifetime, the paired sign-flip test, the viability index and its classes, substrate descriptors for the selection rule, first differences and the G5 gate, dependence (lagged information against 20 circular shifts). The first version's macro-states, reachable states, capture index and classes are kept as diagnostics. Proposes thresholds; sets none. |
+| `test_flow1.py` | G0–G4, one hand-checked test per mechanism, bit-for-bit reproduction of the first version at `geo = 0`, geography, S at uniform sites, and the forks and perturbations (125 tests). |
+| `test_flow1_measures.py` | The measures on cases with known answers, including viability controls and the G5 gate (23 tests). |
+| `test_flow1_probe.py` | The probe's decisions: the three SR-1 steps including the tie-break, the frozen-setting and seed refusals, relabelling of old files, the G5 series rule, and the primary run end to end on a tiny case (9 tests). |
+| `mutation_check.py` | Plants 93 deliberate bugs one at a time in a scratch copy of the model, the measures or the probe, and runs the tests on each. |
+| `flow1_probe.py` | The development probe: the first version's sweeps and summaries, and the second version's `select`, `primary`, `primary-report` and `g5gate`. |
+| `dev/*.json` | The development outputs cited below. `frozen_params.json` is the frozen setting with its evidence; `primary.json` is the primary development run; `geo_control.json`, `cascade_control.json` and `n_supply.json` are the data of the controls below. |
+| `dev/extras/` | Four small descriptive scripts run after the primary run, each with its printed output beside it (`*_output.txt`): `geo_control.py`, `cascade_control.py` and `n_supply.py` state their question and, where there is one, their prediction in the docstring before they were run; `where_loops_sit.py` is a plain description. They are outside the pre-declared analysis and are not covered by the tests. |
 
 ## The model in brief
 
-A torus of L×L cells. Each cell holds a form level and so a bound energy. A constant influx raises form at random cells; a cell that
-is full sends the surplus to heat. Each tick a cell may lose a level, with a probability that rises with its level, and the freed
-energy is split: `rel_q` of every `e` quanta go to the flow at a site, the rest to heat. Which site is the arm. R: the cell that
-broke down. N: no site (all to heat). S: the site of another breakdown event of the same run (the sites are permuted over the whole
-run, so every site gets over the run exactly the energy it gets in R, at the same times, and no event is released at its own site).
+A torus of L×L cells (8×8). Each cell holds a form level and so a bound energy. A constant influx raises form at random cells, with a
+weight 1 + `geo`·cos(2π·row/L): the rows near row 0 receive more and the rows near row L/2 less (the geography; `geo = 0` is the first
+version, bit for bit). A cell that is full sends the surplus to heat. Each tick a cell may lose a level, with probability
+`b`·(k/K)^`gamma` plus `cascade` for each neighbouring cell that lost a level on the previous tick (the cascade), and the freed energy
+is split: `rel_q` of every `e` quanta go to the flow at a site, the rest to heat. Which site is the arm.
+
+| Arm | Where the released energy goes | What it tests |
+|---|---|---|
+| R | The cell that broke down. | The full theory. |
+| N | Nowhere: all to heat. | Loss of form without virulence. |
+| S | A cell drawn uniformly over the lattice, independently for each event. Same energy at the same times as R; the per-site totals are not kept. | Place. |
+| P (diagnostic) | The site of another event of the same run (permuted over the whole run): every site gets over the run what it gets in R, at the same times, and no event is released at its own site. | Pairing of a release with its own breakdown. |
+
 Loops sit on cells, capture flow from their cell and its four neighbours, pay upkeep, may link to a neighbour at a cost (linked loops
-form an assemblage and share stores), and die when they cannot pay. The substrate (influx, breakdown, ambient flow, start) is generated
-once per seed and is read-only to the arms, so every arm loses the same form at the same times by construction.
+form an assemblage and share stores), place a child on an empty neighbouring cell when rich (births), and die when they cannot pay.
+The substrate (influx, breakdown, ambient flow, start) is generated once per seed and is read-only to the arms, so every arm loses the
+same form at the same times by construction.
+
+**Forks.** `World.fork(kind, replicate)` copies the whole state at the current tick, gives the copy its own random stream, and
+perturbs it. `cull`: every loop is lost with probability ½. `starve`: every store is halved, rounded down. `thin`: from then on each
+quantum of release and of ambient flow is kept with probability ½. `shift`: from then on every release site moves half the lattice along
+the rows. `none` is an exact continuation (the same stream), so a fork without a replicate number reproduces the run it was taken from.
+Every perturbation books what it removes to heat, so the accounts stay exact.
+
+## Outcome and measures of the second version
+
+**Lifetime (P1, P2).** The first tick with no loop alive, or the horizon T if one is alive at the end. It is censored at T, so its mean
+over seeds is the restricted mean lifetime and depends on T. Nothing is born from an empty lattice, so the first empty tick is the last.
+Both primaries are paired by seed and tested by a sign-flip randomisation test on the per-seed difference: exact when at most 16
+differences are non-zero, otherwise 200,000 random sign patterns with the +1 correction; zero differences carry no sign and are left
+out of the flipping. P1 is R against N, one-sided (R longer). P2 is R against S, two-sided. R against P is a diagnostic.
+
+**Viability index (the capture-versus-creative claim).** At a fork tick t0 = T − h (h = 1,000) each run is copied under each of the
+four perturbations, four replicates each, and under `none`. Persistence is a loop alive at T. The index (VI) is the mean over the four
+perturbations of the share of replicates that persist; `base` is the share under `none`; `breadth` is the number of perturbations
+survived in at least half the replicates; the profile is the share per perturbation. Among runs with a loop alive at T a run is
+*creative* when VI is at or above τ_v and *captured* when it is below it, and *extinct* when no loop is alive. τ_v is proposed (not set)
+at the 90th percentile of the VI of the surviving N runs, and only when at least 20 such runs exist. This is a viability margin in the
+sense of Aubin's viability theory, read in four fixed directions at one fixed distance each; "capture basin" in that literature is not
+Deleuze and Guattari's capture.
+
+Known-answer controls (`test_viability_controls_with_a_known_answer`): a population that cannot capture anything has VI 0 and breadth 0;
+one on a flow far above its need has VI 1 and breadth 4; a population living on a flow at one place has `shift` 0 and `thin` 1 in R and
+`shift` 1 and `thin` 0 in S, with the same VI of 0.725, so the profile and not the scalar shows which disturbance is fatal.
+
+Limits that the operator should know.
+1. **VI conflates robustness with abundance.** More loops make a cull survivable. The size check printed by `primary-report` (rank
+   correlation of VI with the number of loops at the fork tick) is the evidence for how much this matters at the chosen setting.
+2. **The scalar hides which disturbance is fatal.** The profile is the substantive object; VI is its mean.
+3. **R against N on VI is confounded with supply**: R has more flow than N by construction. R against S has equal energy, so the VI
+   contrast between them is not an abundance effect. `shift` is a no-op in expectation for N (nothing to move) and for S (uniform sites),
+   so a lower `shift` entry in R than in S means R's population became dependent on the place of its release, which is capture by place,
+   not general fragility.
+4. **Conditioning on a loop alive at t0 is a selection effect**, and it is applied separately in each arm.
+5. The disturbances, their strength (one half each), h and the number of replicates are researcher choices. They are mine, made to
+   satisfy "viability based", and need the operator's confirmation before a registration is drafted.
+
+**Dependence and G5.** Dependence is computed on first differences of the population's total store over the last 1,000 ticks, in four
+quantile bins, flagged when the lagged information (lags 1–8) exceeds that of all 20 circular shifts. G5 plants a coupling of strength
+0.2 at lag 3 in 32 usable R series, using another run's series as the unrelated filler and as the noise control, and passes when at
+least 28 of 32 planted and at most 4 of 32 noise series are flagged. A usable series is one with a loop alive throughout the window and
+differences that vary. With fewer than 32 usable series the gate is not evaluated (`passed` is `None`), which is a finding about the
+design and not a pass.
 
 ## Gate status
 
 | Gate | Status |
 |---|---|
 | G0 bookkeeping | Tested: one update per tick; influx, ambient and release counts match the design every tick. |
-| G1 repeat | Tested in process and in fresh processes with different hash seeds; the substrate is read-only to the arms. |
-| G2 conservation | Tested exactly (integers, tolerance zero) every tick, for nine parameter variants and all three arms; heat never decreases. |
+| G1 repeat | Tested in process and in fresh processes with different hash seeds; the substrate is read-only to the arms; a fork never touches the world it was copied from, and an exact continuation reproduces it. |
+| G2 conservation | Tested exactly (integers, tolerance zero) every tick, for the parameter variants and all arms, and after every perturbation; heat never decreases. |
 | G3 mortality | Tested: with capture off every loop dies within a bound, with and without links and births; the dead stay dead; a dead loop's body goes to heat, or to the flow at its cell in the return-circuit variant, and the books balance. |
-| G4 equal energy | Tested: R and S release the same series; N releases none; S keeps every site's total and moves every event off its own site; each arm's deposits land on the sites it should. |
-| G5 measure controls | Calibrated on model series (finding 6). Values proposed, not set. |
-| G6 retention | Not applicable until a run has seeds that can fail; every dev seed completed all three arms. |
+| G4 equal energy | Tested: R, S and P release the same total at the same times; N releases none; S ignores the site totals and R, P and S deposit at the sites they should. |
+| G5 measure controls | A function (`g5_gate`) with the operator's numbers (28 of 32 planted, at most 4 of 32 noise). Result on the primary development run: 32 of 32 planted and 2 of 32 noise series flagged, pass. |
+| G6 retention | Not applicable until a run has seeds that can fail; every development seed completed all arms. |
 
-Test strength. `mutation_check.py` plants 25 bugs one at a time (unbooked heat of every kind, a release counted twice, the heat arm
-releasing, the shuffled arm using the event sites, a wrong receptive field in two ways, a capture rule that ignores the number of
-claimants, uptake counted twice, a dropped remainder, loops that never die or die early, unbooked bodies, recycling left on, links
-surviving their loops, wrong link rules, births onto occupied cells, an unpaid child body, a ledger that forgets the ambient flow, a
-writable substrate, a shuffle that starts from the identity). 24 are caught. The one survivor, the shuffle that starts from the
-identity, is an equivalent change for every property the suite states: the repair step then makes n random swaps, which mix nearly
-as well as a fresh permutation, and the mixing test cannot tell them apart. The first run of the script found a real gap, no test of capture with several claimants when
-κ is below 1; a test was added and that bug is now caught. A hand-made battery run earlier in the day had missed two other bugs (S
-using R's sites, an extra diagonal in the receptive field); both are covered here as well.
+Test strength. `mutation_check.py` plants 93 bugs one at a time: 57 in the model (unbooked heat of every kind, a release counted twice,
+the heat arm releasing, S or P releasing at the wrong sites, geography ignored or rotated, uniform sites drawn over too few cells, the
+five perturbations each done wrongly, forks that share state with the world they came from, or that share a stream, or that are made a
+tick late, a wrong receptive field in two ways, a capture rule that ignores the number of claimants, loops that never die or die early,
+links surviving their loops, births onto occupied cells, an unpaid child body, a ledger that forgets the ambient flow, a writable
+substrate and others), 18 in the measures (lifetime off by one or not censored, sign-flip tails, flipped zeros, a Monte Carlo p-value
+without the +1, the viability index including its baseline, the class threshold, the follow statistic, hot and cold rows swapped, the
+G5 gate passing on either condition, evaluated on too few series or planting nothing, differences taken on levels) and 18 in the probe
+(the three selection steps including both tie-breaks and the rounding of distances, the refusal of a frozen setting that disagrees
+with its evidence, of overlapping or out-of-range seeds, relabelling of old files, forking the diagnostic arm, and the G5 series rule).
+The last full run, on the suite as it stands (157 tests): 93 caught, 0 survived, 0 crashed, in about six minutes on four cores.
 
-## Section 7 decisions (taken 5 December on the operator's delegation; each reversible until registration)
+Two things the checks found along the way. In the first version the first run of the script found a real gap, no test of capture with
+several claimants when κ is below 1. In this version the first full run of the new checks left 5 survivors: kinds of fork sharing a
+stream, forks made a tick late, a sign-flip that flips zeros, a Monte Carlo p-value without the +1, and a follow statistic that counts
+the cell itself. A test was added for each and each is caught. One planted bug is marked equivalent in law, a shuffle that starts from
+the identity (the repair step then makes n random swaps, which mix nearly as well as a fresh permutation); it is caught, but only by
+the bit-for-bit regression against the first version, so it says nothing about the tests of the new decisions.
+
+## The operator's decisions of 5 December, and what was built
+
+| # | Decision (the operator's words, shortened) | Built | Open, for the operator |
+|---|---|---|---|
+| 1 | P1 on lifetime; the class mix among survivors a secondary. | `lifetime`; sign-flip test, one-sided for P1; class mix by the viability index as a secondary. | The horizon (T = 6,000 in development): the restricted mean lifetime depends on it. |
+| 2 | P2 two-sided and a test of **place**: the substrate needs spatial structure and S must ignore site totals. | `geo` (influx weight along the rows); S at uniform sites, per-site totals not kept; P kept as a diagnostic of pairing; sign-flip test, two-sided. | The form of the geography (one cosine along the rows) and its strength are mine. |
+| 3 | Dependence on first differences, G5 at 28 of 32 planted and at most 4 of 32 noise. | `first_difference_series`, `g5_gate`; the gate is computed on the R series of the primary run. | None; the gate is not evaluated if there are fewer than 32 usable series. |
+| 4 | A viability-based variety measure in place of raw occupancy entropy. "The capture-versus-creative claim rests on this." | Forks, `viability_index`, `classify_v`, `suggest_tau_v`. | **The operationalisation is mine** (the four perturbations, h, the replicates, persistence at T, τ_v at the 90th percentile of the surviving N runs). Its limits are above. |
+| 5 | A cascading breakdown law for P2, chosen on development seeds and then frozen. | `cascade` (added probability per neighbour that lost a level on the previous tick); chosen with geography and supply by the rule SR-1, declared before any arm ran on a substrate with geography or cascade, then frozen in `dev/frozen_params.json`. | The form of the cascade and SR-1's grids and thresholds are mine. |
+| – | Not built: the afterglow window (N starves by construction, so a contrast against the heat arm cannot be read until the outcome measure is settled); the removal test (passed by construction while capture is passive); self-prediction. | – | Self-prediction comes at the second-loop stage and will predict survival, starvation or mutation. This model has no heritable variation (every loop has the same parameters and a child starts with a fixed store), so predicting mutation needs a mechanism that does not exist yet: a per-loop trait copied with change at birth. |
+
+## The selection rule SR-1 and what it chose
+
+The rule was written into `flow1_probe.py` before any arm was run on a substrate with geography or a cascade, so that the setting
+cannot be tuned to the contrasts. Fixed: L = 8, e = 10, K = 5, b = 0.25, γ = 1, rel_q = 6, flow decay 0.2, 8 loops of store 20, store
+ceiling 40, κ = 0.5, upkeep 1, links on, births on (q_birth 0.02), T = 6,000. Steps 1 and 2 read the substrate alone (no loop, no arm), at
+the reference supply n_in = 3, ambient = 8. Step 3 runs arm R alone, so no R–S or R–N contrast enters the choice: neither N nor S is
+run in the selection.
+
+1. **geo**: the smallest of (0.4, 0.6, 0.8) at which the median, over 100 substrate seeds (700001–700100), of the event density in the
+   hot rows over that in the cold rows is at least 2.5.
+2. **cascade**: at that geo, the smallest of (0.05, 0.10, 0.15, 0.20, 0.25) at which the median share of events following a breakdown
+   at a neighbouring cell on the previous tick exceeds the time-shuffled share by at least 0.15, with 4·cascade at most 0.8 (so 0.25
+   is never eligible). The statistic is the follow excess because the Fano factor of events per tick hardly moves with the cascade (the
+   number of events is fixed by the influx, so the cascade changes where and when they fall, not how many).
+3. **supply**: among n_in ∈ {2, 3, 4} × ambient ∈ {4, 8, 12, 16}, with R alone run for 6,000 ticks on 60 selection seeds
+   (700001–700060), the setting whose share of runs with a loop alive at T is closest to 0.65 within [0.50, 0.85]; ties go to the
+   lower ambient, then the lower n_in.
+
+Check seeds are 700501–700700, disjoint from the selection seeds (`primary` refuses an overlap). If a step finds no setting the
+selection stops and says so; the grid is not widened by the script.
+
+| Step | Evidence | Result |
+|---|---|---|
+| 1 geo, median hot:cold | 0.4: 1.93; 0.6: 2.82; 0.8: 4.50 | geo = 0.6 |
+| 2 cascade, median follow excess | 0.05: 0.093; 0.10: 0.171; 0.15: 0.237; 0.20: 0.292 | cascade = 0.10 |
+| 3 supply, share of R runs alive at T | see below | n_in = 3, ambient = 12 |
+
+Share of R runs with a loop alive at T (60 selection seeds, geo 0.6, cascade 0.10):
+
+| n_in \ ambient | 4 | 8 | 12 | 16 |
+|---|---|---|---|---|
+| 2 | 0.00 | 0.00 | 0.02 | 0.70 |
+| 3 | 0.00 | 0.17 | 0.60 | 0.97 |
+| 4 | 0.42 | 0.82 | 0.95 | 0.98 |
+
+**A correction, made before any check seed was run at the frozen setting.** The first run of the selection chose n_in = 2, ambient = 16.
+Two settings (2, 16 at 0.70 and 3, 12 at 0.60) are both exactly 0.05 from the target 0.65, and rounding error in the subtraction (0.7 −
+0.65 is a hair smaller than 0.65 − 0.6), not the rule, decided between them. The rule's own tie-break gives n_in = 3, ambient = 12. The
+comparison was corrected (distances rounded to 9 places), `test_flow1_probe.py` pins the case with the stored shares, and the choice
+was recomputed from the evidence stored in `dev/frozen_params.json`, which records the correction. `primary` now also refuses a frozen
+file whose choice disagrees with the rule applied to its own stored evidence. Nothing about the check seeds entered the correction. An
+earlier smoke test of the pipeline had run 8 of the check seeds (700501–700508) at a different setting and a shorter horizon; it was a
+test of the plumbing, nothing was chosen from it, and it is not part of `dev/primary.json`.
+
+## The primary development run
+
+200 check seeds (700501–700700, disjoint from the selection seeds), the frozen setting (geo 0.6, cascade 0.10, n_in 3, ambient 12,
+T = 6,000), four arms, forks at tick 5,000 (h = 1,000, four replicates of each of five kinds). 491 s on four workers. The figures are
+from `python3 flow1_probe.py primary-report dev/primary.json` unless marked as extra. Everything here is descriptive: these are
+development seeds, the sign-flip p-values are not registered tests, and the supply was chosen to make R fragile, so the arms are
+compared where R is near its limit.
+
+**Lifetime and survival.**
+
+| Arm | Mean lifetime (ticks, censored at 6,000) | Loop alive at T | Extinct before T |
+|---|---|---|---|
+| R | 5,283.7 | 144 of 200 | 56 |
+| N | 114.6 | 0 of 200 | 200 (median 109 ticks, longest 291) |
+| S | 4,894.5 | 111 of 200 | 89 |
+| P | 5,281.3 | 147 of 200 | 53 |
+
+| Contrast | Mean difference (SE), ticks | Longer / shorter / tied | Sign-flip p |
+|---|---|---|---|
+| P1: R − N, one-sided | +5,169.0 (98.0) | 200 / 0 / 0 | 5×10⁻⁶, the floor of 200,000 random patterns |
+| P2: R − S, two-sided | +389.2 (144.6) | 74 / 45 / 81 | 0.0075 |
+| R − P (diagnostic) | +2.4 (143.7) | 45 / 50 / 105 | 0.99 |
+
+The 81 ties in R − S are the seeds in which both arms are alive at T; in the 119 seeds where either arm went extinct the mean difference
+is +654 ticks.
+
+1. **P1 is passed by construction.** N is extinct in every run (the longest lasts 291 ticks), so the heat arm has no population to
+   compare with. This is finding 1 of the first version again, at the setting SR-1 chose: the supply at which R is viable but fragile lies
+   below the supply at which N can live, so R − N asks only whether energy sustains loops. SR-1's supply step looked at R alone, and the
+   price is a dead heat arm. N is extinct at every supply of the grid, not only at the one chosen (see the heat arm across the grid,
+   below).
+2. **P2 is passed with R longer than S.** Where the energy is released matters, in R's favour: 144 against 111 runs alive at T.
+3. **The diagnostic R − P is null** (+2.4 ticks, p = 0.99). P has the same spatial profile of release as R over the run, but each release
+   is at another breakdown's site. What helps R against S is therefore the spatial profile of the flow (where in the lattice it arrives),
+   not the pairing of each release with its own breakdown. R − P is the contrast that bears on the note's claim that the flow's
+   origin in the breakdown matters, and at this setting it does not support the claim.
+
+**Where the loops sit** (extra, outside the pre-declared analysis; 40 check seeds, the loops alive at T, a final snapshot;
+`dev/extras/where_loops_sit.py`, output beside it). The share of loops in the three hot rows is 0.585 in R (median 0.67; 25 runs alive), 0.636 in P (31 runs) and 0.49 in S
+(19 runs), against 0.375 if loops were spread evenly; mean loops among survivors are 15.8, 16.8 and 9.6. Loops live where the flow
+arrives. A reading consistent with this, not tested here: flow that arrives near loops is captured before it decays, and flow spread
+over the lattice mostly falls where no loop reaches.
+
+**Controls on geography and cascade** (extras, outside the pre-declared analysis; 100 fresh development seeds, 700701–700800; no
+forks; `dev/extras/geo_control.py` and `cascade_control.py`, with their printed output beside them). The prediction, written before the
+first of them was run: R − S is near zero at geo = 0 and positive and growing with geo.
+
+| geo | cascade | R alive at T | S alive | P alive | R − S, ticks (SE) | p | R − P, ticks (SE) | p |
+|---|---|---|---|---|---|---|---|---|
+| 0.0 | 0.10 | 52 | 61 | 65 | −393 (229) | 0.090 | −486 (221) | 0.030 |
+| 0.3 | 0.10 | 57 | 58 | 54 | −106 (224) | 0.64 | +54 (219) | 0.81 |
+| 0.6 | 0.10 | 75 | 57 | 70 | +398 (227) | 0.082 | −6 (189) | 0.98 |
+| 0.8 | 0.10 | 73 | 55 | 85 | +352 (237) | 0.14 | −296 (197) | 0.14 |
+| 0.0 | 0 | 56 | 63 | not run | −100 (205) | 0.63 | not run | |
+| 0.6 | 0 | 78 | 64 | not run | +121 (206) | 0.56 | not run | |
+
+1. **R − S rises with geography, as predicted in direction, and no single estimate is firm.** It runs from negative at geo 0 to
+   positive at 0.6 and 0.8, and the +398 at geo 0.6 repeats the primary run's +389 on fresh seeds. Each estimate has an SE of 200 to 240
+   ticks and a p between 0.08 and 0.64, uncorrected.
+2. **The prediction of about zero at geo 0 was not met while the cascade is on** (−393, p = 0.09). The premise was wrong: the cascade
+   makes R's release sites cluster in space and time, S's are uniform and independent, so R and S differ in law even without geography.
+   With the cascade off, R − S at geo 0 is −100 (SE 205), within one SE of zero, which is the cleaner null.
+3. **R − P is nowhere clearly positive**: +54 at geo 0.3, −6 at 0.6, and negative at 0 and 0.8 (−486 at geo 0 is p = 0.03, one of ten
+   comparisons here). A flow with the same spatial profile but not paired with the breakdown does as well as R at every strength of
+   geography tried.
+4. **The cascade's share in P2 is not established.** At geo 0.6, R − S is +121 (SE 206) without the cascade and +398 (SE 227) with it;
+   the difference is within one SE. The cascade was asked for to give P2 more room, and these seeds cannot say whether it does.
+
+**The heat arm across the supply grid** (extra; arm N alone, 30 development seeds 700801–700830, T = 6,000, the 12 supplies of the SR-1
+grid; `dev/extras/n_supply.py`). N has a loop alive at T in 0 of 30 runs at every supply. Its mean lifetime depends on the ambient flow
+alone (31–32 ticks at ambient 4, 51 at 8, 111–135 at 12, 771–928 at 16) and not on n_in, because the ambient flow is the only energy N
+receives that its loops can use. In the first version's sweeps (geo 0, no cascade) N lived at n_in 3, ambient 24 (19 of 32 alive at
+6,000), a supply beyond this grid. So the extinct heat arm is not a quirk of the supply SR-1 chose: P1 cannot be read anywhere in the
+grid, and a setting for it lies at a richer supply, where R is far from its limit.
+
+**Viability index** (runs with a loop alive at the fork tick: R 154, S 125, N none; 97 seeds with both R and S).
+
+| | R | S |
+|---|---|---|
+| VI (mean over the four disturbances) | 0.652 | 0.661 |
+| none (the undisturbed future) | 0.935 | 0.878 |
+| cull | 0.963 | 0.912 |
+| starve | 0.933 | 0.858 |
+| thin | 0.036 | 0.002 |
+| shift | 0.675 | 0.872 |
+| breadth (mean, 0 to 4) | 2.82 | 2.90 |
+
+1. **The scalar index does not separate R from S, but the profile does.** R − S on VI is −0.006 (SE 0.013, p = 0.69). Moving R's
+   release sites half the lattice costs R 26 points of survival (none minus shift = 0.260, SE 0.027, p = 5×10⁻⁶), and costs S nothing
+   (0.006, SE 0.022), as it must, since S's sites are uniform. R's persistence is bound to the place where breakdown puts its flow. The
+   R − S contrast on shift (−0.175, SE 0.036) is partly built in for the same reason; the within-R drop is the number that carries the
+   reading. The other uncorrected R − S profile contrasts are cull +0.054 (p = 0.009), starve +0.067 (p = 0.022) and thin +0.031
+   (p = 0.003).
+2. **At the strengths chosen in advance the battery discriminates by one component.** Cull and starve are survived by nearly every
+   population (88% and 79% of R runs at 1.0), thin is fatal to nearly every one (87% of R runs and 99% of S runs at 0.0), and shift is
+   the only entry in mid-range (0.675; 31% of R runs at 1.0 and 5% at 0). The strengths were set without calibration. The next step for
+   the measure is to calibrate each disturbance on the selection seeds, by a rule declared first, or to replace the fixed strengths by
+   the dose at which half the replicates fail.
+3. **The undisturbed fork predicts the run it came from.** Among runs alive at the fork tick, 0.935 of R's and 0.888 of S's are alive
+   at T, against a mean base share of 0.935 and 0.878.
+4. **VI is not a proxy for population size here.** Its rank correlation with the number of loops at the fork tick is 0.19 over 279 runs
+   (for reachable states, under the first version's coarse-graining A, it was −0.59 against the mean number of loops). R has more loops at the fork tick than S (median 18 against 12).
+5. **No class mix.** τ_v cannot be proposed because no N run survives to the fork tick (0 of the 20 needed). The creative and
+   captured classes, and with them the capture-versus-creative claim in the form decided, cannot be stated at this setting. The VI
+   quartiles among survivors are [0.625, 0.688, 0.75] in both R (144 runs) and S (111 runs).
+
+**G5.** 32 of 32 planted series flagged and 2 of 32 noise series: pass.
+
+**What this shows, and what it does not.** In this model the place of the release matters, and the loops follow it: release at the
+breakdown sites outlives the same energy spread uniformly (P2), the advantage is carried by the spatial profile of the flow and not by
+the pairing of a release with its own breakdown (R − P), and the population that lives on the flow is bound to its place (the within-R
+shift drop). It does not show that energy born of breakdown does something that energy arriving in the same places would not (R − P),
+it does not show that virulence does anything against the heat arm (P1 is trivial), and it cannot yet classify runs as creative or
+captured. The R − S advantage came back at the same size on 100 fresh seeds (+398, p = 0.08) and was small without the cascade (+121,
+p = 0.56), so how much of it the cascade carries is open. All of it is development-seed description.
+
+## Decisions of the first version (section 7 of the note; taken 5 December on the operator's delegation; each reversible until registration)
 
 | Decision | Taken | Basis |
 |---|---|---|
 | Substrate | Standalone (this folder). | The engine's return circuits and refilled pools cannot be switched off cleanly. |
 | Influx with a ceiling | Accepted, with the ceiling set cell by cell. A baseline flow that every arm receives is added (finding 1). | Without it the heat arm starves by construction. |
-| Coarse-graining | Register A (loops alive × largest assemblage × mean store). Report B and C. | A is the only one that sees assemblage structure. All three are built. |
+| Coarse-graining | Register A (loops alive × largest assemblage × mean store). Report B and C. | Superseded for the capture-versus-creative claim by the viability index; the three are kept as diagnostics. |
 | Return-circuit variant | Secondary variant in stage 1. Built (`body_q`, `recycle`) and passing G3; not yet looked at in the probe. | |
-| τ and δ | From the surviving null-arm runs, pooled over seeds, frozen before the run. Only proposals exist so far (τ = 6.47 and δ = 0.57 from the 20 surviving N runs of sweep E). | Needs a null that has survivors at the horizon (finding 4). |
-| Pair count and horizon | 32 pairs. Horizon 24,000 ticks, final window 2,000. | Survival at fragile settings is still falling at 6,000 ticks (finding 4). One seed with three arms costs about 13 s at 24,000 ticks, so 32 seeds take about 2 minutes on four cores. |
+| τ and δ | From the surviving null-arm runs, pooled over seeds, frozen before the run (proposals τ = 6.47 and δ = 0.57 from the 20 surviving N runs of sweep E). | Superseded by τ_v (above): reachable states tracks population size (finding 5). |
+| Pair count and horizon | 32 pairs. Horizon 24,000 ticks, final window 2,000. | Survival at fragile settings is still falling at 6,000 ticks (finding 4). The second version's development run used T = 6,000 and 200 seeds; the horizon for a registration is undecided. |
 | Registration route | Unchanged. The repository's sealing procedure, when the operator decides. Not started. | |
 | Seeds | Development 700001–700999. A registered run uses other seeds. | |
 
@@ -89,31 +338,34 @@ using R's sites, an extra diagonal in the receptive field); both are covered her
   influx. `ambient = 0` is the note's pure model.
 - **Births (`birth`, revision R1).** A loop with a large store may place a child on an empty neighbouring cell at a cost. Off is the
   note as written.
+- **Geography (`geo`, revision R2) and cascade (`cascade`).** The influx weight along the rows, and breakdown made more likely by
+  neighbours that lost a level on the previous tick. Both are zero in the first version and in the note.
 - **The note's K** (top form level) is `max_level` here, because the note also uses K for the retention count in G6.
 - **Store ceiling and upkeep.** A loop's store above `s_max` is lost to heat. A loop that cannot pay its upkeep in full pays what it has
   and dies. Free flow decays to heat at a fixed rate per quantum.
 - **Not built:** the removal test (see finding 8), self-prediction, and an afterglow window for the earlier "haunt" reading.
 
-## Development findings (descriptive; the parameters were chosen by looking at these seeds)
+## Development findings of the first version (descriptive; the parameters were chosen by looking at these seeds; P was called S)
 
 1. **The heat arm starves by construction in the pure model.** In sweep A (no births, 25 settings, 6 seeds each, 3,000 ticks) the heat
    arm N has no survivor at any influx while the baseline flow is 12 or less, and survivors (5 or 6 of 6) only at 16. At baseline 0,
    the note's pure model, R survives in 1 of 6 runs at influx 3 and in all 6 at influx 4 and 6, and in none at 1 or 2. P1 as written
    then asks only whether energy sustains loops.
-2. **R and S differ little when breakdown is linear in form level, and can differ in either direction when it is not.** In the idealised
-   version (Poisson influx, continuous time, no ceiling) each cell is an infinite-server queue whose departure process is Poisson, so
-   moving a release to another site cannot change what the loops see. The model departs from that (ticks, a ceiling, a fixed influx
-   per tick, and the rule that S never releases at its own event's site), so equality is approximate, and R and S can differ only
-   through clustering that the permutation destroys: events that repeat at one site (a steep law) or spread to neighbours (a cascade).
-   S keeps every site's total and every time, so P2 as specified tests the pairing of a release with its breakdown, not the place.
-   `contrasts` over the six sweeps: 123 usable R-minus-S contrasts (mean loops and uptake per setting), 13 beyond two standard errors
-   where the t distribution gives about 10.8. Mean |z| is close to or below chance in the linear-law sweeps (A 0.86 against 0.95 expected,
-   E 0.87 against 0.82, B 0.97 against 0.95, D 0.68 against 0.90) and above it in the two sweeps that vary the law (C 1.19 against
-   0.86, F 1.11 against 0.82), which is the direction the argument predicts. The contrasts beyond two have both signs. Sweep F (32
-   seeds): steep law, no cascade, R ahead (21 against 15 alive at the end; mean loops +2.5, z +2.2); steep law with cascade, S ahead
-   (uptake −10,068, z −2.3). Sweep C: the steepest law with the strongest cascade, S ahead (loops z −2.6, uptake z −2.3). Mean
-   lifetime of R lies above that of S in 13 settings and below it in 20 (39 equal; sign test two-sided p about 0.3). The sweeps share seeds
-   and the settings were chosen after looking at the earlier sweeps, so these are leads for a fixed-setting test on new seeds.
+2. **R and P differ little when breakdown is linear in form level, and can differ in either direction when it is not.** In the
+   idealised version (Poisson influx, continuous time, no ceiling) each cell is an infinite-server queue whose departure process is
+   Poisson, so moving a release to another site cannot change what the loops see. The model departs from that (ticks, a ceiling, a
+   fixed influx per tick, and the rule that P never releases at its own event's site), so equality is approximate, and R and P can
+   differ only through clustering that the permutation destroys: events that repeat at one site (a steep law) or spread to neighbours
+   (a cascade). P keeps every site's total and every time, so the first version's P2 tested the pairing of a release with its
+   breakdown, not the place (which is why S was redefined). `contrasts` over the six sweeps: 123 usable R-minus-P contrasts (mean loops
+   and uptake per setting), 13 beyond two standard errors where the t distribution gives about 10.8. Mean |z| is close to or below
+   chance in the linear-law sweeps (A 0.86 against 0.95 expected, E 0.87 against 0.82, B 0.97 against 0.95, D 0.68 against 0.90) and
+   above it in the two sweeps that vary the law (C 1.19 against 0.86, F 1.11 against 0.82), which is the direction the argument
+   predicts. The contrasts beyond two have both signs. Sweep F (32 seeds): steep law, no cascade, R ahead (21 against 15 alive at the
+   end; mean loops +2.5, z +2.2); steep law with cascade, P ahead (uptake −10,068, z −2.3). Sweep C: the steepest law with the
+   strongest cascade, P ahead (loops z −2.6, uptake z −2.3). Mean lifetime of R lies above that of P in 13 settings and below it in 20
+   (39 equal; sign test two-sided p about 0.3). The sweeps share seeds and the settings were chosen after looking at the earlier
+   sweeps, so these are leads for a fixed-setting test on new seeds.
 3. **Without births, viable runs are static.** In sweep A, 260 of 450 runs survive; reachable states (coarse-graining A) has median 1.00
    and maximum 2.79 among them, 143 still hold their full starting population, and none reaches the proposed τ. With births all four
    classes occur (sweep E, A, τ = 6.47, δ = 0.57): at n_in 1, ambient 20, R has 6 positive, 2 capture, 5 marginal and 19 extinct of 32;
@@ -121,7 +373,7 @@ using R's sites, an extra diagonal in the receptive field); both are covered her
 4. **"Viable but fragile" at the settings tried is a slow decline, not a plateau.** Survival curves to 24,000 ticks (16 seeds; alive
    at 1.5k, 3k, 6k, 9k, 12k, 18k, 24k):
 
-   | Setting | R | N | S |
+   | Setting | R | N | P |
    |---|---|---|---|
    | E1 n_in=1 ambient 20 | 16 12 9 4 1 1 0 | 12 2 1 0 0 0 0 | 15 14 8 1 0 0 0 |
    | E3 n_in=2 ambient 16 | 16 12 11 7 3 2 2 | 1 0 0 0 0 0 0 | 16 13 8 5 3 3 1 |
@@ -136,7 +388,7 @@ using R's sites, an extra diagonal in the receptive field); both are covered her
    states (29 runs), 6 to 12 have 4.5 (52), 12 to 25 have 3.4 (58) and 25 or more have 2.1 (65). The same sign holds in sweeps B
    (−0.62), D (−0.64) and F (−0.23) and in sweep A without births (−0.64). A "positive" class defined by high reachable states picks
    out small, noisy populations, which is close to the opposite of an enlarged state space. The abundant, persistent runs are classed
-   as capture.
+   as capture. (This is why decision 4 replaced it.)
 6. **Dependence needs first differences.** Measure controls on the population's total-store series (four quantile bins, window
    1,000, lag 3; the noise control is another run's series; only 13 of 32 runs at E1 and 14 of 32 at E3 are usable, because the others
    go extinct inside the window):
@@ -151,23 +403,31 @@ using R's sites, an extra diagonal in the receptive field); both are covered her
    On levels the noise control is flagged in 13 of 91 runs (14%; the null rate is 1 in 21, 4.8%) because common slow trends are not
    matched by circular shifts, and a planted coupling of 0.2 is missed in most runs. On first differences it is flagged in 8 of 91
    (8.8%) and the planted coupling is found in all 91. On synthetic three-state series of length 1,000 the null is flagged in 23 of 600
-   (3.8%) and planted couplings of 0.1, 0.2 and 0.4 in 74, 100 and 100 of 100. Proposed for G5: at least 28 of 32 planted series
-   (coupling 0.2 at lag 3) flagged, at most 4 of 32 noise series flagged (a correct measure exceeds 4 in 1.7% of valid runs; a limit
-   of 3 would be exceeded by a correct measure in 6.4%).
+   (3.8%) and planted couplings of 0.1, 0.2 and 0.4 in 74, 100 and 100 of 100. G5 as decided (at least 28 of 32 planted flagged, at
+   most 4 of 32 noise flagged) was proposed from these: a correct measure exceeds 4 in 1.7% of valid runs, and a limit of 3 would be
+   exceeded by a correct measure in 6.4%.
 7. **Cost.** About 1.2 core-seconds per arm-run at 6,000 ticks (384 runs in 113 s on four workers); about 13 s for a whole seed (three
    arms, about 37 loops, births) at 24,000.
 8. **The removal test is trivially passed by construction here.** Capture is passive, so cutting it must lower persistence and cutting
    an unrelated channel cannot. The test becomes informative only when loops have something to choose, which is the second-loop stage.
 
-## What the operator needs to decide before a registration is drafted
+## What the operator needs to confirm before a registration is drafted
 
-These change the registered primaries or gates, so they are proposals, not decisions taken here.
-
-1. P1 on survival or lifetime (paired survival at the horizon, or restricted mean lifetime), with the class mix among survivors as a
-   secondary, because N is extinct or decaying at every setting tried and the positive class tracks population size.
-2. P2 two-sided, and a decision on what it is for. As specified (S keeps site totals and times) it tests whether a release has to be
-   paired with its own breakdown, which needs clustering in the breakdown process to matter. A test of place would need a substrate
-   with spatial structure (for example an uneven influx) and a displacement that ignores site totals.
-3. Dependence computed on first differences (finding 6).
-4. A size-matched variety measure, or a measure of structure at fixed population size, in place of raw occupancy entropy (finding 5).
-5. Whether P2 is run at a breakdown law where R and S can differ (steeper law or cascade) and, if so, which one, chosen on development seeds and then frozen.
+1. **The viability index as the reading of "viability based"** (decision 4): the four perturbations and their strength, h = 1,000, four
+   replicates, persistence as a loop alive at T, and its limits above. If a different operationalisation is wanted (for example a
+   margin found by raising each disturbance's strength until half the replicates fail, or a size-matched occupancy measure), only
+   `viability_index` and the forks' strengths change.
+2. **How τ_v is set**: the 90th percentile of the surviving N runs, available only when at least 20 such runs exist, or another rule.
+3. **The horizon.** The restricted mean lifetime depends on T. At the frozen setting a share of R runs is alive at T = 6,000 (see the
+   development run), and a longer horizon would lower it.
+4. **The forms of the geography and the cascade, and SR-1's grids and thresholds**, which were mine and declared before any arm ran.
+5. **The correction to SR-1's tie-break** (above): the choice is the one the rule states, not the one the first run printed.
+6. **R − P as a third primary contrast** (my proposal), with the correction taken over three. R − S mixes the flow's origin with the
+   place it arrives; R − P is the contrast that separates them, and it is null here.
+7. **A second setting for P1** (my proposal). N is extinct at every supply of the SR-1 grid, so P1 cannot be read anywhere in it. A
+   richer supply, chosen on arm N alone by a rule declared first (the grid would have to reach past ambient 16; N lived at ambient 24
+   in the first version), would serve P1, τ_v and the class mix, and the present setting would serve P2, R − P and the viability profile.
+   The cost is a second registered run.
+8. **Calibration of the viability battery** (my proposal): each disturbance's strength set on the selection seeds by a rule declared
+   first, or replaced by the dose at which half the replicates fail, so that more than one entry of the profile can discriminate.
+9. **Registration** is not started, and nothing here counts toward it.
