@@ -1,0 +1,10 @@
+Primary: analysable seeds 395 of 400; exclusions {'S1_invalid': 0, 'first_swap_after_prefix': 5, 'missing_cell': 0}
+Primary mean D = 0.00461, 95% CI [-0.00083, 0.01006]; verdict: UNRESOLVED
+Descriptive Dcum (B02 - C1): n 400, mean -0.04179, CI [-0.04927, -0.03450]
+Descriptive per single swap k (valid seeds only):
+  k=1: valid 400, invalid 0; dV mean -0.01665 CI [-0.02238, -0.01106]; dNovel mean 0.000105 CI [0.000001, 0.000210]
+  k=2: valid 352, invalid 48; dV mean -0.01947 CI [-0.02638, -0.01261]; dNovel mean 0.000145 CI [0.000026, 0.000264]
+  k=3: valid 321, invalid 79; dV mean -0.01966 CI [-0.02693, -0.01240]; dNovel mean 0.000148 CI [0.000020, 0.000278]
+  k=4: valid 294, invalid 106; dV mean -0.01572 CI [-0.02287, -0.00877]; dNovel mean 0.000151 CI [0.000020, 0.000280]
+  k=5: valid 274, invalid 126; dV mean -0.01414 CI [-0.02162, -0.00671]; dNovel mean 0.000211 CI [0.000069, 0.000351]
+  k=6: valid 279, invalid 121; dV mean -0.01373 CI [-0.02121, -0.00640]; dNovel mean 0.000121 CI [-0.000013, 0.000254]

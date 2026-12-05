@@ -85,6 +85,12 @@ Register 6 (seeds 10210–11009, n = 800) locates the half-rise point at β₅�
 
 Across seeds 8690–8809, the change in modularity, cycles, path length and clustering between the shuffled and canonical topologies does not predict the seed-level change in novelty: ρ = −0.096 for modularity, CI [−0.265, +0.071]. The three secondaries are also null after Holm correction. At the registered power, a true ρ of 0.25 would be detected with probability about 0.79 (corrected from the 0.9 in the registration). Write "no association was detected at the registered power," not "the metrics do not matter."
 
+### 2.8 Single-swap ablation (Register 7)
+
+Sealed in `REGISTER_7_SINGLE_SWAP.md` (`bf192e8a`), analysed in `REGISTER_7_RESULT.md`. Seeds 11010–11409 (n = 400; primary n = 395).
+
+The registered primary, D = Δ1 − ½Δcum on viability (viable per event), is UNRESOLVED: mean +0.0046, 95% CI [−0.0008, +0.0101]. The first accepted swap alone gives about 40% of the β = 0.02 prefix's viability drop (point estimate), which is not enough to support the registered claim that it carries at least half. Each single swap alone lowers viability by a similar amount (−0.014 to −0.020). The claim that a single swap carries the effect must not be made. Novelty single-swap contrasts are descriptive only and uncorrected.
+
 ### 2.7 Fan-out-only controls (Register 5)
 
 Sealed in `REGISTER_5_FANOUT.md` (`b5a37491`), analysed in `REGISTER_5_RESULT.md`. Seeds 9810–10209 (n = 400).
@@ -108,6 +114,7 @@ Decision rules, fixed before the run: a comparison counts as "explained by out-d
 
 1. Register 5 is analysed (2.7). Viability claims must carry the margin and the CIs, and the conservative-stratum reading is limited accordingly.
 2. Register 6 is complete: SHARP at grid resolution, β₅₀ = 0.032, CI [0.019, 0.047] (`REGISTER_6_RESULT.md`). A test of discontinuity inside (0.02, 0.05) would need a finer grid and a registered change-point model. It is not registered and must not be claimed.
+2a. Register 7 is complete: UNRESOLVED (§2.8). The first swap does not carry the β = 0.02 viability drop under the registered rule. Do not describe a single swap as the carrier of the effect.
 3. A statement of sensitivity to the viability definition and to the processing parameters (the v5 parameter set is pinned, but robustness is untested).
 4. Generalisation: the results are for one model. Other substrates are untested.
 5. The commit trailer and attribution follow the repository's rules, and the paper should not name a model in its artefacts.
