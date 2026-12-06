@@ -107,13 +107,15 @@ Persistence is supported only if the pattern survives washout beyond the dynamic
 
 ### M — memory of interaction
 
-Primary endpoint: the randomisation-tested difference in the source’s 20-update common-probe response vector after H_AB versus H_BA, conditional on matched pre-probe pattern signature and activity stratum. Use a pre-specified multivariate energy-distance statistic on the 36-dimensional response signatures, with session-level blocked permutations. Report the standardised effect, interval, and control contrasts. This tests order-sensitive history at the same probe, not merely whether an initial cue can be decoded.
+Primary endpoint: the randomisation-tested difference in the source’s 20-update common-probe response after H_AB versus H_BA, conditional on matched pre-probe pattern signature and activity stratum. Use a pre-specified multivariate energy-distance statistic on the 36-dimensional response signatures, with session-level blocked permutations. Report the standardised effect, interval, and control contrasts. This tests order-sensitive history at the same probe, not whether an initial cue can be decoded.
 
-The history effect must exceed both the shuffled and yoked history effects under the registered SESOI. Lagged mutual information I(H_t−k; Y_t+1 | φ_t) is secondary and uses a bias-corrected estimator and block permutation null.
+The primary contingency contrast is the H_AB–H_BA effect under Full N minus the same history effect under shuffled and yoked schedules. Full-N history dependence must exceed both matched control effects by the registered SESOI. Lagged mutual information I(H_t−k; Y_t+1 | φ_t) is secondary and uses a bias-corrected estimator and block permutation null.
 
 ### R — reproducible response to intervention
 
-Primary endpoint: the active-minus-sham causal effect on change in distance to the frozen P cluster over the next 20 updates. Estimate from the randomised action assignments within matched pattern-state strata. Also report the full 36-dimensional response vector, its split-half directional cosine, and session-level ICC. The response must be repeatable across fresh sessions and exceed the same contrasts in shuffled, yoked, N-ablated, and N-random-mapping conditions.
+For each post-action window, define Δφ as the mean 12-dimensional extractor vector over the final five of the 20 updates minus its pre-action vector. Freeze the expected direction for each action class from development data: clamp points from the current φ toward the frozen pattern medoid; along-manifold points along the first tangent component; off-manifold points along a signed normal component with sign balanced at random; reversal points opposite the preceding active displacement. The sign convention is frozen before confirmation.
+
+Primary R score is the equally weighted mean of the four standardised directional projections of Δφ onto those expected directions, active minus sham. Positive values mean the source moved in the pre-specified direction. Report all four class-specific effects, the 12-dimensional effect vector, split-half directional cosine, and session-level ICC. Test the score against zero and compare Full N with shuffled, yoked, N-ablated, and N-random-mapping conditions. A response is reproducible only if the pre-specified direction replicates across fresh-session halves and the effect is not reproduced by the matched controls.
 
 ### Reproducibility
 
