@@ -1,5 +1,5 @@
-Protocol v1.6
-Preregistration SHA-256: bdbeed1359c39ec09d8d82b12e61b9f2e1e3144ae0e315a3939a07ed02264046
-Branch 2 confirmatory acquisition: frozen five-source corpus, 120,000-token Wikipedia sample, and registered AQ analyses.
-Amendment 6 adds signature-based decoding for the archive's gzip-compressed full-text volumes; no texts, tokens, or statistics are changed.
-Fresh Branch 2 run after v1.5 stopped on gzip-versus-ZIP format mismatch; prior simulation runs remain unchanged.
+Protocol v1.7
+Preregistration SHA-256: 96796826f223562f28c9f070930db4e69574ae9b7ec1b089068410e6676be0fe
+Branch 2 fresh confirmatory acquisition: five fixed source texts, sequential Wikipedia mainspace sampling to 120,000 eligible tokens, and registered AQ analyses.
+Amendments 6–7 document source gzip decoding and Wikimedia-compliant identification/retry handling before any complete corpus or outcome was produced.
+No text, tokenization, sampling target, random-letter control, test, or statistical rule has changed.

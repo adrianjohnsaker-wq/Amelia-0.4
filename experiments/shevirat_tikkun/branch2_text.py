@@ -17,6 +17,7 @@ import time
 import unicodedata
 import zipfile
 import io
+from email.utils import parsedate_to_datetime
 from collections import Counter
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -56,6 +57,7 @@ RANDOM_SEED = 0xA9030401
 TOKEN_RE = re.compile(r"[A-Za-z]+")
 CHAR_VALUES = {str(i): i for i in range(10)} | {chr(ord("A") + i): 10 + i for i in range(26)}
 RETRIEVED = datetime.now(timezone.utc).isoformat()
+WIKIPEDIA_MIN_INTERVAL_SECONDS = 1.0
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -70,11 +72,26 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def url_fetch(url: str, timeout: int = 45, retries: int = 4) -> bytes:
+def retry_after_seconds(value: str | None) -> float | None:
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except (TypeError, ValueError, OverflowError):
+        try:
+            retry_at = parsedate_to_datetime(value)
+            if retry_at.tzinfo is None:
+                retry_at = retry_at.replace(tzinfo=timezone.utc)
+            return max(0.0, (retry_at - datetime.now(timezone.utc)).total_seconds())
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+
+def url_fetch(url: str, timeout: int = 45, retries: int = 8) -> bytes:
     host = urlparse(url).hostname
     if host not in ALLOWED_HOSTS:
         raise ValueError(f"source host not on preregistered allowlist: {host}")
-    req = Request(url, headers={"User-Agent": "Amelia-0.4-research/1.0 (experiment reproducibility; GitHub repository)"})
+    req = Request(url, headers={"User-Agent": "Amelia-0.4 research/1.0 (+https://github.com/adrianjohnsaker-wq/Amelia-0.4)"})
     for attempt in range(retries):
         try:
             with urlopen(req, timeout=timeout) as response:
@@ -82,10 +99,23 @@ def url_fetch(url: str, timeout: int = 45, retries: int = 4) -> bytes:
                 if len(data) > 50_000_000:
                     raise ValueError("source payload exceeds 50 MB guard")
                 return data
-        except (HTTPError, URLError, TimeoutError) as exc:
+        except HTTPError as exc:
             if attempt + 1 == retries:
                 raise RuntimeError(f"fetch failed after {retries} attempts: {url}: {exc}") from exc
-            time.sleep(0.75 * (attempt + 1))
+            if exc.code in {429, 503}:
+                delay = retry_after_seconds(exc.headers.get("Retry-After"))
+                if delay is None:
+                    delay = min(2 ** attempt, 300)
+            else:
+                delay = min(0.75 * (attempt + 1), 10)
+            print(f"HTTP {exc.code} from {host}; retry {attempt + 2}/{retries} after {delay:.1f} s")
+            time.sleep(delay)
+        except (URLError, TimeoutError) as exc:
+            if attempt + 1 == retries:
+                raise RuntimeError(f"fetch failed after {retries} attempts: {url}: {exc}") from exc
+            delay = min(2 ** attempt, 60)
+            print(f"Network fetch error from {host}; retry {attempt + 2}/{retries} after {delay:.1f} s")
+            time.sleep(delay)
     raise AssertionError("unreachable")
 
 
@@ -267,7 +297,7 @@ def get_wikipedia(target_tokens: int, raw_root: Path) -> tuple[list[dict], list[
                          "pageid": pageid, "revision_id": revision, "title": title,
                          "url": "https://en.wikipedia.org/wiki/" + quote(title.replace(" ", "_")), "text": text})
             if total >= target_tokens: break
-        time.sleep(0.05)
+        time.sleep(WIKIPEDIA_MIN_INTERVAL_SECONDS)
     if total < target_tokens:
         raise RuntimeError(f"Wikipedia acquisition gate failed: {total} < {target_tokens} tokens after {batch} batches")
     return docs, raw_manifest
@@ -481,7 +511,7 @@ def main() -> None:
                 writer.writerow({"corpus": corpus, **{k: d[k] for k in ("doc_id", "source", "n_tokens", "url")},
                                  "zone_counts": json.dumps(d["zone_counts"])})
     summary = {
-        "branch": 2, "protocol_version": "1.6", "confirmatory": True,
+        "branch": 2, "protocol_version": "1.7", "confirmatory": True,
         "retrieved_at_utc": RETRIEVED,
         "counts": {"theory_laden_tokens": int(kh_hist.sum()), "general_encyclopedia_tokens": int(wiki_hist.sum()),
                    "random_strings": int(rand_hist.sum()), "theory_laden_documents": len(kh_docs),
