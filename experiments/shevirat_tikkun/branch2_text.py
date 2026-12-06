@@ -192,14 +192,28 @@ def extract_source(source: dict, raw_root: Path) -> tuple[list[dict], list[dict]
         zpath = raw_root / source["key"] / safe_basename(zip_url)
         zpath.write_bytes(payload)
         raw_manifest.append({"source": source["key"], "url": zip_url, "path": str(zpath.relative_to(raw_root)), "sha256": sha256_bytes(payload), "bytes": len(payload), "kind": "archive"})
-        with zipfile.ZipFile(io.BytesIO(payload)) as zf:
-            for member in sorted(zf.namelist()):
-                if member.startswith("__MACOSX/") or Path(member).suffix.lower() not in {".htm", ".html", ".txt"}:
-                    continue
-                raw = zf.read(member)
-                text = html_to_text(raw) if Path(member).suffix.lower() in {".htm", ".html"} else raw.decode("utf-8", errors="replace")
-                if corpus_tokens(text):
-                    docs.append({"doc_id": f"{source['key']}:{member}", "source": source["key"], "url": zip_url + "#" + quote(member), "text": text})
+        if zipfile.is_zipfile(io.BytesIO(payload)):
+            with zipfile.ZipFile(io.BytesIO(payload)) as zf:
+                for member in sorted(zf.namelist()):
+                    if member.startswith("__MACOSX/") or Path(member).suffix.lower() not in {".htm", ".html", ".txt"}:
+                        continue
+                    raw = zf.read(member)
+                    text = html_to_text(raw) if Path(member).suffix.lower() in {".htm", ".html"} else raw.decode("utf-8", errors="replace")
+                    if corpus_tokens(text):
+                        docs.append({"doc_id": f"{source['key']}:{member}", "source": source["key"], "url": zip_url + "#" + quote(member), "text": text})
+        elif payload.startswith(b"\x1f\x8b"):
+            # The archive labels some single-volume plain-text gzip files "Zipped".
+            # Preserve and hash the compressed bytes above, then decode the actual .txt payload.
+            with gzip.GzipFile(fileobj=io.BytesIO(payload)) as stream:
+                raw = stream.read(50_000_001)
+            if len(raw) > 50_000_000:
+                raise RuntimeError(f"decompressed source exceeds 50 MB guard: {zip_url}")
+            member = Path(urlparse(zip_url).path).name.removesuffix(".gz")
+            text = html_to_text(raw) if Path(member).suffix.lower() in {".htm", ".html"} else raw.decode("utf-8", errors="replace")
+            if corpus_tokens(text):
+                docs.append({"doc_id": f"{source['key']}:{member}", "source": source["key"], "url": zip_url, "text": text})
+        else:
+            raise RuntimeError(f"unrecognized archive payload (neither ZIP nor gzip): {zip_url}; sha256={sha256_bytes(payload)}")
     else:
         if not page_links:
             raise RuntimeError(f"no chapter pages or zip link discovered for {source['key']}")
@@ -467,7 +481,7 @@ def main() -> None:
                 writer.writerow({"corpus": corpus, **{k: d[k] for k in ("doc_id", "source", "n_tokens", "url")},
                                  "zone_counts": json.dumps(d["zone_counts"])})
     summary = {
-        "branch": 2, "protocol_version": "1.5", "confirmatory": True,
+        "branch": 2, "protocol_version": "1.6", "confirmatory": True,
         "retrieved_at_utc": RETRIEVED,
         "counts": {"theory_laden_tokens": int(kh_hist.sum()), "general_encyclopedia_tokens": int(wiki_hist.sum()),
                    "random_strings": int(rand_hist.sum()), "theory_laden_documents": len(kh_docs),

@@ -1,4 +1,5 @@
-Protocol v1.5
-Preregistration SHA-256: cf13031e632adcc1ceff3e6bd5b2b5344a3604bf942c18eec7ffd77cb0289aaf
-Branch 2 confirmatory corpus acquisition: fixed five Sacred Text Archive source texts, 120,000-token Wikipedia sample, and registered analyses.
-This is the first successful-corpus attempt after the v1.4 source-host acquisition failure; failed v1.4 output is excluded.
+Protocol v1.6
+Preregistration SHA-256: bdbeed1359c39ec09d8d82b12e61b9f2e1e3144ae0e315a3939a07ed02264046
+Branch 2 confirmatory acquisition: frozen five-source corpus, 120,000-token Wikipedia sample, and registered AQ analyses.
+Amendment 6 adds signature-based decoding for the archive's gzip-compressed full-text volumes; no texts, tokens, or statistics are changed.
+Fresh Branch 2 run after v1.5 stopped on gzip-versus-ZIP format mismatch; prior simulation runs remain unchanged.
