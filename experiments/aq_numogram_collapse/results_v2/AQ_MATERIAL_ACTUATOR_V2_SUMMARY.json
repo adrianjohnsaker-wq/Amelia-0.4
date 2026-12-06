@@ -1,0 +1,1271 @@
+{
+  "actuator_gate_passed": true,
+  "aim": "AIM \u2014 To test whether an information pattern has persistent state, memory of interaction, and a reproducible response to intervention beyond static, shuffled or yoked controls, across fresh sessions and independent source families.",
+  "conditions": [
+    {
+      "duration": 2.0,
+      "label": "natural_2",
+      "mode": "natural"
+    },
+    {
+      "duration": 2.0,
+      "label": "pulse_2",
+      "mode": "pulse"
+    },
+    {
+      "duration": 2.0,
+      "label": "clamp_2",
+      "mode": "clamp"
+    },
+    {
+      "duration": 4.0,
+      "label": "natural_4",
+      "mode": "natural"
+    },
+    {
+      "duration": 4.0,
+      "label": "clamp_4",
+      "mode": "clamp"
+    },
+    {
+      "duration": 8.0,
+      "label": "natural_8",
+      "mode": "natural"
+    },
+    {
+      "duration": 8.0,
+      "label": "clamp_8",
+      "mode": "clamp"
+    }
+  ],
+  "conditions_summary": {
+    "clamp_2": {
+      "clamp_count": {
+        "high95": 21.625,
+        "low95": 19.375,
+        "mean": 20.5,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 56.291666666666664,
+        "low95": 47.875,
+        "mean": 52.125,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 35.708333333333336,
+        "low95": 27.916666666666668,
+        "mean": 31.666666666666668,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.6457474319919553,
+        "low95": 0.5559001442459803,
+        "mean": 0.6009964530931093,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.23361691120788675,
+        "low95": 0.19694907393268915,
+        "mean": 0.21530826852302223,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 54.75,
+        "low95": 46.916666666666664,
+        "mean": 50.875,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 33.25,
+        "low95": 27.666666666666668,
+        "mean": 30.458333333333332,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6487209446614645,
+        "low95": 0.5596359827518335,
+        "mean": 0.6044243777312271,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.15303313935827026,
+        "low95": 0.12200449899450151,
+        "mean": 0.1371643666347229,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 5.791666666666667,
+        "low95": 4.041666666666667,
+        "mean": 4.875,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 15.725,
+        "low95": 15.185833333333333,
+        "mean": 15.455,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 1.875,
+        "low95": 0.7916666666666666,
+        "mean": 1.2916666666666667,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 4.708333333333333,
+        "low95": 2.625,
+        "mean": 3.5416666666666665,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 1.4166666666666667,
+        "low95": 0.5833333333333334,
+        "mean": 1.0,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 2.25,
+        "low95": 0.6666666666666666,
+        "mean": 1.3333333333333333,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 1.3333333333333333,
+        "low95": 0.4583333333333333,
+        "mean": 0.875,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 2.0416666666666665,
+        "low95": 1.0416666666666667,
+        "mean": 1.5416666666666667,
+        "n_blocks": 24
+      }
+    },
+    "clamp_4": {
+      "clamp_count": {
+        "high95": 44.375,
+        "low95": 40.625,
+        "mean": 42.541666666666664,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 56.75,
+        "low95": 48.333333333333336,
+        "mean": 52.5,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 34.333333333333336,
+        "low95": 26.5,
+        "mean": 30.333333333333332,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.6196253943427825,
+        "low95": 0.5229504631150185,
+        "mean": 0.5716701942715655,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.2561610104260112,
+        "low95": 0.20305063272806023,
+        "mean": 0.22885636720689292,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 54.958333333333336,
+        "low95": 47.041666666666664,
+        "mean": 51.041666666666664,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 34.333333333333336,
+        "low95": 28.166666666666668,
+        "mean": 31.333333333333332,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6637630752518807,
+        "low95": 0.5676722919188094,
+        "mean": 0.6176600542404383,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.19337060441500453,
+        "low95": 0.1560638285827315,
+        "mean": 0.1733729224036539,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 6.666666666666667,
+        "low95": 4.583333333333333,
+        "mean": 5.625,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 22.450833333333335,
+        "low95": 21.674166666666665,
+        "mean": 22.0675,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 3.1666666666666665,
+        "low95": 1.4166666666666667,
+        "mean": 2.25,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 9.583333333333334,
+        "low95": 6.375,
+        "mean": 7.958333333333333,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 2.125,
+        "low95": 0.9583333333333334,
+        "mean": 1.5,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 5.041666666666667,
+        "low95": 3.0833333333333335,
+        "mean": 4.041666666666667,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 2.75,
+        "low95": 1.2083333333333333,
+        "mean": 1.9166666666666667,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 4.0,
+        "low95": 2.2916666666666665,
+        "mean": 3.125,
+        "n_blocks": 24
+      }
+    },
+    "clamp_8": {
+      "clamp_count": {
+        "high95": 90.16666666666667,
+        "low95": 82.66666666666667,
+        "mean": 86.375,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 56.708333333333336,
+        "low95": 47.875,
+        "mean": 52.25,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 31.75,
+        "low95": 22.916666666666668,
+        "mean": 27.458333333333332,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.5762033694343295,
+        "low95": 0.4502361287598571,
+        "mean": 0.513746147749463,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.31194832128628,
+        "low95": 0.23941734729792044,
+        "mean": 0.2749333968976219,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 54.875,
+        "low95": 46.916666666666664,
+        "mean": 51.0,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 34.791666666666664,
+        "low95": 27.708333333333332,
+        "mean": 31.25,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6549369276209297,
+        "low95": 0.562126644878285,
+        "mean": 0.6106024963632801,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.21056371176060074,
+        "low95": 0.15990299061188143,
+        "mean": 0.18378545654484932,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 6.041666666666667,
+        "low95": 4.708333333333333,
+        "mean": 5.375,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 36.20916666666667,
+        "low95": 34.262499999999996,
+        "mean": 35.2175,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 6.125,
+        "low95": 3.6666666666666665,
+        "mean": 4.833333333333333,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 18.541666666666668,
+        "low95": 13.833333333333334,
+        "mean": 16.208333333333332,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 3.6666666666666665,
+        "low95": 1.9166666666666667,
+        "mean": 2.7916666666666665,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 10.625,
+        "low95": 7.291666666666667,
+        "mean": 8.916666666666666,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 5.75,
+        "low95": 3.2916666666666665,
+        "mean": 4.5,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 8.666666666666666,
+        "low95": 5.291666666666667,
+        "mean": 6.958333333333333,
+        "n_blocks": 24
+      }
+    },
+    "natural_2": {
+      "clamp_count": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 56.583333333333336,
+        "low95": 48.541666666666664,
+        "mean": 52.583333333333336,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 36.333333333333336,
+        "low95": 29.125,
+        "mean": 32.625,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.6608569622019679,
+        "low95": 0.57420691206394,
+        "mean": 0.6178838316701968,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.2457337680980386,
+        "low95": 0.19881439572389595,
+        "mean": 0.2219010414366588,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 54.875,
+        "low95": 47.041666666666664,
+        "mean": 50.916666666666664,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 33.458333333333336,
+        "low95": 27.916666666666668,
+        "mean": 30.583333333333332,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6499663528718773,
+        "low95": 0.5629964601563011,
+        "mean": 0.6071061075594623,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.1543389226533934,
+        "low95": 0.12120525190772215,
+        "mean": 0.1369230343194234,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 6.25,
+        "low95": 4.458333333333333,
+        "mean": 5.333333333333333,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 1.7916666666666667,
+        "low95": 0.7083333333333334,
+        "mean": 1.2083333333333333,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 4.708333333333333,
+        "low95": 2.5,
+        "mean": 3.4583333333333335,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 1.375,
+        "low95": 0.5833333333333334,
+        "mean": 0.9583333333333334,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 2.2083333333333335,
+        "low95": 0.7083333333333334,
+        "mean": 1.3333333333333333,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 1.3333333333333333,
+        "low95": 0.4583333333333333,
+        "mean": 0.875,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 2.0416666666666665,
+        "low95": 1.0,
+        "mean": 1.5,
+        "n_blocks": 24
+      }
+    },
+    "natural_4": {
+      "clamp_count": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 57.166666666666664,
+        "low95": 49.125,
+        "mean": 53.125,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 35.875,
+        "low95": 28.416666666666668,
+        "mean": 32.041666666666664,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.6456585055018458,
+        "low95": 0.5546648287502634,
+        "mean": 0.5989439233436584,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.26990164221949403,
+        "low95": 0.218119057344327,
+        "mean": 0.24394929177607294,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 55.25,
+        "low95": 47.458333333333336,
+        "mean": 51.333333333333336,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 34.916666666666664,
+        "low95": 29.166666666666668,
+        "mean": 31.958333333333332,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6693835163214467,
+        "low95": 0.58415632816395,
+        "mean": 0.6272701112875132,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.18840950654077296,
+        "low95": 0.15154684331521157,
+        "mean": 0.16938820065840002,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 6.666666666666667,
+        "low95": 4.875,
+        "mean": 5.791666666666667,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 2.6666666666666665,
+        "low95": 1.3333333333333333,
+        "mean": 1.9583333333333333,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 8.833333333333334,
+        "low95": 5.875,
+        "mean": 7.291666666666667,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 2.0416666666666665,
+        "low95": 1.0,
+        "mean": 1.5,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 4.5,
+        "low95": 2.4166666666666665,
+        "mean": 3.4166666666666665,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 2.5416666666666665,
+        "low95": 1.0833333333333333,
+        "mean": 1.75,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 3.7083333333333335,
+        "low95": 2.0416666666666665,
+        "mean": 2.8333333333333335,
+        "n_blocks": 24
+      }
+    },
+    "natural_8": {
+      "clamp_count": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 57.958333333333336,
+        "low95": 49.625,
+        "mean": 53.833333333333336,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 34.5,
+        "low95": 26.416666666666668,
+        "mean": 30.25,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.5998424860020627,
+        "low95": 0.5139865985116306,
+        "mean": 0.5550749292387281,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.2872170714903963,
+        "low95": 0.2288582822726457,
+        "mean": 0.2577881987052703,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 55.958333333333336,
+        "low95": 48.083333333333336,
+        "mean": 52.083333333333336,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 35.791666666666664,
+        "low95": 28.958333333333332,
+        "mean": 32.291666666666664,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6604200356041922,
+        "low95": 0.5772704637764015,
+        "mean": 0.6189464755431829,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.22730289581711138,
+        "low95": 0.17118457332898374,
+        "mean": 0.19797265293485264,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 6.625,
+        "low95": 4.666666666666667,
+        "mean": 5.625,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 4.75,
+        "low95": 3.1666666666666665,
+        "mean": 3.9583333333333335,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 17.166666666666668,
+        "low95": 12.5,
+        "mean": 14.708333333333334,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 3.5416666666666665,
+        "low95": 2.0416666666666665,
+        "mean": 2.7916666666666665,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 9.5,
+        "low95": 6.125,
+        "mean": 7.75,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 5.0,
+        "low95": 2.7083333333333335,
+        "mean": 3.75,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 7.208333333333333,
+        "low95": 4.166666666666667,
+        "mean": 5.625,
+        "n_blocks": 24
+      }
+    },
+    "pulse_2": {
+      "clamp_count": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "post_recovery_living": {
+        "high95": 56.458333333333336,
+        "low95": 48.541666666666664,
+        "mean": 52.458333333333336,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population": {
+        "high95": 36.208333333333336,
+        "low95": 28.583333333333332,
+        "mean": 32.375,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share": {
+        "high95": 0.6559611964295142,
+        "low95": 0.5670647839014142,
+        "mean": 0.6111478117910568,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline": {
+        "high95": 0.24775230880168853,
+        "low95": 0.20214244511539534,
+        "mean": 0.2237511614962224,
+        "n_blocks": 24
+      },
+      "post_stress_living": {
+        "high95": 54.75,
+        "low95": 47.083333333333336,
+        "mean": 51.0,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population": {
+        "high95": 33.375,
+        "low95": 27.958333333333332,
+        "mean": 30.625,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share": {
+        "high95": 0.6507365679041903,
+        "low95": 0.5619583323086388,
+        "mean": 0.6069039823573371,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline": {
+        "high95": 0.14727436981783903,
+        "low95": 0.11832619417910277,
+        "mean": 0.13294295869300635,
+        "n_blocks": 24
+      },
+      "recovery_births": {
+        "high95": 6.125,
+        "low95": 4.0,
+        "mean": 5.0,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "resource_removed_by_clamp": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths": {
+        "high95": 1.7083333333333333,
+        "low95": 0.7083333333333334,
+        "mean": 1.1666666666666667,
+        "n_blocks": 24
+      },
+      "stress_infections": {
+        "high95": 4.666666666666667,
+        "low95": 2.5,
+        "mean": 3.4583333333333335,
+        "n_blocks": 24
+      },
+      "stress_meltdowns": {
+        "high95": 1.375,
+        "low95": 0.5833333333333334,
+        "mean": 0.9583333333333334,
+        "n_blocks": 24
+      },
+      "stress_pair_infections": {
+        "high95": 2.2083333333333335,
+        "low95": 0.75,
+        "mean": 1.375,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections": {
+        "high95": 1.4166666666666667,
+        "low95": 0.5,
+        "mean": 0.9166666666666666,
+        "n_blocks": 24
+      },
+      "stress_vector_infections": {
+        "high95": 2.0833333333333335,
+        "low95": 1.0,
+        "mean": 1.5416666666666667,
+        "n_blocks": 24
+      }
+    }
+  },
+  "gate_rule": "at least one clamp duration has a negative 95% block-bootstrap interval for paired change in pair population after stress, with clamps active in all seed blocks",
+  "interpretation": "Development calibration only. Infection counters are engine events, not biological virulence or evidence of an external mind. No AQ/Numogram efficacy or physical-world claim follows.",
+  "paired_contrasts": {
+    "clamp_2": {
+      "control_condition": "natural_2",
+      "n_seed_blocks": 24,
+      "post_recovery_living_difference_treated_minus_control": {
+        "high95": 0.20833333333333334,
+        "low95": -1.1666666666666667,
+        "mean": -0.4583333333333333,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population_difference_treated_minus_control": {
+        "high95": -0.041666666666666664,
+        "low95": -2.0,
+        "mean": -0.9583333333333334,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share_difference_treated_minus_control": {
+        "high95": 0.0015081026858940704,
+        "low95": -0.03839598568363018,
+        "mean": -0.016887378577087383,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.008186789676276842,
+        "low95": -0.02212074615411772,
+        "mean": -0.0065927729136365945,
+        "n_blocks": 24
+      },
+      "post_stress_living_difference_treated_minus_control": {
+        "high95": 0.08333333333333333,
+        "low95": -0.16666666666666666,
+        "mean": -0.041666666666666664,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population_difference_treated_minus_control": {
+        "high95": 0.041666666666666664,
+        "low95": -0.375,
+        "mean": -0.125,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share_difference_treated_minus_control": {
+        "high95": 0.000784813851964485,
+        "low95": -0.007157967199209328,
+        "mean": -0.002681729828235113,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.009612760522154025,
+        "low95": -0.009754612120244812,
+        "mean": 0.00024133231529946224,
+        "n_blocks": 24
+      },
+      "recovery_births_difference_treated_minus_control": {
+        "high95": 0.125,
+        "low95": -1.0416666666666667,
+        "mean": -0.4583333333333333,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths_difference_treated_minus_control": {
+        "high95": 0.2916666666666667,
+        "low95": -0.08333333333333333,
+        "mean": 0.08333333333333333,
+        "n_blocks": 24
+      },
+      "stress_infections_difference_treated_minus_control": {
+        "high95": 0.625,
+        "low95": -0.375,
+        "mean": 0.08333333333333333,
+        "n_blocks": 24
+      },
+      "stress_meltdowns_difference_treated_minus_control": {
+        "high95": 0.125,
+        "low95": 0.0,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      },
+      "stress_pair_infections_difference_treated_minus_control": {
+        "high95": 0.3333333333333333,
+        "low95": -0.2916666666666667,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_vector_infections_difference_treated_minus_control": {
+        "high95": 0.25,
+        "low95": -0.125,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      }
+    },
+    "clamp_4": {
+      "control_condition": "natural_4",
+      "n_seed_blocks": 24,
+      "post_recovery_living_difference_treated_minus_control": {
+        "high95": 0.6666666666666666,
+        "low95": -1.9583333333333333,
+        "mean": -0.625,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population_difference_treated_minus_control": {
+        "high95": -0.375,
+        "low95": -3.0416666666666665,
+        "mean": -1.7083333333333333,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share_difference_treated_minus_control": {
+        "high95": -0.002625881596368835,
+        "low95": -0.054072368687422656,
+        "mean": -0.02727372907209294,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.008900219935623533,
+        "low95": -0.038643299754955875,
+        "mean": -0.015092924569180021,
+        "n_blocks": 24
+      },
+      "post_stress_living_difference_treated_minus_control": {
+        "high95": 0.20833333333333334,
+        "low95": -0.9583333333333334,
+        "mean": -0.2916666666666667,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population_difference_treated_minus_control": {
+        "high95": -0.125,
+        "low95": -1.25,
+        "mean": -0.625,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share_difference_treated_minus_control": {
+        "high95": -0.0008686623198055401,
+        "low95": -0.020767550818732734,
+        "mean": -0.009610057047074879,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.021205184325274656,
+        "low95": -0.010289261485621166,
+        "mean": 0.003984721745253892,
+        "n_blocks": 24
+      },
+      "recovery_births_difference_treated_minus_control": {
+        "high95": 0.7083333333333334,
+        "low95": -1.0833333333333333,
+        "mean": -0.16666666666666666,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths_difference_treated_minus_control": {
+        "high95": 0.8333333333333334,
+        "low95": -0.08333333333333333,
+        "mean": 0.2916666666666667,
+        "n_blocks": 24
+      },
+      "stress_infections_difference_treated_minus_control": {
+        "high95": 1.3333333333333333,
+        "low95": 0.125,
+        "mean": 0.6666666666666666,
+        "n_blocks": 24
+      },
+      "stress_meltdowns_difference_treated_minus_control": {
+        "high95": 0.20833333333333334,
+        "low95": -0.20833333333333334,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_pair_infections_difference_treated_minus_control": {
+        "high95": 1.0833333333333333,
+        "low95": 0.20833333333333334,
+        "mean": 0.625,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections_difference_treated_minus_control": {
+        "high95": 0.5,
+        "low95": -0.08333333333333333,
+        "mean": 0.16666666666666666,
+        "n_blocks": 24
+      },
+      "stress_vector_infections_difference_treated_minus_control": {
+        "high95": 0.6666666666666666,
+        "low95": 0.0,
+        "mean": 0.2916666666666667,
+        "n_blocks": 24
+      }
+    },
+    "clamp_8": {
+      "control_condition": "natural_8",
+      "n_seed_blocks": 24,
+      "post_recovery_living_difference_treated_minus_control": {
+        "high95": 0.4166666666666667,
+        "low95": -3.5416666666666665,
+        "mean": -1.5833333333333333,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population_difference_treated_minus_control": {
+        "high95": -1.3333333333333333,
+        "low95": -4.416666666666667,
+        "mean": -2.7916666666666665,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share_difference_treated_minus_control": {
+        "high95": -0.005356850085541008,
+        "low95": -0.08349655715214475,
+        "mean": -0.041328781489265144,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.051826775603384286,
+        "low95": -0.012980911165531276,
+        "mean": 0.017145198192351555,
+        "n_blocks": 24
+      },
+      "post_stress_living_difference_treated_minus_control": {
+        "high95": 0.041666666666666664,
+        "low95": -2.25,
+        "mean": -1.0833333333333333,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population_difference_treated_minus_control": {
+        "high95": -0.2916666666666667,
+        "low95": -1.8333333333333333,
+        "mean": -1.0416666666666667,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share_difference_treated_minus_control": {
+        "high95": 0.004836235017662414,
+        "low95": -0.021712462157560803,
+        "mean": -0.008343979179902745,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.017538727202092926,
+        "low95": -0.046817464797474756,
+        "mean": -0.014187196390003312,
+        "n_blocks": 24
+      },
+      "recovery_births_difference_treated_minus_control": {
+        "high95": 0.75,
+        "low95": -1.25,
+        "mean": -0.25,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths_difference_treated_minus_control": {
+        "high95": 1.8333333333333333,
+        "low95": 0.0,
+        "mean": 0.875,
+        "n_blocks": 24
+      },
+      "stress_infections_difference_treated_minus_control": {
+        "high95": 3.0416666666666665,
+        "low95": 0.08333333333333333,
+        "mean": 1.5,
+        "n_blocks": 24
+      },
+      "stress_meltdowns_difference_treated_minus_control": {
+        "high95": 0.5,
+        "low95": -0.5,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_pair_infections_difference_treated_minus_control": {
+        "high95": 2.25,
+        "low95": 0.25,
+        "mean": 1.1666666666666667,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections_difference_treated_minus_control": {
+        "high95": 1.8333333333333333,
+        "low95": -0.16666666666666666,
+        "mean": 0.75,
+        "n_blocks": 24
+      },
+      "stress_vector_infections_difference_treated_minus_control": {
+        "high95": 2.6666666666666665,
+        "low95": 0.125,
+        "mean": 1.3333333333333333,
+        "n_blocks": 24
+      }
+    },
+    "pulse_2": {
+      "control_condition": "natural_2",
+      "n_seed_blocks": 24,
+      "post_recovery_living_difference_treated_minus_control": {
+        "high95": 0.5833333333333334,
+        "low95": -0.875,
+        "mean": -0.125,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_population_difference_treated_minus_control": {
+        "high95": 0.4583333333333333,
+        "low95": -1.0833333333333333,
+        "mean": -0.25,
+        "n_blocks": 24
+      },
+      "post_recovery_pair_share_difference_treated_minus_control": {
+        "high95": 0.008406389000198857,
+        "low95": -0.024181718854376116,
+        "mean": -0.006736019879139872,
+        "n_blocks": 24
+      },
+      "post_recovery_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.014493906812785493,
+        "low95": -0.01003814197798755,
+        "mean": 0.001850120059563565,
+        "n_blocks": 24
+      },
+      "post_stress_living_difference_treated_minus_control": {
+        "high95": 0.25,
+        "low95": 0.0,
+        "mean": 0.08333333333333333,
+        "n_blocks": 24
+      },
+      "post_stress_pair_population_difference_treated_minus_control": {
+        "high95": 0.125,
+        "low95": 0.0,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      },
+      "post_stress_pair_share_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": -0.0006063756063756087,
+        "mean": -0.0002021252021252029,
+        "n_blocks": 24
+      },
+      "post_stress_tv_from_baseline_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": -0.010923966716649644,
+        "mean": -0.0039800756264170905,
+        "n_blocks": 24
+      },
+      "recovery_births_difference_treated_minus_control": {
+        "high95": 0.25,
+        "low95": -1.0416666666666667,
+        "mean": -0.3333333333333333,
+        "n_blocks": 24
+      },
+      "recovery_reconstitutions_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_deaths_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": -0.125,
+        "mean": -0.041666666666666664,
+        "n_blocks": 24
+      },
+      "stress_infections_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_meltdowns_difference_treated_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "stress_pair_infections_difference_treated_minus_control": {
+        "high95": 0.125,
+        "low95": 0.0,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      },
+      "stress_pair_vector_infections_difference_treated_minus_control": {
+        "high95": 0.125,
+        "low95": 0.0,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      },
+      "stress_vector_infections_difference_treated_minus_control": {
+        "high95": 0.125,
+        "low95": 0.0,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      }
+    }
+  },
+  "raw_files": {
+    "AQ_MATERIAL_ACTUATOR_V2_RAW.jsonl.gz": {
+      "sha256": "b6ded15ad9259c1e5a5be731913fe8a95f9f7f730746192991929248b7fa351d",
+      "size_bytes": 10719459
+    },
+    "R7_V2_BASELINE_CHECKPOINTS.jsonl.gz": {
+      "sha256": "a6b77920365f4668068313e386d972eb9cd77b42cebc99e4f5612acd317f894a",
+      "size_bytes": 1954452
+    }
+  },
+  "schema": "AQ_NUMOGRAM_MATERIAL_ACTUATOR_V2_DEVELOPMENT",
+  "seed_blocks": [
+    62401,
+    62402,
+    62403,
+    62404,
+    62405,
+    62406,
+    62407,
+    62408,
+    62409,
+    62410,
+    62411,
+    62412,
+    62413,
+    62414,
+    62415,
+    62416,
+    62417,
+    62418,
+    62419,
+    62420,
+    62421,
+    62422,
+    62423,
+    62424
+  ],
+  "settings": {
+    "baseline_time": 20.0,
+    "bootstrap_replicates": 5000,
+    "clamp_rule": "before each native action in either stress-pair zone, set both pair resource stocks to zero and log removed amount",
+    "recovery_window": 8.0,
+    "seed_block_is_unit_of_inference": true,
+    "stress_pair": "baseline dominant zone and its 9-z syzygy partner"
+  },
+  "source_family": "Cybergothic DigitWorld r7 with explicit logged stress adapter",
+  "status": "development_calibration_only"
+}
