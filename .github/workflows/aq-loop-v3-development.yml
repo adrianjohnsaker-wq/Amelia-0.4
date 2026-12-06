@@ -1,0 +1,112 @@
+name: AQ Numogram closed-loop development v3
+
+on:
+  push:
+    branches:
+      - aq-numogram-collapse-r7-20261206
+    paths:
+      - experiments/aq_numogram_collapse/run-loop-v3.trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aq-numogram-closed-loop-v3
+  cancel-in-progress: false
+
+jobs:
+  closed-loop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout experiment branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Pin Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run fresh-seed closed-loop assay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/aq_numogram_collapse/results_v3
+          python --version | tee experiments/aq_numogram_collapse/results_v3/ENVIRONMENT.txt
+          python experiments/aq_numogram_collapse/aq_loop_v3.py \
+            --out experiments/aq_numogram_collapse/results_v3
+      - name: Build provenance manifest
+        if: always()
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, platform, sys
+          root = pathlib.Path('.')
+          paths = [
+              root / 'FullNumogram.py',
+              root / 'experiments/p316/DynamicNumogram.py',
+              root / 'experiments/cybergothic/engine_r7/PROVENANCE.md',
+              root / 'experiments/aq_numogram_collapse/aq_material_actuator_v2.py',
+              root / 'experiments/aq_numogram_collapse/aq_loop_v3.py',
+              root / 'experiments/aq_numogram_collapse/LOOP_REGISTRATION_V3.md',
+              root / '.github/workflows/aq-loop-v3-development.yml',
+          ]
+          paths += sorted((root / 'experiments/cybergothic/engine_r7').glob('*.py'))
+          result = root / 'experiments/aq_numogram_collapse/results_v3'
+          result.mkdir(parents=True, exist_ok=True)
+          hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in paths if p.exists()}
+          for p in sorted(result.iterdir()):
+              if p.is_file() and p.name != 'AQ_LOOP_V3_MANIFEST.json':
+                  hashes[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
+          manifest = {
+              'schema': 'AQ_LOOP_V3_MANIFEST_V1',
+              'classification': 'development_calibration_only',
+              'repository': 'adrianjohnsaker-wq/Amelia-0.4',
+              'branch': 'aq-numogram-collapse-r7-20261206',
+              'source_commit': os.environ.get('SOURCE_COMMIT'),
+              'run_id': os.environ.get('RUN_ID'),
+              'python': sys.version.split()[0],
+              'platform': platform.platform(),
+              'seed_blocks': list(range(62501, 62525)),
+              'sha256': hashes,
+          }
+          (result / 'AQ_LOOP_V3_MANIFEST.json').write_text(
+              json.dumps(manifest, sort_keys=True, indent=2) + '\n')
+          PY
+      - name: Preserve report, summary, and manifest on experiment branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f experiments/aq_numogram_collapse/results_v3/ENVIRONMENT.txt \
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_MANIFEST.json
+          for file in \
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_SUMMARY.json \
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_REPORT.md; do
+            if [[ -f "$file" ]]; then git add -f "$file"; fi
+          done
+          git commit -m 'Record AQ Numogram closed-loop v3 development'
+          git push origin HEAD:aq-numogram-collapse-r7-20261206
+      - name: Upload raw closed-loop evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aq-numogram-closed-loop-v3-development
+          path: |
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_STRESS_CHECKPOINTS.jsonl.gz
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_NATURAL_CHECKPOINTS.jsonl.gz
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_RAW.jsonl.gz
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_SUMMARY.json
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_REPORT.md
+            experiments/aq_numogram_collapse/results_v3/AQ_LOOP_V3_MANIFEST.json
+            experiments/aq_numogram_collapse/results_v3/ENVIRONMENT.txt
+          retention-days: 90
