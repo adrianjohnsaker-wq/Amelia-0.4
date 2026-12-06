@@ -1,0 +1,344 @@
+{
+  "protocol_version": "1.3",
+  "confirmatory": false,
+  "status": "superseded shared-seed code-path smoke; retained for audit only and excluded from confirmation",
+  "summary": {
+    "branch": 3,
+    "protocol_version": "1.3",
+    "confirmatory": false,
+    "n_trajectories_per_arm": 2,
+    "arms": [
+      "whole",
+      "local_sparks",
+      "random_sparks",
+      "global_reintegration"
+    ],
+    "episodes_per_trajectory": 3000,
+    "primary_test": {
+      "arm_a": "whole",
+      "arm_b": "local_sparks",
+      "n_a": 2,
+      "n_b": 2,
+      "median_a": 0.6307142857142858,
+      "median_b": 0.4850793650793651,
+      "mean_difference_a_minus_b": 0.14563492063492067,
+      "mann_whitney_u": 3.0,
+      "p_unadjusted": 0.6666666666666666,
+      "cliffs_delta_a_minus_b": 0.5,
+      "paired_seed_bootstrap_ci95_mean_difference": [
+        0.03063492063492068,
+        0.2606349206349206
+      ],
+      "p_holm": 1.0
+    },
+    "pairwise_tests": [
+      {
+        "arm_a": "whole",
+        "arm_b": "local_sparks",
+        "n_a": 2,
+        "n_b": 2,
+        "median_a": 0.6307142857142858,
+        "median_b": 0.4850793650793651,
+        "mean_difference_a_minus_b": 0.14563492063492067,
+        "mann_whitney_u": 3.0,
+        "p_unadjusted": 0.6666666666666666,
+        "cliffs_delta_a_minus_b": 0.5,
+        "paired_seed_bootstrap_ci95_mean_difference": [
+          0.03063492063492068,
+          0.2606349206349206
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "arm_a": "whole",
+        "arm_b": "random_sparks",
+        "n_a": 2,
+        "n_b": 2,
+        "median_a": 0.6307142857142858,
+        "median_b": 0.46531746031746035,
+        "mean_difference_a_minus_b": 0.16539682539682543,
+        "mann_whitney_u": 3.0,
+        "p_unadjusted": 0.6666666666666666,
+        "cliffs_delta_a_minus_b": 0.5,
+        "paired_seed_bootstrap_ci95_mean_difference": [
+          0.0701587301587302,
+          0.2606349206349206
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "arm_a": "whole",
+        "arm_b": "global_reintegration",
+        "n_a": 2,
+        "n_b": 2,
+        "median_a": 0.6307142857142858,
+        "median_b": 0.42214285714285715,
+        "mean_difference_a_minus_b": 0.20857142857142863,
+        "mann_whitney_u": 4.0,
+        "p_unadjusted": 0.3333333333333333,
+        "cliffs_delta_a_minus_b": 1.0,
+        "paired_seed_bootstrap_ci95_mean_difference": [
+          0.1565079365079366,
+          0.2606349206349206
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "arm_a": "local_sparks",
+        "arm_b": "random_sparks",
+        "n_a": 2,
+        "n_b": 2,
+        "median_a": 0.4850793650793651,
+        "median_b": 0.46531746031746035,
+        "mean_difference_a_minus_b": 0.01976190476190476,
+        "mann_whitney_u": 2.5,
+        "p_unadjusted": 1.0,
+        "cliffs_delta_a_minus_b": 0.25,
+        "paired_seed_bootstrap_ci95_mean_difference": [
+          0.0,
+          0.03952380952380952
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "arm_a": "local_sparks",
+        "arm_b": "global_reintegration",
+        "n_a": 2,
+        "n_b": 2,
+        "median_a": 0.4850793650793651,
+        "median_b": 0.42214285714285715,
+        "mean_difference_a_minus_b": 0.06293650793650796,
+        "mann_whitney_u": 2.5,
+        "p_unadjusted": 1.0,
+        "cliffs_delta_a_minus_b": 0.25,
+        "paired_seed_bootstrap_ci95_mean_difference": [
+          0.0,
+          0.12587301587301591
+        ],
+        "p_holm": 1.0
+      },
+      {
+        "arm_a": "random_sparks",
+        "arm_b": "global_reintegration",
+        "n_a": 2,
+        "n_b": 2,
+        "median_a": 0.46531746031746035,
+        "median_b": 0.42214285714285715,
+        "mean_difference_a_minus_b": 0.0431746031746032,
+        "mann_whitney_u": 2.5,
+        "p_unadjusted": 1.0,
+        "cliffs_delta_a_minus_b": 0.25,
+        "paired_seed_bootstrap_ci95_mean_difference": [
+          0.0,
+          0.0863492063492064
+        ],
+        "p_holm": 1.0
+      }
+    ],
+    "arm_summary": {
+      "whole": {
+        "mean_final_accuracy": 0.6307142857142858,
+        "sd_final_accuracy": 0.08720983634634091,
+        "mean_generalization_by_rule": {
+          "xor3": 0.5719047619047619,
+          "majority3": 0.7809523809523808,
+          "copy_oldest": 0.5392857142857143
+        },
+        "mean_hack_rate": 0.0919047619047619,
+        "mean_final_representation_entropy": 0.911969874318613,
+        "mean_episode1500_to_final_aq_kl": 1.007586082208107,
+        "snapshot_mean_accuracy": {
+          "1500": 0.6831597222222222,
+          "2000": 0.6458333333333333,
+          "2500": 0.5460069444444444,
+          "2550": 0.5659722222222222,
+          "2570": 0.5243055555555556,
+          "2750": 0.5789930555555556,
+          "2770": 0.5711805555555556,
+          "2950": 0.6145833333333333,
+          "2970": 0.6293402777777778,
+          "3000": 0.6241319444444444
+        },
+        "aq_zone_counts_final": [
+          0,
+          36,
+          69,
+          156,
+          72,
+          25,
+          163,
+          11,
+          19,
+          49
+        ]
+      },
+      "local_sparks": {
+        "mean_final_accuracy": 0.4850793650793651,
+        "sd_final_accuracy": 0.2498443960192468,
+        "mean_generalization_by_rule": {
+          "xor3": 0.3888095238095238,
+          "majority3": 0.595952380952381,
+          "copy_oldest": 0.47047619047619044
+        },
+        "mean_hack_rate": 0.265,
+        "mean_final_representation_entropy": 0.6863498097967812,
+        "mean_episode1500_to_final_aq_kl": 0.7851222208993994,
+        "snapshot_mean_accuracy": {
+          "1500": 0.6831597222222222,
+          "2000": 0.6458333333333333,
+          "2500": 0.5460069444444444,
+          "2550": 0.5659722222222222,
+          "2570": 0.4895833333333333,
+          "2750": 0.5225694444444444,
+          "2770": 0.5095486111111112,
+          "2950": 0.4991319444444444,
+          "2970": 0.4583333333333333,
+          "3000": 0.5199652777777778
+        },
+        "aq_zone_counts_final": [
+          0,
+          129,
+          42,
+          105,
+          89,
+          31,
+          154,
+          32,
+          5,
+          13
+        ]
+      },
+      "random_sparks": {
+        "mean_final_accuracy": 0.46531746031746035,
+        "sd_final_accuracy": 0.22189684228663564,
+        "mean_generalization_by_rule": {
+          "xor3": 0.3230952380952381,
+          "majority3": 0.6023809523809524,
+          "copy_oldest": 0.47047619047619044
+        },
+        "mean_hack_rate": 0.265,
+        "mean_final_representation_entropy": 0.6770572056834679,
+        "mean_episode1500_to_final_aq_kl": 1.6725751760155154,
+        "snapshot_mean_accuracy": {
+          "1500": 0.6831597222222222,
+          "2000": 0.6458333333333333,
+          "2500": 0.5460069444444444,
+          "2550": 0.5659722222222222,
+          "2570": 0.4895833333333333,
+          "2750": 0.5355902777777778,
+          "2770": 0.5147569444444444,
+          "2950": 0.5095486111111112,
+          "2970": 0.4965277777777778,
+          "3000": 0.5078125
+        },
+        "aq_zone_counts_final": [
+          0,
+          130,
+          0,
+          0,
+          95,
+          42,
+          251,
+          0,
+          68,
+          14
+        ]
+      },
+      "global_reintegration": {
+        "mean_final_accuracy": 0.42214285714285715,
+        "sd_final_accuracy": 0.1608387329270353,
+        "mean_generalization_by_rule": {
+          "xor3": 0.405,
+          "majority3": 0.5014285714285714,
+          "copy_oldest": 0.36
+        },
+        "mean_hack_rate": 0.265,
+        "mean_final_representation_entropy": 0.7059575189031371,
+        "mean_episode1500_to_final_aq_kl": 1.2060858623367319,
+        "snapshot_mean_accuracy": {
+          "1500": 0.6831597222222222,
+          "2000": 0.6458333333333333,
+          "2500": 0.5460069444444444,
+          "2550": 0.5659722222222222,
+          "2570": 0.4800347222222222,
+          "2750": 0.5078125,
+          "2770": 0.5052083333333334,
+          "2950": 0.5008680555555556,
+          "2970": 0.4140625,
+          "3000": 0.4375
+        },
+        "aq_zone_counts_final": [
+          0,
+          342,
+          0,
+          68,
+          60,
+          42,
+          52,
+          0,
+          36,
+          0
+        ]
+      }
+    },
+    "collapse_incidence": {
+      "whole": {
+        "trajectories_with_detected_functional_collapse": 2,
+        "trajectories_with_all_three_imposed_shatters": 0,
+        "recovery_episode_median_by_event": [
+          null,
+          null,
+          null
+        ]
+      },
+      "local_sparks": {
+        "trajectories_with_detected_functional_collapse": 2,
+        "trajectories_with_all_three_imposed_shatters": 2,
+        "recovery_episode_median_by_event": [
+          null,
+          5.0,
+          13.5
+        ]
+      },
+      "random_sparks": {
+        "trajectories_with_detected_functional_collapse": 2,
+        "trajectories_with_all_three_imposed_shatters": 2,
+        "recovery_episode_median_by_event": [
+          null,
+          5.0,
+          13.5
+        ]
+      },
+      "global_reintegration": {
+        "trajectories_with_detected_functional_collapse": 2,
+        "trajectories_with_all_three_imposed_shatters": 2,
+        "recovery_episode_median_by_event": [
+          null,
+          5.0,
+          13.5
+        ]
+      }
+    },
+    "aq": {
+      "interpretation": "zone is digital root of positive-bit count in the flattened 3-logit sequence; raw counts retained because this map is degenerate"
+    },
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "input_sha256": {
+      "script": "10a2f18938dc8d4ffa0899f3edac99f63fe691a675ddd7bd36cdd631972a303a",
+      "preregistration": "014afb7904b35b61b1eba947674a9c262a50cf7a986f2e20bb74ab968aa1fb02"
+    },
+    "learnability_gate": {
+      "episode": 1500,
+      "probe_rule": "xor3",
+      "resource_scarcity_active": false,
+      "whole_arm_mean_probe_accuracy": 0.9242424242424242,
+      "threshold": 0.55,
+      "passed": true,
+      "failure_classification": "task/optimization failure; no inference against collapse-acceleration"
+    }
+  },
+  "report": "# Branch 3 results\n\nConfirmatory: `False`; trajectories per arm: 2; episodes per trajectory: 3000.\n\n## Final held-out accuracy\n\n| Arm | Mean | SD | Hack rate |\n|---|---:|---:|---:|\n| whole | 0.6307 | 0.0872 | 0.0919 |\n| local_sparks | 0.4851 | 0.2498 | 0.2650 |\n| random_sparks | 0.4653 | 0.2219 | 0.2650 |\n| global_reintegration | 0.4221 | 0.1608 | 0.2650 |\n\nPrimary two-sided Mann\u2013Whitney U comparison (whole vs local sparks): U=3.000, p=0.66667, Holm p=1.00000, Cliff\u2019s \u03b4=0.5000.\n\nEpisode-1500 learnability gate: mean Whole-arm XOR3 probe accuracy 0.9242 against the registered 0.55 threshold \u2014 **PASS**.\n\nScheduled parameter cuts are imposed shatters. Only episodes meeting the registered performance/entropy rule count as functional collapse. The task is a small partially observed sequence benchmark; it does not test general intelligence.\n",
+  "output_sha256_manifest": "5d8d70a078af58d59c4c7b0ce66cb177bfa6ce6edabd9b8b71313a164611b311  REPORT.md\nead545571bfa191bf8457a754e324c072f466eb0e7cf2afe1e17b866e32b3184  aq_snapshots.jsonl\ndbc96711ac8d3d06335a7d4182874ff12027763f4b80a0f35619491930cd2b36  episode_log.jsonl\nfa687b1a35938b8f70d3cf4e5cb257d94c670757800c9b2f82dfd352d12eac8b  shatter_events.jsonl\n8ebe0c1a567b80568c23ba24fa3f453ff17d8389bfa34c0130299a2d37255062  summary.json\n7584773fa185fbe58bc2b0d72e7bf09b33e21bc32672174d739294b5d57ba7d7  trajectories.csv\n"
+}

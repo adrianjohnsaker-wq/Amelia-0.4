@@ -1,0 +1,75 @@
+name: Shevirat–Tikkun Branch 3
+
+on:
+  push:
+    branches:
+      - shevirat-tikkun-computability-20261206
+    paths:
+      - experiments/shevirat_tikkun/run/branch3.trigger
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shevirat-tikkun-branch-3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  branch-3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+          cache: pip
+          cache-dependency-path: experiments/shevirat_tikkun/requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install --disable-pip-version-check -r experiments/shevirat_tikkun/requirements.txt
+      - name: Verify registration and record run context
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          COMMIT_SHA: ${{ github.sha }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import hashlib, json, os
+          root = Path("experiments/shevirat_tikkun")
+          registration = root / "PREREGISTRATION.md"
+          recorded = (root / "PREREGISTRATION.sha256").read_text().split()[0]
+          actual = hashlib.sha256(registration.read_bytes()).hexdigest()
+          if actual != recorded:
+              raise SystemExit(f"registration checksum mismatch: {actual} != {recorded}")
+          paths = [registration, root / "PREREGISTRATION.sha256", root / "AMENDMENT_1.md", root / "AMENDMENT_2.md", root / "AMENDMENT_3.md", root / "AMENDMENT_4.md", root / "calibration/branch3_preflight_pilots.json", root / "branch3_collapse.py", root / "requirements.txt", Path(".github/workflows/shevirat-tikkun-branch-3.yml"), root / "run/branch3.trigger"]
+          digests = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+          output = root / "results/branch3"
+          output.mkdir(parents=True, exist_ok=True)
+          context = {
+              "branch": 3,
+              "started_at_utc": datetime.now(timezone.utc).isoformat(),
+              "github_run_id": os.environ["RUN_ID"],
+              "github_run_number": os.environ["RUN_NUMBER"],
+              "github_commit_sha": os.environ["COMMIT_SHA"],
+              "github_ref": os.environ["REF_NAME"],
+              "github_event": os.environ["EVENT_NAME"],
+              "preregistration_sha256_verified": actual,
+              "input_sha256": digests,
+              "confirmatory_seed_ranges_by_arm": {"whole": "1-50", "local_sparks": "51-100", "random_sparks": "101-150", "global_reintegration": "151-200"}
+          }
+          (output / "run_context.json").write_text(json.dumps(context, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Run registered stress and reintegration experiment
+        run: python experiments/shevirat_tikkun/branch3_collapse.py --out experiments/shevirat_tikkun/results/branch3
+      - name: Upload branch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shevirat-tikkun-branch-3-${{ github.run_id }}
+          path: experiments/shevirat_tikkun/results/branch3/
+          if-no-files-found: warn
+          retention-days: 90
