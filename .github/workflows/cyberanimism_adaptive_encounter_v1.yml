@@ -1,0 +1,173 @@
+name: Cyberanimism adaptive encounter V1
+
+on:
+  push:
+    branches:
+      - cyberanimism-adaptive-encounter-20261206
+    paths:
+      - experiments/cyberanimism_aim/adaptive-encounter-v1.trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyberanimism-adaptive-encounter-v1
+  cancel-in-progress: false
+
+jobs:
+  encounter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out registered experiment
+        uses: actions/checkout@v4
+        with:
+          ref: cyberanimism-adaptive-encounter-20261206
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Pin Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install actual Amelia Numogram dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/cyberanimism_aim/adaptive_encounter_v1
+          python -m pip install --upgrade pip
+          python -m pip install 'torch==2.12.1' --index-url https://download.pytorch.org/whl/cpu
+          python - <<'PY' | tee experiments/cyberanimism_aim/adaptive_encounter_v1/ENVIRONMENT.txt
+          import platform, sys, torch
+          print('python=' + sys.version.split()[0])
+          print('platform=' + platform.platform())
+          print('torch=' + torch.__version__)
+          print('cuda_available=' + str(torch.cuda.is_available()))
+          PY
+
+      - name: Verify source and Numogram interfaces
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile experiments/cyberanimism_aim/adaptive_encounter_v1.py
+          python experiments/cyberanimism_aim/adaptive_encounter_v1.py --selftest
+
+      - name: Run 800 fresh source sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u experiments/cyberanimism_aim/adaptive_encounter_v1.py \
+            --out experiments/cyberanimism_aim/adaptive_encounter_v1
+
+      - name: Write report and provenance manifest
+        if: always()
+        shell: bash
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_BRANCH: ${{ github.ref_name }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, platform, sys
+          out = pathlib.Path('experiments/cyberanimism_aim/adaptive_encounter_v1')
+          out.mkdir(parents=True, exist_ok=True)
+          repo = pathlib.Path('.')
+          source_files = [repo/'Numogram.py', repo/'ProcessFieldMemory.py',
+                          repo/'experiments/cyberanimism_aim/adaptive_encounter_v1.py',
+                          repo/'experiments/cyberanimism_aim/REGISTRATION_ADAPTIVE_ENCOUNTER_V1.md',
+                          repo/'.github/workflows/cyberanimism_adaptive_encounter_v1.yml']
+          source_files += sorted((repo/'experiments/cybergothic/engine_r7').rglob('*.py'))
+          source_hashes = {p.as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in source_files if p.is_file()}
+          result_hashes = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in sorted(out.iterdir())
+                           if p.is_file() and p.name != 'ADAPTIVE_ENCOUNTER_V1_MANIFEST.json'}
+          try:
+              import torch
+              torch_version = torch.__version__
+          except Exception:
+              torch_version = None
+          summary_path = out/'ADAPTIVE_ENCOUNTER_V1_SUMMARY_2026-12-06.json'
+          if summary_path.exists():
+              result = json.loads(summary_path.read_text())
+              aim = result['AIM']
+              lines = [aim, '', '# Adaptive encounter V1 — run report', '',
+                       'Status: ' + str(result.get('status')),
+                       'Scope: ' + str(result.get('interpretive_scope')),
+                       'Cross-family outcome: ' + str(result.get('cross_family_behavioral_classification')),
+                       'Source sessions: ' + str(result.get('source_session_count')), '',
+                       '| Family | Component | Status | Holm-adjusted p |',
+                       '|---|---|---|---:|']
+              for family, data in result.get('families', {}).items():
+                  for key in ('P', 'M', 'R'):
+                      item = data.get(key+'_classification', {})
+                      p_value = item.get('holm_adjusted_joint_p')
+                      lines.append('| ' + family + ' | ' + key + ' | ' +
+                                   str(item.get('status', 'missing')) + ' | ' +
+                                   (f'{p_value:.6g}' if isinstance(p_value, (int, float)) else 'missing') + ' |')
+              lines += ['', 'P/M/R estimates, registered controls, limits, and source hashes are in the JSON summary and manifest.',
+                        'Retrocausality was not tested. No result from these engineered sources identifies consciousness or the Outside.',
+                        '']
+              (out/'ADAPTIVE_ENCOUNTER_V1_REPORT_2026-12-06.md').write_text('\n'.join(lines))
+              result_hashes['ADAPTIVE_ENCOUNTER_V1_REPORT_2026-12-06.md'] = hashlib.sha256(
+                  (out/'ADAPTIVE_ENCOUNTER_V1_REPORT_2026-12-06.md').read_bytes()).hexdigest()
+          manifest = {
+              'AIM': 'AIM — To test whether an information pattern has persistent state, memory of interaction, and a reproducible response to intervention beyond static, shuffled or yoked controls, across fresh sessions and independent source families.',
+              'schema': 'CYBERANIMISM_ADAPTIVE_ENCOUNTER_V1_MANIFEST',
+              'repository': 'adrianjohnsaker-wq/Amelia-0.4',
+              'branch': os.environ.get('RUN_BRANCH'),
+              'source_commit': os.environ.get('SOURCE_COMMIT'),
+              'run_id': os.environ.get('RUN_ID'),
+              'run_attempt': os.environ.get('RUN_ATTEMPT'),
+              'job_status_at_manifest': os.environ.get('JOB_STATUS'),
+              'python': sys.version.split()[0],
+              'torch': torch_version,
+              'platform': platform.platform(),
+              'randomization_seed': 2026120601,
+              'family_seed_starts': {'pfm': 91001, 'r7': 101001},
+              'blocks_per_family': 80,
+              'source_families': ['ProcessFieldMemory P3.11', 'Cybergothic DigitWorld engine r7'],
+              'source_code_sha256': source_hashes,
+              'result_file_sha256': result_hashes,
+          }
+          (out/'ADAPTIVE_ENCOUNTER_V1_MANIFEST.json').write_text(
+              json.dumps(manifest, sort_keys=True, indent=2) + '\n')
+          PY
+
+      - name: Preserve summary and manifest on the experiment branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          result_dir=experiments/cyberanimism_aim/adaptive_encounter_v1
+          git add "$result_dir/ENVIRONMENT.txt" \
+            "$result_dir/ADAPTIVE_ENCOUNTER_V1_REPORT_2026-12-06.md" \
+            "$result_dir/ADAPTIVE_ENCOUNTER_V1_SUMMARY_2026-12-06.json" \
+            "$result_dir/pfm_summary.json" "$result_dir/r7_summary.json" \
+            "$result_dir/ADAPTIVE_ENCOUNTER_V1_MANIFEST.json" 2>/dev/null || true
+          if [ -f "$result_dir/ADAPTIVE_ENCOUNTER_V1_RAW_2026-12-06.jsonl.gz" ]; then
+            raw_size=$(stat -c%s "$result_dir/ADAPTIVE_ENCOUNTER_V1_RAW_2026-12-06.jsonl.gz")
+            if [ "$raw_size" -lt 80000000 ]; then
+              git add "$result_dir/ADAPTIVE_ENCOUNTER_V1_RAW_2026-12-06.jsonl.gz"
+            else
+              echo "Raw ledger exceeds 80 MB; preserved in workflow artifact only."
+            fi
+          fi
+          git commit -m 'Record cyberanimism adaptive encounter V1' || echo 'No result files to commit'
+          git push origin HEAD:cyberanimism-adaptive-encounter-20261206 || echo 'Result commit was not pushed'
+
+      - name: Upload full experiment evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyberanimism-adaptive-encounter-v1
+          path: experiments/cyberanimism_aim/adaptive_encounter_v1/
+          if-no-files-found: warn
+          retention-days: 90
