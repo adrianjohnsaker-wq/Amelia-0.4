@@ -1,0 +1,728 @@
+{
+  "aim": "AIM \u2014 To test whether an information pattern has persistent state, memory of interaction, and a reproducible response to intervention beyond static, shuffled or yoked controls, across fresh sessions and independent source families.",
+  "arms": [
+    "canonical",
+    "random_aq",
+    "direct",
+    "rewired",
+    "yoked",
+    "shuffled",
+    "sham",
+    "no_shock"
+  ],
+  "arms_summary": {
+    "canonical": {
+      "births": {
+        "high95": 22.916666666666668,
+        "low95": 18.041666666666668,
+        "mean": 20.5,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.3645059379902767,
+        "low95": 0.30404447820416114,
+        "mean": 0.33336036596541047,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.052083333333333336,
+        "low95": 0.0,
+        "mean": 0.020833333333333332,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 59.125,
+        "low95": 47.791666666666664,
+        "mean": 53.541666666666664,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 63.708333333333336,
+        "low95": 54.416666666666664,
+        "mean": 59.083333333333336,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.42875,
+        "low95": 0.37437499999999996,
+        "mean": 0.40229166666666666,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.16697635067632824,
+        "low95": 0.13016570366403865,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.1460338700080409,
+        "low95": -0.22234085043518412,
+        "mean": -0.18446799379603643,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 27.125,
+        "low95": 19.75,
+        "mean": 23.333333333333332,
+        "n_blocks": 24
+      }
+    },
+    "direct": {
+      "births": {
+        "high95": 22.916666666666668,
+        "low95": 18.083333333333332,
+        "mean": 20.5,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.36447803598778944,
+        "low95": 0.3042246302022365,
+        "mean": 0.33336036596541047,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.11458333333333333,
+        "low95": 0.0,
+        "mean": 0.041666666666666664,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 59.291666666666664,
+        "low95": 47.916666666666664,
+        "mean": 53.541666666666664,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 63.583333333333336,
+        "low95": 54.416666666666664,
+        "mean": 59.083333333333336,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.42645833333333333,
+        "low95": 0.3785416666666667,
+        "mean": 0.401875,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.1671646058611469,
+        "low95": 0.1291884081488286,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.14630512675312118,
+        "low95": -0.22219532546450768,
+        "mean": -0.18446799379603643,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 27.041666666666668,
+        "low95": 19.875,
+        "mean": 23.333333333333332,
+        "n_blocks": 24
+      }
+    },
+    "no_shock": {
+      "births": {
+        "high95": 23.083333333333332,
+        "low95": 18.0,
+        "mean": 20.5,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.36465648985912913,
+        "low95": 0.30390685598681433,
+        "mean": 0.33336036596541047,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.052083333333333336,
+        "low95": 0.0,
+        "mean": 0.020833333333333332,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 59.333333333333336,
+        "low95": 48.041666666666664,
+        "mean": 53.541666666666664,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 63.625,
+        "low95": 54.375,
+        "mean": 59.083333333333336,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.42812500000000003,
+        "low95": 0.37437499999999996,
+        "mean": 0.40229166666666666,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.16772038419839164,
+        "low95": 0.1293860307074811,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.1452657531977372,
+        "low95": -0.22149261577179002,
+        "mean": -0.18446799379603643,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 27.333333333333332,
+        "low95": 19.875,
+        "mean": 23.333333333333332,
+        "n_blocks": 24
+      }
+    },
+    "random_aq": {
+      "births": {
+        "high95": 23.25,
+        "low95": 18.541666666666668,
+        "mean": 20.916666666666668,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.3636390403464849,
+        "low95": 0.30163218316501234,
+        "mean": 0.331857954174908,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.052083333333333336,
+        "low95": 0.0,
+        "mean": 0.020833333333333332,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 58.708333333333336,
+        "low95": 47.083333333333336,
+        "mean": 52.833333333333336,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 64.29166666666667,
+        "low95": 55.25,
+        "mean": 59.666666666666664,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.4275,
+        "low95": 0.34229166666666666,
+        "mean": 0.386875,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.16682587643591185,
+        "low95": 0.12976279990773876,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.1432642335720039,
+        "low95": -0.2217578241185001,
+        "mean": -0.182965582005534,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 26.958333333333332,
+        "low95": 19.291666666666668,
+        "mean": 23.041666666666668,
+        "n_blocks": 24
+      }
+    },
+    "rewired": {
+      "births": {
+        "high95": 21.541666666666668,
+        "low95": 17.458333333333332,
+        "mean": 19.458333333333332,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.3245745044726863,
+        "low95": 0.25984835638126685,
+        "mean": 0.29334217646899524,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.07291666666666667,
+        "low95": 0.0,
+        "mean": 0.03125,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 58.75,
+        "low95": 47.041666666666664,
+        "mean": 52.75,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 59.708333333333336,
+        "low95": 52.541666666666664,
+        "mean": 56.166666666666664,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.38729166666666665,
+        "low95": 0.29541666666666666,
+        "mean": 0.3441666666666667,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.1671053263725983,
+        "low95": 0.12948049475544915,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.10193058686815355,
+        "low95": -0.1856459093154418,
+        "mean": -0.14444980429962123,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 28.541666666666668,
+        "low95": 20.708333333333332,
+        "mean": 24.541666666666668,
+        "n_blocks": 24
+      }
+    },
+    "sham": {
+      "births": {
+        "high95": 21.625,
+        "low95": 17.916666666666668,
+        "mean": 19.791666666666668,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.3283796595440686,
+        "low95": 0.26312829217148587,
+        "mean": 0.2965248284265027,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.03125,
+        "low95": 0.0,
+        "mean": 0.010416666666666666,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 58.041666666666664,
+        "low95": 46.583333333333336,
+        "mean": 52.25,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 60.458333333333336,
+        "low95": 53.333333333333336,
+        "mean": 56.916666666666664,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.1676880653549596,
+        "low95": 0.1293622825477291,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.10784039022254659,
+        "low95": -0.18703233679764644,
+        "mean": -0.1476324562571287,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 27.125,
+        "low95": 18.833333333333332,
+        "mean": 22.958333333333332,
+        "n_blocks": 24
+      }
+    },
+    "shuffled": {
+      "births": {
+        "high95": 21.875,
+        "low95": 17.25,
+        "mean": 19.458333333333332,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.312163441231167,
+        "low95": 0.2541772567173259,
+        "mean": 0.2839609734922816,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.03125,
+        "low95": 0.0,
+        "mean": 0.010416666666666666,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 59.041666666666664,
+        "low95": 44.333333333333336,
+        "mean": 51.166666666666664,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 61.708333333333336,
+        "low95": 52.5,
+        "mean": 57.041666666666664,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.45937500000000003,
+        "low95": 0.41500000000000004,
+        "mean": 0.4370833333333333,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.167558037670529,
+        "low95": 0.12897403237452226,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.09862294940173355,
+        "low95": -0.1717886768691539,
+        "mean": -0.13506860132290763,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 25.666666666666668,
+        "low95": 17.875,
+        "mean": 21.708333333333332,
+        "n_blocks": 24
+      }
+    },
+    "yoked": {
+      "births": {
+        "high95": 23.083333333333332,
+        "low95": 18.333333333333332,
+        "mean": 20.625,
+        "n_blocks": 24
+      },
+      "final_total_variation": {
+        "high95": 0.3630345017861499,
+        "low95": 0.3034284810697914,
+        "mean": 0.33264849337853786,
+        "n_blocks": 24
+      },
+      "forecast_hit_rate": {
+        "high95": 0.052083333333333336,
+        "low95": 0.0,
+        "mean": 0.020833333333333332,
+        "n_blocks": 24
+      },
+      "infections": {
+        "high95": 59.375,
+        "low95": 47.75,
+        "mean": 53.5,
+        "n_blocks": 24
+      },
+      "living_final": {
+        "high95": 63.583333333333336,
+        "low95": 54.333333333333336,
+        "mean": 59.0,
+        "n_blocks": 24
+      },
+      "mean_transfer_delivered": {
+        "high95": 0.42854166666666665,
+        "low95": 0.37645833333333334,
+        "mean": 0.403125,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "postshock_total_variation": {
+        "high95": 0.16731794318508583,
+        "low95": 0.12957679478983766,
+        "mean": 0.148892372169374,
+        "n_blocks": 24
+      },
+      "recovery_amount": {
+        "high95": -0.14590268396086767,
+        "low95": -0.22213362134766243,
+        "mean": -0.18375612120916385,
+        "n_blocks": 24
+      },
+      "vector_infections": {
+        "high95": 27.333333333333332,
+        "low95": 19.791666666666668,
+        "mean": 23.333333333333332,
+        "n_blocks": 24
+      }
+    }
+  },
+  "dose_sweep": {
+    "0.0": {
+      "high95": 0.16725646814234743,
+      "low95": 0.1283755039978916,
+      "mean": 0.148892372169374,
+      "n_blocks": 24
+    },
+    "0.5": {
+      "high95": 0.16765155830771905,
+      "low95": 0.12944743971368025,
+      "mean": 0.148892372169374,
+      "n_blocks": 24
+    },
+    "1.0": {
+      "high95": 0.16797993605534456,
+      "low95": 0.12936896930186984,
+      "mean": 0.148892372169374,
+      "n_blocks": 24
+    },
+    "2.0": {
+      "high95": 0.16723860433542884,
+      "low95": 0.129220992357397,
+      "mean": 0.148892372169374,
+      "n_blocks": 24
+    },
+    "4.0": {
+      "high95": 0.16722523956475197,
+      "low95": 0.12977964882360354,
+      "mean": 0.148892372169374,
+      "n_blocks": 24
+    }
+  },
+  "interpretation": "Development results only. Do not use these sessions as confirmatory evidence, tune-and-test on the same seeds, or classify the full AIM.",
+  "mean_1_unit_tv": 0.148892372169374,
+  "mean_no_shock_tv": 0.148892372169374,
+  "paired_contrasts": {
+    "direct": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": -0.0625,
+        "mean": -0.020833333333333332,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      }
+    },
+    "no_shock": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      }
+    },
+    "random_aq": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.005748574124900062,
+        "low95": -0.0020879520939790924,
+        "mean": 0.0015024117905024365,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": 0.0019563769563769547,
+        "low95": -0.005748574124900062,
+        "mean": -0.0015024117905024365,
+        "n_blocks": 24
+      }
+    },
+    "rewired": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.07462299073774502,
+        "low95": 0.00459398564275116,
+        "mean": 0.04001818949641519,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.03125,
+        "low95": -0.052083333333333336,
+        "mean": -0.010416666666666666,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": -0.006279122632926082,
+        "low95": -0.07519504646893745,
+        "mean": -0.04001818949641519,
+        "n_blocks": 24
+      }
+    },
+    "sham": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.0707888653478126,
+        "low95": 0.005559981732535677,
+        "mean": 0.03683553753890773,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.03125,
+        "low95": 0.0,
+        "mean": 0.010416666666666666,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": -0.004766710535466814,
+        "low95": -0.07062917740594533,
+        "mean": -0.03683553753890773,
+        "n_blocks": 24
+      }
+    },
+    "shuffled": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.07968166877501938,
+        "low95": 0.02255631480809907,
+        "mean": 0.04939939247312879,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.03125,
+        "low95": 0.0,
+        "mean": 0.010416666666666666,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": -0.021404735311097222,
+        "low95": -0.07833373382588546,
+        "mean": -0.04939939247312879,
+        "n_blocks": 24
+      }
+    },
+    "yoked": {
+      "final_tv_difference_canonical_minus_control": {
+        "high95": 0.0021356177606177557,
+        "low95": 0.0,
+        "mean": 0.0007118725868725853,
+        "n_blocks": 24
+      },
+      "forecast_accuracy_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": 0.0,
+        "mean": 0.0,
+        "n_blocks": 24
+      },
+      "n_seed_blocks": 24,
+      "recovery_difference_canonical_minus_control": {
+        "high95": 0.0,
+        "low95": -0.0021356177606177557,
+        "mean": -0.0007118725868725853,
+        "n_blocks": 24
+      }
+    }
+  },
+  "raw_files": {
+    "AQ_NUMOGRAM_COLLAPSE_R7_RAW.jsonl.gz": {
+      "sha256": "5178779cd20890d7b4dba2ff56bc117109e10e3f9a75d8960a88937734c7cc5c",
+      "size_bytes": 25328755
+    },
+    "R7_BASELINE_CHECKPOINTS.jsonl.gz": {
+      "sha256": "a6ad899f960e5c9da3f7d60548178677f897cbe8295f533d7e3ac3705a211f06",
+      "size_bytes": 1958123
+    }
+  },
+  "schema": "AQ_NUMOGRAM_COLLAPSE_R7_DEVELOPMENT_V1",
+  "seed_blocks": [
+    62301,
+    62302,
+    62303,
+    62304,
+    62305,
+    62306,
+    62307,
+    62308,
+    62309,
+    62310,
+    62311,
+    62312,
+    62313,
+    62314,
+    62315,
+    62316,
+    62317,
+    62318,
+    62319,
+    62320,
+    62321,
+    62322,
+    62323,
+    62324
+  ],
+  "settings": {
+    "baseline_time": 20.0,
+    "dose_sweep": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "recovery_rounds": 4,
+    "recovery_shock_dose": 1.0,
+    "round_length": 4.0,
+    "shock_pause": 4.0,
+    "token_codebook": [
+      "ZERO",
+      "ONE",
+      "TWO",
+      "THREE",
+      "FOUR",
+      "FIVE",
+      "SIX",
+      "SEVEN",
+      "EIGHT",
+      "NINE"
+    ],
+    "transfer_dose": 0.5,
+    "washout": 8.0
+  },
+  "shock_vs_natural_drift_at_1_unit": {
+    "high95": 0.0,
+    "low95": 0.0,
+    "mean": 0.0,
+    "n_blocks": 24
+  },
+  "source_family": "Cybergothic DigitWorld r7",
+  "status": "development_calibration_only"
+}
