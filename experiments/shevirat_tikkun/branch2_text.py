@@ -30,25 +30,25 @@ import scipy
 
 
 SOURCES = [
-    {"key": "mathers_kabbalah_unveiled", "url": "https://original.sacred-texts.com/jud/tku/index.htm", "prefix": "/jud/tku/"},
-    {"key": "kalisch_sepher_yezirah", "url": "https://original.sacred-texts.com/jud/sy/index.htm", "prefix": "/jud/sy/"},
-    {"key": "mead_thrice_greatest_hermes_v1", "url": "https://original.sacred-texts.com/gno/th1/index.htm", "prefix": "/gno/th1/"},
-    {"key": "mead_thrice_greatest_hermes_v2", "url": "https://original.sacred-texts.com/gno/th2/index.htm", "prefix": "/gno/th2/"},
-    {"key": "mead_thrice_greatest_hermes_v3", "url": "https://original.sacred-texts.com/gno/th3/index.htm", "prefix": "/gno/th3/"},
+    {"key": "mathers_kabbalah_unveiled", "url": "https://archive.sacred-texts.com/jud/tku/index.htm", "prefix": "/jud/tku/"},
+    {"key": "kalisch_sepher_yezirah", "url": "https://archive.sacred-texts.com/jud/sy/index.htm", "prefix": "/jud/sy/"},
+    {"key": "mead_thrice_greatest_hermes_v1", "url": "https://archive.sacred-texts.com/gno/th1/index.htm", "prefix": "/gno/th1/"},
+    {"key": "mead_thrice_greatest_hermes_v2", "url": "https://archive.sacred-texts.com/gno/th2/index.htm", "prefix": "/gno/th2/"},
+    {"key": "mead_thrice_greatest_hermes_v3", "url": "https://archive.sacred-texts.com/gno/th3/index.htm", "prefix": "/gno/th3/"},
 ]
 SOURCE_METADATA = [
-    {"key": "mathers_kabbalah_unveiled", "author": "S. L. MacGregor Mathers", "title": "The Kabbalah Unveiled", "publication_year": 1887,
-     "archive_url": "https://original.sacred-texts.com/jud/tku/index.htm"},
+    {"key": "mathers_kabbalah_unveiled", "author": "S. L. MacGregor Mathers", "title": "The Kabbalah Unveiled", "publication_year": 1912, "first_publication_year": 1887,
+     "archive_url": "https://archive.sacred-texts.com/jud/tku/index.htm"},
     {"key": "kalisch_sepher_yezirah", "author": "Isidor Kalisch", "title": "Sepher Yezirah", "publication_year": 1877,
-     "archive_url": "https://original.sacred-texts.com/jud/sy/index.htm"},
+     "archive_url": "https://archive.sacred-texts.com/jud/sy/index.htm"},
     {"key": "mead_thrice_greatest_hermes_v1", "author": "G. R. S. Mead", "title": "Thrice-Greatest Hermes, Volume I", "publication_year": 1906,
-     "archive_url": "https://original.sacred-texts.com/gno/th1/index.htm"},
+     "archive_url": "https://archive.sacred-texts.com/gno/th1/index.htm"},
     {"key": "mead_thrice_greatest_hermes_v2", "author": "G. R. S. Mead", "title": "Thrice-Greatest Hermes, Volume II", "publication_year": 1906,
-     "archive_url": "https://original.sacred-texts.com/gno/th2/index.htm"},
+     "archive_url": "https://archive.sacred-texts.com/gno/th2/index.htm"},
     {"key": "mead_thrice_greatest_hermes_v3", "author": "G. R. S. Mead", "title": "Thrice-Greatest Hermes, Volume III", "publication_year": 1906,
-     "archive_url": "https://original.sacred-texts.com/gno/th3/index.htm"},
+     "archive_url": "https://archive.sacred-texts.com/gno/th3/index.htm"},
 ]
-ALLOWED_HOSTS = {"original.sacred-texts.com", "sacred-texts.com", "www.sacred-texts.com", "en.wikipedia.org"}
+ALLOWED_HOSTS = {"archive.sacred-texts.com", "sacred-texts.com", "www.sacred-texts.com", "en.wikipedia.org"}
 TITLE_EXCLUSIONS = ("kabbalah", "qabalah", "cabala", "numogram", "occult", "hermetic", "esoteric", "numerolog")
 TARGET_WIKI_TOKENS = 120_000
 MIN_KH_TOKENS = 100_000
@@ -467,7 +467,7 @@ def main() -> None:
                 writer.writerow({"corpus": corpus, **{k: d[k] for k in ("doc_id", "source", "n_tokens", "url")},
                                  "zone_counts": json.dumps(d["zone_counts"])})
     summary = {
-        "branch": 2, "protocol_version": "1.4", "confirmatory": True,
+        "branch": 2, "protocol_version": "1.5", "confirmatory": True,
         "retrieved_at_utc": RETRIEVED,
         "counts": {"theory_laden_tokens": int(kh_hist.sum()), "general_encyclopedia_tokens": int(wiki_hist.sum()),
                    "random_strings": int(rand_hist.sum()), "theory_laden_documents": len(kh_docs),
