@@ -1,0 +1,92 @@
+DEVELOPMENT ONLY. Test H1: the SR-1 setting, arm R, traits on, first loops neutral, mu 0.5, step 0.25; seeds 700301-700500 (200); T = 6000; forks at 5000, m = 8
+  calibrated strengths {'cull': 0.95, 'starve': 0.98, 'thin': 0.2, 'shift': 1.0}; half strengths {'cull': 0.475, 'starve': 0.49, 'thin': 0.1, 'shift': 0.5}  (3889 s, numpy 2.5.3)
+  the script's own check before the run: {'copy': ['seed 700301: freezing and homogenising change nothing', 'seed 700302: freezing and homogenising change nothing', 'seed 700304: freezing and homogenising change nothing', 'seed 700305: freezing and homogenising change nothing', 'seed 700306: freezing and homogenising change nothing'], 'one': ['seed 700302: frozen brings in no new trait value; plain brings in 0', 'seed 700303: frozen brings in no new trait value; plain brings in 0', 'seed 700304: frozen brings in no new trait value; plain brings in 1'], 'several': ['seed 700302: frozen brings in no new trait value; plain brings in 0', 'seed 700303: frozen brings in no new trait value; plain brings in 0', 'seed 700304: frozen brings in no new trait value; plain brings in 1']}
+
+The runs (means over seeds)
+  kind       alive@T  lifetime    births    links   n@fork | trait mean at the fork tick (early, linking) | trait variance there
+  copy         0.705      5088      57.9     85.7     16.2 | 0.000, 0.000                         | 0.0000, 0.0000
+  one          0.500      4740      88.2    125.6     15.0 | 0.547, 0.273                         | 0.0437, 0.0372
+  several      0.600      4836      86.6    125.9     14.5 | 0.398, 0.287                         | 0.0391, 0.0377
+  possible parents at birth (1, 2, 3, 4), all seeds:
+    copy     11572 0 0 0
+    one      17641 0 0 0
+    several  9915 6070 1228 114
+
+Viability (the share of forks that keep a loop alive to T), runs with a loop alive at the fork tick
+  batteries: cal = calibrated strengths; half = half strengths; hom = traits made equal at the fork (the mean); frz = children copy exactly
+  from the fork on; hfz = both. (hom, frz and hfz only for the kinds that have a difference to take away.)
+  kind     battery   | none   cull   starve thin   shift  | vi
+  copy     cal       | 0.956  0.499  0.845  0.662  0.666  | 0.668 (SE 0.010) n=149
+  copy     half      | -      0.967  0.937  0.836  0.831  | 0.893 (SE 0.007) n=149
+  one      cal       | 0.852  0.405  0.780  0.474  0.626  | 0.571 (SE 0.012) n=124
+  one      half      | -      0.901  0.868  0.695  0.786  | 0.812 (SE 0.011) n=124
+  one      hom       | 0.858  0.392  0.777  0.464  0.622  | 0.564 (SE 0.012) n=124
+  one      frz       | 0.875  0.399  0.787  0.509  0.643  | 0.585 (SE 0.012) n=124
+  one      hfz       | 0.865  0.393  0.790  0.504  0.612  | 0.575 (SE 0.012) n=124
+  several  cal       | 0.881  0.409  0.759  0.517  0.624  | 0.577 (SE 0.012) n=130
+  several  half      | -      0.880  0.861  0.720  0.729  | 0.797 (SE 0.014) n=130
+  several  hom       | 0.887  0.416  0.768  0.503  0.635  | 0.581 (SE 0.013) n=130
+  several  frz       | 0.893  0.421  0.777  0.552  0.657  | 0.602 (SE 0.012) n=130
+  several  hfz       | 0.904  0.415  0.777  0.527  0.650  | 0.592 (SE 0.013) n=130
+
+H1.1  several minus copy, viability index at the calibrated strengths, seeds with a loop alive at the fork tick in both
+    vi (cull, starve, thin, shift)                             n=102   -0.0858 (SE 0.0176)  one-sided p=1        two-sided p=2e-05    CONTRADICTED       (80% power at about 0.0437)
+H1.2  the gain goes with the shocks: the several-minus-copy contrast in the undisturbed fork is smaller than the shocked one
+    none fork, several minus copy                              n=102   -0.0564 (SE 0.0188)  two-sided p=0.00337  (descriptive)
+    (vi contrast) minus (none contrast)                        n=102   -0.0294 (SE 0.0194)  one-sided p=0.935    two-sided p=0.137    not distinguished  (80% power at about 0.0483)
+    half strengths, several minus copy (graded: between none and calibrated) n=102   -0.0901 (SE 0.0183)  two-sided p=5e-06    (descriptive)
+H1.3  one parent with variation against exact copy, and several against one
+    one minus copy, vi                                         n=87    -0.1042 (SE 0.0154)  two-sided p=5e-06    (descriptive)
+    several minus one, vi                                      n=83    -0.0079 (SE 0.0222)  two-sided p=0.736    (descriptive)
+      per perturbation, several minus copy (calibrated):
+    none                                                       n=102   -0.0564 (SE 0.0188)  two-sided p=0.00337  (descriptive)
+    cull                                                       n=102   -0.0748 (SE 0.0287)  two-sided p=0.0118   (descriptive)
+    starve                                                     n=102   -0.0760 (SE 0.0280)  two-sided p=0.00878  (descriptive)
+    thin                                                       n=102   -0.1385 (SE 0.0327)  two-sided p=4.5e-05  (descriptive)
+    shift                                                      n=102   -0.0539 (SE 0.0344)  two-sided p=0.128    (descriptive)
+H1.4  (a) the manipulation: the variance of each trait at the fork tick is larger than in copy (one-sided); the loop counts and the mean traits are descriptive
+      kind one minus copy:
+    loops alive at the fork tick                               n=87    -1.6437 (SE 0.6875)  two-sided p=0.0194   (descriptive)
+    mean early at the fork tick                                n=87    +0.5175 (SE 0.0331)  two-sided p=5e-06    (descriptive)
+    variance of early at the fork tick                         n=87    +0.0453 (SE 0.0038)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.0095)
+    mean linking at the fork tick                              n=87    +0.2430 (SE 0.0208)  two-sided p=5e-06    (descriptive)
+    variance of linking at the fork tick                       n=87    +0.0361 (SE 0.0037)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.0092)
+      kind several minus copy:
+    loops alive at the fork tick                               n=102   -1.5490 (SE 0.6980)  two-sided p=0.0298   (descriptive)
+    mean early at the fork tick                                n=102   +0.3960 (SE 0.0296)  two-sided p=5e-06    (descriptive)
+    variance of early at the fork tick                         n=102   +0.0394 (SE 0.0034)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.0085)
+    mean linking at the fork tick                              n=102   +0.2743 (SE 0.0192)  two-sided p=5e-06    (descriptive)
+    variance of linking at the fork tick                       n=102   +0.0367 (SE 0.0028)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.0069)
+      (b) two other versions of H1.1: loop counts within 3 of each other; every seed, a world with no loop at the fork tick counting 0
+    size-matched (loop counts within 3), vi several minus copy n=37    -0.0524 (SE 0.0225)  one-sided p=0.988    two-sided p=0.0284   CONTRADICTED       (80% power at about 0.0561)
+    unconditional (a world with no loop at the fork tick counts 0), vi several minus copy n=200   -0.1225 (SE 0.0275)  one-sided p=1        two-sided p=1.5e-05  CONTRADICTED       (80% power at about 0.0684)
+      loops alive at the fork tick, over all 200 seeds: copy 149; one 124; several 130
+H1.5  the gain, taken apart, on the seeds in which the kind and copy both have a loop alive at the fork tick, so that the two terms add up
+      kind minus copy = [the kind with its difference taken away (hfz) minus copy]  (a: the mean it reaches, a search)
+                      + [the kind as it is minus hfz]                              (b: the difference it keeps)
+    kind one:
+    as it is minus copy (the gain)                             n=87    -0.1042 (SE 0.0154)  two-sided p=5e-06    (descriptive)
+    (a) hfz minus copy (the mean reached: search)              n=87    -0.0995 (SE 0.0162)  two-sided p=5e-06    (descriptive)
+    (b) as it is minus hfz (the difference kept)               n=87    -0.0047 (SE 0.0086)  two-sided p=0.615    (descriptive)
+      (b), of which standing: as it is minus hom   [over all seeds with a loop at the fork tick] n=124   +0.0076 (SE 0.0067)  two-sided p=0.281    (descriptive)
+      (b), of which continuing: as it is minus frz [over all seeds with a loop at the fork tick] n=124   -0.0134 (SE 0.0075)  two-sided p=0.0835   (descriptive)
+      none: as it is minus hfz                                 n=124   -0.0131 (SE 0.0129)  two-sided p=0.349    (descriptive)
+      cull: as it is minus hfz                                 n=124   +0.0121 (SE 0.0102)  two-sided p=0.277    (descriptive)
+      starve: as it is minus hfz                               n=124   -0.0101 (SE 0.0116)  two-sided p=0.435    (descriptive)
+      thin: as it is minus hfz                                 n=124   -0.0302 (SE 0.0178)  two-sided p=0.104    (descriptive)
+      shift: as it is minus hfz                                n=124   +0.0141 (SE 0.0150)  two-sided p=0.383    (descriptive)
+    kind several:
+    as it is minus copy (the gain)                             n=102   -0.0858 (SE 0.0176)  two-sided p=2e-05    (descriptive)
+    (a) hfz minus copy (the mean reached: search)              n=102   -0.0711 (SE 0.0174)  two-sided p=0.0001   (descriptive)
+    (b) as it is minus hfz (the difference kept)               n=102   -0.0147 (SE 0.0074)  one-sided p=0.978    two-sided p=0.0538   not distinguished  (80% power at about 0.0183)
+      (b), of which standing: as it is minus hom   [over all seeds with a loop at the fork tick] n=130   -0.0034 (SE 0.0068)  two-sided p=0.648    (descriptive)
+      (b), of which continuing: as it is minus frz [over all seeds with a loop at the fork tick] n=130   -0.0245 (SE 0.0068)  two-sided p=0.00064  (descriptive)
+      none: as it is minus hfz                                 n=130   -0.0231 (SE 0.0108)  two-sided p=0.0429   (descriptive)
+      cull: as it is minus hfz                                 n=130   -0.0067 (SE 0.0100)  two-sided p=0.564    (descriptive)
+      starve: as it is minus hfz                               n=130   -0.0183 (SE 0.0114)  two-sided p=0.132    (descriptive)
+      thin: as it is minus hfz                                 n=130   -0.0096 (SE 0.0164)  two-sided p=0.599    (descriptive)
+      shift: as it is minus hfz                                n=130   -0.0260 (SE 0.0147)  two-sided p=0.0911   (descriptive)
+
+verdicts: H1.1 CONTRADICTED; H1.2 not distinguished (read only if H1.1 is supported); H1.4(a) held; H1.4(b) size-matched CONTRADICTED (n=37), unconditional CONTRADICTED; H1.5(b) several not distinguished
+terms for several: (a) the mean reached -0.0711, (b) the difference kept -0.0147
+READING, by the rules declared in the design note: exact repetition wins (read with the mean traits: a drift to worse values is a load)

@@ -1,0 +1,15 @@
+POST HOC (run after the result of H1 was read; descriptive; not part of the declared test). Data: dev/recurrence_test.json,
+worlds with a loop alive at the fork tick, viability index at the calibrated strengths on the mean traits there and the loop count.
+
+kind one: mean early 0.547 (sd across worlds 0.300), mean linking 0.273 (sd 0.223), correlation of the two 0.33
+  traits and size      n=124  R2=0.310  const +0.3353 (SE 0.0368)  early/0.1 +0.0053 (SE 0.0036)  linking/0.1 -0.0001 (SE 0.0048)  size/5 +0.0693 (SE 0.0095)
+  traits only          n=124  R2=0.008  const +0.5497 (SE 0.0262)  early/0.1 +0.0037 (SE 0.0042)  linking/0.1 +0.0004 (SE 0.0057)
+  with early * linking n=124  R2=0.310  const +0.3389 (SE 0.0434)  early +0.0464 (SE 0.0532)  linking -0.0209 (SE 0.1340)  early*linking +0.0280 (SE 0.1762)  size/5 +0.0694 (SE 0.0096)
+
+kind several: mean early 0.398 (sd across worlds 0.294), mean linking 0.287 (sd 0.200), correlation of the two 0.17
+  traits and size      n=130  R2=0.452  const +0.3763 (SE 0.0303)  early/0.1 -0.0054 (SE 0.0032)  linking/0.1 -0.0031 (SE 0.0047)  size/5 +0.0795 (SE 0.0081)
+  traits only          n=130  R2=0.030  const +0.6059 (SE 0.0257)  early/0.1 -0.0084 (SE 0.0043)  linking/0.1 +0.0017 (SE 0.0062)
+  with early * linking n=130  R2=0.452  const +0.3818 (SE 0.0361)  early -0.0658 (SE 0.0537)  linking -0.0514 (SE 0.0855)  early*linking +0.0419 (SE 0.1474)  size/5 +0.0795 (SE 0.0081)
+
+kind copy (traits all 0):
+  size only            n=149  R2=0.319  const +0.4040 (SE 0.0330)  size/5 +0.0817 (SE 0.0098)
