@@ -53,7 +53,7 @@ The repository encodes the Numogram as ten zones, indexed 0 to 9. Each zone carr
 | 8 | Plex / Vortex Terminal | Plex | 1 |
 | 9 | Pandemonium / Terminal Horizon | Abyss | 0 |
 
-The names and currents are those of the pinned source and are not a published reference. The primary source for the Numogram's zone names and currents should be cited by the authors before submission (see Declarations).
+The names and currents in Table 1 are those of the pinned source's `INITIAL_ZONES` encoding, and they are not a published reference. The same source contains a second encoding, `CCRU_ZONES`, which uses different current names (Plex, Time-Circuit, Warp) and assigns zones differently. The two cannot both be right, and this paper uses only the first. Register 10 depends on the currents, so its result holds for that encoding only. The primary source for the zone names and currents should be cited by the authors before submission (see Declarations).
 
 ### 2.2 Gates
 
@@ -83,6 +83,16 @@ Table 2 has no interpretive content. The construction of each cell is in `IMPLEM
 
 ## 3. Desire as a positive flow
 
+### 3.0 Position
+
+The paper takes desire in Deleuze and Guattari's sense as productive: it couples, records and connects flows, and it does not wait for a lack to be filled (*Anti-Oedipus*; *A Thousand Plateaus*, including the account of the three syntheses). The model implements three commitments. Each is a feature that Register 8 removes or reverses in turn, so that its contribution can be measured rather than assumed.
+
+1. **Intensity feeds the flow.** The event rate rises with intensity (b₁ > 0). A flow that is already running produces more events.
+2. **Endorsement is additive.** Desire strengthens what it has already connected (W_d += 1, with the endorsed pair drawn in proportion to W_t + ε). Nothing in the rule rewards absence or need.
+3. **There is no lack term.** The model has no target, deficit or unmet quantity toward which events are drawn.
+
+The paper does not claim the following. It does not claim that the model is Deleuze and Guattari's theory of desire, nor that it shows desire to be positive in any ontological sense. It does not claim that a lack-based desire would perform worse: Register 8 measures what changes when each commitment is altered, and reports the result whatever it is. And it does not treat viability as neutral. Viability is defined on desire's own endorsements, which makes the connection–viability trade (§6) partly a consequence of that choice. A different viability measure would move the trade, and the paper reports it with that qualification throughout.
+
 ### 3.1 Events and intensity
 
 At each step of a run of T = 20 000 steps, an event occurs with probability σ(b₀ + b₁·I), where σ(x) = 1 / (1 + e^(−x)), b₀ = −1.0, b₁ = 0.1, and I is an intensity. Intensity decays by a factor (1 − λ) each step, with λ = 0.02, and increases by γ = 0.5 at each event. Intensity is therefore a record of recent activity, and it does not depend on any output or on the diagram. Events, and therefore event times, are the same across processing conditions for a given seed.
@@ -110,6 +120,8 @@ Viability is defined on desire's own couplings, W_d, and processing feeds W_p, w
 ## 4. Design and statistics (summary)
 
 Each register fixes its seeds, cells, outcome, decision rule and analysis before it is run. The seed ranges are disjoint across registers, and the consumed ranges are listed in `REVIEW_INDEX.md`. Intervals are percentile bootstraps over seeds (10 000 resamples, `random.Random(12345)`). The seed is the inferential unit, and comparisons are paired by seed. Confidence levels follow each register's multiplicity rule, which is 95% for single primaries, 97.5% for two tests, and 98.75% for the four comparisons of R5. Equivalence in R5 uses margins of 10% of a reference value fixed from R2. The full rules and every registered statistic are in `METHODS_STATISTICS.md`, and the implementation in `IMPLEMENTATION.md`.
+
+Registers 8 to 13 test the broader claims of §3, §6 and §7 (`REGISTER_8_13_PROGRAMME.md`, sealed at `255d3cc5`, fresh seeds 11410–13109). Each claim is turned into a measured contrast with its decision rule fixed in advance. They use a variant module, `flow12.py`, which reproduces the v5 model exactly in its default configuration (checked on a consumed seed before sealing). Register 8 removes or reverses each positive-flow feature (intensity feedback, additive endorsement). Register 9 measures the connection–viability trade over a density family of topologies. Register 10 compares inclusive, single-label and no recording, holding the total recorded mass constant. Register 11 adds a refrain mechanism with and without a ceiling. Register 12 tests whether a residual summary is faithful to the walk, and checks that it does not change the output. Register 13 compares an in-degree-only control with the degree-preserving shuffle. The second §7 test, which reads the record back at exits from an external stream, needs an input the model does not have and is not run.
 
 Descriptive intervals in this paper use the same bootstrap convention and are labelled as descriptive. They are not registered tests.
 
