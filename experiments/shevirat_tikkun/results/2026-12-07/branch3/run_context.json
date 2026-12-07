@@ -1,0 +1,29 @@
+{
+  "branch": 3,
+  "started_at_utc": "2026-12-06T23:29:27.319392+00:00",
+  "github_run_id": "47716470451",
+  "github_run_number": "1",
+  "github_commit_sha": "62dce31afd9372ff4b8f7690d4e438457088729d",
+  "github_ref": "shevirat-tikkun-computability-20261206",
+  "github_event": "push",
+  "preregistration_sha256_verified": "a50eb9568bf3cbadb2f7ee07f8069a109325c89f2d1362fc7905161a68d66bbf",
+  "input_sha256": {
+    "experiments/shevirat_tikkun/PREREGISTRATION.md": "a50eb9568bf3cbadb2f7ee07f8069a109325c89f2d1362fc7905161a68d66bbf",
+    "experiments/shevirat_tikkun/PREREGISTRATION.sha256": "2b548126a1b9cb6e5d4da77ec66719fa317b7c93b259008b275e52e925f815a7",
+    "experiments/shevirat_tikkun/AMENDMENT_1.md": "a2a666ae56e807ff6676261bf36a87a7d64d8f8d143ef0d7151e2ffd2e5b7f3a",
+    "experiments/shevirat_tikkun/AMENDMENT_2.md": "dcabc56458aae4a83d5c5793ee4da76c35b6238aedfbd47a437c915d3577a87e",
+    "experiments/shevirat_tikkun/AMENDMENT_3.md": "b41978a443c26ac73a326870d176134c984d83acf57ff54b3fad39ccecb22bf0",
+    "experiments/shevirat_tikkun/AMENDMENT_4.md": "da194bfd51b9fcb96164c9328810b9c2e37d84d6ddfc4258a3ee8b9677297172",
+    "experiments/shevirat_tikkun/calibration/branch3_preflight_pilots.json": "98603cb5f48105ba30610648f30e062d92bed10994767dbc0478f3016cc0a917",
+    "experiments/shevirat_tikkun/branch3_collapse.py": "1a2be24f71b86d8325947c98f84489f0268928aaf5bc2c98f6f1b1a949b611ae",
+    "experiments/shevirat_tikkun/requirements.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3",
+    ".github/workflows/shevirat-tikkun-branch-3.yml": "800b6b0fbfe81d818dc0f79ce1a217c29bd76843881efaf849e82d7e8e482f4a",
+    "experiments/shevirat_tikkun/run/branch3.trigger": "0c088f4a3ed6e8ce108fc3770ea9db675b029970402e8f5d287eb0775d9501bd"
+  },
+  "confirmatory_seed_ranges_by_arm": {
+    "whole": "1-50",
+    "local_sparks": "51-100",
+    "random_sparks": "101-150",
+    "global_reintegration": "151-200"
+  }
+}

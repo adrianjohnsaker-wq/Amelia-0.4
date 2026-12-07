@@ -1,0 +1,23 @@
+{
+  "branch": 1,
+  "started_at_utc": "2026-12-06T23:29:23.699151+00:00",
+  "github_run_id": "47716470455",
+  "github_run_number": "1",
+  "github_commit_sha": "62dce31afd9372ff4b8f7690d4e438457088729d",
+  "github_ref": "shevirat-tikkun-computability-20261206",
+  "github_event": "push",
+  "preregistration_sha256_verified": "a50eb9568bf3cbadb2f7ee07f8069a109325c89f2d1362fc7905161a68d66bbf",
+  "input_sha256": {
+    "experiments/shevirat_tikkun/PREREGISTRATION.md": "a50eb9568bf3cbadb2f7ee07f8069a109325c89f2d1362fc7905161a68d66bbf",
+    "experiments/shevirat_tikkun/PREREGISTRATION.sha256": "2b548126a1b9cb6e5d4da77ec66719fa317b7c93b259008b275e52e925f815a7",
+    "experiments/shevirat_tikkun/AMENDMENT_1.md": "a2a666ae56e807ff6676261bf36a87a7d64d8f8d143ef0d7151e2ffd2e5b7f3a",
+    "experiments/shevirat_tikkun/AMENDMENT_2.md": "dcabc56458aae4a83d5c5793ee4da76c35b6238aedfbd47a437c915d3577a87e",
+    "experiments/shevirat_tikkun/AMENDMENT_3.md": "b41978a443c26ac73a326870d176134c984d83acf57ff54b3fad39ccecb22bf0",
+    "experiments/shevirat_tikkun/AMENDMENT_4.md": "da194bfd51b9fcb96164c9328810b9c2e37d84d6ddfc4258a3ee8b9677297172",
+    "experiments/shevirat_tikkun/branch1_sim.py": "5ccb4ccb3605a1367d109726654a1e2428cb46faa6567d83f7601296db144fc2",
+    "experiments/shevirat_tikkun/requirements.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3",
+    ".github/workflows/shevirat-tikkun-branch-1.yml": "4e1685a25c0f8fb53f871ae9a4e018fc72ad73aa0a1cf5f54cfe5088867b1a96",
+    "experiments/shevirat_tikkun/run/branch1.trigger": "f3fef2ef9a61ae4d900702652deac9c464342dcb5b36efaf36de9ebdbafb967b"
+  },
+  "confirmatory_seed_blocks": "1-100"
+}

@@ -1,0 +1,212 @@
+{
+  "branch": 2,
+  "protocol_version": "1.9",
+  "confirmatory": true,
+  "retrieved_at_utc": "2026-12-07T00:14:31.430342+00:00",
+  "counts": {
+    "theory_laden_tokens": 451985,
+    "general_encyclopedia_tokens": 120000,
+    "random_strings": 120000,
+    "theory_laden_documents": 90,
+    "wikipedia_documents": 209
+  },
+  "zone_counts": {
+    "kabbalah_hermetic": [
+      0,
+      66787,
+      45158,
+      56354,
+      43599,
+      39061,
+      77310,
+      46666,
+      34439,
+      42611
+    ],
+    "general_encyclopedia": [
+      0,
+      17335,
+      12690,
+      14686,
+      11929,
+      13301,
+      18350,
+      10992,
+      10577,
+      10140
+    ],
+    "uniform_random": [
+      0,
+      13280,
+      13362,
+      13433,
+      13545,
+      13228,
+      13382,
+      13205,
+      13281,
+      13284
+    ]
+  },
+  "zone_probabilities_1_to_9_smoothed": {
+    "kabbalah_hermetic": [
+      0.1477633883087992,
+      0.09991050677062188,
+      0.12468099369565001,
+      0.09646131160126507,
+      0.08642125536102055,
+      0.17104490259176375,
+      0.10324686746041667,
+      0.07619535409561505,
+      0.0942754201148478
+    ],
+    "general_encyclopedia": [
+      0.14445708285939277,
+      0.10575020103412788,
+      0.12238291064085097,
+      0.09940877217104359,
+      0.11084167677045444,
+      0.1529150990171202,
+      0.0916007316392302,
+      0.08814252798853377,
+      0.0845009978792462
+    ],
+    "uniform_random": [
+      0.11066668333270836,
+      0.11134999104200259,
+      0.11194163552200126,
+      0.11287493385664704,
+      0.11023336624876567,
+      0.11151665145890362,
+      0.11004170676932948,
+      0.11067501635355341,
+      0.11070001541608857
+    ]
+  },
+  "zone0_structural_zero": true,
+  "primary_kl_kh_vs_wikipedia_nats": 0.006319364689501833,
+  "primary_document_label_permutation": {
+    "permutations": 10000,
+    "seed": 2835547137,
+    "strata_count": 5,
+    "p_one_sided": 9.999000099990002e-05,
+    "null_mean_kl": 0.002379623036132203,
+    "null_95": [
+      0.0013489988212529625,
+      0.003849349352435206
+    ],
+    "null_max": 0.004924870753337179
+  },
+  "primary_kl_document_cluster_bootstrap": {
+    "replicates": 10000,
+    "seed": 2835547138,
+    "resampling_unit": "documents sampled with replacement independently within each corpus",
+    "percentile_ci95_nats": [
+      0.00426616816472869,
+      0.012835601761796444
+    ]
+  },
+  "random_string_kl_vs_wikipedia_nats": 0.0200748425201888,
+  "source_specific_kl": {
+    "mathers_kabbalah_unveiled": {
+      "tokens": 103985,
+      "kl_vs_wikipedia_nats": 0.011430905714935411,
+      "zone_counts": [
+        0,
+        17279,
+        10244,
+        11773,
+        10160,
+        8692,
+        19541,
+        10443,
+        7669,
+        8184
+      ]
+    },
+    "kalisch_sepher_yezirah": {
+      "tokens": 8276,
+      "kl_vs_wikipedia_nats": 0.010619351462994125,
+      "zone_counts": [
+        0,
+        1267,
+        938,
+        834,
+        823,
+        728,
+        1581,
+        776,
+        617,
+        712
+      ]
+    },
+    "mead_thrice_greatest_hermes_v1": {
+      "tokens": 143266,
+      "kl_vs_wikipedia_nats": 0.0056658068568418785,
+      "zone_counts": [
+        0,
+        21109,
+        14334,
+        18654,
+        13850,
+        12359,
+        24668,
+        14734,
+        11419,
+        12139
+      ]
+    },
+    "mead_thrice_greatest_hermes_v2": {
+      "tokens": 97719,
+      "kl_vs_wikipedia_nats": 0.00541882986353817,
+      "zone_counts": [
+        0,
+        14382,
+        10041,
+        12216,
+        9836,
+        8733,
+        16060,
+        10747,
+        7389,
+        8315
+      ]
+    },
+    "mead_thrice_greatest_hermes_v3": {
+      "tokens": 98739,
+      "kl_vs_wikipedia_nats": 0.018805939974203843,
+      "zone_counts": [
+        0,
+        12750,
+        9601,
+        12877,
+        8930,
+        8549,
+        15460,
+        9966,
+        7345,
+        13261
+      ]
+    }
+  },
+  "pn_exact_test": {
+    "observed_pair_count": 5,
+    "favorable_assignments": 69120,
+    "all_assignments": 3628800,
+    "exact_p": 0.01904761904761905,
+    "permutation_model": "uniform assignment of the ten observed English digit names to fixed digit labels"
+  },
+  "interpretive_limits": [
+    "A significant corpus KL is compatible with genre, translation, tokenization, and letter-frequency effects.",
+    "The Base-36 digital root of alphabetic tokens is equivalent modulo 9 to A=1 through Z=26.",
+    "The digit-name permutation is an exchangeability model, not a cosmic probability."
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "mwparserfromhell": "0.7.1",
+  "input_sha256": {
+    "script": "fea88b958eb917920b30865f5669f0daaae66723d8ad024a78d1c23391f54e21",
+    "preregistration": "33afd0fd2af1d7dc61a7069bacf40e4dea43f13bdb849e3d2c4068664a127b6d"
+  }
+}

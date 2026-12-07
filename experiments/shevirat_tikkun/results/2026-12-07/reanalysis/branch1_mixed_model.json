@@ -1,0 +1,32 @@
+{
+  "analysis": "registered Branch 1 mixed-effects model reanalysis",
+  "formula": "rounds ~ topology * decoder * categorical(dose) + (1|seed)",
+  "fit_formula": "rounds ~ C(topology) * C(decoder) * C(dose)",
+  "fit_method": "maximum likelihood (reml=False), lbfgs",
+  "graph_decoder_observations": 3200,
+  "seed_groups": 100,
+  "contrast": "kabbalah/Tikkun minus random/Tikkun at dose 16",
+  "estimate_rounds": -0.6699999999999644,
+  "standard_error": 1.6461213123582366,
+  "wald_z": -0.4070173898909802,
+  "p_two_sided": 0.6839952160107743,
+  "wald_ci95": [
+    -3.8963384864059165,
+    2.5563384864059877
+  ],
+  "converged": true,
+  "random_intercept_variance": 1.6699910340732783e-30,
+  "residual_variance": 135.48576875000018,
+  "boundary_warning": true,
+  "warnings": [
+    "Random effects covariance is singular",
+    "The MLE may be on the boundary of the parameter space."
+  ],
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "statsmodels": "0.15.0"
+  },
+  "interpretation_limit": "The random-intercept variance was estimated at the boundary; this is a sensitivity check. The preregistered paired primary tests remain unchanged."
+}

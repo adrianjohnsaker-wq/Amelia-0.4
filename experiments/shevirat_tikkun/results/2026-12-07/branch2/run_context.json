@@ -1,0 +1,28 @@
+{
+  "branch": 2,
+  "started_at_utc": "2026-12-07T00:14:31.330285+00:00",
+  "github_run_id": "47721039149",
+  "github_run_number": "6",
+  "github_commit_sha": "febdb682cc077f970d32daf1b395821ae00e2b14",
+  "github_ref": "shevirat-tikkun-computability-20261206",
+  "github_event": "push",
+  "preregistration_sha256_verified": "33afd0fd2af1d7dc61a7069bacf40e4dea43f13bdb849e3d2c4068664a127b6d",
+  "input_sha256": {
+    "experiments/shevirat_tikkun/PREREGISTRATION.md": "33afd0fd2af1d7dc61a7069bacf40e4dea43f13bdb849e3d2c4068664a127b6d",
+    "experiments/shevirat_tikkun/PREREGISTRATION.sha256": "9ee5e5677fcd37bbf170630cd853764a1dc3b306226a3a68765d913663ee6736",
+    "experiments/shevirat_tikkun/AMENDMENT_1.md": "a2a666ae56e807ff6676261bf36a87a7d64d8f8d143ef0d7151e2ffd2e5b7f3a",
+    "experiments/shevirat_tikkun/AMENDMENT_2.md": "dcabc56458aae4a83d5c5793ee4da76c35b6238aedfbd47a437c915d3577a87e",
+    "experiments/shevirat_tikkun/AMENDMENT_3.md": "b41978a443c26ac73a326870d176134c984d83acf57ff54b3fad39ccecb22bf0",
+    "experiments/shevirat_tikkun/AMENDMENT_4.md": "da194bfd51b9fcb96164c9328810b9c2e37d84d6ddfc4258a3ee8b9677297172",
+    "experiments/shevirat_tikkun/AMENDMENT_5.md": "8349dfb5a579038d72b665121f2f875b2694753d59623e09227be20f4d9a22c5",
+    "experiments/shevirat_tikkun/AMENDMENT_6.md": "bae85d1806e87d6189db96628e98444d6d21e80fb3b863b1876d89322fbff94b",
+    "experiments/shevirat_tikkun/AMENDMENT_7.md": "46fd9a2ac9858aaa9ead597b8022303aea3810cc8e7a3a9f6a89581a58569476",
+    "experiments/shevirat_tikkun/AMENDMENT_8.md": "add8179558fc887c0b691b22deeba13b2862c4033b88b56fe2368ac5c53e969d",
+    "experiments/shevirat_tikkun/AMENDMENT_9.md": "1e27fd12e334fbb3b2a4c42dc9b333fabc4fa83268a6abaf1ec1c8265be7efb7",
+    "experiments/shevirat_tikkun/branch2_text.py": "fea88b958eb917920b30865f5669f0daaae66723d8ad024a78d1c23391f54e21",
+    "experiments/shevirat_tikkun/requirements.txt": "e16b15f77c7c3d8788ba05b723c682ae21d5b5fa0be5c5cdc18a6e4ad177e7c2",
+    ".github/workflows/shevirat-tikkun-branch-2.yml": "90abe5e7a75ae3da4a77be4b27e0d99cc51f7fc6545be39b92caa80d31247876",
+    "experiments/shevirat_tikkun/run/branch2.trigger": "a8c4f5df687daeef39c8c1aa12431152c0165c585ce13fea610765235f7a6f0a"
+  },
+  "acquisition": "registered fixed-source corpus via the Internet Sacred Text Archive's original-site mirror; no text or corpus substitution"
+}

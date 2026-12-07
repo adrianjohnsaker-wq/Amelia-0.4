@@ -1,0 +1,2493 @@
+{
+  "retrieved_at_utc": "2026-12-07T00:14:31.430342+00:00",
+  "bibliographic_attribution": [
+    {
+      "key": "mathers_kabbalah_unveiled",
+      "author": "S. L. MacGregor Mathers",
+      "title": "The Kabbalah Unveiled",
+      "publication_year": 1912,
+      "first_publication_year": 1887,
+      "archive_url": "https://archive.sacred-texts.com/jud/tku/index.htm"
+    },
+    {
+      "key": "kalisch_sepher_yezirah",
+      "author": "Isidor Kalisch",
+      "title": "Sepher Yezirah",
+      "publication_year": 1877,
+      "archive_url": "https://archive.sacred-texts.com/jud/sy/index.htm"
+    },
+    {
+      "key": "mead_thrice_greatest_hermes_v1",
+      "author": "G. R. S. Mead",
+      "title": "Thrice-Greatest Hermes, Volume I",
+      "publication_year": 1906,
+      "archive_url": "https://archive.sacred-texts.com/gno/th1/index.htm"
+    },
+    {
+      "key": "mead_thrice_greatest_hermes_v2",
+      "author": "G. R. S. Mead",
+      "title": "Thrice-Greatest Hermes, Volume II",
+      "publication_year": 1906,
+      "archive_url": "https://archive.sacred-texts.com/gno/th2/index.htm"
+    },
+    {
+      "key": "mead_thrice_greatest_hermes_v3",
+      "author": "G. R. S. Mead",
+      "title": "Thrice-Greatest Hermes, Volume III",
+      "publication_year": 1906,
+      "archive_url": "https://archive.sacred-texts.com/gno/th3/index.htm"
+    }
+  ],
+  "reuse_terms_note": "Text is attributed to the cited author and edition. No reuse license is inferred from archive availability; the source URLs and retrieved bytes are preserved for provenance.",
+  "sources": [
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/index.htm",
+      "path": "mathers_kabbalah_unveiled/index.html",
+      "sha256": "56fdccfd2820e1b638e29f3c096d28f2af9211dc2780ce13136e3d47aa08bd3b",
+      "bytes": 13875,
+      "kind": "index"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku00.htm",
+      "path": "mathers_kabbalah_unveiled/tku00.htm",
+      "sha256": "1b9c10f4bd934f8ecb0386ef527b7262f02cd60dbc35d82640a0d768b648363e",
+      "bytes": 7774,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku01.htm",
+      "path": "mathers_kabbalah_unveiled/tku01.htm",
+      "sha256": "f4fd6031b40a316f5ba5c1753a99571a671380ceccfa126b74304e2b3e4e0d50",
+      "bytes": 7517,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku02.htm",
+      "path": "mathers_kabbalah_unveiled/tku02.htm",
+      "sha256": "a73f6354474a13e6c6dfbfb5d5fd3794e666706812341b034c0bac7a269d4b20",
+      "bytes": 22833,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku03.htm",
+      "path": "mathers_kabbalah_unveiled/tku03.htm",
+      "sha256": "e83eea2bea17b793a2b6e4dd8f22837eeb0d46f51a3315c80964cc44045d9036",
+      "bytes": 97308,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku04.htm",
+      "path": "mathers_kabbalah_unveiled/tku04.htm",
+      "sha256": "d5bea67ee6ae3baa807a82b6f4daed96e7e87e611d2d5b0d4488caaf1c295b34",
+      "bytes": 58943,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku05.htm",
+      "path": "mathers_kabbalah_unveiled/tku05.htm",
+      "sha256": "7cc7cf7309dc85819d8ffcfce3166dba370a3097342a9c47dfd5016940dcbf77",
+      "bytes": 37396,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku06.htm",
+      "path": "mathers_kabbalah_unveiled/tku06.htm",
+      "sha256": "bee6f650f5822ecedd0ac968ef58414c6c6ed0abdb873b5a8b41027a32ecc6f8",
+      "bytes": 27388,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku07.htm",
+      "path": "mathers_kabbalah_unveiled/tku07.htm",
+      "sha256": "a6abc1d857785f101daf06c8c55c8c240984005f0f93239386692fddf46234c3",
+      "bytes": 15455,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku08.htm",
+      "path": "mathers_kabbalah_unveiled/tku08.htm",
+      "sha256": "8e7726cc92516dcef7c8ab2429803a3bfebfe19d2bd26a41f11aefa354a6b832",
+      "bytes": 34937,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku09.htm",
+      "path": "mathers_kabbalah_unveiled/tku09.htm",
+      "sha256": "b8c0e762cdfd83008b9e43095b3a02dac18ebc3b7b65d353aa6869192c0d5c0c",
+      "bytes": 15517,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku10.htm",
+      "path": "mathers_kabbalah_unveiled/tku10.htm",
+      "sha256": "317e372444dc8135299c32d4cdcfb248066a1d62437f22f2a8c9d5efbbc5215e",
+      "bytes": 10876,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku11.htm",
+      "path": "mathers_kabbalah_unveiled/tku11.htm",
+      "sha256": "6fc1a5cb95f8a428c9a8124634b69e7ed04b922b34a8fc2130726ebf027ad5d0",
+      "bytes": 9971,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku12.htm",
+      "path": "mathers_kabbalah_unveiled/tku12.htm",
+      "sha256": "6031a66049bdb41820da9f9b604b9efc12dea246913a84661274c92bcac532e0",
+      "bytes": 8671,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku13.htm",
+      "path": "mathers_kabbalah_unveiled/tku13.htm",
+      "sha256": "34fd6f65f5b803560c9937d84c24861b96951fd2929cd00babbd76337922d757",
+      "bytes": 10400,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku14.htm",
+      "path": "mathers_kabbalah_unveiled/tku14.htm",
+      "sha256": "671f7a66cf554e8304c68c3009ba54b3456d1b50ca376d75e70f806ac6fb80a0",
+      "bytes": 9258,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku15.htm",
+      "path": "mathers_kabbalah_unveiled/tku15.htm",
+      "sha256": "3ea10987ca33a1ae0af0d50ac4b8d96a5dbc009f6937e18746d0f2cde1ddcfbc",
+      "bytes": 12976,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku16.htm",
+      "path": "mathers_kabbalah_unveiled/tku16.htm",
+      "sha256": "8d86d421b076ac5700a26474d2ecbf1cada34676bd8cbbcb0b58acab0aba1c09",
+      "bytes": 11757,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku17.htm",
+      "path": "mathers_kabbalah_unveiled/tku17.htm",
+      "sha256": "56539e857449a905db51e925ef2b4ac3720385566fb0f640c527434dffb256b5",
+      "bytes": 19373,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku18.htm",
+      "path": "mathers_kabbalah_unveiled/tku18.htm",
+      "sha256": "379a5ba702842f3ae8422d05adf088939603d985bdf2345272f43759452e285f",
+      "bytes": 13673,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku19.htm",
+      "path": "mathers_kabbalah_unveiled/tku19.htm",
+      "sha256": "00a16a2bbbb2d2a539eabcd9c014f81173941e2ce2d4ba27202397ecdd495651",
+      "bytes": 24354,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku20.htm",
+      "path": "mathers_kabbalah_unveiled/tku20.htm",
+      "sha256": "2f25eb5d478ed0e93ec21c3048930b07ba59c374bcb33012fba6cb2c5563f200",
+      "bytes": 18269,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku21.htm",
+      "path": "mathers_kabbalah_unveiled/tku21.htm",
+      "sha256": "77db574aa751d3b444d085fe8362af7553cd610e54e17abaa165ef65cb749236",
+      "bytes": 11888,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku22.htm",
+      "path": "mathers_kabbalah_unveiled/tku22.htm",
+      "sha256": "3d7339180e74b72791b4d1e1e9119629e160a3b7ee73d00160bea9522cd8a17d",
+      "bytes": 17610,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku23.htm",
+      "path": "mathers_kabbalah_unveiled/tku23.htm",
+      "sha256": "9b89331e12774d45c9fc03eddaddb2549fa9b4c881ee5e828a3c4de25708f739",
+      "bytes": 8250,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku24.htm",
+      "path": "mathers_kabbalah_unveiled/tku24.htm",
+      "sha256": "244a0bd8127eee802cfe9b2d0fda8f7aeee66ae1718d0cf357ee24196108a1fa",
+      "bytes": 12096,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku25.htm",
+      "path": "mathers_kabbalah_unveiled/tku25.htm",
+      "sha256": "14b8cf9601646f265318f78e94eff3b57ce49fda6cd35b86223020a1b8501b84",
+      "bytes": 10939,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku26.htm",
+      "path": "mathers_kabbalah_unveiled/tku26.htm",
+      "sha256": "32370cd430a9064338a7680a0dc69ce898e27e9d604afccadeaaf93cf22290b7",
+      "bytes": 11300,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku27.htm",
+      "path": "mathers_kabbalah_unveiled/tku27.htm",
+      "sha256": "c7296d7d01162010dfc6d0521a9ad968bdb7fa2c7134a57f0541c3cddfceed6f",
+      "bytes": 12179,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku28.htm",
+      "path": "mathers_kabbalah_unveiled/tku28.htm",
+      "sha256": "cc07696958cf6194001b93c8c5f1c0af4430c70d649fa5e784d87b3e8f5844ca",
+      "bytes": 8366,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku29.htm",
+      "path": "mathers_kabbalah_unveiled/tku29.htm",
+      "sha256": "8649b1f14ee038d07e49dfe4f3773dbf598bec10aa9aa6a28c3f8815dfb82762",
+      "bytes": 9314,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku30.htm",
+      "path": "mathers_kabbalah_unveiled/tku30.htm",
+      "sha256": "b9ab9e5cbdbb4ff7b3ecd171d93a640f3ddb535356686d8d2694fab90ebb6610",
+      "bytes": 11408,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku31.htm",
+      "path": "mathers_kabbalah_unveiled/tku31.htm",
+      "sha256": "38bf536b9a946248aeb52dcda67b463e7d9ec1de9aa77515340a5b7bea6acb0c",
+      "bytes": 14683,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku32.htm",
+      "path": "mathers_kabbalah_unveiled/tku32.htm",
+      "sha256": "109f78c65c873c6d86c74480efb2968a03baf1d5dc82ec231e0ae5c6531bc57d",
+      "bytes": 31964,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku33.htm",
+      "path": "mathers_kabbalah_unveiled/tku33.htm",
+      "sha256": "6aa284be6f1d3126d5d86fdba2a95cf6849b87db60e27600ed77503b13c31916",
+      "bytes": 8654,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku34.htm",
+      "path": "mathers_kabbalah_unveiled/tku34.htm",
+      "sha256": "55281640e227d91b53a98e01d1042c54ecfd2334e4716f9e2c6bf0686ce48779",
+      "bytes": 14588,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku35.htm",
+      "path": "mathers_kabbalah_unveiled/tku35.htm",
+      "sha256": "47577c3279b9316733d887c11f39915638651b1c6aad6f5c420a520f7e64eb6c",
+      "bytes": 12452,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku36.htm",
+      "path": "mathers_kabbalah_unveiled/tku36.htm",
+      "sha256": "58f498aabed290df727eff9679a4471d1926b8d9677a82e41cdf33cf37d75c27",
+      "bytes": 10111,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku37.htm",
+      "path": "mathers_kabbalah_unveiled/tku37.htm",
+      "sha256": "73d9c4de12f092e18b58f366c88c05df759050c3789aaeccdc7f9eb4462dd1dd",
+      "bytes": 11516,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku38.htm",
+      "path": "mathers_kabbalah_unveiled/tku38.htm",
+      "sha256": "7e4a5f6abcce1c38d12d5919d5d73367169ce005fa777c44640bccf739135e84",
+      "bytes": 12601,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku39.htm",
+      "path": "mathers_kabbalah_unveiled/tku39.htm",
+      "sha256": "28206eaf54280fce1d347340fbd936f8d281d341b156ba2a1959e4d6eaeffad2",
+      "bytes": 21641,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku40.htm",
+      "path": "mathers_kabbalah_unveiled/tku40.htm",
+      "sha256": "ec865b37d6ac41bac83be25412eff7aa79b11ce1189d7b682641f9272c2db1f2",
+      "bytes": 22925,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku41.htm",
+      "path": "mathers_kabbalah_unveiled/tku41.htm",
+      "sha256": "1b3ac47713878c62da7d3e68a9b7eed46b9a09ce97536008cfbfa7760ee2206f",
+      "bytes": 17515,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku42.htm",
+      "path": "mathers_kabbalah_unveiled/tku42.htm",
+      "sha256": "7cc347f46373ae4f2f3464e8f153d4984563758284627fe3c33029c223f307cd",
+      "bytes": 26404,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku43.htm",
+      "path": "mathers_kabbalah_unveiled/tku43.htm",
+      "sha256": "d6749c79a8bd4fb75f31f3af26c5ef84e100f48abc15bd84bb9aa8741e0ca125",
+      "bytes": 19212,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku44.htm",
+      "path": "mathers_kabbalah_unveiled/tku44.htm",
+      "sha256": "297607c5dd38f47a320cfbcd9f254ba36f1901f029b09859a743fc45720892cc",
+      "bytes": 8741,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku45.htm",
+      "path": "mathers_kabbalah_unveiled/tku45.htm",
+      "sha256": "d0dc57e2932bc20cb88003b89bb82ba19001feff29370b39f8779281084469db",
+      "bytes": 10830,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku46.htm",
+      "path": "mathers_kabbalah_unveiled/tku46.htm",
+      "sha256": "22a4add2d6cebafb2c8b7262de23d86617b5793bab67e5e987640bcca0fbd3cf",
+      "bytes": 16715,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku47.htm",
+      "path": "mathers_kabbalah_unveiled/tku47.htm",
+      "sha256": "2aedfa1e450bfa9eb9df93e3642a884ee4148291ca251ea82fffc12fc3e92782",
+      "bytes": 15973,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku48.htm",
+      "path": "mathers_kabbalah_unveiled/tku48.htm",
+      "sha256": "131fa4170e16d3ce48c6348d7d66aafd49eb8585a44ce35daf9fca65c9112f45",
+      "bytes": 21825,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku49.htm",
+      "path": "mathers_kabbalah_unveiled/tku49.htm",
+      "sha256": "d950445f72c2d0e06cd1820cd0f9f0a809003cccb8d4895f6aa9f7cc215bcf33",
+      "bytes": 15568,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku50.htm",
+      "path": "mathers_kabbalah_unveiled/tku50.htm",
+      "sha256": "fcccae224061c36fad3714a1babb22537a64a2a4b524f838588f29c230b9b997",
+      "bytes": 10232,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku51.htm",
+      "path": "mathers_kabbalah_unveiled/tku51.htm",
+      "sha256": "b12be2e40ec0b8b8d29d4efefcb68808e50f0e182d64a7982c482b39cb05e105",
+      "bytes": 11499,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku52.htm",
+      "path": "mathers_kabbalah_unveiled/tku52.htm",
+      "sha256": "c6f99eceb5d7c58e647c88ab498b4cc9200e2ab55b7f73bce2703daf72a4b8af",
+      "bytes": 26230,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku53.htm",
+      "path": "mathers_kabbalah_unveiled/tku53.htm",
+      "sha256": "a4fd5c4d90b5c3cc499b0e684be3b2b1429741f00fdb3f8e16f8de05f52c6c7a",
+      "bytes": 20211,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku54.htm",
+      "path": "mathers_kabbalah_unveiled/tku54.htm",
+      "sha256": "6687cc915b38b53e13c926b263b82297084b490f444c74e4c4d354bbae699c6d",
+      "bytes": 17985,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku55.htm",
+      "path": "mathers_kabbalah_unveiled/tku55.htm",
+      "sha256": "6f28c3d4630f9d92c810ebf166eefa40faac1da569480eb42b8dde81a16cff5c",
+      "bytes": 16110,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku56.htm",
+      "path": "mathers_kabbalah_unveiled/tku56.htm",
+      "sha256": "b867cace2a766aa184aba5a222741f91f8f23cf695a148fa4b9bd00151880864",
+      "bytes": 12260,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku57.htm",
+      "path": "mathers_kabbalah_unveiled/tku57.htm",
+      "sha256": "cf82a479d8785c7d5adf49f4ccf398b89247a41ee22865556fe45f7ca3af1365",
+      "bytes": 11334,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku58.htm",
+      "path": "mathers_kabbalah_unveiled/tku58.htm",
+      "sha256": "23345c53d0d12ceb1a504c627c096f46fe0576a1d7ec4570c82953ff4a72e7df",
+      "bytes": 10374,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku59.htm",
+      "path": "mathers_kabbalah_unveiled/tku59.htm",
+      "sha256": "f095dfa589e99ab3b1edce26dc28732c2a123f8f61d37d82ab89c8ddccbe05fd",
+      "bytes": 10370,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku60.htm",
+      "path": "mathers_kabbalah_unveiled/tku60.htm",
+      "sha256": "b1a9e81b27785457dec46fb47477facb9f2591b5ef8214cd4c803a1fd280aaaa",
+      "bytes": 18019,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku61.htm",
+      "path": "mathers_kabbalah_unveiled/tku61.htm",
+      "sha256": "ec86c529d225cfafda1d4b702af920cf3564765634beaf3d9c6e136a4aef137b",
+      "bytes": 32857,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku62.htm",
+      "path": "mathers_kabbalah_unveiled/tku62.htm",
+      "sha256": "1ffe425592dd724b08bcee50647704512b06acbdc993f40ba92ecbbb430ff029",
+      "bytes": 16871,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku63.htm",
+      "path": "mathers_kabbalah_unveiled/tku63.htm",
+      "sha256": "604a78487442b56c1efd6ce3a751e060f8f177992eb65026f4f79e32f76918f5",
+      "bytes": 16679,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku64.htm",
+      "path": "mathers_kabbalah_unveiled/tku64.htm",
+      "sha256": "42dbfbfef35222a73660674e0efe91544feba29783f762a7f4b7f99ca6d82a8c",
+      "bytes": 15810,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku65.htm",
+      "path": "mathers_kabbalah_unveiled/tku65.htm",
+      "sha256": "f9ec63491ca66a04dce3a79a4b7bcaf8b6994a5cb9847c84b0e785d57f088149",
+      "bytes": 12602,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku66.htm",
+      "path": "mathers_kabbalah_unveiled/tku66.htm",
+      "sha256": "da0f876e4af41aea6a7a4146e51f2e41a43b35a85ef89d5c32d6a201bbb37e26",
+      "bytes": 11303,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku67.htm",
+      "path": "mathers_kabbalah_unveiled/tku67.htm",
+      "sha256": "861e85bcdcc88e7dc21abfe2474d9115d0020e70e37302eea5892c59e85c9205",
+      "bytes": 17702,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku68.htm",
+      "path": "mathers_kabbalah_unveiled/tku68.htm",
+      "sha256": "3c7c7251a1dfbad2479fb5aad1fc944e62b11804c8ca1bdf11ec27d78335dddf",
+      "bytes": 11923,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku69.htm",
+      "path": "mathers_kabbalah_unveiled/tku69.htm",
+      "sha256": "7c41a462ccdcf02d9011c46c6e9a88e9dc906f0a8632abc457aebb4638a33151",
+      "bytes": 16647,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku70.htm",
+      "path": "mathers_kabbalah_unveiled/tku70.htm",
+      "sha256": "5116a259bbd52fc08eda847821361d3f27953541e9ca35a50bf7bf39a00ab171",
+      "bytes": 9468,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku71.htm",
+      "path": "mathers_kabbalah_unveiled/tku71.htm",
+      "sha256": "4e18338b5a978ba3608f4ec74dacfbbf18fc2836e6851565437054176444c77c",
+      "bytes": 16647,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku72.htm",
+      "path": "mathers_kabbalah_unveiled/tku72.htm",
+      "sha256": "ee797c4d4864efaa380b669c722efa97e94bd64349e3fd2b1e5df8c5f343e4bc",
+      "bytes": 18218,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku73.htm",
+      "path": "mathers_kabbalah_unveiled/tku73.htm",
+      "sha256": "995639c246c33080d4818d938614711f6dc05f3bd1660c387e79f8d1d3950659",
+      "bytes": 7702,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku74.htm",
+      "path": "mathers_kabbalah_unveiled/tku74.htm",
+      "sha256": "3cea700abcd42d6cb1e64e9d8c4ae0ae98a96f789a9c34d80513cb1b039e36f0",
+      "bytes": 12934,
+      "kind": "page"
+    },
+    {
+      "source": "mathers_kabbalah_unveiled",
+      "url": "https://archive.sacred-texts.com/jud/tku/tku75.htm",
+      "path": "mathers_kabbalah_unveiled/tku75.htm",
+      "sha256": "c18904e3b8597f78482561245d4d31817fecec337c7d47975b47bcef5d8db7c5",
+      "bytes": 18139,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/index.htm",
+      "path": "kalisch_sepher_yezirah/index.html",
+      "sha256": "19b3c3276a703adfa765e3e6d1e6dbefec7bac162f98a29b8cff909cd1c5c9eb",
+      "bytes": 9113,
+      "kind": "index"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/errata.htm",
+      "path": "kalisch_sepher_yezirah/errata.htm",
+      "sha256": "a27b4656e2ac7f4a0a05a6cd37c1161439a5475a490ebc60e74ac5b00fae3033",
+      "bytes": 6785,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy00.htm",
+      "path": "kalisch_sepher_yezirah/sy00.htm",
+      "sha256": "d13b87ee75d7514c353f8736de1958d2c54e468d203faaaf0b614374bfe04a10",
+      "bytes": 8686,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy01.htm",
+      "path": "kalisch_sepher_yezirah/sy01.htm",
+      "sha256": "dd99c532034ccb26c51f526b81fbaf9282e7f1c5129d3ed727f4af2837917f59",
+      "bytes": 19520,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy02.htm",
+      "path": "kalisch_sepher_yezirah/sy02.htm",
+      "sha256": "a2994db7a7812684d834e5cf87cecc9ee210bbe0235b23ba07c6ffdc8a760ba2",
+      "bytes": 39409,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy03.htm",
+      "path": "kalisch_sepher_yezirah/sy03.htm",
+      "sha256": "cdbb05ef2e272ed23d966ceee1ccdf08b49510339718e780f4180767215a6e8c",
+      "bytes": 21606,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy04.htm",
+      "path": "kalisch_sepher_yezirah/sy04.htm",
+      "sha256": "d47cad4ee80749f29ddfca7459365693f8f298333920f24075d87359f675cbe9",
+      "bytes": 23367,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy05.htm",
+      "path": "kalisch_sepher_yezirah/sy05.htm",
+      "sha256": "57e15fc0a16b4e25bd8dcffec39cf11cefb2675d0311e3263ad3a838fb152265",
+      "bytes": 37663,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy06.htm",
+      "path": "kalisch_sepher_yezirah/sy06.htm",
+      "sha256": "e61e197dc85e6c83ef325fe57b351e8846f4b6312611890061e305c32fae6122",
+      "bytes": 41040,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy07.htm",
+      "path": "kalisch_sepher_yezirah/sy07.htm",
+      "sha256": "6caa73872282ca33a64bccf131e143ac84602cf1c29ecb799fdea735188adb7e",
+      "bytes": 29728,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy08.htm",
+      "path": "kalisch_sepher_yezirah/sy08.htm",
+      "sha256": "0333fbbbde145ec44a0662a37c5edc55d6005d151a958e14f76fa757d9009973",
+      "bytes": 34624,
+      "kind": "page"
+    },
+    {
+      "source": "kalisch_sepher_yezirah",
+      "url": "https://archive.sacred-texts.com/jud/sy/sy09.htm",
+      "path": "kalisch_sepher_yezirah/sy09.htm",
+      "sha256": "0178adb8b4f4b26ef9db0870a92eb13958ca018113cc7e3c3bc86a9cfcb9b402",
+      "bytes": 18170,
+      "kind": "page"
+    },
+    {
+      "source": "mead_thrice_greatest_hermes_v1",
+      "url": "https://archive.sacred-texts.com/gno/th1/index.htm",
+      "path": "mead_thrice_greatest_hermes_v1/index.html",
+      "sha256": "b741b25417852f9eb7422a79a81f9483182415332d0e632123466bebd19c228f",
+      "bytes": 11915,
+      "kind": "index"
+    },
+    {
+      "source": "mead_thrice_greatest_hermes_v1",
+      "url": "https://archive.sacred-texts.com/gno/th1/th1.txt.gz",
+      "path": "mead_thrice_greatest_hermes_v1/th1.txt.gz",
+      "sha256": "0b5bd4658c96a9da5fdec7d9a8d442c3fcaa0cb16de74a3bc4313b6028e11025",
+      "bytes": 328749,
+      "kind": "archive"
+    },
+    {
+      "source": "mead_thrice_greatest_hermes_v2",
+      "url": "https://archive.sacred-texts.com/gno/th2/index.htm",
+      "path": "mead_thrice_greatest_hermes_v2/index.html",
+      "sha256": "d03cc402795248c26f1ceb7a2f7ac0346c5698fa8a883b994e8bb989d9387423",
+      "bytes": 11447,
+      "kind": "index"
+    },
+    {
+      "source": "mead_thrice_greatest_hermes_v2",
+      "url": "https://archive.sacred-texts.com/gno/th2/th2.txt.gz",
+      "path": "mead_thrice_greatest_hermes_v2/th2.txt.gz",
+      "sha256": "d2192a827ff671f0fcb0bca191dff59560d5aca4a6ba7554770c62ca4441b946",
+      "bytes": 213144,
+      "kind": "archive"
+    },
+    {
+      "source": "mead_thrice_greatest_hermes_v3",
+      "url": "https://archive.sacred-texts.com/gno/th3/index.htm",
+      "path": "mead_thrice_greatest_hermes_v3/index.html",
+      "sha256": "9046b993c6ec895636a3e8a3a5d65355671b3a2d820c9e441ffca0fc98e6d853",
+      "bytes": 11982,
+      "kind": "index"
+    },
+    {
+      "source": "mead_thrice_greatest_hermes_v3",
+      "url": "https://archive.sacred-texts.com/gno/th3/th3.txt.gz",
+      "path": "mead_thrice_greatest_hermes_v3/th3.txt.gz",
+      "sha256": "1786d2d6dcb0e10c5eb26d3f074aa0978a5b09c26d58e4cd5284f200d9d6ea81",
+      "bytes": 234979,
+      "kind": "archive"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0001.json",
+      "sha256": "e59fa6b8e3ba2c2cadd9cea611cfb475881f81803ab893dfc983002725df75d3",
+      "bytes": 647,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0002.json",
+      "sha256": "4cd69b6f6587f5d5cf2de21a64e5db202cb03bcfc10b181167777a3f08f4b0eb",
+      "bytes": 953,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0003.json",
+      "sha256": "36ae324006c157cd02cf85ae4d0bfb5e99ed1ee47fbff0433733b15769d15d42",
+      "bytes": 6989,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0004.json",
+      "sha256": "ac8ccfcb1cc199caac5df88c2a8341a7e01c00774171cbac880fb56e31a5c2f6",
+      "bytes": 1001,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0005.json",
+      "sha256": "e9fdb4b8c2059d415c34a0ff72886f89a097226dc7b92f957a7c262a9b88f71c",
+      "bytes": 19186,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0006.json",
+      "sha256": "73b93f990f920a336cbc870a6759be283fcf70c86a9eb0039df80d1e02da8f7f",
+      "bytes": 6600,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0007.json",
+      "sha256": "03d0719fb80d1d46ab2d23b58e1d3be6651158b99a81a9b2df095a4a39674325",
+      "bytes": 5822,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0008.json",
+      "sha256": "6772c68c8201ecaa1097a1a480cf6f11c2cf3ec6f1f86b91a22f3e348c208f25",
+      "bytes": 5540,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0009.json",
+      "sha256": "7ec0c7936cd2db215037de28e052ec9b7dbcb1e1ed8ed3325ba5a86518410769",
+      "bytes": 3454,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0010.json",
+      "sha256": "baca211329cb73c7ee50daaa2e1679f8b33524d67a4ed22cf2cb07ccbfa79d91",
+      "bytes": 109041,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0011.json",
+      "sha256": "d6fd38ffef9685f9a8d0eaf1ed42c8f9b8744f0a76ca93e10c064050924d51e7",
+      "bytes": 13018,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0012.json",
+      "sha256": "e6ca7eb131a5a627f6368faecf969a234f8e3a75a1e10721009fd27d04528c3a",
+      "bytes": 4942,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0013.json",
+      "sha256": "ef902f4b294850ed883184e54e1aae707f4add844d3222fd6264bd1be1f47477",
+      "bytes": 9790,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0014.json",
+      "sha256": "53e67be70dee11451440d226ac2848daf31d5d0bfb8aed01f88603d4a5301377",
+      "bytes": 2799,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0015.json",
+      "sha256": "1ff3274e8af25b46604a6b48fc38f9384974b3ce898bf742961d624bd107cb1b",
+      "bytes": 7523,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0016.json",
+      "sha256": "b9eea3e990d605cefe6b36f6bd2daaada7135be694ddd0e670803a59eba6c4c7",
+      "bytes": 7519,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0017.json",
+      "sha256": "7030c0141222bc02b9b80254ec5d251c2bc13756e7fb9703cf175c5f4604c7b7",
+      "bytes": 2733,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0018.json",
+      "sha256": "1e3149c9d098961d9100a6a8e3644ab143ce5ea121bd5578d1290ce97e2f7666",
+      "bytes": 4689,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0019.json",
+      "sha256": "ece4c7bd42045a623817749604478ae6d89f4a43db6398ebad681cac58bfff70",
+      "bytes": 42696,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0020.json",
+      "sha256": "e42ca82daa49f04d8684eedb230adbd5c83f0097befdb28562d38568644035a9",
+      "bytes": 6865,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0021.json",
+      "sha256": "1d43dfec735a13b0b3229a67761885140501cb769727a3426c8ccda43f6953d6",
+      "bytes": 1270,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0022.json",
+      "sha256": "64f7f237db3d8a3636836afc4fef98a4c2a7f115767bc0ca139bf8b555b87a98",
+      "bytes": 7219,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0023.json",
+      "sha256": "b75f743a8fa63b9e55b3f53dfe298e7c561d671b2a69da1c0c0bed3b0d505a63",
+      "bytes": 2305,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0024.json",
+      "sha256": "1e5cf892bfbd416b45217433b210cfaae1c0308bd65d6700220d8307380c83fc",
+      "bytes": 15201,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0025.json",
+      "sha256": "25e921928a65152909bd9126897f95da0aa8f00e5275a766b48f97cdf5bba0ac",
+      "bytes": 2888,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0026.json",
+      "sha256": "26d5f12ae2389fed71461efecaf8b7447430cf79952e8ed59256413e92563869",
+      "bytes": 36349,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0027.json",
+      "sha256": "a01da577ff17e8f851bf5864ed808632bae22ac556bf5a570d7fe8a6ee707af1",
+      "bytes": 15083,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0028.json",
+      "sha256": "88dc6b5af250268f44436b9cd9561d37c9b60aa3575ec57b2ea3eeff0211ce64",
+      "bytes": 5441,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0029.json",
+      "sha256": "53f6762786c125e83a41b24373c9c85419d6d3a074ad28aeb3f5047dd82a9fc5",
+      "bytes": 22332,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0030.json",
+      "sha256": "1b01b69663b0ade97335f15c2115cfc85a914698a35f9275345e7d34515aeed6",
+      "bytes": 9143,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0031.json",
+      "sha256": "774e5479bbcf16521b3a020f58daa9d46cfcd830c99260b5a89c7c22a1a435e1",
+      "bytes": 2254,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0032.json",
+      "sha256": "3003535404c459962401a5bed16e2938be9de366718d2b8b1593e51b42e03a24",
+      "bytes": 12054,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0033.json",
+      "sha256": "ba589e08264cd4cad1755c8955d609d312d2e70f49cf7756fe7ff3fa2070cb49",
+      "bytes": 3156,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0034.json",
+      "sha256": "ae0d2bcf4a10629bfe17bfcef986b7d380dd0876e53102d8e78fbc2585c84ed5",
+      "bytes": 4990,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0035.json",
+      "sha256": "c411dcd723894606cb25ab4844f1733f6535d76a15910c393607e2b9dd320abc",
+      "bytes": 6804,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0036.json",
+      "sha256": "eb272573d673968dff6a0632219a83bd1e2ef8723d55e66bc22cb607aa33ac97",
+      "bytes": 6159,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0037.json",
+      "sha256": "c36a5aebd31a3740263013c5e958e7d85338867b2e72947cd6ffea0adc872f97",
+      "bytes": 11882,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0038.json",
+      "sha256": "049ab6b26ae6fb9f4d713254bf20d152623e5f99cafc07b7961fd74d524363b8",
+      "bytes": 1382,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0039.json",
+      "sha256": "7e8474debfe7508e5ba465a1547ae86134d65bde6a1909d2319831d11b5526b2",
+      "bytes": 2986,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0040.json",
+      "sha256": "112a90db09afde77d49d43ab3a34dcd60a871a589b36df19e9d786e40c175568",
+      "bytes": 1043,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0041.json",
+      "sha256": "8532f99bbbe5ebcf080811a58d1d4f580ce56a2cc71c0e9569c05056fd38e019",
+      "bytes": 2365,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0042.json",
+      "sha256": "7532de5132f290c6dbaf56b1ae08143076c4af74536214bc6ce5dc8ce6112717",
+      "bytes": 2621,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0043.json",
+      "sha256": "3938b7aac6a74a8424c4a04d027de6acff2afc9e6d9741979c48f82fe360c0e0",
+      "bytes": 148105,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0044.json",
+      "sha256": "9fe6ccf4f90a6754ca034e2747b38ea5c8b2ae369d136d3a5435a52b2530e423",
+      "bytes": 8635,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0045.json",
+      "sha256": "1266fd822d9b9754a8a3b53090e9fada6e541ee85767636b0cc77c5a8e2ca3c1",
+      "bytes": 5732,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0046.json",
+      "sha256": "ed736b05756d4bd1b632b274fb57b06480185e765b6fb651bba2e5ee23efa5c7",
+      "bytes": 9965,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0047.json",
+      "sha256": "b45ff502002f4830e01f2533d6cc631d7fee2fb70e880d28bafa186f73699596",
+      "bytes": 29748,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0048.json",
+      "sha256": "9efd351bf7aec42ea250af7c8c50ec8c6ab51ff5a5fbfeafe73ee69da2a2b79e",
+      "bytes": 1147,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0049.json",
+      "sha256": "ed06c116845121c583ca5f912dbc8871fc66f638e2471f6fd11f471960f6d7f7",
+      "bytes": 20921,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0050.json",
+      "sha256": "901a03d8962dc5a21b51ddab870e2d85eaa79ea919a132af30030835ea10228c",
+      "bytes": 8283,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0051.json",
+      "sha256": "815b9960e6930d4bda0da6c440a8205a182dab17a7891215bdacaf561ef47585",
+      "bytes": 12131,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0052.json",
+      "sha256": "71d3c8261e2469712ccc803e6371a9fa1d37f719a265a11da5e1961a3caa614c",
+      "bytes": 9054,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0053.json",
+      "sha256": "5bc7a51828a796a3f136682087d2c488873245a5d333f4aea9d2aa22c2f20939",
+      "bytes": 10166,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0054.json",
+      "sha256": "73bca52821aa9baa2ba8bb5dfcf4fce3b39e1f5bcc39e2d237e0655a64c43e9f",
+      "bytes": 3002,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0055.json",
+      "sha256": "055e1c1d00fbf0d4b26cab40aee1dfca014b17c12161cb311e7c2ad54b743d29",
+      "bytes": 6950,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0056.json",
+      "sha256": "5079c9790d2bc89828e16f938c8436adaababf0d5eaaafd8b3b31dce701ac697",
+      "bytes": 2624,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0057.json",
+      "sha256": "430b1b0866907e0025bf0fd51a03b649dcc6b4b7c930d8e04c8e65b11886769a",
+      "bytes": 11287,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0058.json",
+      "sha256": "d8bdbd658f63e31a2461fa4701dd76e51433fb833d636c8e8aaf78c17f29b586",
+      "bytes": 2151,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0059.json",
+      "sha256": "b693a7d1d9b09abe655530f7595bdc6d05c02cf7fe82fb70f2b96d99577ae58d",
+      "bytes": 9081,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0060.json",
+      "sha256": "d459a51f3220538c571731637d80ad27ad0b14bd9cbe34fa612a5a721efba9d8",
+      "bytes": 22350,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0061.json",
+      "sha256": "029b0f4d4824278f0adec14710b7cc89336755fa020068b9030784fe95c04104",
+      "bytes": 3420,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0062.json",
+      "sha256": "b04e06c47fdfb13d7dddf0926a85a0ac93d64254b83eff33b110c8ee429a8687",
+      "bytes": 6874,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0063.json",
+      "sha256": "5d5d36560b8f2672440247ee21b575df2205fc51a18bdf2beb4f65aaa125a120",
+      "bytes": 37944,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0064.json",
+      "sha256": "0ce6b0a74c33f11cd08963d373277303a761d8c771ea2c522eceb66a88023471",
+      "bytes": 3172,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0065.json",
+      "sha256": "582ebc04cfe6f9267302c775b4f1354a17a4dc154fea249e662b897acb1264d1",
+      "bytes": 3267,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0066.json",
+      "sha256": "7d15f8e9abfe993faaa1ef01737594bd5b2206e14bd2562f8fdf810a883bd41b",
+      "bytes": 1554,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0067.json",
+      "sha256": "5aad6a7969c1cba7dfd9eabc840cb693b4813d2630fb9c486c430dde6c0c0f1e",
+      "bytes": 26637,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0068.json",
+      "sha256": "5fabf3f67b80f5b45b5f4f435cba950f5fc98868263cc18de0ee147c45cc91d0",
+      "bytes": 5519,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0069.json",
+      "sha256": "31dd7b8130d2608c7c75daa40fdc2b7a7289f43c5314a74142b6593e0b613f80",
+      "bytes": 44676,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0070.json",
+      "sha256": "fb9edb8324cbe20c0a6eec25d31c8f7285c47f9bd7870a1a0a585ded6b70564e",
+      "bytes": 53676,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0071.json",
+      "sha256": "9a291228e77710143500f7ddd1fa22904b78f6d8e2ba107da044437f534fefcf",
+      "bytes": 9456,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0072.json",
+      "sha256": "6c979386bb702e379ed94cd94d2a63b91c875aa8c189f48fc031d23760cec58d",
+      "bytes": 9442,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0073.json",
+      "sha256": "e8d1287be7dcca5e89acf6e9b53aba91dfa11f51df97ca2669d9f6c3e0d3624d",
+      "bytes": 10685,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0074.json",
+      "sha256": "84578ac2748aeb9a216ead1b3a09f591d20b76ff4d35173b5d6a7e080bc73b04",
+      "bytes": 2197,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0075.json",
+      "sha256": "8d46892c32c09b766773e9a1f437076978dbdfe72639577ba6541a75e094909f",
+      "bytes": 50255,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0076.json",
+      "sha256": "bca5f2a9ed64ce248e5200f6879834dcb8dc4b307cd503a28edb05f1ecb287af",
+      "bytes": 33501,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0077.json",
+      "sha256": "1421bd04b94b984c3aca2fb785561a06418bff3af3d31e44e3f841ead0b0a003",
+      "bytes": 13779,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0078.json",
+      "sha256": "caa0b246165f665077dbfcdc79a24d68cd7574babb1fcd47a88fd7edcbff00fa",
+      "bytes": 9018,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0079.json",
+      "sha256": "25a6a864c555ffb8ece420398a83456face4980ab5877408b76d504e3628da25",
+      "bytes": 2138,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0080.json",
+      "sha256": "90267b7b48ce2603dae1ebe62d5d3808f13b754e7cff3f19f71724f9752cab38",
+      "bytes": 11340,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0081.json",
+      "sha256": "23bf26942a39668c30a0a52b9a62fae1be948c302887d2ddd8c078e8fb3408cd",
+      "bytes": 9851,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0082.json",
+      "sha256": "078b2a9e254eddf3c3cb3a39e1cf55b40ab3b357121789e0a97c86c93779547a",
+      "bytes": 21331,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0083.json",
+      "sha256": "085486d0bda6986f1f871cd62126805c653b7c456fa11fe6735dc869a16cb52b",
+      "bytes": 6984,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0084.json",
+      "sha256": "5893d869f858d1e2b207b24bd7093bc148ad4d5f2f479576e715e2a205abc3d5",
+      "bytes": 2232,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0085.json",
+      "sha256": "9cc3e44ed1d07d82fb39437b321fb61c0c7d7029e9a7c946a085817130da5e46",
+      "bytes": 3209,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0086.json",
+      "sha256": "620c5cda8af5cbf96995ea8b465197cdf9eef25b5945e458f8957ef54876abce",
+      "bytes": 2154,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0087.json",
+      "sha256": "c098cc40fe7125ac701736219f92d9293ed01d20d8bb48f59d1c8799c359b4a9",
+      "bytes": 12630,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0088.json",
+      "sha256": "b1681fe423212361fe5628771656440c4fd6aaca4c1d0ed8ee3af83191db34ba",
+      "bytes": 6228,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0089.json",
+      "sha256": "8c4b7a87b7e0e530b75fe6a912e20cbae90ba645791b37ef1dc33f67d27b3039",
+      "bytes": 3026,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0090.json",
+      "sha256": "8cb847a3db9a2d7b94b4b8d35eeeb057859478b19d4a00859c2194fdad232307",
+      "bytes": 12163,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0091.json",
+      "sha256": "01c7aa5f6092ea0dd2dda66251d10c1b66d836c17061041da894cdb60612fcb5",
+      "bytes": 11416,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0092.json",
+      "sha256": "3094d02dcb87011348421586696a8c87572c5739391f345c2cea4978d15d4af1",
+      "bytes": 5076,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0093.json",
+      "sha256": "1ffc739482b722a838014ce5d67b9c90b88e550b6e1e9cdfafd2f50bfc7b5bc3",
+      "bytes": 6369,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0094.json",
+      "sha256": "f113270cf844311654269e06c1c3520f7754de01c5cd30f29e016e8849a7d71c",
+      "bytes": 6778,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0095.json",
+      "sha256": "ae2a0fee67779d8e423304bc751195f1c6b41ee4426e160589e8ade5773a226d",
+      "bytes": 4919,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0096.json",
+      "sha256": "7ba273ad30552dd6e38767ccad0a8174b4d0452c2e89fc456e9f3b6f7e88fe42",
+      "bytes": 4075,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0097.json",
+      "sha256": "f3b418cda2cced071a1ab2050364beda5ac75f40f913fb4cca6d8f4d1ad1c2e9",
+      "bytes": 13409,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0098.json",
+      "sha256": "756b5bdbcde4b83103eb3903e51830e71ae2d3e0689c20f00a1436db87c7dbf2",
+      "bytes": 2237,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0099.json",
+      "sha256": "f01688e0d0f19e1f74c0ec03c47aeca670124876f47f1f2c54731cfa126c2c96",
+      "bytes": 5815,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0100.json",
+      "sha256": "ea2aa178a0b0eff92f373990e75f395e0ddc471b1fd1eccf289593c08c498f82",
+      "bytes": 1072,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0101.json",
+      "sha256": "161e77238912351e9a9fc7a8d77eb72d7912a11b82767e69cb89ac3096d4d803",
+      "bytes": 4503,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0102.json",
+      "sha256": "64586d52df67bb418abad991ec8986f6c60a2d07320cd43b42415448e91ddc40",
+      "bytes": 4212,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0103.json",
+      "sha256": "c49e997c4c5a8a3a18e6335d376b6bd45bab4dd0c27fadaeedf62b89caeb91f9",
+      "bytes": 19208,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0104.json",
+      "sha256": "1058ef48aa844a31784a6364d69f3a29eca5d83abda62a78ce26ce1abdf43960",
+      "bytes": 3263,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0105.json",
+      "sha256": "0ca2f0a1b3ed2e8bac577ce2e3919171391211d17786d6c27635a38c5d85ecdd",
+      "bytes": 751,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0106.json",
+      "sha256": "e6af9ea2bd82b5e7537fcc8f64a36125351c4e4455cd8d183f9d9095dd8da811",
+      "bytes": 3303,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0107.json",
+      "sha256": "720bda1a4fa3f421a0acde896a0c3540fb046bb0f8b7cea5efbb31b6006ea15b",
+      "bytes": 29476,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0108.json",
+      "sha256": "2823adde509c21b9164c3c9db89dfc51b5963990013add24add46e1309e85089",
+      "bytes": 2967,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0109.json",
+      "sha256": "b1a09dfdb919f077bff522876f4be846404c1de43e1f5e0a5d8960ef00778004",
+      "bytes": 3796,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0110.json",
+      "sha256": "62e7d803e2441929de5ef912d9ee0db761e3f3875d11385b29c0c7ff64cb6e06",
+      "bytes": 19840,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0111.json",
+      "sha256": "132f533bbc44e9c9a6e4f940a21aeebf6a5294d0368d0c75b1fd876d5bd1ad4f",
+      "bytes": 14847,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0112.json",
+      "sha256": "c09e954c50f2cb5c0a1a75aa960cacbb55e0234d7b41db9b519d7bb42c0a2ba3",
+      "bytes": 3349,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0113.json",
+      "sha256": "25bcd46b808e15b30d015606ace9efb658c63c234d79494ac0d0cb4b5318d981",
+      "bytes": 6060,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0114.json",
+      "sha256": "9ff056f94079e7cdedc29679db2c963c63ca9d0ca91915d05aa98ff166be979c",
+      "bytes": 68287,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0115.json",
+      "sha256": "b652a6b25235acd21b6a4e52244e6c3418fada7eeec197fe6c36cc3a995115a0",
+      "bytes": 2914,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0116.json",
+      "sha256": "d14ea38287522c3f971f816368404b4cc19e4123c4e8c35b726fcea10cd4ac2d",
+      "bytes": 15123,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0117.json",
+      "sha256": "5988d9f5844276ab281868eb0ccbca007195defa4a7d4156037c25af32764b94",
+      "bytes": 1306,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0118.json",
+      "sha256": "6fd3dae6d75a5bf885482e19157308247b808e1d2fc6c17751e381653a65dcff",
+      "bytes": 3143,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0119.json",
+      "sha256": "0dcbf552ee55d3eb8ce7bc3027c352bc875cd0c6450dee72cce7403751614b1f",
+      "bytes": 2960,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0120.json",
+      "sha256": "e0adb48b2dc1c4c96add1e09a11d69714c3dabbf39d69bdfc8183438dc2f8415",
+      "bytes": 2136,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0121.json",
+      "sha256": "cf970cf338a6aea2b79330e172547ef50b76e1f7bf1eef0d038dc4abb5d57110",
+      "bytes": 16203,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0122.json",
+      "sha256": "aeb34c0c2e7be1a06bf9fff14b5eb2c27f9c97ee683c92fe825d246e065f3e9b",
+      "bytes": 2957,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0123.json",
+      "sha256": "bf12b12d66f99e59c3541f14b3306f718436cbe351b833539c29d0c4faa0ea8c",
+      "bytes": 13150,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0124.json",
+      "sha256": "b3a9e3f2ac698d24973d490dc9474e41e70f25f6af7e581ad577931d8ef25b7d",
+      "bytes": 8365,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0125.json",
+      "sha256": "55e932b8db4a30984485671a4d4cb26492cb0e694102f6ce680a37047aa0f142",
+      "bytes": 11148,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0126.json",
+      "sha256": "c1b26e150931d0c3616ca36971935fde7f4a8bb242453c6d9a9700e45ca8eabd",
+      "bytes": 9660,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0127.json",
+      "sha256": "507082f4b017211a6643e7847998122e0c25be85983153ff23960151e3dbb889",
+      "bytes": 21218,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0128.json",
+      "sha256": "915d98de634219f9a6b5925348ff69472873a0db65b7e75620856191f0fe444f",
+      "bytes": 12304,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0129.json",
+      "sha256": "5cad51d30c68de4e101adee71463f0ca7da33aec5162b367070ac23e9bf13105",
+      "bytes": 801,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0130.json",
+      "sha256": "654afa612903416b2b1e505f85c669aacb61dbba0697efe38c6e6d436c2059f6",
+      "bytes": 15676,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0131.json",
+      "sha256": "e15c377bb8fbd7bbec89d9e56cd8af2b8cccea690ffa388a8190cec2b1675d4e",
+      "bytes": 4088,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0132.json",
+      "sha256": "b51a7cefb6f42537439a3f681d4fd41aec9dc4a8314155e97470e4ad36f49bf5",
+      "bytes": 2952,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0133.json",
+      "sha256": "80e46e985ab4de1321382cc77e9f89ce60fe32f11d6b970d222a2284fee57bcf",
+      "bytes": 6843,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0134.json",
+      "sha256": "c4ca099dda876e086f4f2e0a076430b412dd4e4099b8a5e24983e5ad4d1db005",
+      "bytes": 50316,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0135.json",
+      "sha256": "67a95f41107d627d66fe366aa0358a69c5ec5c087c4bb9daaebfefd071a21bfe",
+      "bytes": 11213,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0136.json",
+      "sha256": "25d362e621e53623ab0abdcbb3eef3f936ee8651cd44025e109698e70947cb67",
+      "bytes": 4497,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0137.json",
+      "sha256": "74340ddd6bca205d049358c2b06edac24c523f324a5a42d19bec21e9d719adcd",
+      "bytes": 8124,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0138.json",
+      "sha256": "8e1e2b9ce8da71581391e109034b052475d9f20f7cf3ee0921b8090225beffed",
+      "bytes": 11566,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0139.json",
+      "sha256": "0967f093dd149c0f8d7f292ed0462452344ae3879f0a5957d69445d4f510b2d1",
+      "bytes": 8436,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0140.json",
+      "sha256": "c009a801ac37b779546497277eacf4c40198b95ced7e019169f609ace73836b2",
+      "bytes": 3628,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0141.json",
+      "sha256": "e71e482b3c799af0a26f1c8518dd18ca4a37a955df7faf29fb267024140d68cc",
+      "bytes": 8998,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0142.json",
+      "sha256": "a1d19f2568d56a876ed00bf2b7f51b74c0be0cbacf8506a54763d5af61bb88f0",
+      "bytes": 7601,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0143.json",
+      "sha256": "0dc115978d7fb8e2fe19f30c64b41b0a0d709d0f744756171030aaac224cdd20",
+      "bytes": 15820,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0144.json",
+      "sha256": "463e31e9dd52525de7e0d4c35f8c9d11eb237dcd02620daca5122f673ccafe3c",
+      "bytes": 4475,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0145.json",
+      "sha256": "520de8d7f99a53336950d877e1542733a291b16f1cf38211fdddebc4b7052dac",
+      "bytes": 8774,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0146.json",
+      "sha256": "6236b9fd138d1e2cd4a84be57fdb55078f274f2d07893bfc9b9410cf1ad3a6f0",
+      "bytes": 2478,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0147.json",
+      "sha256": "0292e68f1bb9be3e4ebdbd53efb3874d5c51315895f60499117b50875c6df85a",
+      "bytes": 5911,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0148.json",
+      "sha256": "ac077d6caee81993994358f3fc3b67d014aeb76e6ec7b536519721d4183700df",
+      "bytes": 767,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0149.json",
+      "sha256": "c914f46d9e050823a4113e8b51a184804bbc153bd0b03ae44dc990979267fbe8",
+      "bytes": 1649,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0150.json",
+      "sha256": "a57858c3cb0c667bfedbe7d630f68d10f2679ecf5436e2f2b1a9c69d59a065a4",
+      "bytes": 7668,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0151.json",
+      "sha256": "338cc63cc06a544a8911e8e194887549e97aa0f12bfaff024c6887e767d2e3b4",
+      "bytes": 3271,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0152.json",
+      "sha256": "3cd7a7e99091fcb800fcc4ca66cc25ff6790fe8b3bcd7c6e0382e2bd1df7a6cc",
+      "bytes": 11936,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0153.json",
+      "sha256": "c7d6fed14c2217feecaa21c15f4e355f2c81f34c997884a503233088a056459c",
+      "bytes": 12197,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0154.json",
+      "sha256": "4841332185acd87f5f755ddd7a1e14d86dfd9e00e7da9a16c777632e00c0a229",
+      "bytes": 64624,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0155.json",
+      "sha256": "9d16c5d1c912e44e38f561fa459bd42cdacc6bf7ccecd16bacf198ee379e9553",
+      "bytes": 14035,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0156.json",
+      "sha256": "2a4fbf9438ad654d47cf60ffdf4961d23629147e4c7786833f3d7bc61263b24b",
+      "bytes": 5033,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0157.json",
+      "sha256": "6c2f879fa53e8a47aff69f32fd1134a2ff46c10ed1631d4f7457d2c6141d04fb",
+      "bytes": 2576,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0158.json",
+      "sha256": "7bd9731895f72ba538a7254e2ade15996cd2b110c194ce4810db5802e158b6ff",
+      "bytes": 3556,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0159.json",
+      "sha256": "cca6dc4ca70c180cc8585fe2e31c7b3f21b90f85cf6365dae3ca0bc170907987",
+      "bytes": 981,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0160.json",
+      "sha256": "d98ff0e40783e2697035c2bcbc1fe92321476516d2d1aa8aeb9cdf3e9ff058d7",
+      "bytes": 3574,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0161.json",
+      "sha256": "30fb0d5ac24e589104f5156a758b36efb87383b5bb507eaacca53b3b8a4c56a0",
+      "bytes": 7229,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0162.json",
+      "sha256": "056ae504424a24d42310ea71f4edc4233347826506702774c1c7668df05775ce",
+      "bytes": 4492,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0163.json",
+      "sha256": "db0850fb42c9be1aa3b74c9dba3863ef01fff9978edb5b5609e9d630250b8833",
+      "bytes": 440,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0164.json",
+      "sha256": "f56652e6e0eb9375375724179149c27915a6278f83e67989b1469b98d3941bfd",
+      "bytes": 703,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0165.json",
+      "sha256": "2a7ea4881360887b1d02e669b9cb5c4c3e3103e7c356188b0d1d8a29de9a0fb9",
+      "bytes": 23986,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0166.json",
+      "sha256": "585233d6b1bec965b49b0e9f5e8b7a413a5281e54c5b74c49b6046284f98c4b1",
+      "bytes": 7073,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0167.json",
+      "sha256": "91015ea8b18ab577cc8c724df4c90fa34938df06f8bdbb5c88deb653ddef404c",
+      "bytes": 4322,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0168.json",
+      "sha256": "16e3d0376b8c969e6624381a1ab1fba74e5735bdc1bd97263339088dcc9ccc0f",
+      "bytes": 4251,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0169.json",
+      "sha256": "46ccaf62b821310910e5612d788e6ca606237fb8021ce467a45f07045a613083",
+      "bytes": 2173,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0170.json",
+      "sha256": "45fe6708e2dc44ed500402d737ba1beab292ae2f60e57f51229fabbb8199312b",
+      "bytes": 7732,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0171.json",
+      "sha256": "a6507c6628f04ce7b057e1f81e2ec7e99b003f997d379fcb1ca9c1e5fb89eee5",
+      "bytes": 2573,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0172.json",
+      "sha256": "6dce75d2420398f37127f0eaa2b54e54a0675422cd160737a8d8fc0a318f523f",
+      "bytes": 2855,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0173.json",
+      "sha256": "5b6c76ef0bb038211d15607873486b8d7788fa25d1b7bb96e742836e27c55498",
+      "bytes": 2759,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0174.json",
+      "sha256": "7ba2536d7172239331195483d6351e7376efad8841821d7a5a7d77cd27f49bc8",
+      "bytes": 5502,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0175.json",
+      "sha256": "c88a8b25711f7ca2ac5f5a7a1e6ef25b32553815290c2d126ed9a119ad0bd3da",
+      "bytes": 20546,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0176.json",
+      "sha256": "397551872a6bd6c72ab50144f77911239286c4dc77187b0d2572331e92e2314d",
+      "bytes": 10865,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0177.json",
+      "sha256": "cec9427e19cc204ac3a93b9ad8d83f7f203fd877eb59584b4df89f0631948180",
+      "bytes": 14175,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0178.json",
+      "sha256": "eaf355cccd336e60ef51c123a4f2757aa20b48cc6d344232ef763e2cb21642b2",
+      "bytes": 3042,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0179.json",
+      "sha256": "a4c2ab18875a13005c76689d762c503fb263dcfb4e47e783967817548f29a86c",
+      "bytes": 5874,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0180.json",
+      "sha256": "1c70b921d01b08ab82ce7b12d215df207a1853fbf914cb114a5c137c4c326937",
+      "bytes": 1879,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0181.json",
+      "sha256": "e8ec0ecff5bd0a12cd5439c4e83943b44b04050cac6c4a10538b7855a867ed76",
+      "bytes": 19077,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0182.json",
+      "sha256": "6f1cbaa87a19c5967959eb27b354474bd8e2b72350a86dc8fd1dbf9dbbd39724",
+      "bytes": 10772,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0183.json",
+      "sha256": "6246fbe7317ab3ef181c4c838deb712b74f67ab56e3eba178d00577d6683cc53",
+      "bytes": 2992,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0184.json",
+      "sha256": "3ce5fded1b1c5a87a43d0097393127cd8fdd84e3d2bcf7f958fae36fbf62048e",
+      "bytes": 3699,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0185.json",
+      "sha256": "1be6423bd55138f8e26f72d7648293109b07aa18cbddd6c1f5453f0138dbfc87",
+      "bytes": 4310,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0186.json",
+      "sha256": "bead1beb6f4890e321462bed15dd0a1f2350cc5343d64a5c69d7d762d1181184",
+      "bytes": 3597,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0187.json",
+      "sha256": "910e100064c544aec4d05e531030f0f10af379ac834c1c4c08e365a4decc284b",
+      "bytes": 3150,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0188.json",
+      "sha256": "62c5b320b75a66c398b690231eedadbcf525fff76fde2adcec24941e69f4490d",
+      "bytes": 7118,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0189.json",
+      "sha256": "9bb5796988538c48219119d1944a397111f9d25f3a7c8cf41ce75e016e0cfe60",
+      "bytes": 7838,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0190.json",
+      "sha256": "4ef7378fc698e31901a07427d7909637211f854c4d2cefb306495cd6ca160d67",
+      "bytes": 1330,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0191.json",
+      "sha256": "9c6874c4462512ddb07ec7557990d18a3434505061703d9834da296000602690",
+      "bytes": 15375,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0192.json",
+      "sha256": "8ceee841be0785b9c3a075b19a4fb765ef736bb43807be77f17a073a14281172",
+      "bytes": 8262,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0193.json",
+      "sha256": "66f61b814a370b88ceb1b3722c3da50df54d090284d8794720aa5aada49c8c5c",
+      "bytes": 7289,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0194.json",
+      "sha256": "782ef5bd8d6a2eb0c11374296e19c589608b8b46021e7eeffb14259076542784",
+      "bytes": 1760,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0195.json",
+      "sha256": "92bbfd6a07ac4df4f380f91ccf84d4a28a3a4ccd09b078390e8b2a9893a777a7",
+      "bytes": 4375,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0196.json",
+      "sha256": "4f23a26e44b303b49b3c352b124c7f86aaa10055f47ab88742790c0ad1316ace",
+      "bytes": 1336,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0197.json",
+      "sha256": "f4978f9d464cc67596901970660ea4df5184f8baefc1402dd6d4f77a4688a909",
+      "bytes": 2738,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0198.json",
+      "sha256": "2f3bf18fd42126be6d865b378bd8ce4b60033ec8798f8e7cb68f60186782363c",
+      "bytes": 7931,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0199.json",
+      "sha256": "37d69c10734bbb2497878d8dc80a9a6fe42f452e7881a47b61e3c79a7235ef74",
+      "bytes": 2240,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0200.json",
+      "sha256": "128bf6bc516bafce1a3f6f1b6bbd5013a4ee908fe881dbc70e5ded0612aedddf",
+      "bytes": 11737,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0201.json",
+      "sha256": "8b10b29b9683ce58ce346ee9b2134bdb6d4c88f9db3f53fd8a1211ef5a7eaeab",
+      "bytes": 10719,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0202.json",
+      "sha256": "d78d6b368dd9fb59e02d15755396401501a3f499e7e207f80fcda85bd88a9e27",
+      "bytes": 4189,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0203.json",
+      "sha256": "fc241e44a11036443c16568d1d83d40a037fa08ff1728e2240c210b4fa1e1b63",
+      "bytes": 4370,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0204.json",
+      "sha256": "aedb85eedb021e1b6f20396dd2d4fc82a9e5e38502674f849cc258972e3639b4",
+      "bytes": 2918,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0205.json",
+      "sha256": "f8ab340b76703d81c9f5177419a67a013bb53dcc896d914d6daf9e841247fde0",
+      "bytes": 4342,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0206.json",
+      "sha256": "1ecf65f49c46a62e4435e133b718230ad4f0683694659d90c6235c57ce978dd6",
+      "bytes": 8185,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0207.json",
+      "sha256": "39d490d3f2b1c3b2003d0d3e65bbbb5db03f32ae61203fd5a913f8bdbb079680",
+      "bytes": 8936,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0208.json",
+      "sha256": "847d1f07d496d33fb1b9ea33675b5569bd5a71c051218d10e13f9e9ee20d450d",
+      "bytes": 7085,
+      "kind": "api_response"
+    },
+    {
+      "source": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnfilterredir=nonredirects&grnlimit=1&prop=revisions&rvprop=ids%7Ccontent&rvslots=main&format=json&formatversion=2&maxlag=5",
+      "path": "wikipedia_api/batch-0209.json",
+      "sha256": "0dd94be9d286fd26b5d2829478305703f89ebeb21b77e09ea199c8844dbb4ae3",
+      "bytes": 11478,
+      "kind": "api_response"
+    }
+  ],
+  "frozen_corpus_inputs": {
+    "theory_laden": {
+      "path": "corpus_inputs/theory_laden_documents.jsonl",
+      "sha256": "af08b28fed17c2c7f8ebade2f17832bd01e699761ad8114d9743ea46385592f7",
+      "bytes": 2887812
+    },
+    "wikipedia": {
+      "path": "corpus_inputs/wikipedia_documents.jsonl",
+      "sha256": "fd0ec32bfbe961e3d59b0d6375ea143d254e83b5c2423e3ea4bec26fa88975dd",
+      "bytes": 889754
+    },
+    "random_strings": {
+      "path": "corpus_inputs/random_string_documents.jsonl",
+      "sha256": "21228bc0948b1cb664a8c8ea4a424b08497a67a356750ee411c4a2642d3549ac",
+      "bytes": 792829
+    }
+  }
+}
