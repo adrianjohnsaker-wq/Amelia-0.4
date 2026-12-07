@@ -1,6 +1,6 @@
 # CyberGothic prospective study record — 7 December 2026
 This record fixes two experimental plans and their runnable wrappers before any of their new graph or fresh-seed outcomes are run. The historical comparisons and graph-only checks described in the plans were already known. This is a public GitHub record, not an RFC 3161 timestamp or proof of independent implementation. Both simulations are separate from the live tablet.
-# Closed-furnace wiring control — draft plan
+# Closed-furnace wiring control — fixed plan
 
 Status: Fixed before outcomes. No outcomes from these new graph arms have been run or inspected.
 
@@ -77,7 +77,7 @@ All claims are limited to this finite graph-generation ensemble, the specified
 model and the selected historical cohort. In particular, the random closed
 comparison does not imply a general proof about the Numogram or physical heat.
 
-# Cost of silence in births — draft plan
+# Cost of silence in births — fixed plan
 
 Status: Fixed before outcomes. No outcome seeds have been run or inspected.
 
