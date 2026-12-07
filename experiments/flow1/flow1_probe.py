@@ -87,7 +87,7 @@ sys.path.insert(0, HERE)
 import flow1_measures as fx                   # noqa: E402
 import flow1_model as fm                      # noqa: E402
 
-DEV_SEEDS = range(700001, 701000)             # development seeds; a registered run uses none of these
+DEV_SEEDS = range(700001, 702000)             # development seeds (700001-701999: 701000 and up were added with revision R5); a registered run uses none of these
 WORKERS = 4
 FORMAT = 4                                    # 3: the forks of a run can carry doses (meta["fork"] = [h, replicates, doses])
 #                                               4: a row carries the entropy account of its run and the circulation of its substrate

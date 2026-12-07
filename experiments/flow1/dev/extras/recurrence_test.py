@@ -26,7 +26,9 @@ tests; CONTRADICTED when it goes the other way at two-sided 0.05) and printed wi
 reading that the design note declared, applied mechanically by read_h1().
 
 Variants (--variant=NAME, default h1, which is the test as it was run and declared): h1, seeds 700301-700500, first loops at 0; h2a, the same from
-the middle (first loops with both traits at 0.5), seeds 701001-701200, declared in the design note ("The next stage") before it was run.
+the middle (first loops with both traits at 0.5), seeds 701001-701200; h2b, the same with mobility as a third trait (moving; first loops at 0.5 in all
+three; the configuration and the pair of perturbations that part C of the exploration froze), seeds 701201-701400. h2a and h2b were declared in the
+design note ("The next stage") before they were run. In h2b every fork of the calibrated battery also records the mean moving of the loops alive at T.
 
 Run from the folder flow1:   python3 dev/extras/recurrence_test.py [--variant=h2a] [--report-only] [--smoke]
 (--smoke runs two seeds at T = 400 into a scratch file, only to see that the code paths run; its numbers mean nothing.)"""
@@ -47,6 +49,7 @@ SMOKE = "--smoke" in sys.argv
 VARIANTS = {                                                       # name: (first seed, last seed, the traits of the first loops, data file, label)
     "h1": (700301, 700500, "neutral", "recurrence_test", "H1"),
     "h2a": (701001, 701200, "mid", "recurrence_test_h2a", "H2a"),
+    "h2b": (701201, 701400, "mid", "recurrence_test_h2b", "H2b"),
 }
 VARIANT = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--variant=")), "h1")
 if VARIANT not in VARIANTS:
@@ -54,6 +57,9 @@ if VARIANT not in VARIANTS:
 _FIRST, _LAST, FOUNDERS, _FILE, LABEL = VARIANTS[VARIANT]
 OUT = os.path.join(ROOT, "dev", _FILE + ("_smoke" if SMOKE else "") + ".json")
 SEEDS = list(range(_FIRST, _FIRST + 2 if SMOKE else _LAST + 1))
+MOBILE = VARIANT == "h2b"
+MOVE = dict(move_below=None, move_cost=None)                     # h2b: frozen by part C of the exploration (set before h2b is run)
+PAIR = (None, None)                                               # h2b: the perturbation where moving 1 was best, and the one where moving 0 was
 T_RUN = 400 if SMOKE else 6000
 FORK_AT = 300 if SMOKE else 5000
 BURN = 100 if SMOKE else fx.BURN_IN
@@ -74,11 +80,20 @@ def base_params():
     rec = json.load(open(os.path.join(ROOT, "dev", "frozen_params.json")))
     p = fm.Params(**rec["params"])
     assert (p.geo, p.cascade, p.n_in, p.ambient, p.b, p.birth, p.link_on) == (0.6, 0.10, 3, 12, 0.25, True, True)
-    return p.with_(T=T_RUN, **TRAIT_PARAMS)
+    p = p.with_(T=T_RUN, **TRAIT_PARAMS)
+    if MOBILE:
+        if None in MOVE.values() or None in PAIR:
+            raise SystemExit("h2b needs the configuration and the pair of perturbations that part C froze: set MOVE and PAIR in this script first")
+        p = p.with_(mobile=True, **MOVE)
+    return p
+
+
+def n_traits():
+    return len(fm.trait_names(base_params()))
 
 
 def founders_for(n0):
-    return None if FOUNDERS == "random" else np.full((len(fm.TRAITS), n0), 0.0 if FOUNDERS == "neutral" else 0.5)
+    return None if FOUNDERS == "random" else np.full((n_traits(), n0), 0.0 if FOUNDERS == "neutral" else 0.5)
 
 
 def share(results):
@@ -91,15 +106,15 @@ def special_forks(world, doses, homogenise, freeze, m=None):
     from the fork on. A replicate has the same random numbers as its twin in the plain battery (the dose is not part of its stream, and
     the draws of the inheritance stream are the same whatever the kind), so a pair differs in the traits alone."""
     m = M if m is None else m
-    mean = world.tr.reshape(len(fm.TRAITS), -1)[:, world.occ.reshape(-1)].mean(axis=1)
+    mean = world.tr.reshape(world.K, -1)[:, world.occ.reshape(-1)].mean(axis=1)
     out = {}
     for kind in PERT:
         res = []
         for j in range(m):
             f = world.fork(kind, j, None if kind == "none" else doses[kind])
             if homogenise:
-                flat = f.tr.reshape(len(fm.TRAITS), -1)
-                for k in range(len(fm.TRAITS)):
+                flat = f.tr.reshape(f.K, -1)
+                for k in range(f.K):
                     flat[k, f.occ.reshape(-1)] = mean[k]
             if freeze:
                 f.p = f.p.with_(birth_kind="copy")
@@ -110,6 +125,25 @@ def special_forks(world, doses, homogenise, freeze, m=None):
     return out
 
 
+def fork_survivors(world, doses, m):
+    """Like fm.run_forks over every perturbation at `doses` (the same forks, the same answers), and for each perturbation the mean moving of the
+    loops alive at T (each replicate that has a loop alive counts once), averaged over those replicates (None if none has). For a world that can
+    move (h2b); its first value is the one fm.run_forks gives, which selfcheck() confirms."""
+    out, moving = {}, {}
+    for kind in PERT:
+        res, mv = [], []
+        for j in range(m):
+            f = world.fork(kind, j, None if kind == "none" else doses[kind])
+            while f.t < f.p.T:
+                f.step()
+            res.append(bool(f.occ.any()))
+            if f.occ.any():
+                mv.append(float(f.tr.reshape(f.K, -1)[f.K - 1, f.occ.reshape(-1)].mean()))
+        out[kind] = res
+        moving[kind] = float(np.mean(mv)) if mv else None
+    return out, moving
+
+
 def selfcheck(seeds=(700301, 700302, 700303, 700304, 700305, 700306)):
     """What the script's own manipulations must do, on short runs (T = 1,600, fork at 1,000, two replicates, strong mutation): with nothing taken
     away the forks are those of fm.run_forks; for a world of kind copy that starts monomorphic, freezing and homogenising change nothing; and in
@@ -117,7 +151,7 @@ def selfcheck(seeds=(700301, 700302, 700303, 700304, 700305, 700306)):
     does (at least one world per kind, going through the seeds until one is found). Returns what it saw; stops if a kind has no world to check."""
     saw = {k: [] for k in KINDS}
     p0 = base_params().with_(T=1600, mu=0.5, mut_step=0.25)
-    K = len(fm.TRAITS)
+    K = n_traits()
     for kind in KINDS:
         p = p0.with_(birth_kind=kind)
         for seed in seeds:
@@ -130,6 +164,8 @@ def selfcheck(seeds=(700301, 700302, 700303, 700304, 700305, 700306)):
             if not w.occ.any():
                 continue
             plain = fm.run_forks(w, PERT, 2, doses=CAL)
+            if MOBILE:
+                assert fork_survivors(w, CAL, 2)[0] == plain, "fork_survivors does not give the forks of fm.run_forks (%s, %d)" % (kind, seed)
             assert special_forks(w, CAL, False, False, m=2) == plain, "special_forks with nothing taken away differs from run_forks (%s, %d)" % (kind, seed)
             if kind == "copy":
                 assert special_forks(w, CAL, False, True, m=2) == plain, "freezing changed a world of kind copy"
@@ -166,9 +202,12 @@ def evaluate(seed):
         while w.t < p.T:
             if w.t == FORK_AT:
                 row.update(n_at_fork=int(w.occ.sum()), alive_at_fork=bool(w.occ.any()),
-                           log_fork=[[float(v) for v in w.tr_log[FORK_AT - 1, k]] for k in range(len(fm.TRAITS))])
+                           log_fork=[[float(v) for v in w.tr_log[FORK_AT - 1, k]] for k in range(w.K)])
                 if w.occ.any():
-                    cal = fm.run_forks(w, PERT, M, doses=CAL)
+                    if MOBILE:
+                        cal, row["surv_moving"] = fork_survivors(w, CAL, M)
+                    else:
+                        cal = fm.run_forks(w, PERT, M, doses=CAL)
                     half = fm.run_forks(w, fm.BATTERY, M, doses=HALF)
                     row.update(cal=share(cal), half=share(half))
                     row["vi_cal"] = fx.viability_index(cal)["vi"]
@@ -180,10 +219,10 @@ def evaluate(seed):
                             row["vi_" + name] = fx.viability_index(res)["vi"]
             w.step()
         s = w.series
-        tr = w.tr.reshape(len(fm.TRAITS), -1)[:, w.occ.reshape(-1)]
+        tr = w.tr.reshape(w.K, -1)[:, w.occ.reshape(-1)]
         row.update(alive=bool(s["n_alive"][-1] > 0), lifetime=fx.lifetime(s["n_alive"]), births=int(s["births"].sum()), links=int(s["formed"].sum()),
                    mean_loops=float(s["n_alive"][BURN:].mean()), co_hist=[int(x) for x in w.co_hist],
-                   log_end=[[float(v) for v in w.tr_log[-1, k]] for k in range(len(fm.TRAITS))], final_traits=tr.tolist())
+                   log_end=[[float(v) for v in w.tr_log[-1, k]] for k in range(w.K)], final_traits=tr.tolist())
         rows.append(row)
     assert len(digests) == 1, "the three kinds must share one substrate"
     return rows
@@ -196,7 +235,7 @@ def run_all(workers=4, out=OUT):
         parts = list(ex.map(evaluate, SEEDS, chunksize=1))
     rows = [r for part in parts for r in part]
     meta = {"dev_only": True, "smoke": SMOKE, "kinds": list(KINDS), "seeds": [SEEDS[0], SEEDS[-1], len(SEEDS)], "T": T_RUN, "fork_at": FORK_AT, "m": M,
-            "cal": CAL, "half": HALF, "variant": VARIANT, "founders": FOUNDERS, "mu": MU, "step": STEP, "mech": {k: list(v) for k, v in MECH.items()}, "selfcheck": saw,
+            "cal": CAL, "half": HALF, "variant": VARIANT, "mobile": MOBILE, "move": MOVE, "pair": list(PAIR), "founders": FOUNDERS, "mu": MU, "step": STEP, "mech": {k: list(v) for k, v in MECH.items()}, "selfcheck": saw,
             "params": base_params().__dict__, "seconds": round(time.time() - t0, 1), "numpy": np.__version__}
     json.dump({"meta": meta, "rows": rows}, open(out, "w"))
     return meta
@@ -283,6 +322,10 @@ def diff(a, b):
 _PRINT = print
 
 
+def trait_names_of(meta):
+    return fm.MOBILE_TRAITS if meta.get("mobile") else fm.TRAITS
+
+
 def report(path=OUT):
     def print(*a, **k):                                          # noqa: A001  (only the title carries the variant; H1.1 ... H1.5 name the contrasts)
         _PRINT(*[x.replace("Test H1", "Test " + LABEL) if isinstance(x, str) else x for x in a], **k)
@@ -292,20 +335,27 @@ def report(path=OUT):
     print("DEVELOPMENT ONLY. Test H1: the SR-1 setting, arm R, traits on, first loops %s, mu %s, step %s; seeds %d-%d (%d); T = %d; forks at %d, m = %d" % (
         meta["founders"], meta["mu"], meta["step"], meta["seeds"][0], meta["seeds"][1], meta["seeds"][2], meta["T"], meta["fork_at"], meta["m"]))
     print("  calibrated strengths %s; half strengths %s  (%.0f s, numpy %s)" % (meta["cal"], meta["half"], meta["seconds"], meta["numpy"]))
+    if meta.get("mobile"):
+        print("  mobility on, a third trait (moving): %s; moving 1 was best under %s and moving 0 under %s (part C)" % (meta["move"], meta["pair"][0], meta["pair"][1]))
     print("  the script's own check before the run: %s\n" % meta["selfcheck"])
 
     print("The runs (means over seeds)")
     print("  %-8s %9s %9s %9s %8s %8s | trait mean at the fork tick (early, linking) | trait variance there" % ("kind", "alive@T", "lifetime", "births", "links", "n@fork"))
+    def at_of(rs, i, j):
+        v = [r["log_fork"][i][j] for r in rs if np.isfinite(r["log_fork"][i][j])]
+        return float(np.mean(v)) if v else float("nan")
     for k in meta["kinds"]:
         rs = by[k]
         nf = [r["n_at_fork"] for r in rs if r["n_at_fork"] > 0]
 
         def at(i, j):
-            v = [r["log_fork"][i][j] for r in rs if np.isfinite(r["log_fork"][i][j])]
-            return float(np.mean(v)) if v else float("nan")
+            return at_of(rs, i, j)
         print("  %-8s %9.3f %9.0f %9.1f %8.1f %8.1f | %.3f, %.3f                         | %.4f, %.4f" % (
             k, np.mean([r["alive"] for r in rs]), np.mean([r["lifetime"] for r in rs]), np.mean([r["births"] for r in rs]),
             np.mean([r["links"] for r in rs]), np.mean(nf) if nf else float("nan"), at(0, 0), at(1, 0), at(0, 1), at(1, 1)))
+    if meta.get("mobile"):
+        print("  the third trait, moving, at the fork tick (mean, variance; means over seeds): " + "; ".join(
+            "%s %.3f, %.4f" % (k, at_of(by[k], 2, 0), at_of(by[k], 2, 1)) for k in meta["kinds"]))
     print("  possible parents at birth (1, 2, 3, 4), all seeds:")
     for k in meta["kinds"]:
         co = np.sum([r["co_hist"] for r in by[k]], axis=0)
@@ -355,7 +405,7 @@ def report(path=OUT):
     for k in ("one", "several"):
         print("      kind %s minus copy:" % k)
         line("loops alive at the fork tick", diff(get(by, k, "n_at_fork", where=nf), get(by, "copy", "n_at_fork", where=nf)), None)
-        for i, name in enumerate(fm.TRAITS):
+        for i, name in enumerate(trait_names_of(meta)):
             line("mean %s at the fork tick" % name, diff({r["seed"]: r["log_fork"][i][0] for r in by[k] if r["alive_at_fork"]},
                                                           {r["seed"]: r["log_fork"][i][0] for r in by["copy"] if r["alive_at_fork"]}), None)
             held.append(line("variance of %s at the fork tick" % name, diff({r["seed"]: r["log_fork"][i][1] for r in by[k] if r["alive_at_fork"]},
@@ -410,6 +460,24 @@ def report(path=OUT):
         h23 = p23a["v"] == "supported" and p23b["p2"] >= 0.05
         print("H2a verdicts: H2a.1 %s; H2a.2 %s; H2a.3 %s.   Predicted reading: search and not insurance; the reading found is the one printed above." % (
             r11["v"], "held" if h22 else "NOT held", "held" if h23 else "NOT held"))
+    if VARIANT == "h2b":
+        print("\nThe predictions declared for H2b in the design note (\"The next stage\"); H2b.1 is the contrast H1.1 above, with three traits")
+        p22 = line("H2b.2 standing difference of several: as it is minus hom (predicted above 0)", diff(vi("several", "cal"), vi("several", "hom")), True)
+        print("H2b.3 the shocks select: in the forks of several, the mean moving of the loops alive at T minus the mean moving of the loops alive at the fork tick")
+        print("      (each fork with a loop alive counts once, each seed once; part C's pair of perturbations: moving 1 best under %s, moving 0 best under %s)" % tuple(meta["pair"]))
+        at_fork_mv = {r["seed"]: r["log_fork"][2][0] for r in by["several"] if r["alive_at_fork"]}
+
+        def selected(pk):
+            sv = get(by, "several", "surv_moving", pk)
+            return np.array([sv[s] - at_fork_mv[s] for s in sorted(set(sv) & set(at_fork_mv))], float)
+        p23a = line("H2b.3 under %s, where moving 1 was best (predicted above 0)" % meta["pair"][0], selected(meta["pair"][0]), True)
+        p23b = line("H2b.3 under %s, where moving 0 was best (predicted below 0)" % meta["pair"][1], selected(meta["pair"][1]), False)
+        print("      the same under every perturbation, for the reader (descriptive; none is the drift with no shock):")
+        for pk in PERT:
+            line("  %s" % pk, selected(pk), None)
+        h23 = p23a["v"] == "supported" and p23b["v"] == "supported"
+        print("H2b verdicts: H2b.1 %s; H2b.2 %s; H2b.3 %s (both signs).   Predicted reading: difference matters beyond the mean it reaches; the reading found is the one printed above." % (
+            r11["v"], p22["v"], "held" if h23 else "NOT held"))
 
 
 if __name__ == "__main__":

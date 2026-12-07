@@ -9,7 +9,8 @@ calibrated to the dose at which half the replicates fail**, by a rule declared f
 seeds. The amendments of 7 December 2026 (the operator's: base materialism as entropy, virulence as the transmission of dissolution,
 collapse, recurrence; see "The amendments of 7 December 2026" below) add the entropy account, a retest and a probe, and put two
 mechanisms to the operator without building them. The third version and the amendments are later commits on the same branch (`git log`).
-No existing file outside this folder was changed. Seeds 700001–700999 are development seeds; a registered
+No existing file outside this folder was changed. Seeds 700001–701999 are development seeds (700001–700999 until the next stage of 7
+December 2026, below, which extended the range to 701000–701999 for its own tests); a registered
 run must use others (`flow1_probe.py` refuses any seed outside that range).
 
 **Naming.** The first version's third arm, which permutes the run's breakdown sites, is now called **P** and kept as a diagnostic: it
@@ -55,6 +56,11 @@ python3 dev/extras/trait_balance.py                                        # exp
 python3 dev/extras/trait_difference.py                                     # exploration, part B: the kinds of birth with the difference made large, three starts (12 minutes)
 python3 dev/extras/recurrence_test.py                                      # test H1: copy, one parent and several, 200 seeds, three batteries of shocks (65 minutes; --report-only prints the report from dev/recurrence_test.json)
 python3 dev/extras/recurrence_posthoc.py                                   # post hoc, after H1 was read: does the index go with the mean traits or the loop count within a kind (seconds)
+# the next stage of 7 December 2026 (a trade-off trait, starts from the middle, the line of flight; revision R5 adds mobility)
+python3 dev/extras/mobility_trade_off.py                                   # exploration part C: is mobility a trade-off? up to 4 configurations x 80 seeds x 6 starting values, stopping at the first that meets the declared precondition (--report-only prints the rule's verdict from the files in dev/)
+python3 dev/extras/recurrence_test.py --variant=h2a                        # test H2a: test H1 from the middle (first loops at 0.5), seeds 701001-701200 (--report-only reads dev/recurrence_test_h2a.json)
+python3 dev/extras/recurrence_test.py --variant=h2b                        # test H2b: mobility as a third trait, seeds 701201-701400 (run only if part C meets its precondition; the script refuses to run until the configuration part C froze is written into it)
+python3 dev/extras/flight_test.py                                          # test F2, the line of flight: lam in {0, 0.10, 0.20}, loops fixed or free, 100 seeds 701401-701500
 # the first version's sweeps (the files in dev/ were written by these; S in them is the permutation arm, shown as P)
 python3 flow1_probe.py sweep E --seeds 32 --T 6000 --window 1000 --out dev/confirm_E.json
 python3 flow1_probe.py show dev/sweep_A.json                               # alive counts, loops, uptake per setting and arm
@@ -866,7 +872,7 @@ under "Amendments of 7 December 2026") before the run it governs.
 | τ and δ | From the surviving null-arm runs, pooled over seeds, frozen before the run (proposals τ = 6.47 and δ = 0.57 from the 20 surviving N runs of sweep E). | Superseded by τ_v (above): reachable states tracks population size (finding 5). |
 | Pair count and horizon | 32 pairs. Horizon 24,000 ticks, final window 2,000. | Survival at fragile settings is still falling at 6,000 ticks (finding 4). The second version's development run used T = 6,000 and 200 seeds; the horizon for a registration is undecided. |
 | Registration route | Unchanged. The repository's sealing procedure, when the operator decides. Not started. | |
-| Seeds | Development 700001–700999. A registered run uses other seeds. | |
+| Seeds | Development 700001–701999 (701000–701999 added for the next stage: H2a 701001–701200, H2b 701201–701400, F2 701401–701500; part C reuses 700201–700280). A registered run uses other seeds. | |
 
 ## Deviations from the note's candidate model
 

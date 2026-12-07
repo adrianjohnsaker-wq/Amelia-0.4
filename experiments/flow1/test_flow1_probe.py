@@ -73,7 +73,7 @@ def test_the_check_seeds_must_not_overlap_the_selection_seeds_and_must_be_develo
     with pytest.raises(SystemExit, match="overlap"):
         fp.primary(rec, out=None, seeds=3, start=700098)               # 700098 to 700100 are selection seeds
     with pytest.raises(SystemExit, match="outside the development range"):
-        fp.primary(rec, out=None, seeds=3, start=700999)               # 701000 is not a development seed
+        fp.primary(rec, out=None, seeds=3, start=701999)               # 702000 is not a development seed
     with pytest.raises(SystemExit, match="outside the development range"):
         fp.seed_list(2, 700000)
 
