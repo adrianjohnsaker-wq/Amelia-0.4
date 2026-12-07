@@ -53,6 +53,32 @@ Revisions to the design note's candidate model, all switchable and all recorded 
             the rows near row 0 receive more and the rows near row L/2 less, and breakdown follows the form, so the events cluster in
             the same rows. geo = 0 is the first version and reproduces its substrates and its R, N and permutation runs bit for bit.
             The ambient flow stays uniform.
+  lam       (revision R3, the feedback of the amendments of 7 December 2026) a loop standing on a cell adds lam to that cell's breakdown
+            probability at tick 3 (the cell must still hold form to break down). A loop then dissolves the form beneath it; in arm R the
+            energy released lands at its own cell and the loop can take it. lam = 0, the default, is the first three versions: the loops
+            cannot change the substrate and every run is the one they made, bit for bit. With lam > 0 the form levels and the events can
+            no longer be computed once per seed. Each world recomputes them tick by tick from the substrate's stored random numbers
+            (`Draws`: the cells offered a raise, one uniform number per cell for the breakdown test, the pool the uniform release sites
+            are read from), so the arms of a seed still share their random numbers and an arm difference is not a difference of the draw.
+            The substrate a run actually had is on `Run.substrate`. Arm P, which permutes a run's own event sites over the run, is
+            undefined when the events depend on the loops, and a world refuses it.
+  traits    (revision R4, the recurrence with difference of the amendments of 7 December 2026) each loop carries two traits in [0, 1] that
+            it hands on to its children. `early` lowers the store at which a loop may divide: a loop with early x divides at a store of
+            s_div - round(early_span * x). `linking` raises the rate at which a loop links with a neighbour: a pair with linking x and y
+            links with probability q_link * (1 + link_span * (x + y) / 2). Neither has a cost of its own; each acts through a
+            mechanism that has one (a divided loop is left with a small store; a link is paid for and makes its loops share their
+            stores). The first loops carry traits drawn uniformly (founders "random") or all zero (founders "neutral"), and a child's
+            traits depend on `birth_kind`:
+              copy     the child's traits are its parent's, exactly: repetition without difference;
+              one      each trait is the parent's, and with probability mu is changed by mut_step up or down (kept in [0, 1]):
+                       repetition with difference from one parent;
+              several  each trait is taken from one of the loops that were alive when the child was placed and stand next to its cell
+                       (the parent is always one of them), chosen at random for each trait, and then changed as in kind one: the child
+                       repeats several loops at once, and may carry a combination that none of them had.
+            Traits all zero reproduce the model without traits bit for bit (the trait stream is separate from the loops'), and so does
+            `traits` False, the default, whatever the other trait parameters say. A world that carries traits also keeps, tick by tick,
+            the mean and variance of each trait among the loops alive, and a count of births by the number of loops the child could
+            take its traits from.
 
 Forks (for the viability index). World.fork(kind, replicate, dose) copies the whole state at the current tick, gives the copy its own
 loop stream, and perturbs it by a dose in (0, 1]. Without a dose the strengths are those of the second version (DEFAULT_DOSE):
@@ -80,7 +106,10 @@ import numpy as np
 
 ARMS = ("R", "N", "S")                       # the three arms of the design
 ALL_ARMS = ARMS + ("P",)                     # P, the permutation arm of the first version, is kept as a diagnostic
-_S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS, _S_UNIFORM, _S_FORK = 0, 1, 2, 3, 4, 5
+_S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS, _S_UNIFORM, _S_FORK, _S_INHERIT, _S_FORK_INHERIT = 0, 1, 2, 3, 4, 5, 6, 7
+TRAITS = ("early", "linking")                # the heritable traits, in the order of the rows of World.tr
+BIRTH_KINDS = ("copy", "one", "several")     # how a child's traits come from its parents (see the module docstring)
+FOUNDERS = ("random", "neutral")             # the traits of the first loops
 PERTURBATIONS = ("none", "cull", "starve", "thin", "shift")
 BATTERY = PERTURBATIONS[1:]                  # the perturbations the viability index is taken over; "none" is its baseline and is
                                              # forked too, so a run that is forked has five kinds of fork
@@ -108,6 +137,7 @@ class Params:
     b: float = 0.25            # breakdown probability at the top level
     gamma: float = 1.0         # steepness of the rise with level
     cascade: float = 0.0       # added breakdown probability per neighbour that broke down on the previous tick
+    lam: float = 0.0           # added breakdown probability at a cell for a loop standing on it (0: loops cannot change the substrate)
     ambient: int = 0           # quanta per tick placed straight into the flow (the same in every arm)
     # release and flow
     rel_q: int = 6             # of each freed e, how many go to the flow in arms R and S (eta = rel_q / e)
@@ -131,6 +161,14 @@ class Params:
     birth_cost: int = 2
     s_child: int = 10
     q_birth: float = 0.05
+    # heritable traits (revision R4)
+    traits: bool = False       # loops carry traits and hand them on at birth (births must be on for them to be handed on)
+    birth_kind: str = "copy"   # copy | one | several: where a child's traits come from (the module docstring)
+    founders: str = "random"   # random | neutral: the traits of the first loops
+    mu: float = 0.2            # probability that a trait of a child is changed (kinds one and several)
+    mut_step: float = 0.1      # the size of a change
+    early_span: int = 14       # the trait `early` lowers the division store by up to this much
+    link_span: float = 6.0     # the trait `linking` raises the link probability by up to this factor
     # horizon
     T: int = 3000
 
@@ -150,7 +188,7 @@ class Params:
         need(0 <= self.init_level <= self.max_level, "init_level out of range")
         need(0 <= self.rel_q <= self.e, "rel_q must lie in 0..e")
         need(self.n_in >= 0 and self.ambient >= 0, "influx quantities must be non-negative")
-        for name in ("b", "cascade", "flow_decay", "kappa", "q_link", "q_birth"):
+        for name in ("b", "cascade", "lam", "flow_decay", "kappa", "q_link", "q_birth"):
             need(0.0 <= getattr(self, name) <= 1.0, name + " must lie in [0, 1]")
         need(0.0 <= self.geo < 1.0, "geo must lie in [0, 1) so that every cell can receive influx")
         need(self.gamma > 0, "gamma must be positive")
@@ -165,12 +203,33 @@ class Params:
         if self.birth:
             need(self.s_div >= self.birth_cost + self.s_child + self.body_q + self.m, "s_div must cover the birth outlay plus upkeep")
             need(self.s_div <= self.s_max and self.s_child <= self.s_max, "s_div and s_child must not exceed s_max")
+        need(self.birth_kind in BIRTH_KINDS, "birth_kind must be one of " + repr(BIRTH_KINDS))
+        need(self.founders in FOUNDERS, "founders must be one of " + repr(FOUNDERS))
+        need(0.0 <= self.mu <= 1.0, "mu must lie in [0, 1]")
+        need(self.mut_step > 0.0, "mut_step must be positive")
+        need(self.early_span >= 0 and self.link_span >= 0.0, "early_span and link_span must be non-negative")
+        if self.traits:
+            if self.birth:
+                need(self.s_div - self.early_span >= self.birth_cost + self.s_child + self.body_q + self.m,
+                     "s_div less early_span must still cover the birth outlay plus upkeep")
+            if self.link_on:
+                need(self.q_link * (1.0 + self.link_span) <= 1.0, "q_link times (1 + link_span) must not exceed 1")
         return self
 
 
 # --------------------------------------------------------------------------------------------------------------------------
 # the substrate: the part of a seed that no arm can change
 # --------------------------------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Draws:
+    """The random numbers of the substrate's tick, kept so that a world in which loops change the breakdown (lam > 0) can recompute the
+    form levels and the events for itself from the very numbers the precomputed substrate used."""
+    hit: np.ndarray           # (T, n_in): the cells offered a raise at each tick
+    u: np.ndarray             # (T, N): one uniform number per cell and tick, the breakdown test is u < probability
+    unif_pool: np.ndarray     # (T*N,): the cells the uniform release sites (arm S) are read from, in order, event by event; at most N
+                              # events happen in a tick, so a run cannot use it up
+
 
 @dataclass(frozen=True)
 class Substrate:
@@ -189,6 +248,9 @@ class Substrate:
     bound0: int
     digest: str
     n_unmoved: int = 0        # events whose permuted site (arm P) is still their own (0 unless one site holds over half the events)
+    draws: Draws | None = None   # the random numbers behind the substrate, kept when lam > 0 or when asked for (never part of the digest)
+    loops: np.ndarray | None = None   # (T, 2), only for the substrate a recomputing world made: the loops standing when each tick's
+                                      # breakdown was tested, and how many of the tick's events were at their cells
 
 
 def influx_weights(p: Params):
@@ -198,6 +260,15 @@ def influx_weights(p: Params):
         return np.full(p.N, 1.0 / p.N)
     w = 1.0 + p.geo * np.cos(2.0 * np.pi * (np.arange(p.N) // p.L) / p.L)
     return w / w.sum()
+
+
+def _neighbour_table(p: Params):
+    nbr = np.empty((p.N, 4), dtype=np.int64)
+    for c in range(p.N):
+        x, y = divmod(c, p.L)
+        for j, (dx, dy) in enumerate(NEIGHBOURS):
+            nbr[c, j] = ((x + dx) % p.L) * p.L + (y + dy) % p.L
+    return nbr
 
 
 def displace(cells, rng, max_rounds=400):
@@ -218,8 +289,10 @@ def displace(cells, rng, max_rounds=400):
     return disp
 
 
-def make_substrate(p: Params, seed: int) -> Substrate:
+def make_substrate(p: Params, seed: int, keep_draws: bool = False) -> Substrate:
     p.validate()
+    keep = keep_draws or p.lam > 0
+    hit_rows, u_rows = [], []
     N, T = p.N, p.T
     rng, rng_disp, rng_place = _rng(seed, _S_SUBSTRATE), _rng(seed, _S_DISPLACE), _rng(seed, _S_PLACE)
     k = np.full(N, p.init_level, dtype=np.int64)
@@ -244,16 +317,23 @@ def make_substrate(p: Params, seed: int) -> Substrate:
                 hit = np.minimum(np.searchsorted(cdf, rng.random(p.n_in), side="right"), N - 1)
             else:
                 hit = rng.integers(0, N, size=p.n_in)                  # the first version's draw, unchanged
+            if keep:
+                hit_rows.append(hit)
             cnt = np.bincount(hit, minlength=N)
             add = np.minimum(cnt, p.max_level - k)
             k += add
             overflow[t] = int((cnt - add).sum()) * p.e
+        elif keep:
+            hit_rows.append(np.empty(0, np.int64))
         if p.ambient:
             amb_chunks.append(rng.integers(0, N, size=p.ambient))
         prob = p.b * (k / p.max_level) ** p.gamma
         if p.cascade:
             prob = prob + p.cascade * prev[nbr].sum(axis=1)
-        ev = (rng.random(N) < np.minimum(prob, 1.0)) & (k > 0)
+        u = rng.random(N)
+        if keep:
+            u_rows.append(u)
+        ev = (u < np.minimum(prob, 1.0)) & (k > 0)
         k -= ev
         prev = ev.astype(np.int64)
         cells = np.flatnonzero(ev)
@@ -274,8 +354,14 @@ def make_substrate(p: Params, seed: int) -> Substrate:
     for a in arrays:
         h.update(np.ascontiguousarray(a).tobytes())
         a.setflags(write=False)               # no arm may change what every arm shares
+    draws = None
+    if keep:
+        draws = Draws(np.stack(hit_rows).astype(np.int64).reshape(T, p.n_in), np.stack(u_rows),
+                      _rng(seed, _S_UNIFORM).integers(0, N, size=T * N).astype(np.int64))
+        for a in (draws.hit, draws.u, draws.unif_pool):
+            a.setflags(write=False)
     return Substrate(seed, p, ev_ptr, ev_cell, perm_cell, unif_cell, amb_ptr, amb_cell, overflow, bound, mean_level, start,
-                     p.e * p.init_level * N, h.hexdigest(), int((perm_cell == ev_cell).sum()))
+                     p.e * p.init_level * N, h.hexdigest(), int((perm_cell == ev_cell).sum()), draws)
 
 
 # --------------------------------------------------------------------------------------------------------------------------
@@ -283,10 +369,22 @@ def make_substrate(p: Params, seed: int) -> Substrate:
 # --------------------------------------------------------------------------------------------------------------------------
 
 class World:
-    def __init__(self, sub: Substrate, arm: str):
+    def __init__(self, sub: Substrate, arm: str, online: bool | None = None, founders=None):
+        """`online` None: the world recomputes the substrate from its stored draws exactly when lam > 0. True forces that (it needs the
+        substrate's draws, and at lam = 0 it must reproduce the precomputed substrate: a check the tests make); False at lam > 0 is refused.
+        `founders` (a world with traits only): the traits of the first loops as an array of shape (len(TRAITS), n0) with values in [0, 1],
+        in the order of the substrate's start cells, instead of those the parameter `founders` gives."""
         if arm not in ALL_ARMS:
             raise ValueError("arm must be one of " + repr(ALL_ARMS))
         p = sub.params
+        self.online = (p.lam > 0) if online is None else bool(online)
+        if p.lam > 0 and not self.online:
+            raise ValueError("lam > 0 means the loops change the substrate: the world must recompute it")
+        if self.online:
+            if arm == "P":
+                raise ValueError("arm P permutes a run's own event sites over the run: it is undefined when the events depend on the loops")
+            if sub.draws is None:
+                raise ValueError("a world that recomputes the substrate needs its draws: make_substrate(p, seed, keep_draws=True)")
         self.p, self.sub, self.arm = p, sub, arm
         L = p.L
         self.rng = _rng(sub.seed, _S_LOOPS)
@@ -308,12 +406,40 @@ class World:
         self._eq = None
         self.n_assem, self.largest = 0, 0
         self.initial_total = sub.bound0 + p.n0 * (p.s0 + p.body_q)
+        self.traits = p.traits
+        if self.traits:
+            K = len(TRAITS)
+            self.inh_rng = _rng(sub.seed, _S_INHERIT)                    # the traits' own stream: the loops' stream is not touched
+            self.tr = np.zeros((K, L, L))                                # the traits of the loop on each cell (read where a loop stands)
+            self.tr_log = np.zeros((p.T, K, 2))                          # mean and variance of each trait among the loops alive, per tick
+            self.co_hist = np.zeros(5, np.int64)                         # births by the number of loops the child could take its traits from
+            if founders is None:
+                founders = self.inh_rng.random((K, p.n0)) if p.founders == "random" else np.zeros((K, p.n0))
+            else:
+                founders = np.asarray(founders, float)
+                if founders.shape != (K, p.n0) or (founders < 0).any() or (founders > 1).any():
+                    raise ValueError("founders must be an array of shape (%d, %d) with values in [0, 1]" % (K, p.n0))
+            self.tr.reshape(K, -1)[:, sub.start_cells] = founders
+        elif founders is not None:
+            raise ValueError("founders can only be given to a world that carries traits")
+        if self.online:
+            self.k = np.full(p.N, p.init_level, np.int64)               # this world's own form levels
+            self.prev = np.zeros(p.N, np.int64)                         # the cells that broke down on the previous tick
+            self.nbr = _neighbour_table(p)
+            self.on_overflow = np.zeros(p.T, np.int64)                  # what this world's substrate did, tick by tick
+            self.on_bound = np.zeros(p.T, np.int64)
+            self.on_mean = np.zeros(p.T)
+            self.on_ptr = np.zeros(p.T + 1, np.int64)
+            self.on_loops = np.zeros((p.T, 2), np.int64)
+            self.on_cells = []                                          # the event cells of each tick
+            self.on_pos = 0                                             # how much of the uniform pool arm S has read
         self._relabel()
 
     # ---- ledger -----------------------------------------------------------------------------------------------------
     def accounts(self):
         p = self.p
-        bound = int(self.sub.bound0 if self.t == 0 else self.sub.bound_cells[self.t - 1])
+        bound_cells = self.on_bound if self.online else self.sub.bound_cells
+        bound = int(self.sub.bound0 if self.t == 0 else bound_cells[self.t - 1])
         held = int(self.s.sum()) + p.body_q * int(self.occ.sum())
         flow = int(self.f.sum())
         total = bound + held + flow + self.heat
@@ -327,9 +453,16 @@ class World:
         return a
 
     # ---- hand-built starts (tests, and any experiment that needs a declared initial state) ------------------------------
-    def reset_loops(self, stores):
-        """Replace the loops by {flat cell index: store}. Declares a new starting state: the starting total is recomputed."""
+    def reset_loops(self, stores, traits=None):
+        """Replace the loops by {flat cell index: store}. Declares a new starting state: the starting total is recomputed. A world with
+        traits gives them all zero except those in `traits`, {flat cell index: (early, linking)}."""
         p = self.p
+        if self.traits:
+            self.tr[:] = 0.0
+            for c, v in (traits or {}).items():
+                self.tr.reshape(len(TRAITS), -1)[:, c] = v
+        elif traits:
+            raise ValueError("traits can only be given to a world that carries them")
         self.occ[:] = False
         self.s[:] = 0
         for c, v in stores.items():
@@ -350,10 +483,15 @@ class World:
         if t >= p.T:
             raise RuntimeError("horizon reached")
         fv = self.f.reshape(-1)
-        # 1-3: the substrate's tick (the arm reads it, never writes it)
-        self.heat += int(sub.overflow_q[t])
-        a, b = int(sub.ev_ptr[t]), int(sub.ev_ptr[t + 1])
-        n_ev = b - a
+        # 1-3: the substrate's tick (the arm reads it, never writes it); with lam > 0 this world recomputes it from the stored draws
+        if self.online:
+            overflow, ev_cells = self._form_tick(t)
+            self.heat += overflow
+            n_ev = len(ev_cells)
+        else:
+            self.heat += int(sub.overflow_q[t])
+            a, b = int(sub.ev_ptr[t]), int(sub.ev_ptr[t + 1])
+            n_ev = b - a
         c, d = int(sub.amb_ptr[t]), int(sub.amb_ptr[t + 1])
         if d > c:
             fv += self._thinned(np.bincount(sub.amb_cell[c:d], minlength=N))
@@ -361,10 +499,17 @@ class World:
         rel = 0 if self.arm == "N" else p.rel_q
         released = n_ev * rel
         if released:
-            sites = self.sites[a:b]
+            if not self.online:
+                sites = self.sites[a:b]
+            elif self.arm == "R":
+                sites = ev_cells
+            else:
+                sites = sub.draws.unif_pool[self.on_pos:self.on_pos + n_ev]
             if self.shift:
                 sites = (sites + self.shift) % N
             fv += self._thinned(np.bincount(sites, minlength=N) * rel)
+        if self.online and self.arm == "S":
+            self.on_pos += n_ev
         self.heat += n_ev * p.e - released
         # 5: uptake
         uptake = self._uptake() if (p.kappa > 0 and self.occ.any() and self.f.any()) else 0
@@ -398,7 +543,60 @@ class World:
         ser["flow_total"][t] = int(self.f.sum())
         ser["heat"][t] = self.heat
         ser["held"][t] = int(self.s.sum()) + p.body_q * n_alive
+        if self.traits:
+            if n_alive:
+                v = self.tr.reshape(len(TRAITS), -1)[:, self.occ.reshape(-1)]
+                self.tr_log[t, :, 0] = v.mean(axis=1)
+                self.tr_log[t, :, 1] = v.var(axis=1)
+            else:
+                self.tr_log[t] = np.nan
         self.t = t + 1
+
+    # ---- the substrate, recomputed by a world in which loops change the breakdown (lam > 0) ------------------------------
+    def _form_tick(self, t):
+        """Ticks 1-3 of the substrate for this world, from the stored draws: the same arithmetic as make_substrate, with lam added to the
+        breakdown probability of every cell a loop stands on. Returns the quanta lost at the ceiling and the cells that broke down."""
+        p, d, N = self.p, self.sub.draws, self.p.N
+        k = self.k
+        overflow = 0
+        if p.n_in:
+            cnt = np.bincount(d.hit[t], minlength=N)
+            add = np.minimum(cnt, p.max_level - k)
+            k += add
+            overflow = int((cnt - add).sum()) * p.e
+        prob = p.b * (k / p.max_level) ** p.gamma
+        if p.cascade:
+            prob = prob + p.cascade * self.prev[self.nbr].sum(axis=1)
+        if p.lam:
+            prob = prob + p.lam * self.occ.reshape(-1)
+        ev = (d.u[t] < np.minimum(prob, 1.0)) & (k > 0)
+        k -= ev
+        self.prev = ev.astype(np.int64)
+        cells = np.flatnonzero(ev)
+        self.on_overflow[t] = overflow
+        self.on_bound[t] = p.e * int(k.sum())
+        self.on_mean[t] = k.mean()
+        self.on_ptr[t + 1] = self.on_ptr[t] + len(cells)
+        occ = self.occ.reshape(-1)
+        self.on_loops[t, 0] = int(occ.sum())
+        self.on_loops[t, 1] = int(occ[cells].sum())
+        self.on_cells.append(cells)
+        return overflow, cells
+
+    def realised(self):
+        """The substrate this world has had up to now: its own form levels, events and ceiling losses when it recomputes them (lam > 0),
+        else the substrate it read. Arm P's permuted sites are undefined for a recomputed substrate (empty); arm S's are the sites it used."""
+        if not self.online:
+            return self.sub
+        sub = self.sub
+        ev = np.concatenate(self.on_cells).astype(np.int64) if self.on_cells else np.empty(0, np.int64)
+        used = sub.draws.unif_pool[:self.on_pos].copy() if self.arm == "S" else np.empty(0, np.int64)
+        h = hashlib.sha256()
+        for a in (self.on_ptr, ev, self.on_overflow, self.on_bound, self.on_mean):
+            h.update(np.ascontiguousarray(a).tobytes())
+        return Substrate(sub.seed, self.p, self.on_ptr.copy(), ev, np.empty(0, np.int64), used, sub.amb_ptr, sub.amb_cell,
+                         self.on_overflow.copy(), self.on_bound.copy(), self.on_mean.copy(), sub.start_cells, sub.bound0,
+                         h.hexdigest(), 0, None, self.on_loops.copy())
 
     # ---- forks: a copy of the world at this tick, perturbed ---------------------------------------------------------------
     def _thinned(self, deposit):
@@ -435,6 +633,14 @@ class World:
         w.link_lifetimes = list(self.link_lifetimes)
         w.series = {k: v.copy() for k, v in self.series.items()}
         w.rng = copy.deepcopy(self.rng)
+        if self.traits:
+            w.tr, w.tr_log, w.co_hist = self.tr.copy(), self.tr_log.copy(), self.co_hist.copy()
+            w.inh_rng = copy.deepcopy(self.inh_rng)
+        if self.online:
+            w.k, w.prev = self.k.copy(), self.prev.copy()
+            w.on_overflow, w.on_bound, w.on_mean, w.on_ptr, w.on_loops = (
+                a.copy() for a in (self.on_overflow, self.on_bound, self.on_mean, self.on_ptr, self.on_loops))
+            w.on_cells = list(self.on_cells)
         return w
 
     def fork(self, kind="none", replicate=None, dose=None):
@@ -454,6 +660,8 @@ class World:
         w = self._clone()
         if replicate is not None:
             w.rng = _rng(self.sub.seed, _S_FORK, self.t, PERTURBATIONS.index(kind), replicate)
+            if w.traits:
+                w.inh_rng = _rng(self.sub.seed, _S_FORK_INHERIT, self.t, PERTURBATIONS.index(kind), replicate)
         if kind == "cull":
             w._kill(w.occ & (w.rng.random(w.occ.shape) < dose))
         elif kind == "starve":
@@ -552,7 +760,11 @@ class World:
             cand = occ & occ2 & ~self.lnk[i] & (np.maximum(s, s2) >= p.s_link)
             if not cand.any():
                 continue
-            take = cand & (self.rng.random(cand.shape) < p.q_link)
+            q = p.q_link
+            if self.traits:                                            # a pair links at a rate that rises with both loops' linking
+                x = self.tr[1]
+                q = p.q_link * (1.0 + p.link_span * 0.5 * (x + np.roll(x, -1, axis=ax)))
+            take = cand & (self.rng.random(cand.shape) < q)
             if not take.any():
                 continue
             first_pays = s >= s2
@@ -569,12 +781,16 @@ class World:
 
     def _births(self):
         p, L = self.p, self.p.L
-        elig = self.occ & (self.s >= p.s_div) & (self.rng.random((L, L)) < p.q_birth)
+        thr = p.s_div
+        if self.traits:                                                # a loop with early x divides at s_div - round(early_span * x)
+            thr = p.s_div - np.floor(p.early_span * self.tr[0] + 0.5).astype(np.int64)
+        elig = self.occ & (self.s >= thr) & (self.rng.random((L, L)) < p.q_birth)
         ids = np.flatnonzero(elig)
         if not len(ids):
             return 0
         self.rng.shuffle(ids)
         occf, sf = self.occ.reshape(-1), self.s.reshape(-1)
+        alive0 = occf.copy() if self.traits else None                  # who was alive when this tick's children were placed
         born = 0
         for c in ids:
             x, y = divmod(int(c), L)
@@ -584,12 +800,37 @@ class World:
             child = empties[int(self.rng.integers(len(empties)))]
             occf[child] = True
             sf[child] = p.s_child
+            if self.traits:
+                self._inherit(child, int(c), alive0)
             sf[c] -= p.birth_cost + p.s_child + p.body_q
             self.heat += p.birth_cost
             born += 1
         if born:
             self._dirty = True
         return born
+
+    def _inherit(self, child, parent, alive0):
+        """Set the traits of the loop just placed at flat cell `child`, born to the loop at flat cell `parent`, as birth_kind says.
+        `alive0` marks the cells that held a loop before this tick's children were placed: a child is never a parent of a child of
+        the same tick. The same numbers are drawn from the inheritance stream whatever the kind, so the stream does not depend on it."""
+        p, L, K = self.p, self.p.L, len(TRAITS)
+        pick = self.inh_rng.random(K)                                  # which parent each trait comes from (kind several)
+        change = self.inh_rng.random(K)                                # whether it is changed (kinds one and several)
+        sign = self.inh_rng.integers(0, 2, K) * 2 - 1                  # and in which direction
+        if p.birth_kind == "several":
+            x, y = divmod(child, L)
+            around = [q for q in (((x + dx) % L) * L + (y + dy) % L for dx, dy in NEIGHBOURS) if alive0[q]]
+        else:
+            around = [parent]
+        tr = self.tr.reshape(K, -1)
+        vals = np.empty(K)
+        for k in range(K):
+            v = tr[k, around[int(pick[k] * len(around))]]
+            if p.birth_kind != "copy" and change[k] < p.mu:
+                v = min(1.0, max(0.0, v + sign[k] * p.mut_step))
+            vals[k] = v
+        tr[:, child] = vals
+        self.co_hist[len(around)] += 1
 
     def _relabel(self):
         """Assemblages are the connected components of the link graph over the living loops."""
@@ -636,6 +877,9 @@ class Run:
     digest: str
     forks: dict | None = None         # {kind: [did a loop survive to the horizon, one entry per replicate]} when forked (not hashed)
     fork_at: int | None = None
+    substrate: Substrate | None = None   # the substrate this run had: the shared one, or, with lam > 0, the one its loops made (not hashed)
+    traits: dict | None = None        # a world with traits: {"log": (T, traits, 2) mean and variance among the loops alive, "co_hist": births by the
+                                      # number of loops the child could take its traits from (index 1 to 4), "final": traits of the loops alive}
 
 
 def _persists(fork: World) -> bool:
@@ -673,11 +917,13 @@ def run_dose_response(world: World, kind: str, grid, m: int = 4):
 
 
 def run_arm(sub: Substrate, arm: str, check: bool = False, fork_at: int | None = None, kinds=PERTURBATIONS, m: int = 4,
-            doses=None) -> Run:
+            doses=None, online: bool | None = None, founders=None) -> Run:
     """Run one arm to the horizon. With fork_at = t0, the state after t0 ticks is forked (m replicates of each kind) and the forks are
     run to the horizon before the run goes on; the forks use streams of their own, so the run itself, and its digest, are the same
-    with or without them. No forks are made if no loop is alive at t0. `doses` sets the strengths of the forks (see run_forks)."""
-    w = World(sub, arm)
+    with or without them. No forks are made if no loop is alive at t0. `doses` sets the strengths of the forks (see run_forks).
+    `online` is World's: None recomputes the substrate exactly when lam > 0; True makes a lam = 0 run record where its loops stood.
+    `founders` is World's: the traits of the first loops, for a world that carries traits."""
+    w = World(sub, arm, online, founders)
     forks = None
     if check:
         w.check_ledger()
@@ -694,8 +940,13 @@ def run_arm(sub: Substrate, arm: str, check: bool = False, fork_at: int | None =
         h.update(w.series[name].tobytes())
     h.update(life.tobytes())
     h.update(np.sort(ages).tobytes())
+    traits = None
+    if w.traits:                                   # the digest of a run without traits is the one it always had
+        h.update(w.tr_log.tobytes())
+        h.update(w.co_hist.tobytes())
+        traits = {"log": w.tr_log, "co_hist": w.co_hist, "final": w.tr.reshape(len(TRAITS), -1)[:, w.occ.reshape(-1)].copy()}
     final = dict(w.accounts(), n_alive=int(w.occ.sum()), n_assem=w.n_assem, largest=w.largest)
-    return Run(arm, sub.seed, sub.params, w.series, life, ages, final, h.hexdigest(), forks, fork_at)
+    return Run(arm, sub.seed, sub.params, w.series, life, ages, final, h.hexdigest(), forks, fork_at, w.realised(), traits)
 
 
 def run_arms(p: Params, seed: int, arms=ARMS, check: bool = False):

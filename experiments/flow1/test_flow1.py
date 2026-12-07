@@ -774,3 +774,714 @@ def test_params_reject_nonsense():
                 dict(birth=True, s_div=5), dict(geo=1.0), dict(geo=-0.1)):
         with pytest.raises(ValueError):
             Params(**bad).validate()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the feedback of the amendments of 7 December 2026: a loop raises the breakdown probability of its own cell by lam
+# ---------------------------------------------------------------------------------------------------------------------------
+
+FEEDBACK_VARIANTS = {
+    "plain": dict(ambient=6, n_in=4, T=250),
+    "cascade_geo_births": dict(ambient=4, n_in=4, cascade=0.15, gamma=2.0, geo=0.8, birth=True, q_birth=0.2, T=250),
+}
+
+
+def _loops_world(arm, lam, loops, T=5, **kw):
+    """A 3 x 3 world with form 1 everywhere, no influx, no ambient flow, no decay, no breakdown of its own (b = 0) and no capture:
+    nothing happens to the form but what the loops do to it. `loops` is {cell: store}."""
+    base = dict(L=3, n_in=0, ambient=0, init_level=1, b=0.0, cascade=0.0, flow_decay=0.0, kappa=0.0, n0=0, link_on=False, T=T, lam=lam)
+    base.update(kw)
+    p = Params(**base)
+    w = World(make_substrate(p, 700101), arm)
+    w.reset_loops(loops)
+    return w
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("variant", sorted(FEEDBACK_VARIANTS))
+def test_lam_feedback_a_world_that_recomputes_the_substrate_at_lam_zero_reproduces_the_precomputed_one_arm_by_arm(variant, arm):
+    p = Params(**FEEDBACK_VARIANTS[variant])
+    sub = make_substrate(p, SEEDS[0], keep_draws=True)
+    off = run_arm(sub, arm)
+    w = World(sub, arm, online=True)
+    for _ in range(p.T):
+        w.step()
+        w.check_ledger()
+    for name in fm.SERIES:
+        assert (off.series[name] == w.series[name]).all(), name
+    r = w.realised()
+    assert (r.ev_ptr == sub.ev_ptr).all() and (r.ev_cell == sub.ev_cell).all()
+    assert (r.bound_cells == sub.bound_cells).all() and (r.overflow_q == sub.overflow_q).all() and np.array_equal(r.mean_level, sub.mean_level)
+    if arm == "S":
+        assert (r.unif_cell == sub.unif_cell).all()               # the pool is read in order, event by event, exactly as the precomputed sites
+
+
+def test_lam_feedback_the_draws_are_the_numbers_the_substrate_used_and_change_nothing_it_is_hashed_from():
+    p = Params(T=60, n_in=3, ambient=2, cascade=0.1)
+    plain, kept = make_substrate(p, SEEDS[0]), make_substrate(p, SEEDS[0], keep_draws=True)
+    assert plain.draws is None and kept.draws is not None
+    assert plain.digest == kept.digest
+    d = kept.draws
+    assert d.hit.shape == (p.T, p.n_in) and d.u.shape == (p.T, p.N) and d.unif_pool.shape == (p.T * p.N,)
+    assert (d.unif_pool[:len(kept.unif_cell)] == kept.unif_cell).all()
+    # the breakdown test on these numbers, with nothing but the base probability and the cascade, gives the events the substrate has
+    k = np.full(p.N, p.init_level)
+    prev = np.zeros(p.N, np.int64)
+    nbr = fm._neighbour_table(p)
+    ev_cells = []
+    for t in range(p.T):
+        cnt = np.bincount(d.hit[t], minlength=p.N)
+        k = k + np.minimum(cnt, p.max_level - k)
+        prob = p.b * (k / p.max_level) ** p.gamma + p.cascade * prev[nbr].sum(axis=1)
+        ev = (d.u[t] < prob) & (k > 0)
+        k = k - ev
+        prev = ev.astype(np.int64)
+        ev_cells.append(np.flatnonzero(ev))
+    assert (np.concatenate(ev_cells) == kept.ev_cell).all()
+    with pytest.raises(ValueError):
+        d.u[0, 0] = 0.5                                            # what the arms share cannot be written
+    assert make_substrate(p.with_(n_in=0), SEEDS[0], keep_draws=True).draws.hit.shape == (p.T, 0)
+    # the precomputed arrays are those of lam = 0 whatever lam is: they are what a world with no loop would have, and they are not used
+    # by a world that recomputes
+    assert make_substrate(p.with_(lam=0.3), SEEDS[0]).digest == plain.digest
+    assert make_substrate(p.with_(lam=0.3), SEEDS[0]).draws is not None
+
+
+@pytest.mark.parametrize("arm", ARMS)
+def test_lam_feedback_a_world_without_loops_makes_the_precomputed_substrate_at_any_lam(arm):
+    p = Params(n0=0, lam=0.4, ambient=4, n_in=4, cascade=0.15, T=200)
+    sub = make_substrate(p, SEEDS[1])
+    base = make_substrate(p.with_(lam=0.0), SEEDS[1])
+    w = World(sub, arm)
+    for _ in range(p.T):
+        w.step()
+        w.check_ledger()
+    r = w.realised()
+    assert (r.ev_cell == base.ev_cell).all() and (r.ev_ptr == base.ev_ptr).all()
+    assert (r.bound_cells == base.bound_cells).all() and (r.overflow_q == base.overflow_q).all()
+    assert r.ev_ptr[-1] > 0                                         # the case that was meant to run did
+
+
+@pytest.mark.parametrize("lam", [0.5, 1.0])
+def test_lam_feedback_a_loop_breaks_down_the_form_it_stands_on_and_nothing_else_by_a_hand_worked_case(lam):
+    # one cell with form 1 under a loop, form 1 elsewhere, no influx, no breakdown of its own: the loop's cell is the only one that can
+    # break down, it can do so once (the form is then gone), and it does so at the first tick whose draw for that cell is below lam
+    w = _loops_world("R", lam, {4: 40}, T=60)
+    u = w.sub.draws.u[:, 4]
+    first = int(np.flatnonzero(u < lam)[0])
+    assert first < 39                                               # the loop is still there (it pays 1 a tick from a store of 40)
+    for _ in range(60):
+        w.step()
+        w.check_ledger()
+    ev = [c.tolist() for c in w.on_cells]
+    assert ev[first] == [4] and sum(len(c) for c in ev) == 1
+    assert w.series["released"].tolist() == [6 if t == first else 0 for t in range(60)]
+    if lam == 1.0:
+        assert first == 0                                           # a probability of 1 is certain: u < 1 always
+    # with no loop there is no event at all
+    empty = _loops_world("R", lam, {}, T=60)
+    for _ in range(60):
+        empty.step()
+    assert empty.on_ptr[-1] == 0
+
+
+def test_lam_feedback_loops_dissolve_their_own_cells_and_the_arm_decides_where_the_energy_lands():
+    loops = {0: 30, 4: 30}
+    land = {}
+    for arm in ARMS:
+        w = _loops_world(arm, 1.0, loops, T=5)
+        w.step()
+        assert w.on_cells[0].tolist() == [0, 4]                      # only the loops' cells, the neighbours' form stays
+        assert (w.k == np.array([0, 1, 1, 1, 0, 1, 1, 1, 1])).all()
+        land[arm] = w.f.reshape(-1).copy()
+        assert w.heat == (22 if arm == "N" else 10)                  # N: both events (10 each) and both upkeeps; R, S: 4 of each event and the upkeeps
+        w.check_ledger()
+    assert land["R"].tolist() == [6, 0, 0, 0, 6, 0, 0, 0, 0]         # R: at the cell that broke down
+    assert land["N"].sum() == 0                                      # N: nowhere
+    pool = make_substrate(Params(L=3, n_in=0, ambient=0, init_level=1, b=0.0, flow_decay=0.0, kappa=0.0, n0=0, link_on=False, T=5, lam=1.0),
+                          700101).draws.unif_pool
+    assert land["S"].tolist() == (np.bincount(pool[:2], minlength=9) * 6).tolist()      # S: at the first two cells of the pool
+
+
+def test_lam_feedback_a_cell_without_form_cannot_break_down_whatever_lam_is():
+    w = _loops_world("R", 1.0, {c: 30 for c in range(9)}, T=20, init_level=0, b=1.0)
+    for _ in range(20):
+        w.step()
+        w.check_ledger()
+    assert w.on_ptr[-1] == 0
+
+
+def test_lam_feedback_only_a_loop_that_is_alive_when_the_form_breaks_dissolves_it():
+    # form 3 under a loop with store 1 and no capture: it pays 1 at tick 0 and cannot pay at tick 1, when it dies after the breakdown
+    # phase. It dissolves a level at tick 0 and at tick 1, and at tick 2 it is gone.
+    w = _loops_world("R", 1.0, {4: 1}, T=6, init_level=3)
+    for _ in range(6):
+        w.step()
+    assert [len(c) for c in w.on_cells] == [1, 1, 0, 0, 0, 0]
+    assert w.series["n_alive"].tolist() == [1, 0, 0, 0, 0, 0]
+
+
+def test_lam_feedback_adds_exactly_lam_to_the_probability_of_the_cell_a_loop_stands_on():
+    # tick 0 of 400 seeds: every cell has form 2, so the base probability is 0.25 * 2/5 = 0.1 and there is no cascade yet; a loop's cell
+    # has 0.1 + lam. Not twice lam, not lam scaled by the form, not lam on the neighbours.
+    lam, hits, n = 0.2, 0, 0
+    cells_hit = np.zeros(64)
+    for seed in range(700101, 700501):
+        p = Params(T=1, n_in=0, lam=lam)
+        w = World(make_substrate(p, seed), "R")
+        w.step()
+        loops = w.sub.start_cells
+        ev = np.zeros(p.N, bool)
+        ev[w.on_cells[0]] = True
+        hits += int(ev[loops].sum())
+        n += len(loops)
+        cells_hit += ev
+    rate = hits / n
+    se = np.sqrt(0.3 * 0.7 / n)
+    assert abs(rate - 0.3) < 4 * se
+    rest = (cells_hit.sum() - hits) / (400 * (64 - 12))                           # the cells with no loop stay at the base rate
+    assert abs(rest - 0.1) < 4 * np.sqrt(0.1 * 0.9 / (400 * (64 - 12)))
+
+
+@pytest.mark.parametrize("arm", ARMS)
+def test_lam_feedback_at_the_first_tick_the_loops_only_add_events_and_only_on_their_own_cells(arm):
+    p = Params(n_in=3, ambient=2, T=1)
+    for seed in SEEDS:
+        w0 = World(make_substrate(p, seed, keep_draws=True), arm, online=True)
+        w1 = World(make_substrate(p.with_(lam=0.3), seed), arm)
+        w0.step()
+        w1.step()
+        e0, e1 = set(w0.on_cells[0].tolist()), set(w1.on_cells[0].tolist())
+        assert e0 <= e1 and (e1 - e0) <= set(w1.sub.start_cells.tolist())
+        assert w0.heat <= w1.heat + 10 * len(e1) and w1.check_ledger()["total"] == w1.check_ledger()["expected"]
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("lam", [0.1, 0.4])
+@pytest.mark.parametrize("variant", sorted(FEEDBACK_VARIANTS))
+def test_lam_feedback_the_accounts_balance_every_tick_in_every_arm_and_in_every_fork(variant, lam, arm):
+    p = Params(lam=lam, **FEEDBACK_VARIANTS[variant])
+    sub = make_substrate(p, SEEDS[2])
+    run = run_arm(sub, arm, check=True, fork_at=120, m=2)
+    if arm != "N":
+        assert set(run.forks) == set(fm.PERTURBATIONS)
+    a = run.final
+    assert a["total"] == a["expected"]
+    assert a["bound"] == int(run.substrate.bound_cells[-1])                                    # the world's own substrate, tick by tick
+    assert (run.substrate.bound_cells != sub.bound_cells).any() and (run.substrate.ev_ptr != sub.ev_ptr).any()   # not the shared one: the loops changed it
+
+
+def test_lam_feedback_a_fork_continues_a_recomputing_world_exactly_and_leaves_it_alone():
+    p = Params(lam=0.3, **FEEDBACK_VARIANTS["plain"])
+    w = World(make_substrate(p, SEEDS[0]), "R")
+    for _ in range(100):
+        w.step()
+    k_before, cells_before, ptr_before = w.k.copy(), len(w.on_cells), w.on_ptr.copy()
+    f = w.fork("none")
+    assert f.online and f.k is not w.k and f.on_cells is not w.on_cells
+    while f.t < p.T:
+        f.step()
+        f.check_ledger()
+    assert (w.k == k_before).all() and len(w.on_cells) == cells_before and (w.on_ptr == ptr_before).all()      # the world is untouched
+    while w.t < p.T:
+        w.step()
+    for name in fm.SERIES:
+        assert (w.series[name] == f.series[name]).all(), name
+    assert w.realised().digest == f.realised().digest
+    # a perturbed fork changes the substrate its loops make from the fork tick on, and not before
+    w2 = World(make_substrate(p, SEEDS[0]), "R")
+    for _ in range(100):
+        w2.step()
+    g = w2.fork("cull", 0, 1.0)                                      # every loop lost
+    while g.t < p.T:
+        g.step()
+    assert (g.on_ptr[:101] == w2.on_ptr[:101]).all() and g.on_ptr[-1] != w.on_ptr[-1]
+
+
+def test_lam_feedback_refusals():
+    p = Params(lam=0.3, T=10)
+    sub = make_substrate(p, SEEDS[0])
+    with pytest.raises(ValueError):
+        World(sub, "P")                                              # arm P permutes a run's own events, undefined when they depend on loops
+    with pytest.raises(ValueError):
+        World(sub, "R", online=False)                                # lam > 0 cannot be read from a substrate the loops did not make
+    with pytest.raises(ValueError):
+        World(make_substrate(p.with_(lam=0.0), SEEDS[0]), "R", online=True)        # no draws kept
+    for bad in (-0.1, 1.5):
+        with pytest.raises(ValueError):
+            Params(lam=bad).validate()
+    World(make_substrate(p.with_(lam=0.0), SEEDS[0]), "P")           # arm P is still fine at lam = 0
+
+
+def test_lam_feedback_a_run_has_the_substrate_it_had():
+    p = Params(T=80, ambient=4, n_in=3)
+    sub = make_substrate(p, SEEDS[0])
+    assert run_arm(sub, "R").substrate is sub                         # lam = 0: the shared one
+    p2 = p.with_(lam=0.2)
+    sub2 = make_substrate(p2, SEEDS[0])
+    r = run_arm(sub2, "R")
+    assert r.substrate is not sub2 and r.substrate.digest and r.substrate.params.lam == 0.2
+    assert r.substrate.ev_ptr[-1] == int(np.diff(r.substrate.ev_ptr).sum()) and len(r.substrate.bound_cells) == p.T
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# heritable traits (revision R4, recurrence with difference): early and linking, three kinds of birth
+# ---------------------------------------------------------------------------------------------------------------------------
+
+TRAIT_VARIANTS = {
+    "plain": dict(ambient=6, n_in=4, birth=True, q_birth=0.2, q_link=0.2, s_link=12, link_cost=1, link_span=3.0, T=250),
+    "cascade_geo": dict(ambient=4, n_in=4, cascade=0.15, geo=0.8, birth=True, q_birth=0.1, T=250),
+}
+KINDS = fm.BIRTH_KINDS
+
+
+def _trait_world(seed=1, arm="R", **kw):
+    """A small world with traits and nothing in it: no form, no influx, no ambient flow, no decay, no links unless asked for, and births
+    certain for any loop at its division store. Loops are put in by reset_loops."""
+    base = dict(L=8, n_in=0, ambient=0, init_level=0, flow_decay=0.0, n0=0, T=60, traits=True, birth=True, q_birth=1.0, s_div=30,
+                birth_cost=2, s_child=10, link_on=False)
+    base.update(kw)
+    return World(make_substrate(Params(**base), seed), arm)
+
+
+def _traits_at(w, c):
+    return tuple(float(v) for v in w.tr.reshape(len(fm.TRAITS), -1)[:, c])
+
+
+def _children(w, parents):
+    """The flat cells that hold a loop and were not in `parents`."""
+    return [int(c) for c in np.flatnonzero(w.occ.reshape(-1)) if int(c) not in parents]
+
+
+@pytest.mark.parametrize("variant", sorted(TRAIT_VARIANTS))
+def test_traits_off_is_the_model_without_traits_whatever_the_other_trait_parameters_say(variant):
+    p = Params(**TRAIT_VARIANTS[variant])
+    sub = make_substrate(p, SEEDS[0])
+    base = {arm: run_arm(sub, arm) for arm in ARMS}
+    q = p.with_(traits=False, birth_kind="several", founders="neutral", mu=1.0, mut_step=0.5, early_span=14, link_span=1.0)
+    for arm in ARMS:
+        r = run_arm(make_substrate(q, SEEDS[0]), arm)
+        assert r.digest == base[arm].digest and r.traits is None
+        for name in fm.SERIES:
+            assert (r.series[name] == base[arm].series[name]).all()
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("variant", sorted(TRAIT_VARIANTS))
+def test_neutral_traits_reproduce_the_model_without_traits_bit_for_bit_in_every_kind(variant, arm):
+    # every trait zero is the model without traits; the kinds that change a trait are given no change (mu = 0), and kind copy never changes one
+    p = Params(**TRAIT_VARIANTS[variant])
+    sub = make_substrate(p, SEEDS[1])
+    base = run_arm(sub, arm)
+    if arm == "R":                                                                                   # the comparison has births (and links) in it
+        assert base.series["births"].sum() > 0 and (variant != "plain" or base.series["formed"].sum() > 0)
+    for kind, mu in (("copy", 0.9), ("one", 0.0), ("several", 0.0)):
+        q = p.with_(traits=True, birth_kind=kind, founders="neutral", mu=mu)
+        w = World(make_substrate(q, SEEDS[1]), arm)
+        for _ in range(q.T):
+            w.step()
+            w.check_ledger()
+        for name in fm.SERIES:
+            assert (w.series[name] == base.series[name]).all(), (kind, name)
+        assert not w.tr.any()                                                                         # and no trait ever left zero
+
+
+def test_founders_drawn_at_random_are_uniform_from_the_inheritance_stream_and_the_same_for_every_kind_and_arm():
+    p = Params(n0=8, T=10, traits=True)
+    sub = make_substrate(p, SEEDS[0])
+    expected = fm._rng(SEEDS[0], fm._S_INHERIT).random((2, 8))                                        # the first numbers of the stream
+    for kind in KINDS:
+        for arm in ARMS:
+            w = World(make_substrate(p.with_(birth_kind=kind), SEEDS[0]), arm)
+            flat = w.tr.reshape(2, -1)
+            assert np.array_equal(flat[:, sub.start_cells], expected)
+            others = np.setdiff1d(np.arange(p.N), sub.start_cells)
+            assert not flat[:, others].any()
+    assert ((expected >= 0) & (expected < 1)).all() and len(set(expected.ravel().tolist())) == 16
+    assert not np.array_equal(expected, fm._rng(SEEDS[1], fm._S_INHERIT).random((2, 8)))
+    neutral = World(make_substrate(p.with_(founders="neutral"), SEEDS[0]), "R")
+    assert not neutral.tr.any()
+    many = np.concatenate([fm._rng(s, fm._S_INHERIT).random(50) for s in range(700001, 700041)])     # uniform on [0, 1): mean 1/2, variance 1/12
+    assert abs(many.mean() - 0.5) < 4 * (1 / 12) ** 0.5 / len(many) ** 0.5 and abs(many.var() - 1 / 12) < 0.01
+
+
+def test_founders_can_be_given_and_are_checked_and_only_a_world_with_traits_takes_them():
+    p = Params(n0=3, T=10, traits=True, ambient=2, n_in=1)
+    sub = make_substrate(p, SEEDS[0])
+    given = np.array([[0.1, 0.2, 0.3], [0.9, 0.8, 0.7]])
+    w = World(sub, "R", founders=given)
+    assert np.array_equal(w.tr.reshape(2, -1)[:, sub.start_cells], given)
+    assert np.array_equal(run_arm(sub, "R", founders=given).traits["log"][0, :, 0], given.mean(axis=1))      # run_arm passes them on
+    for bad in (given[:1], given.T, given + 1.0, given - 0.5):
+        with pytest.raises(ValueError, match="founders must be an array"):
+            World(sub, "R", founders=bad)
+    with pytest.raises(ValueError, match="founders can only be given"):
+        World(make_substrate(p.with_(traits=False), SEEDS[0]), "R", founders=given)
+
+
+def test_reset_loops_gives_the_new_loops_traits_of_zero_except_those_named_and_forgets_the_old_ones():
+    p = Params(n0=4, T=10, traits=True, founders="random")
+    w = World(make_substrate(p, SEEDS[0]), "R")
+    assert w.tr.any()                                                                             # random founders: not all zero
+    a, b = cell(1, 1), cell(5, 5)
+    w.reset_loops({a: 5, b: 5}, {a: (0.25, 0.75)})
+    assert _traits_at(w, a) == (0.25, 0.75) and _traits_at(w, b) == (0.0, 0.0)
+    assert np.count_nonzero(w.tr) == 2                                                            # and no trace of the founders
+    w.reset_loops({a: 5})
+    assert not w.tr.any()
+
+
+def test_a_child_of_kind_copy_has_its_parents_traits_exactly_whatever_mu_says():
+    w = _trait_world(birth_kind="copy", mu=1.0)
+    w.reset_loops({cell(3, 3): 35}, {cell(3, 3): (0.3, 0.7)})                       # early 0.3: divides at 30 - round(4.2) = 26
+    assert w._births() == 1
+    (child,) = _children(w, {cell(3, 3)})
+    assert _traits_at(w, child) == (0.3, 0.7) and _traits_at(w, cell(3, 3)) == (0.3, 0.7)
+    assert w.co_hist.tolist() == [0, 1, 0, 0, 0]
+
+
+@pytest.mark.parametrize("kind", ("one", "several"))
+def test_a_child_of_a_kind_that_varies_is_its_parent_changed_by_mut_step_with_probability_mu(kind):
+    def born(seed, mu, parent=(0.5, 0.5), step=0.1):
+        w = _trait_world(seed=seed, birth_kind=kind, mu=mu, mut_step=step)
+        w.reset_loops({cell(3, 3): 35}, {cell(3, 3): parent})
+        assert w._births() == 1
+        (child,) = _children(w, {cell(3, 3)})
+        return _traits_at(w, child)
+    assert all(born(s, 0.0) == (0.5, 0.5) for s in range(1, 60))                                   # no change at mu = 0
+    seen = [born(s, 1.0) for s in range(1, 200)]                                                   # a change in every trait at mu = 1
+    for k in (0, 1):
+        assert {round(c[k], 6) for c in seen} == {0.4, 0.6}
+        up = sum(c[k] > 0.5 for c in seen)
+        assert abs(up - len(seen) / 2) < 4 * (len(seen) / 4) ** 0.5                               # either way with equal chance
+    mid = [born(s, 0.5) for s in range(1, 401)]                                                    # about half the traits change at mu = 0.5
+    changed = sum(c[k] != 0.5 for c in mid for k in (0, 1))
+    assert abs(changed - 400) < 4 * (800 * 0.25) ** 0.5
+    edge = [born(s, 1.0, parent=(1.0, 0.0)) for s in range(1, 100)]                               # a change never leaves [0, 1]
+    assert {round(c[0], 6) for c in edge} == {0.9, 1.0} and {round(c[1], 6) for c in edge} == {0.0, 0.1}
+    wide = [born(s, 1.0, step=0.25) for s in range(1, 100)]                                       # and the step is mut_step, whatever it is
+    assert all({round(c[k], 6) for c in wide} == {0.25, 0.75} for k in (0, 1))
+    far = [born(s, 1.0, parent=(0.95, 0.05), step=0.25) for s in range(1, 100)]                   # a step past the end stops at the end
+    assert {round(c[0], 6) for c in far} == {0.7, 1.0} and {round(c[1], 6) for c in far} == {0.0, 0.3}
+
+
+def _crowd(kind, seed, mu=0.0, corner=False):
+    """A parent whose only empty neighbour is the cell its child will take, with two more loops next to that cell. Returns the traits of
+    the child and the world. Parent (0.5, 0.6); the two others (0.1, 0.2) and (0.3, 0.4); the rest of the parent's neighbours are inert
+    loops with no trait. With corner the whole arrangement sits across the edge of the lattice (the child's neighbour at row 7)."""
+    w = _trait_world(seed=seed, birth_kind=kind, mu=mu)
+    if not corner:       # parent (3, 3); child will be (3, 4); its other neighbours (2, 4) and (4, 4) hold the two others
+        parent, child_at, others, inert = (3, 3), (3, 4), ((2, 4), (4, 4)), ((2, 3), (4, 3), (3, 2))
+    else:                # parent (0, 0); child (0, 1); the child's neighbours (7, 1) (across the edge) and (1, 1) hold the two others
+        parent, child_at, others, inert = (0, 0), (0, 1), ((7, 1), (1, 1)), ((7, 0), (1, 0), (0, 7))
+    stores = {cell(*parent): 35}
+    stores.update({cell(*c): 5 for c in others + inert})
+    traits = {cell(*parent): (0.5, 0.6), cell(*others[0]): (0.1, 0.2), cell(*others[1]): (0.3, 0.4)}
+    w.reset_loops(stores, traits)
+    assert w._births() == 1
+    assert _children(w, set(stores)) == [cell(*child_at)]
+    return _traits_at(w, cell(*child_at)), w
+
+
+@pytest.mark.parametrize("corner", (False, True))
+def test_a_child_of_kind_several_takes_each_trait_from_one_of_the_loops_around_it_and_may_combine_them(corner):
+    n = 600
+    out = [_crowd("several", s, corner=corner)[0] for s in range(1, n + 1)]
+    for k, values in ((0, (0.1, 0.3, 0.5)), (1, (0.2, 0.4, 0.6))):
+        counts = [sum(round(c[k], 6) == v for c in out) for v in values]
+        assert sum(counts) == n                                                                   # every trait came from one of the three loops
+        assert all(abs(c - n / 3) < 4 * (n * (1 / 3) * (2 / 3)) ** 0.5 for c in counts)           # and each had the same chance
+    pairs = {(round(c[0], 6), round(c[1], 6)) for c in out}
+    assert (0.1, 0.4) in pairs and (0.5, 0.2) in pairs and (0.3, 0.6) in pairs                    # a combination that none of the three had
+    assert len(pairs) == 9
+    assert _crowd("several", 1, corner=corner)[1].co_hist.tolist() == [0, 0, 0, 1, 0]            # three loops could be the child's parents
+
+
+def test_a_child_of_kind_one_ignores_the_loops_around_it_and_a_kind_copy_child_too():
+    for kind in ("one", "copy"):
+        assert all(_crowd(kind, s)[0] == (0.5, 0.6) for s in range(1, 40))
+        assert _crowd(kind, 1)[1].co_hist.tolist() == [0, 1, 0, 0, 0]
+
+
+def test_a_child_born_this_tick_is_never_a_parent_of_another_child_of_this_tick():
+    # parents A (3, 3) and B (3, 6) each have one empty neighbour, (3, 4) and (3, 5), and those two cells touch: whichever is placed first,
+    # it is not alive when the other is placed, so each child has its own parent only
+    for seed in range(1, 80):
+        w = _trait_world(seed=seed, birth_kind="several", mu=0.0)
+        stores = {cell(3, 3): 35, cell(3, 6): 35}
+        stores.update({cell(*c): 5 for c in ((2, 3), (4, 3), (3, 2), (2, 6), (4, 6), (3, 7))})
+        w.reset_loops(stores, {cell(3, 3): (0.1, 0.2), cell(3, 6): (0.9, 0.8)})
+        assert w._births() == 2
+        assert _traits_at(w, cell(3, 4)) == (0.1, 0.2) and _traits_at(w, cell(3, 5)) == (0.9, 0.8)
+        assert w.co_hist.tolist() == [0, 2, 0, 0, 0]
+
+
+def test_the_trait_early_sets_the_store_at_which_a_loop_divides():
+    w = _trait_world(early_span=14)
+    #           cell    store  early  divides at 30 - floor(14 * early + 1/2)
+    cases = [((1, 1), 16, 1.0, True), ((1, 5), 15, 1.0, False),                                   # 30 - 14 = 16
+             ((5, 1), 23, 0.5, True), ((5, 5), 22, 0.5, False),                                   # 30 - 7 = 23
+             ((3, 3), 30, 0.0, True), ((7, 3), 29, 0.0, False),                                   # 30
+             ((3, 7), 26, 0.25, True), ((7, 7), 25, 0.25, False),                                 # 14 * 0.25 = 3.5 rounds up to 4: 26
+             ((0, 3), 19, 0.75, True), ((4, 5), 18, 0.75, False)]                                 # 14 * 0.75 = 10.5 rounds up to 11: 19
+    w.reset_loops({cell(*c): s for c, s, _, _ in cases}, {cell(*c): (e, 0.0) for c, _, e, _ in cases})
+    assert w._births() == sum(d for *_, d in cases)
+    for c, s, _, divided in cases:
+        assert w.s[c] == (s - 12 if divided else s), c                                            # a division costs 2 + 10
+
+
+def test_the_trait_linking_sets_the_rate_of_linking_of_a_pair_whichever_loop_has_it_and_along_either_axis():
+    kw = dict(link_on=True, birth=False, q_link=0.1, link_span=4.0, s_link=12, link_cost=1)
+
+    def rate(x, y, axis, early=0.0, n=700):
+        hits = 0
+        for seed in range(1, n + 1):
+            w = _trait_world(seed=seed, **kw)
+            a, b = (cell(3, 3), cell(3, 4)) if axis == 0 else (cell(3, 3), cell(4, 3))
+            w.reset_loops({a: 12, b: 12}, {a: (early, x), b: (early, y)})
+            hits += w._link_formation()
+        return hits / n
+    # a pair links with probability q_link * (1 + link_span * (x + y) / 2)
+    for x, y, expected in ((0.0, 0.0, 0.1), (1.0, 0.0, 0.3), (0.0, 1.0, 0.3), (1.0, 1.0, 0.5), (0.5, 0.5, 0.3)):
+        for axis in (0, 1):
+            got = rate(x, y, axis)
+            assert abs(got - expected) < 4 * (expected * (1 - expected) / 700) ** 0.5, (x, y, axis, got, expected)
+    assert abs(rate(0.0, 0.0, 0, early=1.0) - 0.1) < 4 * (0.1 * 0.9 / 700) ** 0.5                  # the other trait does not touch the rate
+    w = _trait_world(**dict(kw, q_link=0.2, link_span=4.0))                                       # 0.2 * (1 + 4) is 1: a link that is certain
+    w.reset_loops({cell(3, 3): 12, cell(3, 4): 12}, {cell(3, 3): (0.0, 1.0), cell(3, 4): (0.0, 1.0)})
+    assert w._link_formation() == 1
+
+
+def test_the_inheritance_stream_draws_the_same_numbers_whatever_the_kind_and_leaves_the_loops_stream_alone():
+    states = {}
+    for kind in KINDS:
+        w = _trait_world(birth_kind=kind, mu=0.0)
+        w.reset_loops({cell(3, 3): 35, cell(5, 5): 35}, {cell(3, 3): (0.2, 0.3), cell(5, 5): (0.6, 0.7)})
+        before = w.rng.bit_generator.state
+        assert w._births() == 2
+        states[kind] = (w.inh_rng.bit_generator.state, w.rng.bit_generator.state != before)
+    assert states["copy"][0] == states["one"][0] == states["several"][0]                          # the same number of draws, so the same state
+    fresh = _trait_world(birth_kind="copy").inh_rng.bit_generator.state
+    assert states["copy"][0] != fresh                                                             # and it did draw
+    # the loops' stream is consumed by the births in the same way with and without traits
+    plain = _trait_world(traits=False)
+    plain.reset_loops({cell(3, 3): 35, cell(5, 5): 35})
+    assert plain._births() == 2
+    with_traits = _trait_world(birth_kind="several")
+    with_traits.reset_loops({cell(3, 3): 35, cell(5, 5): 35})
+    assert with_traits._births() == 2
+    assert plain.rng.bit_generator.state == with_traits.rng.bit_generator.state
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_the_trait_log_is_the_mean_and_variance_of_the_traits_of_the_loops_alive_worked_by_hand(kind):
+    w = _trait_world(birth_kind=kind, birth=False, m=1)
+    w.reset_loops({cell(1, 1): 5, cell(1, 4): 5, cell(5, 5): 5}, {cell(1, 1): (0.2, 0.8), cell(1, 4): (0.4, 0.6), cell(5, 5): (0.6, 0.1)})
+    w.step()
+    assert w.tr_log[0, 0] == pytest.approx([0.4, 0.08 / 3])                  # early 0.2, 0.4, 0.6: mean 0.4, variance (0.04 + 0 + 0.04) / 3
+    assert w.tr_log[0, 1] == pytest.approx([0.5, 0.26 / 3])                  # linking 0.8, 0.6, 0.1: mean 0.5, variance (0.09 + 0.01 + 0.16) / 3
+
+
+def test_the_trait_log_of_a_population_that_has_gone_is_not_a_number_and_dead_loops_do_not_count():
+    w = _trait_world(birth=False, m=1)
+    w.reset_loops({cell(1, 1): 6, cell(1, 4): 1}, {cell(1, 1): (0.2, 0.8), cell(1, 4): (0.9, 0.9)})
+    w.step()                                                                  # both pay one quantum; the second has none left
+    assert w.occ.sum() == 2 and w.tr_log[0, 0] == pytest.approx([0.55, 0.1225]) and w.tr_log[0, 1] == pytest.approx([0.85, 0.0025])
+    w.step()                                                                  # the second cannot pay and dies: only the first is read
+    assert w.occ.sum() == 1 and w.tr_log[1, 0] == pytest.approx([0.2, 0.0]) and w.tr_log[1, 1] == pytest.approx([0.8, 0.0])
+    for _ in range(5):                                                        # the first pays at ticks 0 to 5 and dies at tick 6
+        w.step()
+    assert w.occ.sum() == 0 and not np.isnan(w.tr_log[5]).any() and np.isnan(w.tr_log[6]).all()
+
+
+# ---- worlds with traits: forks, the run's record, refusals, determinism and the world that follows its loops ----
+
+def _grown(kind, t0=80, seed=SEEDS[0], arm="R", **kw):
+    """A world with traits (the "plain" variant) after t0 ticks, with a population in it that has had births."""
+    q = dict(birth_kind=kind, mu=0.4, T=140)
+    q.update(kw)
+    w = World(make_substrate(Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, **q), seed), arm)
+    for _ in range(t0):
+        w.step()
+    return w
+
+
+def _state(rng):
+    return rng.bit_generator.state
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_a_fork_of_a_world_with_traits_continues_it_exactly_and_leaves_it_alone(kind):
+    w = _grown(kind)
+    assert w.occ.sum() > 3 and w.co_hist.sum() > 2                                             # a population that has had births
+    tr, log, hist, s_inh, s_loops = w.tr.copy(), w.tr_log.copy(), w.co_hist.copy(), _state(w.inh_rng), _state(w.rng)
+    f = w.fork("none")
+    assert f.tr is not w.tr and f.tr_log is not w.tr_log and f.co_hist is not w.co_hist and f.inh_rng is not w.inh_rng
+    while f.t < f.p.T:
+        f.step()
+        f.check_ledger()
+    assert np.array_equal(w.tr, tr) and np.array_equal(w.tr_log, log, equal_nan=True) and np.array_equal(w.co_hist, hist)
+    assert _state(w.inh_rng) == s_inh and _state(w.rng) == s_loops                              # the world is where it was
+    while w.t < w.p.T:
+        w.step()
+    for name in fm.SERIES:
+        assert (w.series[name] == f.series[name]).all(), name
+    assert np.array_equal(w.tr, f.tr) and np.array_equal(w.tr_log, f.tr_log, equal_nan=True) and np.array_equal(w.co_hist, f.co_hist)
+    assert _state(w.inh_rng) == _state(f.inh_rng) and _state(w.rng) == _state(f.rng)           # and both streams went on in step
+
+
+def test_a_fork_of_a_world_with_traits_has_two_streams_of_its_own_the_same_every_time_and_not_the_worlds():
+    w = _grown("several")
+    a, b, a_again = w.fork("thin", 0), w.fork("thin", 1), w.fork("thin", 0)
+    for stream in ("rng", "inh_rng"):
+        s = lambda x: _state(getattr(x, stream))             # noqa: E731
+        assert s(a) == s(a_again) and s(a) != s(b) and s(a) != s(w)                             # one per replicate, repeatable, not the world's
+        assert s(w.fork("thin", 0)) != s(w.fork("shift", 0))                                    # one per kind
+        assert s(w.fork("cull", 0, 0.2)) == s(w.fork("cull", 0, 0.9))                           # and not by dose
+        assert s(w.fork("none")) == s(w)                                                       # no replicate: the world's own, where it is
+    later = _grown("several", t0=81)
+    assert _state(later.fork("thin", 0).inh_rng) != _state(a.inh_rng) and _state(later.fork("thin", 0).rng) != _state(a.rng)   # and by tick
+    other = _grown("several", seed=SEEDS[1])
+    assert _state(other.fork("thin", 0).inh_rng) != _state(a.inh_rng)                           # and by seed
+
+
+def test_a_perturbation_leaves_the_traits_of_the_loops_in_place_and_the_log_reads_the_loops_still_alive():
+    w = _grown("several")
+    before = w.tr.copy()
+    for kind, dose in (("cull", 0.5), ("starve", 0.5), ("thin", 0.5), ("shift", 1.0)):
+        f = w.fork(kind, 0, dose)
+        assert np.array_equal(f.tr, before) and np.array_equal(f.co_hist, w.co_hist)
+    f = w.fork("cull", 0, 0.5)
+    assert 0 < f.occ.sum() < w.occ.sum()
+    f.step()
+    alive = f.tr.reshape(2, -1)[:, f.occ.reshape(-1)]
+    assert alive.shape[1] > 0
+    assert f.tr_log[f.t - 1] == pytest.approx(np.stack([alive.mean(axis=1), alive.var(axis=1)], axis=1))
+    g = w.fork("cull", 0, 1.0)                                                                   # all gone: the log is not a number, and stays so
+    g.step()
+    assert not g.occ.any() and np.isnan(g.tr_log[g.t - 1]).all() and not np.isnan(g.tr_log[g.t - 2]).any()
+
+
+@pytest.mark.parametrize("kind", KINDS)
+def test_the_log_of_every_tick_is_the_mean_and_variance_of_the_traits_of_the_loops_alive_at_its_end(kind):
+    w = _grown(kind, t0=0)
+    checked = 0
+    for _ in range(w.p.T):
+        w.step()
+        alive = w.tr.reshape(2, -1)[:, w.occ.reshape(-1)]
+        if alive.shape[1]:
+            assert w.tr_log[w.t - 1] == pytest.approx(np.stack([alive.mean(axis=1), alive.var(axis=1)], axis=1))
+            checked += 1
+        else:
+            assert np.isnan(w.tr_log[w.t - 1]).all()
+        assert not w.tr_log[w.t:].any()                                                         # nothing is written ahead of time
+    assert checked > 100
+
+
+@pytest.mark.parametrize("arm", ALL_ARMS)
+@pytest.mark.parametrize("variant", sorted(TRAIT_VARIANTS))
+def test_traits_the_accounts_balance_every_tick_in_every_kind_and_in_every_fork_and_the_traits_stay_in_range(variant, arm):
+    p = Params(**TRAIT_VARIANTS[variant]).with_(traits=True, T=120, mu=0.6, mut_step=0.3)
+    for kind in KINDS:
+        sub = make_substrate(p.with_(birth_kind=kind), SEEDS[2])
+        probe = World(sub, arm)
+        for _ in range(60):
+            probe.step()
+        r = run_arm(sub, arm, check=True, fork_at=60, m=2)
+        assert (r.forks is not None) == bool(probe.occ.any())                    # forked where a loop was alive, and every fork was checked
+        assert arm == "N" or r.forks is not None
+        log = r.traits["log"][..., 0]
+        assert ((r.traits["final"] >= 0.0) & (r.traits["final"] <= 1.0)).all() and ((log[~np.isnan(log)] >= 0.0) & (log[~np.isnan(log)] <= 1.0)).all()
+
+
+@pytest.mark.parametrize("kind", ("one", "several"))
+def test_traits_from_neutral_founders_move_in_steps_of_mut_step_and_stay_between_zero_and_one(kind):
+    p = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, founders="neutral", birth_kind=kind, mu=1.0, mut_step=0.1, T=400)
+    r = run_arm(make_substrate(p, SEEDS[0]), "R")
+    final = r.traits["final"]
+    assert final.shape[1] > 3 and final.any()                                                    # there are loops, and some have moved
+    assert ((final >= 0.0) & (final <= 1.0)).all()
+    assert np.allclose(final * 10, np.round(final * 10), atol=1e-9)                              # a whole number of steps from zero
+    assert r.traits["co_hist"].sum() == r.series["births"].sum() > 10
+
+
+def test_a_run_with_traits_reports_the_log_the_births_by_number_of_possible_parents_and_the_traits_of_the_loops_alive():
+    p = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, birth_kind="several", mu=0.3)
+    r = run_arm(make_substrate(p, SEEDS[0]), "R")
+    t = r.traits
+    assert set(t) == {"log", "co_hist", "final"}
+    assert t["log"].shape == (p.T, 2, 2) and t["co_hist"].shape == (5,) and t["co_hist"].dtype == np.int64
+    assert t["co_hist"][0] == 0 and t["co_hist"].sum() == r.series["births"].sum() > 0
+    n = r.final["n_alive"]
+    assert n > 0 and t["final"].shape == (2, n)
+    assert t["log"][-1, :, 0] == pytest.approx(t["final"].mean(axis=1)) and t["log"][-1, :, 1] == pytest.approx(t["final"].var(axis=1))
+    assert (t["log"][..., 1][~np.isnan(t["log"][..., 1])] >= 0).all()
+    assert run_arm(make_substrate(p.with_(traits=False), SEEDS[0]), "R").traits is None
+
+
+def test_a_run_with_traits_is_the_same_every_time_and_the_three_kinds_differ_only_through_the_births():
+    p = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, mu=0.3)
+    digests = {k: run_arm(make_substrate(p.with_(birth_kind=k), SEEDS[0]), "R").digest for k in KINDS}
+    assert digests == {k: run_arm(make_substrate(p.with_(birth_kind=k), SEEDS[0]), "R").digest for k in KINDS}
+    assert len(set(digests.values())) == 3
+    assert run_arm(make_substrate(p.with_(birth_kind="copy"), SEEDS[1]), "R").digest != digests["copy"]
+    none = p.with_(birth=False)                                                                  # without births the kinds cannot differ
+    assert len({run_arm(make_substrate(none.with_(birth_kind=k), SEEDS[0]), "R").digest for k in KINDS}) == 1
+    quiet = p.with_(early_span=0, link_span=0.0)                                                 # traits that change nothing are still in the digest
+    a = run_arm(make_substrate(quiet, SEEDS[0]), "R")
+    b = run_arm(make_substrate(quiet.with_(founders="neutral"), SEEDS[0]), "R")
+    assert all((a.series[n] == b.series[n]).all() for n in fm.SERIES) and not np.array_equal(a.traits["log"], b.traits["log"], equal_nan=True)
+    assert a.digest != b.digest
+    flat = p.with_(founders="neutral", mu=0.0)                                                   # the same log (zeros), other counts of possible parents
+    c = run_arm(make_substrate(flat.with_(birth_kind="copy"), SEEDS[0]), "R")
+    s = run_arm(make_substrate(flat.with_(birth_kind="several"), SEEDS[0]), "R")
+    assert all((c.series[n] == s.series[n]).all() for n in fm.SERIES) and np.array_equal(c.traits["log"], s.traits["log"], equal_nan=True)
+    assert c.traits["co_hist"].tolist() != s.traits["co_hist"].tolist() and c.digest != s.digest
+    zero = p.with_(mu=0.0)                                                                       # and without change, kind one is kind copy
+    assert (run_arm(make_substrate(zero.with_(birth_kind="one"), SEEDS[0]), "R").digest
+            == run_arm(make_substrate(zero.with_(birth_kind="copy"), SEEDS[0]), "R").digest)
+
+
+def test_the_trait_parameters_are_refused_when_they_are_nonsense_and_only_the_ones_that_matter_when_traits_are_off():
+    for bad, msg in ((dict(birth_kind="two"), "birth_kind"), (dict(founders="mixed"), "founders"), (dict(mu=-0.01), "mu must"),
+                     (dict(mu=1.01), "mu must"), (dict(mut_step=0.0), "mut_step"), (dict(mut_step=-0.1), "mut_step"),
+                     (dict(early_span=-1), "early_span"), (dict(link_span=-0.5), "early_span")):
+        for traits in (False, True):
+            with pytest.raises(ValueError, match=msg):
+                Params(traits=traits, **bad).validate()
+    # the outlay of a division is 2 + 10 + 0 + 1 = 13 at upkeep 1: a loop with early 1 divides at s_div - early_span
+    Params(traits=True, birth=True, s_div=30, early_span=17).validate()
+    with pytest.raises(ValueError, match="early_span must still cover"):
+        Params(traits=True, birth=True, s_div=30, early_span=18).validate()
+    Params(traits=True, birth=False, s_div=30, early_span=25).validate()                          # no births: no division to cover
+    Params(traits=False, birth=True, s_div=30, early_span=25).validate()                          # no traits: early does nothing
+    # a pair links with probability q_link (1 + link_span) at most, which must not pass 1
+    Params(traits=True, link_on=True, q_link=0.25, link_span=3.0, s_link=12, link_cost=1).validate()
+    with pytest.raises(ValueError, match="must not exceed 1"):
+        Params(traits=True, link_on=True, q_link=0.25, link_span=3.5, s_link=12, link_cost=1).validate()
+    Params(traits=True, link_on=False, q_link=0.25, link_span=30.0).validate()
+    Params(traits=False, link_on=True, q_link=0.25, link_span=30.0, s_link=12, link_cost=1).validate()
+    for ok in KINDS:
+        Params(traits=True, birth_kind=ok).validate()
+    for ok in fm.FOUNDERS:
+        Params(traits=True, founders=ok).validate()
+    for edge in (dict(mu=0.0), dict(mu=1.0), dict(early_span=0, link_span=0.0)):
+        Params(traits=True, **edge).validate()
+    with pytest.raises(ValueError, match="traits can only be given"):
+        _trait_world(traits=False).reset_loops({cell(1, 1): 5}, {cell(1, 1): (0.1, 0.2)})
+    assert fm.TRAITS == ("early", "linking") and fm.BIRTH_KINDS == ("copy", "one", "several") and fm.FOUNDERS == ("random", "neutral")
+
+
+@pytest.mark.parametrize("arm", ("R", "S"))
+def test_traits_in_a_world_that_follows_its_loops_are_those_of_the_precomputed_world_at_lam_zero_and_balance_when_lam_is_not(arm):
+    p = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, birth_kind="several", mu=0.4)
+    sub = make_substrate(p, SEEDS[0], keep_draws=True)
+    off, on = run_arm(sub, arm), run_arm(sub, arm, online=True)
+    assert off.traits["co_hist"].sum() > 3 and on.digest == off.digest                           # series, link lives, the log and the counts
+    assert np.array_equal(off.traits["final"], on.traits["final"])
+    q = p.with_(lam=0.2)
+    r = run_arm(make_substrate(q, SEEDS[0]), arm, check=True, fork_at=100, m=2)
+    assert r.forks is not None and r.traits["log"].shape == (q.T, 2, 2) and r.traits["co_hist"].sum() == r.series["births"].sum() > 0
+    assert r.digest != off.digest                                                                # a loop that breaks its own cell down changes the run
+    with pytest.raises(ValueError):
+        World(make_substrate(q, SEEDS[0]), "P")                                                  # as before: no P where the loops make the events

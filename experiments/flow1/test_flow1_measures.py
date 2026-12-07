@@ -449,6 +449,47 @@ def test_entropy_account_of_a_world_with_nothing_in_it_has_no_speed_and_no_share
     assert math.isnan(a["loop_share"]) and math.isnan(a["capture"])
 
 
+def test_loop_dissolution_worked_by_hand():
+    # nine cells over four ticks; the loops standing at each tick's breakdown test and the events at their cells, then the events per tick
+    p = fm.Params(L=3, T=4)
+    loops = np.array([[2, 1], [2, 0], [1, 1], [1, 0]])
+    sub = SimpleNamespace(params=p, loops=loops, ev_ptr=np.array([0, 3, 4, 6, 6]))
+    a = fx.loop_dissolution(sub, burn_in=0)
+    # 6 cell-ticks stood on, 2 events there; 36 - 6 = 30 cell-ticks without a loop, 6 - 2 = 4 events there
+    assert a["rate_under"] == pytest.approx(2 / 6) and a["rate_elsewhere"] == pytest.approx(4 / 30)
+    assert a["ratio"] == pytest.approx(2.5) and a["share_under"] == pytest.approx(1 / 3) and a["occupied"] == pytest.approx(6 / 36)
+    b = fx.loop_dissolution(sub, burn_in=2)               # ticks 2 and 3: 2 cell-ticks stood on, 1 event there; 18 - 2 = 16 others, 1 event
+    assert b["rate_under"] == pytest.approx(0.5) and b["rate_elsewhere"] == pytest.approx(1 / 16)
+    assert b["ratio"] == pytest.approx(8.0) and b["share_under"] == pytest.approx(0.5) and b["occupied"] == pytest.approx(2 / 18)
+    # no event anywhere: the rates are zero, and a ratio and a share of nothing are undefined
+    quiet = SimpleNamespace(params=p, loops=np.array([[2, 0]] * 4), ev_ptr=np.zeros(5, int))
+    q = fx.loop_dissolution(quiet, burn_in=0)
+    assert q["rate_under"] == 0.0 and q["rate_elsewhere"] == 0.0 and math.isnan(q["ratio"]) and math.isnan(q["share_under"])
+    # no loop standing: no rate under a loop
+    empty = SimpleNamespace(params=p, loops=np.zeros((4, 2), int), ev_ptr=np.array([0, 1, 2, 3, 4]))
+    e = fx.loop_dissolution(empty, burn_in=0)
+    assert math.isnan(e["rate_under"]) and math.isnan(e["ratio"]) and e["rate_elsewhere"] == pytest.approx(4 / 36) and e["occupied"] == 0.0
+
+
+def test_loop_dissolution_on_a_world_where_loops_dissolve_the_form_beneath_them():
+    # form 1 everywhere, no influx, no breakdown of its own and a certain breakdown under a loop: at tick 0 the two loops' cells break and
+    # nothing breaks afterwards (the form under them is gone and nothing else can break). Two loops stand for all six ticks.
+    p = fm.Params(L=3, n_in=0, ambient=0, init_level=1, b=0.0, cascade=0.0, flow_decay=0.0, kappa=0.0, n0=0, link_on=False, T=6, lam=1.0)
+    w = fm.World(fm.make_substrate(p, 700101), "R")
+    w.reset_loops({0: 30, 4: 30})
+    for _ in range(6):
+        w.step()
+    sub = w.realised()
+    a = fx.loop_dissolution(sub, burn_in=0)
+    assert a["rate_under"] == pytest.approx(2 / 12) and a["rate_elsewhere"] == 0.0 and math.isnan(a["ratio"])       # nothing breaks elsewhere
+    assert a["share_under"] == 1.0 and a["occupied"] == pytest.approx(12 / 54)
+    assert fx.loop_dissolution(sub, burn_in=1)["rate_under"] == 0.0                                              # the events are before the window
+    with pytest.raises(ValueError):
+        fx.loop_dissolution(sub, burn_in=6)
+    with pytest.raises(ValueError):
+        fx.loop_dissolution(fm.make_substrate(p.with_(lam=0.0), 700101), burn_in=0)     # a substrate no loop made has no record of the loops
+
+
 def test_entropy_account_refuses_what_it_cannot_read():
     p = fm.Params(L=3, T=10, n_in=0, ambient=0, n0=0, b=0.0, link_on=False)
     w, total0, held0 = _run_steps(p, 700001, stores={0: 5})

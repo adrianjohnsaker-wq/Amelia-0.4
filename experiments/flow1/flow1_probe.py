@@ -35,6 +35,16 @@ The third version (format 3): R minus P as a third primary contrast, a second se
   python3 flow1_probe.py family dev/primary_p1_setting.json dev/primary_p2_setting.json     the three primary contrasts, Holm-adjusted
   python3 flow1_probe.py calibration-report dev/calibration_p2_setting.json                 the dose-response curves and the doses chosen
 
+The entropy account in the primary report (format 4; 7 December 2026, an approved change of the reporting only)
+  python3 flow1_probe.py primary --frozen dev/frozen_params.json --calibration dev/calibration_p2_setting.json --out dev/primary_p2_setting_v4.json
+  python3 flow1_probe.py primary-report dev/primary_p2_setting_v4.json        the report now has a block on the entropy account of each arm
+A row of a format-4 file also carries `account` (the entropy account of its run, `flow1_measures.run_account`: sigma, stock, omega, tau,
+through, loop_share, capture, read over ticks `account_from` .. T-1) and `circulation` (the circulation of its substrate, which at
+lam = 0 is the same for every arm). `account` is absent when the loops' recycling is on (the account's `through` is the loops'
+dissipation only when it is off). Nothing that was recorded before changes: the runs are deterministic, so a file of format 4 repeats
+every number of the file of format 3 made from the same setting, calibration and seeds, and adds these. A file of format 3 or earlier has
+no account and the report says so; the files of earlier versions are never overwritten.
+
 Selection rule SR-2 (the setting for P1), written down before any run at it. The heat arm N lives only at a supply richer than the grid
 of SR-1 reaches, and there R is far from its limit, so P1 is read at a second setting that is everything SR-1 froze (the fixed
 parameters, geo, cascade, n_in) except the ambient flow, chosen on the heat arm alone: among the values of SR2["ambient_grid"], the
@@ -79,7 +89,14 @@ import flow1_model as fm                      # noqa: E402
 
 DEV_SEEDS = range(700001, 701000)             # development seeds; a registered run uses none of these
 WORKERS = 4
-FORMAT = 3                                    # 3: the forks of a run can carry doses (meta["fork"] = [h, replicates, doses])
+FORMAT = 4                                    # 3: the forks of a run can carry doses (meta["fork"] = [h, replicates, doses])
+#                                               4: a row carries the entropy account of its run and the circulation of its substrate
+
+
+def burn_in_for(T):
+    """The ticks left out before an account is read: `flow1_measures.BURN_IN`, or half of the run when the run is shorter than twice that
+    (the tiny runs of the tests)."""
+    return min(fx.BURN_IN, T // 2)
 
 
 def seed_list(n, start=700001):
@@ -125,6 +142,10 @@ def evaluate(task):
         row = fx.run_measures(r, sub, window=window)
         row["setting"] = name
         row["n_unmoved"] = sub.n_unmoved
+        row["account_from"] = burn_in_for(p.T)
+        if not p.recycle:                                                          # `through` is the loops' dissipation only without recycling
+            row["account"] = fx.run_account(r, sub, row["account_from"])
+        row["circulation"] = fx.circulation(r.substrate, row["account_from"])      # the substrate this run had (the shared one at lam = 0)
         if arm == "R" and p.T > 1000:                                              # the series the G5 gate is applied to
             alive_throughout = bool((r.series["n_alive"][-1000:] > 0).all())
             ser = fx.first_difference_series(r.series["total_store"]) if alive_throughout else None
@@ -784,6 +805,59 @@ def _lifetimes(data, arm, seeds, T):
     return np.array([lifetime_of(by[s], T) for s in seeds], float)
 
 
+ACCOUNT_COLUMNS = ("sigma", "stock", "omega", "tau", "through", "loop_share", "capture")      # the keys of flow1_measures.entropy_account
+CIRCULATION_COLUMNS = ("freed", "stock", "omega_bound", "tau_bound", "mean_level", "overflow_share")   # the keys of flow1_measures.circulation
+ACCOUNT_CONTRASTS = (("R", "S"), ("R", "P"))      # the pairs with the same supply, which differ only in where the release lands; R minus N has more supply
+ACCOUNT_READ = ("omega", "loop_share", "capture")  # what is contrasted
+
+
+def _account_block(by, seeds, T):
+    """The entropy account of the arms of a primary run, for `primary_report`: the mean of each arm over every seed, the circulation of the
+    substrate, and the paired contrasts of R with S (and with P where the run has it) on the speed of circulation, the share of the
+    dissipation that passed through loops and the capture, over the seeds in which both arms have a loop alive at T (the loop share and the
+    capture are zero in a run with no loop in the window, so the other seeds would put the survival contrast into these too). A file of
+    format 3 or earlier, or a run with recycling on, has no account: the block says so. Descriptive: development seeds."""
+    arms = [a for a in by if all("account" in by[a][s] for s in seeds)]
+    if not arms:
+        print("\nentropy account: not recorded in this file (written before format 4, or run with the loops' recycling on); `primary` run again, to a new "
+              "file, records it, and the numbers above do not change")
+        return None
+    start = by[arms[0]][seeds[0]].get("account_from", 0)
+    print("\nentropy account (per tick over ticks %d..%d: the ledger read as the production and the circulation of entropy)" % (start, T - 1))
+    print("  arm   runs     sigma     stock     omega       tau   through  loop share  capture      (means over every seed)")
+    means = {}
+    for a in arms:
+        m = {k: float(np.mean([by[a][s]["account"][k] for s in seeds])) for k in ACCOUNT_COLUMNS}
+        means[a] = m
+        print("  %s   %5d  %8.3f  %8.2f  %8.5f  %8.3f  %8.3f  %10.4f  %7.4f" % (
+            a, len(seeds), m["sigma"], m["stock"], m["omega"], m["tau"], m["through"], m["loop_share"], m["capture"]))
+    circ = None
+    if all("circulation" in by[arms[0]][s] for s in seeds):
+        circ = {k: float(np.mean([by[arms[0]][s]["circulation"][k] for s in seeds])) for k in CIRCULATION_COLUMNS}
+        print("  the bound account of the substrate (no loop, no arm; the same in every arm): %.2f quanta freed per tick from a stock of %.1f, "
+              "omega_bound %.5f, tau_bound %.2f ticks; mean form level %.3f; %.2f%% of the influx lost at the ceiling" % (
+                  circ["freed"], circ["stock"], circ["omega_bound"], circ["tau_bound"], circ["mean_level"], 100 * circ["overflow_share"]))
+    contrasts = {}
+    for a, b in ACCOUNT_CONTRASTS:
+        if a not in arms or b not in arms:
+            continue
+        both = [s for s in seeds if by[a][s]["alive"] and by[b][s]["alive"]]
+        for key in ACCOUNT_READ:
+            d = [by[a][s]["account"][key] - by[b][s]["account"][key] for s in both]
+            if len([x for x in d if np.isfinite(x)]) < 2:
+                print("  %s minus %s, %-10s over %3d seeds with a loop alive at T in both: too few to test" % (a, b, key, len(both)))
+                continue
+            t = fx.signflip_test(d, "two-sided")
+            contrasts[(a, b, key)] = t
+            print("  %s minus %s, %-10s over %3d seeds with a loop alive at T in both: mean %+.5f (SE %.5f)  higher in %d, lower in %d   p = %.4g" % (
+                a, b, key, t["n"], t["mean"], t["se"], t["positive"], t["negative"], t["p"]))
+    print("    (sigma, what is dissipated per tick, is fixed by the influx, so it differs between arms only by the change of the stock over the window:")
+    print("     the arms differ in how much stays undissipated (stock, so omega = sigma / stock and tau = 1 / omega) and in how much of the dissipation")
+    print("     passes through loops. P is a permutation of this run's own event sites. Two-sided sign-flip p, no correction for the number of contrasts;")
+    print("     descriptive, on development seeds. R minus N is not shown: R has more supply.)")
+    return {"from": start, "means": means, "circulation": circ, "contrasts": contrasts}
+
+
 def primary_report(path, tau_q=0.90, min_null=20):
     data = load(path)
     rows = data["rows"]
@@ -819,6 +893,8 @@ def primary_report(path, tau_q=0.90, min_null=20):
     print("    (the three are one family, Holm-adjusted over the two files of the two settings: see `family`; P is a permutation of this run's own")
     print("     event sites, so R minus P asks whether the pairing of release with breakdown matters when the place is the same)")
     print("    (descriptive: the selection used other seeds, but these are still development seeds)")
+    # ---- the entropy account
+    account = _account_block(by, seeds, T)
     # ---- viability
     print("\nviability index, runs with a loop alive at the fork tick")
     vi = {}
@@ -878,7 +954,7 @@ def primary_report(path, tau_q=0.90, min_null=20):
         print("  planted flagged %d of %d, noise flagged %d of %d -> %s" % (g["planted"], g["n"], g["noise"], g["n"], "PASS" if g["passed"] else "FAIL"))
     else:
         print("  not evaluated: %d usable R series (a loop alive throughout the window, differences not constant), %d are needed" % (g["n_usable"], g["n"]))
-    return {"p1": p1, "p2": p2, "p3": p3, "g5": g}
+    return {"p1": p1, "p2": p2, "p3": p3, "g5": g, "account": account}
 
 
 def family_report(p1_path, p2_path):

@@ -1,0 +1,56 @@
+DEVELOPMENT ONLY. 200 check seeds [700501, 700700], T=6000, forks at 5000 (h=1000, 4 replicates); nothing here is registered
+setting: {"geo": 0.6, "cascade": 0.1, "n_in": 3, "ambient": 12}  -  the SR-1 setting (P2 and R minus P are read here)
+strengths of the viability battery: calibrated (SR-3): cull 0.95, starve 0.98, thin 0.2, shift 1
+  off target (the pooled share of replicates alive at T at that dose, in the calibration, lies outside (0.25, 0.75); the dose is the nearest the grid has to a half): starve
+
+lifetime (ticks, censored at T), loops alive at T
+  R  mean lifetime  5283.7  alive at T 144 of 200
+  N  mean lifetime   114.6  alive at T   0 of 200
+  S  mean lifetime  4894.5  alive at T 111 of 200
+  P  mean lifetime  5281.3  alive at T 147 of 200
+
+P1  R minus N on lifetime, one-sided : mean  +5169.0 (SE 98.0)  R longer in 200, shorter in 0 of 200   p = 5e-06
+P2  R minus S on lifetime, two-sided : mean   +389.2 (SE 144.6)  R longer in 74, shorter in 45 of 200   p = 0.00747
+P3  R minus P on lifetime, two-sided : mean     +2.4 (SE 143.7)  R longer in 45, shorter in 50 of 200   p = 0.987
+    (the three are one family, Holm-adjusted over the two files of the two settings: see `family`; P is a permutation of this run's own
+     event sites, so R minus P asks whether the pairing of release with breakdown matters when the place is the same)
+    (descriptive: the selection used other seeds, but these are still development seeds)
+
+entropy account (per tick over ticks 1000..5999: the ledger read as the production and the circulation of entropy)
+  arm   runs     sigma     stock     omega       tau   through  loop share  capture      (means over every seed)
+  R     200    42.017    734.06   0.05786    17.471    13.894      0.3307   0.4631
+  N     200    42.000    487.96   0.08608    11.618     0.000      0.0000   0.0000
+  S     200    42.028    688.44   0.06158    16.381    10.278      0.2446   0.3419
+  P     200    42.018    733.92   0.05792    17.467    14.019      0.3337   0.4672
+  the bound account of the substrate (no loop, no arm; the same in every arm): 29.93 quanta freed per tick from a stock of 439.9, omega_bound 0.06803, tau_bound 14.70 ticks; mean form level 0.687; 0.24% of the influx lost at the ceiling
+  R minus S, omega      over  81 seeds with a loop alive at T in both: mean -0.00288 (SE 0.00041)  higher in 16, lower in 65   p = 5e-06
+  R minus S, loop_share over  81 seeds with a loop alive at T in both: mean +0.07725 (SE 0.00930)  higher in 68, lower in 13   p = 5e-06
+  R minus S, capture    over  81 seeds with a loop alive at T in both: mean +0.10870 (SE 0.01305)  higher in 69, lower in 12   p = 5e-06
+  R minus P, omega      over 105 seeds with a loop alive at T in both: mean -0.00009 (SE 0.00044)  higher in 48, lower in 57   p = 0.8328
+  R minus P, loop_share over 105 seeds with a loop alive at T in both: mean -0.00300 (SE 0.00831)  higher in 56, lower in 49   p = 0.7202
+  R minus P, capture    over 105 seeds with a loop alive at T in both: mean -0.00419 (SE 0.01164)  higher in 56, lower in 49   p = 0.7212
+    (sigma, what is dissipated per tick, is fixed by the influx, so it differs between arms only by the change of the stock over the window:
+     the arms differ in how much stays undissipated (stock, so omega = sigma / stock and tau = 1 / omega) and in how much of the dissipation
+     passes through loops. P is a permutation of this run's own event sites. Two-sided sign-flip p, no correction for the number of contrasts;
+     descriptive, on development seeds. R minus N is not shown: R has more supply.)
+
+viability index, runs with a loop alive at the fork tick
+  R  n=154  VI mean 0.666  base 0.935  breadth mean 3.23   profile none 0.94 cull 0.49 starve 0.88 thin 0.62 shift 0.68
+  N  none alive at the fork tick
+  S  n=125  VI mean 0.597  base 0.878  breadth mean 2.83   profile none 0.88 cull 0.40 starve 0.72 thin 0.40 shift 0.87
+  R minus S, VI               over  97 seeds with both alive at the fork tick: mean +0.090 (SE 0.019)  p = 1e-05
+  R minus S, shift (place)    over  97 seeds with both alive at the fork tick: mean -0.175 (SE 0.036)  p = 1.5e-05
+  R minus S, thin (quantity)  over  97 seeds with both alive at the fork tick: mean +0.240 (SE 0.039)  p = 5e-06
+  R minus S, cull             over  97 seeds with both alive at the fork tick: mean +0.134 (SE 0.032)  p = 6e-05
+  R minus S, starve           over  97 seeds with both alive at the fork tick: mean +0.162 (SE 0.037)  p = 4.5e-05
+  (R and S have the same supply but not the same number of loops at the fork tick: the median over these seeds is 18 in R and 12 in S, so these contrasts are not size-matched; `dev/extras/size_match_vi.py` looks at that. R minus N is not shown as a viability contrast: R has more supply.)
+
+  rank correlation of VI with the number of loops at the fork tick, all arms pooled: 0.53 (279 runs)
+
+class mix among the runs with a loop alive at the horizon (creative: VI >= tau_v)
+  no proposal for tau_v: 0 surviving N runs with a viability index (at least 20 are needed to propose a high quantile)
+  R survivors: VI quartiles [0.562, 0.688, 0.75] (n=144)
+  S survivors: VI quartiles [0.5, 0.625, 0.75] (n=111)
+
+G5 gate (first differences of the total store, window 1000, lag 3, q=0.2; at least 28 of 32 planted, at most 4 of 32 noise)
+  planted flagged 32 of 32, noise flagged 2 of 32 -> PASS

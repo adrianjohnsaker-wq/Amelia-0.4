@@ -111,7 +111,8 @@ def test_the_primary_run_and_its_report_work_end_to_end_on_a_tiny_case(tmp_path,
     meta, rows = fp.primary(path, out=str(out), workers=1, seeds=2, start=700501)
     assert meta["arms"] == ["R", "N", "S", "P"] and meta["seeds"] == [700501, 700502, 2] and len(rows) == 8
     assert meta["fork"] == [200, 2, None] or meta["fork"] == (200, 2, None)                           # no calibration: the default battery
-    assert meta["setting_rule"] == "SR-1" and meta["calibration"] is None and meta["format"] == 3
+    assert meta["setting_rule"] == "SR-1" and meta["calibration"] is None and meta["format"] == 4
+    assert all(set(r["account"]) == set(fp.ACCOUNT_COLUMNS) and r["account_from"] == 300 for r in rows)    # T = 600: half of it is left out
     assert {(r["seed"], r["arm"]) for r in rows} == {(s, a) for s in (700501, 700502) for a in ("R", "N", "S", "P")}
     assert not any("vi" in r for r in rows if r["arm"] == "P")                                          # the diagnostic arm is not forked
     for r in rows:
@@ -119,9 +120,11 @@ def test_the_primary_run_and_its_report_work_end_to_end_on_a_tiny_case(tmp_path,
             assert r["fork_at"] == 400 and 0.0 <= r["vi"] <= 1.0 and set(r["vi_profile"]) == set(fp.fm.PERTURBATIONS)
     result = fp.primary_report(str(out))
     text = capsys.readouterr().out
-    for heading in ("P1  R minus N", "P2  R minus S", "P3  R minus P", "viability index", "G5 gate", "the fixed battery of the second version"):
+    for heading in ("P1  R minus N", "P2  R minus S", "P3  R minus P", "viability index", "G5 gate", "the fixed battery of the second version",
+                    "entropy account (per tick over ticks 300..599"):
         assert heading in text
     assert result["g5"]["evaluated"] is False                                                           # T is too short for a usable series
+    assert set(result["account"]["means"]) == {"R", "N", "S", "P"} and result["account"]["from"] == 300
 
 
 def test_the_g5_series_is_kept_only_for_a_run_with_a_loop_alive_throughout_the_window():
@@ -678,3 +681,133 @@ def _synthetic_calibration(params, setting_rule="SR-1", h=200, reps=2, flat=()):
     chosen = {k: fp.choose_dose_nearest(shares[k])[0] for k in fp.SR3["kinds"]}
     return {"rule": "SR-3", "dev_only": True, "setting_rule": setting_rule, "params": params, "reference_arms": list(ref["arms"]),
             "seeds": list(ref["seeds"]), "h": h, "reps": reps, "runs": runs, "chosen": dict(chosen, shift=1.0)}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the entropy account in the primary report (format 4)
+# ---------------------------------------------------------------------------------------------------------------------------
+
+def test_each_row_of_a_run_carries_the_entropy_account_of_its_run_and_the_circulation_of_its_substrate():
+    params = dict(fp.SR1["fixed"], geo=0.6, cascade=0.1, n_in=3, ambient=12, T=600)
+    rows = fp.evaluate(("t", params, 700501, 100, None, ("R", "S", "N", "P")))
+    p = fp.fm.Params(**params)
+    sub = fp.fm.make_substrate(p, 700501)
+    assert fp.burn_in_for(600) == 300 and fp.burn_in_for(6000) == fx.BURN_IN == 1000 and fp.burn_in_for(1500) == 750 and fp.burn_in_for(1) == 0
+    assert [r["arm"] for r in rows] == ["R", "S", "N", "P"]
+    for row in rows:
+        run = fp.fm.run_arm(sub, row["arm"])
+        assert row["account_from"] == 300
+        assert row["account"] == fx.run_account(run, sub, 300)                                       # what the measures give for this run
+        assert row["circulation"] == fx.circulation(sub, 300)
+        heat = run.series["heat"]                                                                    # by hand: the rise of the heat over the window
+        assert row["account"]["sigma"] == pytest.approx((heat[-1] - heat[299]) / 300.0)
+        assert set(row["account"]) == set(fp.ACCOUNT_COLUMNS) and set(row["circulation"]) == set(fp.CIRCULATION_COLUMNS)
+    assert len({json.dumps(r["circulation"]) for r in rows}) == 1                                    # at lam = 0 the substrate is the arms' common one
+    assert len({json.dumps(r["account"]) for r in rows}) == 4                                        # and the accounts are not
+    json.dumps(rows)                                                                                 # the rows can be written
+
+
+def test_a_run_with_recycling_on_has_no_account_but_has_the_circulation_of_its_substrate():
+    params = dict(fp.SR1["fixed"], geo=0.6, cascade=0.1, n_in=3, ambient=12, T=400, recycle=True)
+    row = fp.evaluate(("t", params, 700501, 100, None, ("R",)))[0]
+    assert "account" not in row and row["account_from"] == 200 and set(row["circulation"]) == set(fp.CIRCULATION_COLUMNS)
+
+
+def test_a_run_whose_loops_dissolve_their_own_cells_has_the_circulation_of_the_substrate_it_made_for_itself():
+    params = dict(fp.SR1["fixed"], geo=0.6, cascade=0.1, n_in=3, ambient=12, T=600, lam=0.3)
+    row = fp.evaluate(("t", params, 700501, 100, None, ("R",)))[0]
+    p = fp.fm.Params(**params)
+    sub = fp.fm.make_substrate(p, 700501)
+    run = fp.fm.run_arm(sub, "R")
+    assert row["circulation"] == fx.circulation(run.substrate, 300)
+    assert row["circulation"] != fx.circulation(sub, 300)                                              # not the one made without loops
+    assert row["account"] == fx.run_account(run, sub, 300)
+
+
+def _account_row(arm, seed, alive, **account):
+    acc = {"sigma": 42.0, "stock": 700.0, "omega": 0.06, "tau": 16.0, "through": 10.0, "loop_share": 0.25, "capture": 0.3}
+    acc.update(account)
+    return {"arm": arm, "seed": seed, "lifetime": 600 if alive else 100, "alive": alive, "extinct_at": None if alive else 100,
+            "account": acc, "account_from": 300,
+            "circulation": {"freed": 30.0, "stock": 450.0, "omega_bound": 30.0 / 450.0, "tau_bound": 15.0, "mean_level": 0.7, "overflow_share": 0.01}}
+
+
+def _account_file(tmp_path, rows, name="acct.json", fmt=4):
+    seeds = sorted({r["seed"] for r in rows})
+    meta = {"format": fmt, "setting_rule": "SR-1", "settings": {"frozen": {"T": 600, "ambient": 12}}, "fork": [200, 2, None],
+            "seeds": [seeds[0], seeds[-1], len(seeds)], "calibration": None}
+    path = tmp_path / name
+    json.dump({"meta": meta, "rows": rows}, open(path, "w"))
+    return str(path)
+
+
+R_ALIVE, S_ALIVE = [True, True, True, True, True, False], [False, True, True, True, True, True]     # both alive: seeds 2 to 5
+R_ACCOUNT = {"omega": [0.050, 0.060, 0.070, 0.080, 0.065, 0.090], "loop_share": [0.10, 0.20, 0.30, 0.25, 0.15, 0.00],
+             "capture": [0.5, 0.6, 0.2, 0.7, 0.8, 0.0], "stock": [700.0, 710.0, 720.0, 730.0, 740.0, 750.0]}
+S_ACCOUNT = {"omega": [0.040, 0.055, 0.080, 0.060, 0.070, 0.050], "loop_share": [0.05, 0.10, 0.25, 0.10, 0.20, 0.40],
+             "capture": [0.0, 0.5, 0.4, 0.3, 0.9, 0.3], "stock": [600.0, 610.0, 620.0, 630.0, 640.0, 650.0]}
+
+
+def _account_rows(arm, alive, acc, seeds=tuple(700501 + i for i in range(6))):
+    return [_account_row(arm, s, a, **{k: v[i] for k, v in acc.items()}) for i, (s, a) in enumerate(zip(seeds, alive))]
+
+
+def test_the_account_block_of_the_report_is_worked_by_hand(tmp_path, capsys):
+    n_acc = {"omega": [0.1] * 6, "loop_share": [0.0] * 6, "capture": [0.0] * 6, "stock": [500.0] * 6}          # N: no loop alive anywhere
+    rows = _account_rows("R", R_ALIVE, R_ACCOUNT) + _account_rows("S", S_ALIVE, S_ACCOUNT) + _account_rows("N", [False] * 6, n_acc)
+    result = fp.primary_report(_account_file(tmp_path, rows))
+    text = capsys.readouterr().out
+    acc = result["account"]
+    assert "entropy account (per tick over ticks 300..599" in text and acc["from"] == 300
+    # the means of each arm are over every seed
+    assert acc["means"]["R"]["omega"] == pytest.approx(0.415 / 6) and acc["means"]["S"]["omega"] == pytest.approx(0.355 / 6)
+    assert acc["means"]["R"]["stock"] == pytest.approx(725.0) and acc["means"]["S"]["stock"] == pytest.approx(625.0)
+    assert acc["means"]["R"]["loop_share"] == pytest.approx(1.0 / 6) and acc["means"]["S"]["capture"] == pytest.approx(2.4 / 6)
+    line_r = next(ln for ln in text.splitlines() if ln.startswith("  R   ") and "0.06917" in ln)
+    line_s = next(ln for ln in text.splitlines() if ln.startswith("  S   ") and "0.05917" in ln)
+    assert "725.00" in line_r and "625.00" in line_s and "  6  " in line_r
+    # the substrate's circulation is read once (it is the same in every arm)
+    assert "30.00 quanta freed per tick from a stock of 450.0, omega_bound 0.06667, tau_bound 15.00 ticks; mean form level 0.700; 1.00% of the influx" in text
+    # the contrasts are R minus S over the seeds with a loop alive at T in both arms (seeds 2 to 5), whatever the others did
+    both = [1, 2, 3, 4]
+    for key in ("omega", "loop_share", "capture"):
+        d = [R_ACCOUNT[key][i] - S_ACCOUNT[key][i] for i in both]
+        line = next(ln for ln in text.splitlines() if ln.startswith("  R minus S, %-10s" % key))
+        se = fp.np.std(d, ddof=1) / 2.0
+        assert "over   4 seeds with a loop alive at T in both" in line
+        assert "mean %+.5f (SE %.5f)" % (sum(d) / 4, se) in line
+        assert "higher in %d, lower in %d" % (sum(x > 0 for x in d), sum(x < 0 for x in d)) in line
+        assert "p = %.4g" % _enumerated_p(d, "two-sided") in line
+        t = acc["contrasts"][("R", "S", key)]
+        assert t["n"] == 4 and t["mean"] == pytest.approx(sum(d) / 4) and t["p"] == pytest.approx(_enumerated_p(d, "two-sided"))
+    assert not any(ln.startswith("  R minus N") for ln in text.splitlines())                             # R has more supply than N: not contrasted here
+    assert not any(ln.startswith("  R minus P") for ln in text.splitlines())                             # and there is no P in this file
+
+
+def test_the_account_block_takes_the_pair_with_p_and_leaves_out_an_arm_without_an_account_or_with_no_seed_alive_in_both(tmp_path, capsys):
+    p_acc = {"omega": [0.045] * 6, "loop_share": [0.2] * 6, "capture": [0.4] * 6, "stock": [800.0] * 6}
+    rows = _account_rows("R", R_ALIVE, R_ACCOUNT) + _account_rows("S", S_ALIVE, S_ACCOUNT) + _account_rows("P", [True] * 6, p_acc)
+    n_rows = _account_rows("N", [False] * 6, {"omega": [0.1] * 6, "loop_share": [0.0] * 6, "capture": [0.0] * 6, "stock": [500.0] * 6})
+    for r in n_rows[:1]:
+        del r["account"]                                                                                  # one N run without an account: N is left out
+    result = fp.primary_report(_account_file(tmp_path, rows + n_rows))
+    text = capsys.readouterr().out
+    assert set(result["account"]["means"]) == {"R", "S", "P"} and ("R", "P", "omega") in result["account"]["contrasts"]
+    d = [R_ACCOUNT["omega"][i] - 0.045 for i in range(5)]                                                 # R is alive in seeds 1 to 5, P in all six
+    line = next(ln for ln in text.splitlines() if ln.startswith("  R minus P, omega"))
+    assert "over   5 seeds" in line and "mean %+.5f" % (sum(d) / 5) in line and "p = %.4g" % _enumerated_p(d, "two-sided") in line
+
+
+def test_the_account_block_says_so_when_a_file_has_no_account_and_leaves_the_rest_of_the_report_alone(tmp_path, capsys):
+    rows = _account_rows("R", R_ALIVE, R_ACCOUNT) + _account_rows("S", S_ALIVE, S_ACCOUNT)
+    for r in rows:
+        del r["account"]
+    result = fp.primary_report(_account_file(tmp_path, rows, fmt=3))
+    text = capsys.readouterr().out
+    assert result["account"] is None and "entropy account: not recorded in this file (written before format 4" in text
+    assert "P2  R minus S on lifetime" in text and "viability index" in text and "G5 gate" in text
+    # the column an old file lacks is not made up: the contrast of two arms that were both alive too few times is not tested either
+    few = _account_rows("R", [True, False, False, False, False, False], R_ACCOUNT) + _account_rows("S", [True, False, False, False, False, False], S_ACCOUNT)
+    result = fp.primary_report(_account_file(tmp_path, few, name="few.json"))
+    text = capsys.readouterr().out
+    assert "R minus S, omega      over   1 seeds with a loop alive at T in both: too few to test" in text and result["account"]["contrasts"] == {}

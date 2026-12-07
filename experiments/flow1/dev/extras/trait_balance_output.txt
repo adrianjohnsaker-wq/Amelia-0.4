@@ -1,0 +1,86 @@
+DEVELOPMENT ONLY. Exploration for the traits (R4): the SR-1 setting, arm R, seeds 700201-700240 (40), T = 6000, forks at 5000 (m = 4) at {'cull': 0.95, 'starve': 0.98, 'thin': 0.2, 'shift': 1.0}
+  (772 seconds, numpy 2.5.3). Nothing here is a registered result; mean and standard error over seeds.
+
+1. The first loops all alike (kind copy: the population stays monomorphic). early divides at a lower store; linking raises the rate of links.
+   pair                      alive  lifetime  births   links  n@fork | none   cull   starve thin   shift  | vi          
+   mono e=0.0 k=0.0           0.70      5320    66.4    97.7    16.0 | 0.919  0.548  0.815  0.565  0.645  | 0.643 (0.031)
+   mono e=0.0 k=0.5           0.68      5484    58.5    88.4    14.9 | 0.914  0.445  0.820  0.531  0.680  | 0.619 (0.027)
+   mono e=0.0 k=1.0           0.65      5043    57.0    88.0    14.8 | 0.888  0.483  0.836  0.647  0.664  | 0.657 (0.022)
+   mono e=0.5 k=0.0           0.57      4913    87.4   123.0    15.8 | 0.904  0.558  0.846  0.423  0.587  | 0.603 (0.026)
+   mono e=0.5 k=0.5           0.62      4531    67.8   103.6    15.5 | 0.880  0.400  0.850  0.570  0.530  | 0.588 (0.033)
+   mono e=0.5 k=1.0           0.55      4475    68.4   103.1    16.0 | 0.920  0.534  0.875  0.477  0.659  | 0.636 (0.025)
+   mono e=1.0 k=0.0           0.78      5188   152.9   156.3    16.9 | 0.952  0.573  0.935  0.685  0.806  | 0.750 (0.021)
+   mono e=1.0 k=0.5           0.47      4121   110.5   144.3    15.1 | 0.852  0.443  0.830  0.489  0.636  | 0.599 (0.035)
+   mono e=1.0 k=1.0           0.45      4311   108.9   149.9    13.2 | 0.905  0.464  0.762  0.440  0.524  | 0.548 (0.039)
+   mix e=0,k=0 + e=1,k=1      0.40      4281   101.4   140.8    13.5 | 0.887  0.475  0.713  0.500  0.637  | 0.581 (0.041)
+   mix e=1,k=0 + e=0,k=1      0.75      5196   154.4   165.9    18.2 | 0.935  0.581  0.952  0.629  0.847  | 0.752 (0.023)
+   (the share of forks that keep a loop alive to T, per perturbation; vi is the mean of the four shocks; the standard errors are about 0.03-0.06.)
+
+   For each outcome, the pairs within one standard error of the best monomorphic pair:
+     none    best e=1.0 k=0.0      (0.952)   joint best: e=1.0 k=0.0
+     cull    best e=1.0 k=0.0      (0.573)   joint best: e=0.0 k=0.0, e=0.5 k=0.0, e=0.5 k=1.0, e=1.0 k=0.0
+     starve  best e=1.0 k=0.0      (0.935)   joint best: e=1.0 k=0.0
+     thin    best e=1.0 k=0.0      (0.685)   joint best: e=0.0 k=1.0, e=1.0 k=0.0
+     shift   best e=1.0 k=0.0      (0.806)   joint best: e=1.0 k=0.0
+     vi      best e=1.0 k=0.0      (0.750)   joint best: e=1.0 k=0.0
+   Pairs in the joint-best set of all five outcomes: e=1.0 k=0.0
+
+2. A mixture against the mean of its two monomorphic populations (same seeds; mix minus half the sum; two-sided sign-flip p, descriptive).
+   mix e=0,k=0 + e=1,k=1   against   e=0.0 k=0.0 and e=1.0 k=1.0
+     none    n=9     -0.042 (SE 0.083)  p=0.75
+     cull    n=9     +0.014 (SE 0.094)  p=1
+     starve  n=9     +0.028 (SE 0.136)  p=0.938
+     thin    n=9     +0.111 (SE 0.126)  p=0.453
+     shift   n=9     +0.097 (SE 0.108)  p=0.461
+     vi      n=9     +0.062 (SE 0.084)  p=0.504
+   mix e=1,k=0 + e=0,k=1   against   e=1.0 k=0.0 and e=0.0 k=1.0
+     none    n=19    -0.046 (SE 0.053)  p=0.465
+     cull    n=19    +0.053 (SE 0.061)  p=0.461
+     starve  n=19    +0.033 (SE 0.049)  p=0.684
+     thin    n=19    -0.053 (SE 0.073)  p=0.534
+     shift   n=19    +0.092 (SE 0.075)  p=0.272
+     vi      n=19    +0.031 (SE 0.034)  p=0.393
+
+3. First loops with traits drawn at random, the three kinds of birth (a first look, not the test).
+   kind              alive  lifetime  births   links  n@fork | trait variance at tick 1 / fork / end (early, linking) | possible parents at birth (1, 2, 3, 4)
+   copy               0.53      4194    84.9   124.1    14.5 | 0.076,0.074 / 0.000,0.001 / 0.000,0.000   | 3395 0 0 0
+   one                0.50      4343    97.2   136.0    14.5 | 0.076,0.074 / 0.003,0.004 / 0.003,0.005   | 3890 0 0 0
+   several            0.57      4585    93.1   133.7    15.1 | 0.076,0.075 / 0.017,0.018 / 0.019,0.011   | 2143 1274 283 24
+   viability, share of forks alive at T (mean and SE over seeds):
+   kind             none         cull         starve       thin         shift        | vi            
+   copy             0.952 (0.022) 0.500 (0.049) 0.750 (0.075) 0.583 (0.072) 0.607 (0.059) | 0.610 (0.028)  n=21
+   one              0.943 (0.023) 0.545 (0.063) 0.830 (0.045) 0.466 (0.055) 0.716 (0.068) | 0.639 (0.033)  n=22
+   several          0.894 (0.037) 0.481 (0.059) 0.837 (0.050) 0.490 (0.049) 0.615 (0.062) | 0.606 (0.027)  n=26
+   paired differences between kinds (development seeds; descriptive, two-sided sign-flip):
+     several  minus copy     none    n=13    -0.115 (SE 0.078)  p=0.266
+     several  minus copy     cull    n=13    -0.077 (SE 0.059)  p=0.344
+     several  minus copy     starve  n=13    +0.115 (SE 0.104)  p=0.344
+     several  minus copy     thin    n=13    -0.212 (SE 0.135)  p=0.184
+     several  minus copy     shift   n=13    +0.096 (SE 0.119)  p=0.529
+     several  minus copy     vi      n=13    -0.019 (SE 0.051)  p=0.78
+     several  minus copy     size    n=40    +2.200 (SE 1.949)  p=0.269
+     several  minus copy     alive@T n=40    +0.050 (SE 0.118)  p=0.833
+     one      minus copy     none    n=11    -0.023 (SE 0.041)  p=1
+     one      minus copy     cull    n=11    +0.045 (SE 0.100)  p=0.812
+     one      minus copy     starve  n=11    +0.091 (SE 0.051)  p=0.219
+     one      minus copy     thin    n=11    -0.068 (SE 0.139)  p=0.754
+     one      minus copy     shift   n=11    +0.182 (SE 0.096)  p=0.141
+     one      minus copy     vi      n=11    +0.062 (SE 0.048)  p=0.27
+     one      minus copy     size    n=40    +0.350 (SE 1.745)  p=0.851
+     one      minus copy     alive@T n=40    -0.025 (SE 0.116)  p=1
+     several  minus one      none    n=14    +0.000 (SE 0.037)  p=1
+     several  minus one      cull    n=14    -0.107 (SE 0.143)  p=0.541
+     several  minus one      starve  n=14    +0.089 (SE 0.089)  p=0.442
+     several  minus one      thin    n=14    +0.018 (SE 0.113)  p=1
+     several  minus one      shift   n=14    -0.125 (SE 0.157)  p=0.499
+     several  minus one      vi      n=14    -0.031 (SE 0.077)  p=0.736
+     several  minus one      size    n=40    +1.850 (SE 2.022)  p=0.371
+     several  minus one      alive@T n=40    +0.075 (SE 0.121)  p=0.677
+
+4. Do the traits matter at all? The first loops' mean traits are drawn at random, so across seeds they are an experiment: the viability index of a run
+   regressed on the mean early and the mean linking of its eight first loops (per 0.1 of the trait) and on the number of loops at the fork tick (per 5).
+   Ordinary least squares, in the runs with a loop alive at the fork tick; descriptive.
+   copy             n=21  R2=0.177  early -0.0116 (SE 0.0290)  linking -0.0129 (SE 0.0280)  size +0.0466 (SE 0.0273)
+   one              n=22  R2=0.361  early +0.0287 (SE 0.0322)  linking -0.0025 (SE 0.0244)  size +0.0685 (SE 0.0232)
+   several          n=26  R2=0.110  early +0.0205 (SE 0.0279)  linking -0.0064 (SE 0.0331)  size +0.0361 (SE 0.0309)
+   For comparison, the spread of the nine monomorphic pairs on the index (section 1): from 0.548 to 0.750.

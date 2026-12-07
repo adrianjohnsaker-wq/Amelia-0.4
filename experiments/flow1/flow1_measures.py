@@ -313,6 +313,33 @@ def circulation(sub, burn_in=BURN_IN):
             "overflow_share": float(sub.overflow_q.sum() / influx) if influx else float("nan")}
 
 
+def loop_dissolution(sub, burn_in=BURN_IN):
+    """How much faster the form breaks down under a loop than elsewhere, for the substrate a recomputing world made for itself
+    (`Run.substrate` of a run with lam > 0, or of a world made to recompute): over ticks burn_in .. T-1,
+      rate_under      events at cells with a loop on them, per such cell and tick (the loops standing when the tick's breakdown is tested)
+      rate_elsewhere  events at the other cells, per such cell and tick
+      ratio           rate_under / rate_elsewhere (nan when either is undefined)
+      share_under     the share of all events that were at a cell with a loop
+      occupied        the mean share of the cells that had a loop
+    At lam = 0 the ratio is not 1: the loops are where the energy is (arm R) and their cells have a different form level. It is the
+    rise of the ratio with lam that is the coupling's."""
+    if sub.loops is None:
+        raise ValueError("this substrate was not made by a recomputing world: there is no record of where the loops stood")
+    p, T = sub.params, sub.params.T
+    if not 0 <= burn_in < T:
+        raise ValueError("burn_in must lie in 0..T-1")
+    stood = int(sub.loops[burn_in:, 0].sum())
+    under = int(sub.loops[burn_in:, 1].sum())
+    events = int(np.diff(sub.ev_ptr)[burn_in:].sum())
+    cells_elsewhere = p.N * (T - burn_in) - stood
+    ru = under / stood if stood > 0 else float("nan")
+    re_ = (events - under) / cells_elsewhere if cells_elsewhere > 0 else float("nan")
+    return {"rate_under": ru, "rate_elsewhere": re_,
+            "ratio": ru / re_ if (stood > 0 and events > under) else float("nan"),
+            "share_under": under / events if events > 0 else float("nan"),
+            "occupied": stood / (p.N * (T - burn_in))}
+
+
 def entropy_account(series, p, initial_total, initial_held, burn_in=BURN_IN):
     """The ledger of one run read as an entropy account over ticks burn_in .. T-1. `series` is a run's series, `initial_total` and
     `initial_held` the quanta in the world and in the loops' holdings before the first tick.

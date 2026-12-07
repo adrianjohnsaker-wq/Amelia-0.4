@@ -1,0 +1,81 @@
+running 4 values of lam x 100 seeds x 3 arms ...
+done in 735 s
+DEVELOPMENT ONLY. Test F1, the feedback: 100 seeds (700101-700200), T = 6000, burn-in 1000, lam in [0.0, 0.05, 0.1, 0.2] (735 s)
+
+descriptive: means over seeds (window = ticks 1000..5999)
+    arm  lam     sigma    stock    omega     tau     life  alive T     loops | links/lt births/lt  conn/lt  capture |   r_under    r_else share/occ omega_b
+    R    0.00   42.016    734.7   0.0579   17.49   5212.4     0.72     13.67 |  0.00080  0.00052  0.00108    0.459 |   0.05723   0.04340     1.224  0.0680
+    R    0.05   42.013    682.2   0.0620   16.24   5089.1     0.66     12.95 |  0.00084  0.00058  0.00113    0.434 |   0.05715   0.04365     1.221  0.0755
+    R    0.10   42.007    651.9   0.0649   15.52   4735.4     0.58     11.94 |  0.00081  0.00055  0.00120    0.401 |   0.05762   0.04369     1.231  0.0793
+    R    0.20   42.014    629.4   0.0671   14.98   4709.6     0.57     11.63 |  0.00078  0.00055  0.00118    0.390 |   0.05705   0.04376     1.219  0.0837
+    S    0.00   42.023    685.7   0.0618   16.32   4808.1     0.57      9.86 |  0.00088  0.00064  0.00122    0.331 |   0.04664   0.04677     0.997  0.0680
+    S    0.05   42.018    644.8   0.0655   15.35   4688.3     0.53      8.97 |  0.00087  0.00062  0.00127    0.301 |   0.04779   0.04651     1.022  0.0723
+    S    0.10   42.016    640.1   0.0660   15.23   4667.4     0.50      9.19 |  0.00096  0.00071  0.00134    0.308 |   0.04697   0.04670     1.004  0.0746
+    S    0.20   42.012    620.9   0.0680   14.78   4505.2     0.47      8.52 |  0.00090  0.00066  0.00135    0.286 |   0.04885   0.04659     1.045  0.0764
+/home/user/Amelia-0.4/experiments/flow1/dev/extras/feedback_test.py:154: RuntimeWarning: Mean of empty slice
+  nm = lambda f: float(np.nanmean([f(r) for r in rs]))                       # noqa: E731
+    N    0.00   42.000    488.3   0.0860   11.63    116.0     0.00      0.00 |      nan      nan  0.00000    0.000 |       nan   0.04677       nan  0.0680
+    N    0.05   42.000    488.3   0.0860   11.63    116.0     0.00      0.00 |      nan      nan  0.00000    0.000 |       nan   0.04677       nan  0.0680
+    N    0.10   42.000    488.3   0.0860   11.63    116.0     0.00      0.00 |      nan      nan  0.00000    0.000 |       nan   0.04677       nan  0.0680
+    N    0.20   42.000    488.3   0.0860   11.63    116.0     0.00      0.00 |      nan      nan  0.00000    0.000 |       nan   0.04677       nan  0.0680
+    (links/lt, births/lt, conn/lt: per loop-tick; r_under / r_else: breakdowns per cell-tick under a loop / without one; share/occ: the share of
+     events under loops over the share of cells with a loop; omega_b: the circulation speed of the world's own bound form)
+
+F1.1  the coupling speeds the circulation (omega(lam) - omega(0), paired by seed; predicted positive)
+    R omega(0.05) - omega(0)                             n=100    +0.00419 (SE 0.00086)  one-sided p=1e-05    two-sided p=1.5e-05  supported          (80% power at about 0.00214)
+    R omega(0.10) - omega(0)                             n=100    +0.00703 (SE 0.00088)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00220)
+    R omega(0.20) - omega(0)                             n=100    +0.00927 (SE 0.00077)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00193)
+    R omega(0.20) - omega(0.05)                          n=100    +0.00508 (SE 0.00071)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00177)
+    S omega(0.05) - omega(0)                             n=100    +0.00369 (SE 0.00074)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00185)
+    S omega(0.10) - omega(0)                             n=100    +0.00413 (SE 0.00072)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00180)
+    S omega(0.20) - omega(0)                             n=100    +0.00612 (SE 0.00073)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00182)
+    S omega(0.20) - omega(0.05)                          n=100    +0.00243 (SE 0.00063)  one-sided p=0.00011  two-sided p=0.00026  supported          (80% power at about 0.00157)
+    N omega(0.05) - omega(0) in the 100 seeds with no loop standing after the burn-in at either: largest |difference| 0 (must be 0); other seeds: 0
+    N omega(0.10) - omega(0) in the 100 seeds with no loop standing after the burn-in at either: largest |difference| 0 (must be 0); other seeds: 0
+    N omega(0.20) - omega(0) in the 100 seeds with no loop standing after the burn-in at either: largest |difference| 0 (must be 0); other seeds: 0
+
+F1.2  in arm R a loop's own dissolution is its opportunity (lam = 0.20 minus 0; predicted positive; the other lam descriptive)
+    R connections per loop-tick (0.05) - (0)             n=100    +0.00005 (SE 0.00006)  two-sided p=0.45     (descriptive)
+    R connections per loop-tick (0.10) - (0)             n=100    +0.00012 (SE 0.00007)  two-sided p=0.0935   (descriptive)
+    R connections per loop-tick (0.20) - (0)             n=100    +0.00009 (SE 0.00007)  one-sided p=0.0835   two-sided p=0.167    not distinguished  (80% power at about 0.00017)
+    R links per loop-tick (0.05) - (0)                   n=97     +0.00004 (SE 0.00005)  two-sided p=0.412    (descriptive)
+    R links per loop-tick (0.10) - (0)                   n=94     -0.00002 (SE 0.00007)  two-sided p=0.756    (descriptive)
+    R links per loop-tick (0.20) - (0)                   n=96     +0.00000 (SE 0.00006)  one-sided p=0.487    two-sided p=0.98     not distinguished  (80% power at about 0.00016)
+    R births per loop-tick (0.05) - (0)                  n=97     +0.00006 (SE 0.00004)  two-sided p=0.125    (descriptive)
+    R births per loop-tick (0.10) - (0)                  n=94     +0.00001 (SE 0.00004)  two-sided p=0.827    (descriptive)
+    R births per loop-tick (0.20) - (0)                  n=96     +0.00003 (SE 0.00005)  one-sided p=0.283    two-sided p=0.57     not distinguished  (80% power at about 0.00013)
+
+F1.3  in arm R survival rises with lam (lifetime, censored at T; predicted positive)
+    R lifetime(0.05) - (0)                               n=100  -123.22000 (SE 207.12134)  two-sided p=0.556    (descriptive)
+    R lifetime(0.10) - (0)                               n=100  -476.94000 (SE 243.61445)  two-sided p=0.0527   (descriptive)
+    R lifetime(0.20) - (0)                               n=100  -502.82000 (SE 226.10060)  one-sided p=0.986    two-sided p=0.028    CONTRADICTED       (80% power at about 562.99050)
+    (R - S)(0.20) - (R - S)(0) on lifetime               n=100  -199.91000 (SE 303.05957)  one-sided p=0.745    two-sided p=0.511    not distinguished  (80% power at about 754.61833)
+
+F1.4  the speed reading against the territory reading: the same contrasts in arm S (lam = 0.20 minus 0; the speed reading predicts positive)
+    S connections per loop-tick (0.20) - (0)             n=100    +0.00013 (SE 0.00006)  one-sided p=0.0111   two-sided p=0.022    supported          (80% power at about 0.00014)
+    S links per loop-tick (0.20) - (0)                   n=93     +0.00001 (SE 0.00007)  one-sided p=0.462    two-sided p=0.926    not distinguished  (80% power at about 0.00017)
+    S births per loop-tick (0.20) - (0)                  n=93     -0.00000 (SE 0.00005)  one-sided p=0.509    two-sided p=0.979    not distinguished  (80% power at about 0.00013)
+    S lifetime (0.20) - (0)                              n=100  -302.91000 (SE 233.28653)  one-sided p=0.902    two-sided p=0.196    not distinguished  (80% power at about 580.88345)
+
+F1.5  the loop of collapse: after a cull at tick 5000, [cull - none] of links and births per loop-tick, lam = 0.20 minus 0 (arm R predicted positive; S a comparator)
+    R links  lam 0.00: [cull - none] per loop-tick, mean over 77 seeds with both: +0.00071
+    R links  lam 0.05: [cull - none] per loop-tick, mean over 70 seeds with both: +0.00086
+    R links  lam 0.10: [cull - none] per loop-tick, mean over 62 seeds with both: +0.00090
+    R links  lam 0.20: [cull - none] per loop-tick, mean over 61 seeds with both: +0.00071
+    R [cull - none] links per loop-tick: (0.20) - (0)    n=48     +0.00018 (SE 0.00014)  one-sided p=0.107    two-sided p=0.214    not distinguished  (80% power at about 0.00036)
+    R births lam 0.00: [cull - none] per loop-tick, mean over 77 seeds with both: +0.00045
+    R births lam 0.05: [cull - none] per loop-tick, mean over 70 seeds with both: +0.00054
+    R births lam 0.10: [cull - none] per loop-tick, mean over 62 seeds with both: +0.00055
+    R births lam 0.20: [cull - none] per loop-tick, mean over 61 seeds with both: +0.00042
+    R [cull - none] births per loop-tick: (0.20) - (0)   n=48     +0.00008 (SE 0.00010)  one-sided p=0.204    two-sided p=0.405    not distinguished  (80% power at about 0.00025)
+    S links  lam 0.00: [cull - none] per loop-tick, mean over 62 seeds with both: +0.00051
+    S links  lam 0.05: [cull - none] per loop-tick, mean over 61 seeds with both: +0.00071
+    S links  lam 0.10: [cull - none] per loop-tick, mean over 59 seeds with both: +0.00060
+    S links  lam 0.20: [cull - none] per loop-tick, mean over 58 seeds with both: +0.00080
+    S [cull - none] links per loop-tick: (0.20) - (0)    n=37     +0.00014 (SE 0.00013)  two-sided p=0.306    (descriptive)
+    S births lam 0.00: [cull - none] per loop-tick, mean over 62 seeds with both: +0.00035
+    S births lam 0.05: [cull - none] per loop-tick, mean over 61 seeds with both: +0.00047
+    S births lam 0.10: [cull - none] per loop-tick, mean over 59 seeds with both: +0.00042
+    S births lam 0.20: [cull - none] per loop-tick, mean over 58 seeds with both: +0.00054
+    S [cull - none] births per loop-tick: (0.20) - (0)   n=37     +0.00009 (SE 0.00010)  two-sided p=0.407    (descriptive)
+EXIT 0
