@@ -1,5 +1,5 @@
-Protocol v1.7
-Preregistration SHA-256: 96796826f223562f28c9f070930db4e69574ae9b7ec1b089068410e6676be0fe
-Branch 2 fresh confirmatory acquisition: five fixed source texts, sequential Wikipedia mainspace sampling to 120,000 eligible tokens, and registered AQ analyses.
-Amendments 6–7 document source gzip decoding and Wikimedia-compliant identification/retry handling before any complete corpus or outcome was produced.
-No text, tokenization, sampling target, random-letter control, test, or statistical rule has changed.
+Protocol v1.8
+Preregistration SHA-256: 5131ca24c6c9eb96cddb63b097bdc925d7c67bdb7ae06944b526f73b59f5e72c
+Branch 2 fresh confirmatory acquisition: five fixed theory-laden texts, complete random Wikipedia mainspace revisions to 120,000 eligible tokens, and registered AQ analyses.
+Amendment 8 corrects full-article retrieval and deterministic Wikitext parsing after v1.7's 56,042-token API extraction failure.
+No pages or text from failed runs are reused; the sample, exclusions, random-letter control, and statistical rules remain frozen.

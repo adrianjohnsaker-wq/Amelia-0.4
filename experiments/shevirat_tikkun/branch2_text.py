@@ -18,6 +18,7 @@ import unicodedata
 import zipfile
 import io
 from email.utils import parsedate_to_datetime
+import mwparserfromhell
 from collections import Counter
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -179,6 +180,11 @@ def corpus_tokens(text: str) -> list[str]:
     return TOKEN_RE.findall(normalized)
 
 
+def wikipedia_wikitext_to_text(wikitext: str) -> str:
+    """Convert a revision's full Wikitext to visible text using the pinned parser."""
+    return str(mwparserfromhell.parse(wikitext).strip_code(normalize=True, collapse=True))
+
+
 def aq_value(token: str) -> int:
     return sum(CHAR_VALUES[ch] for ch in token if ch in CHAR_VALUES)
 
@@ -267,23 +273,33 @@ def get_wikipedia(target_tokens: int, raw_root: Path) -> tuple[list[dict], list[
     batch = 0
     while total < target_tokens and batch < 400:
         batch += 1
-        params = {"action": "query", "generator": "random", "grnnamespace": "0", "grnlimit": "10",
-                  "prop": "extracts|revisions", "explaintext": "1", "exchars": "6000",
-                  "rvprop": "ids", "format": "json", "formatversion": "2", "maxlag": "5"}
+        params = {"action": "query", "generator": "random", "grnnamespace": "0", "grnfilterredir": "nonredirects", "grnlimit": "10",
+                  "prop": "revisions", "rvlimit": "1", "rvprop": "ids|content", "rvslots": "main",
+                  "format": "json", "formatversion": "2", "maxlag": "5"}
         url = "https://en.wikipedia.org/w/api.php?" + urlencode(params)
         payload = url_fetch(url)
         raw_path = raw_root / "wikipedia_api" / f"batch-{batch:04d}.json"
         raw_path.parent.mkdir(parents=True, exist_ok=True); raw_path.write_bytes(payload)
         raw_manifest.append({"source": "en.wikipedia.org", "url": url, "path": str(raw_path.relative_to(raw_root)), "sha256": sha256_bytes(payload), "bytes": len(payload), "kind": "api_response"})
         data = json.loads(payload)
+        if "error" in data:
+            raise RuntimeError(f"Wikipedia API returned an error in batch {batch}: {json.dumps(data['error'], ensure_ascii=False)}")
+        if data.get("warnings"):
+            raise RuntimeError(f"Wikipedia API returned request warnings in batch {batch}: {json.dumps(data['warnings'], ensure_ascii=False)}")
         for page in data.get("query", {}).get("pages", []):
             pageid = int(page.get("pageid", -1))
             title = str(page.get("title", ""))
             if pageid < 0 or pageid in seen or any(term in title.lower() for term in TITLE_EXCLUSIONS):
                 continue
             seen.add(pageid)
-            revision = page.get("revisions", [{}])[0].get("revid")
-            text = str(page.get("extract", ""))
+            revisions = page.get("revisions", [])
+            if not revisions:
+                continue
+            revision = revisions[0].get("revid")
+            wikitext = revisions[0].get("slots", {}).get("main", {}).get("content", "")
+            if not revision or not wikitext:
+                continue
+            text = wikipedia_wikitext_to_text(str(wikitext))
             words = corpus_tokens(text)
             if not words: continue
             remaining = target_tokens - total
@@ -528,6 +544,7 @@ def main() -> None:
                                 "The Base-36 digital root of alphabetic tokens is equivalent modulo 9 to A=1 through Z=26.",
                                 "The digit-name permutation is an exchangeability model, not a cosmic probability."],
         "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
+        "mwparserfromhell": mwparserfromhell.__version__,
         "input_sha256": {"script": sha256_file(Path(__file__)),
                          "preregistration": sha256_file(Path(__file__).with_name("PREREGISTRATION.md")) if Path(__file__).with_name("PREREGISTRATION.md").exists() else None},
     }
