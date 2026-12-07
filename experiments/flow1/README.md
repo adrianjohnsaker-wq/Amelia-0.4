@@ -24,8 +24,8 @@ loop, link, assemblage, site and heat.
 ## Run it
 
 ```
-python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py test_flow1_probe.py    # 204 tests, about 50 s
-python3 mutation_check.py                                                  # 211 planted bugs against the suite, about 14 minutes
+python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py test_flow1_probe.py    # 294 tests, about 100 s
+python3 mutation_check.py                                                  # 337 planted bugs against the suite (an argument selects a group: "trait: "; the time of a full run is given under "Test strength")
 # the second version
 python3 flow1_probe.py select --out dev/frozen_params.json                 # the pre-declared rule SR-1 on the selection seeds (4 minutes)
 python3 flow1_probe.py primary --out dev/primary.json                      # the frozen setting on 200 check seeds, four arms, the fixed battery (about 8 minutes)
@@ -47,6 +47,13 @@ python3 dev/extras/size_match_vi.py dev/primary_p2_setting.json            # R m
 python3 dev/extras/entropy_retest.py                                       # the retest: 5 settings x 100 seeds x 3 arms, the entropy account of every run (about 7 minutes)
 python3 dev/extras/collapse_opportunities.py                               # probe C1: links and births per loop-tick after a collapse, arms R and S (about 4 minutes)
 python3 dev/extras/entropy_retest.py --report-only                         # the same reports from the stored files in dev/ (the other script takes the same flag)
+# the approved proposals of 7 December 2026 (loop-mediated dissolution, recurrence with difference, the entropy account in the primary report, the word)
+python3 dev/extras/feedback_test.py                                        # test F1: lam in {0, 0.05, 0.10, 0.20}, arms R, S and N, 100 seeds (12 minutes)
+python3 flow1_probe.py primary --frozen dev/frozen_params.json --calibration dev/calibration_p2_setting.json --out dev/primary_p2_setting_v4.json   # the primary run again, with the entropy account in each row (format 4; 17 minutes)
+python3 flow1_probe.py primary --frozen dev/frozen_p1.json --calibration dev/calibration_p1_setting.json --out dev/primary_p1_setting_v4.json       # the same at the SR-2 setting (31 minutes)
+python3 dev/extras/trait_balance.py                                        # exploration of the two traits, part A: 14 configurations x 40 seeds (13 minutes)
+python3 dev/extras/trait_difference.py                                     # exploration, part B: the kinds of birth with the difference made large, three starts (12 minutes)
+python3 dev/extras/recurrence_test.py                                      # test H1: copy, one parent and several, 200 seeds, three batteries of shocks (about an hour)
 # the first version's sweeps (the files in dev/ were written by these; S in them is the permutation arm, shown as P)
 python3 flow1_probe.py sweep E --seeds 32 --T 6000 --window 1000 --out dev/confirm_E.json
 python3 flow1_probe.py show dev/sweep_A.json                               # alive counts, loops, uptake per setting and arm
@@ -65,15 +72,15 @@ and `dev/primary.json` (primary development run).
 
 | File | What it is |
 |---|---|
-| `flow1_model.py` | The model. Integer energy quanta, so the accounts balance exactly. The tick order is in its docstring. Geography, cascade, the four arms, and forks (`World.fork`, `run_forks`) for the viability index. |
-| `flow1_measures.py` | Lifetime, the paired sign-flip test, the viability index and its classes, substrate descriptors for the selection rule, first differences and the G5 gate, dependence (lagged information against 20 circular shifts), and, from the amendments, the entropy account: the circulation of the substrate (`circulation`) and the account of a run (`entropy_account`, `run_account`: dissipation per tick, the stock not yet dissipated, the speed of circulation, the time a quantum stays, the throughput of loops, their share of the dissipation, and the capture of what is supplied). The first version's macro-states, reachable states, capture index and classes are kept as diagnostics. Proposes thresholds; sets none. |
-| `test_flow1.py` | G0–G4, one hand-checked test per mechanism, bit-for-bit reproduction of the first version at `geo = 0`, geography, S at uniform sites, the forks and perturbations, and the doses of the third version (137 tests). |
-| `test_flow1_measures.py` | The measures on cases with known answers, including viability controls, the G5 gate, Holm's correction and the entropy account of the amendments (circulation of the substrate; the account of a run) (35 tests). |
-| `test_flow1_probe.py` | The probe's decisions: the three SR-1 steps including the tie-break, the frozen-setting and seed refusals, relabelling of old files, the G5 series rule, and the primary run end to end on a tiny case; the third version's SR-2 and SR-3 (the nearest dose, its flag and the stop, `calibrate --from`), the family report, the refusals to overwrite evidence, and the report's note on loop counts (32 tests). |
-| `mutation_check.py` | Plants 211 deliberate bugs one at a time in a scratch copy of the model, the measures or the probe, and runs the tests on each. |
+| `flow1_model.py` | The model. Integer energy quanta, so the accounts balance exactly. The tick order is in its docstring. Geography, cascade, the four arms, and forks (`World.fork`, `run_forks`) for the viability index. From the approved proposals of 7 December: `lam`, a loop raising the breakdown probability of the cell it stands on (a world that recomputes its form levels and breakdowns from the random numbers its substrate stored), and heritable traits (`traits`, `birth_kind`: exact copy, variation from one parent, variation from several). Both are off by default and then the model is the earlier one bit for bit. |
+| `flow1_measures.py` | Lifetime, the paired sign-flip test, the viability index and its classes, substrate descriptors for the selection rule, first differences and the G5 gate, dependence (lagged information against 20 circular shifts), and, from the amendments, the entropy account: the circulation of the substrate (`circulation`) and the account of a run (`entropy_account`, `run_account`: dissipation per tick, the stock not yet dissipated, the speed of circulation, the time a quantum stays, the throughput of loops, their share of the dissipation, and the capture of what is supplied), and `loop_dissolution` (breakdown of the cells under loops against the others, for a world whose loops feed back). The first version's macro-states, reachable states, capture index and classes are kept as diagnostics. Proposes thresholds; sets none. |
+| `test_flow1.py` | G0–G4, one hand-checked test per mechanism, bit-for-bit reproduction of the first version at `geo = 0`, geography, S at uniform sites, the forks and perturbations, and the doses of the third version; from the approved proposals of 7 December, the recomputing world and the feedback of loops (`lam`: 13 functions, 34 cases) and the heritable traits (25 functions, 48 cases: the neutral start, the three kinds of birth worked by hand, the founders, the trait log, forks, the accounts at every tick, the digest and the refusals) (219 tests). |
+| `test_flow1_measures.py` | The measures on cases with known answers, including viability controls, the G5 gate, Holm's correction and the entropy account of the amendments (circulation of the substrate; the account of a run) and the breakdown under loops (37 tests). |
+| `test_flow1_probe.py` | The probe's decisions: the three SR-1 steps including the tie-break, the frozen-setting and seed refusals, relabelling of old files, the G5 series rule, and the primary run end to end on a tiny case; the third version's SR-2 and SR-3 (the nearest dose, its flag and the stop, `calibrate --from`), the family report, the refusals to overwrite evidence, and the report's note on loop counts; from the approved proposals of 7 December, the entropy account in each row of a format-4 primary file, in the report and in the file that has none (38 tests). |
+| `mutation_check.py` | Plants 337 deliberate bugs one at a time in a scratch copy of the model, the measures or the probe, and runs the tests on each. |
 | `flow1_probe.py` | The development probe: the first version's sweeps and summaries, the second version's `select`, `primary`, `primary-report` and `g5gate`, and the third version's `select-p1`, `calibrate`, `calibration-report`, `family` and `primary --calibration`. |
-| `dev/*.json` | The development outputs cited below. `frozen_params.json` is the frozen setting with its evidence; `primary.json` is the primary development run; `geo_control.json`, `cascade_control.json` and `n_supply.json` are the data of the controls below. The third version adds `frozen_p1.json` (SR-2 and its evidence), `calibration_p2_setting_stopped.json` (the run that stopped under SR-3 as first declared, kept as evidence), `calibration_p2_setting.json` and `calibration_p1_setting.json` (the doses, with the runs they rest on), and `primary_p2_setting.json` and `primary_p1_setting.json` (the primary runs at the two settings). `primary.json` is unchanged. |
-| `dev/extras/` | Five small descriptive scripts run after the primary runs, each with its printed output beside it (`*_output.txt`): `geo_control.py`, `cascade_control.py` and `n_supply.py` state their question and, where there is one, their prediction in the docstring before they were run; `where_loops_sit.py` is a plain description; `verify_against_second_version.py` is a check (the third version's run at the SR-1 setting against `dev/primary.json`); `size_match_vi.py` (third version) asks whether R's higher viability index than S's is a matter of the number of loops at the fork tick, and says in its docstring that no prediction preceded it. They are outside the pre-declared analysis and are not covered by the tests. |
+| `dev/*.json` | The development outputs cited below. `frozen_params.json` is the frozen setting with its evidence; `primary.json` is the primary development run; `geo_control.json`, `cascade_control.json` and `n_supply.json` are the data of the controls below. The third version adds `frozen_p1.json` (SR-2 and its evidence), `calibration_p2_setting_stopped.json` (the run that stopped under SR-3 as first declared, kept as evidence), `calibration_p2_setting.json` and `calibration_p1_setting.json` (the doses, with the runs they rest on), and `primary_p2_setting.json` and `primary_p1_setting.json` (the primary runs at the two settings). `primary.json` is unchanged. The amendments of 7 December add `entropy_retest.json` and `collapse_opportunities.json`, and the approved proposals add `primary_p2_setting_v4.json` and `primary_p1_setting_v4.json` (the same two primary runs, on their own seeds, with the entropy account in each row: every field of the earlier files is identical), `feedback_test.json` (test F1), `trait_balance.json` (the exploration of the traits) and `recurrence_test.json` (test H1). |
+| `dev/extras/` | Small scripts run after the primary runs, each with its printed output beside it (`*_output.txt`): `geo_control.py`, `cascade_control.py` and `n_supply.py` state their question and, where there is one, their prediction in the docstring before they were run; `where_loops_sit.py` is a plain description; `verify_against_second_version.py` is a check (the third version's run at the SR-1 setting against `dev/primary.json`); `size_match_vi.py` (third version) asks whether R's higher viability index than S's is a matter of the number of loops at the fork tick, and says in its docstring that no prediction preceded it. The first six are outside the pre-declared analysis and are not covered by the tests. The amendments of 7 December add `entropy_retest.py` and `collapse_opportunities.py` (the retest and probe C1, below) and, from the approved proposals, `feedback_test.py` (test F1), `trait_balance.py` (the exploration of the two traits) and `recurrence_test.py` (test H1). Each of these states its question in its docstring, and the predictions were written into the design note before the run they govern. The reports of the two format-4 re-runs sit here too (`primary_p2_setting_v4_report.txt`, `primary_p1_setting_v4_report.txt`). The models and measures these scripts use are covered by the tests; the scripts are not. |
 
 ## The model in brief
 
@@ -707,13 +714,14 @@ predictions before any arm of it was run. What was built and run here:
   A link formed is not a *positive connection* (persistence and enlarged reachable states while viable are not measured here), and nothing
   here measures intelligence.
 
-What the amendments leave unbuilt, and why: loops cannot change the substrate in this engine (the form levels and the breakdowns are
-computed once per seed, before any arm, and loops have `body_q = 0`), so **the speed of dissolution can reach a loop only as the timing
-and clustering of a supply whose amount the influx fixes**. The retest finds that inert within its power. The amended claim that the speed
-matters beyond the amount, and the positive feedback of collapse, need a path from loops to the substrate (proposal 1 in the note:
-a loop raises the breakdown probability at its own cell by λ, default 0). Recurrence with difference and several parents (proposal 2)
-needs a heritable trait vector and an inheritance stream of its own (default off, so existing runs stay bit for bit as they are). Neither
-is built; both are put to the operator in the note, with what each would cost.
+What the amendments left unbuilt at that point, and why: loops could not change the substrate in this engine (the form levels and the
+breakdowns are computed once per seed, before any arm, and loops have `body_q = 0`), so **the speed of dissolution could reach a loop
+only as the timing and clustering of a supply whose amount the influx fixes**. The retest finds that inert within its power. The amended
+claim that the speed matters beyond the amount, and the positive feedback of collapse, needed a path from loops to the substrate
+(proposal 1 in the note: a loop raises the breakdown probability at its own cell by λ, default 0). Recurrence with difference and
+several parents (proposal 2) needed a heritable trait vector and an inheritance stream of its own (default off, so existing runs stay
+bit for bit as they are). Both were put to the operator in the note, with what each would cost; the operator approved them, with the
+entropy account in the primary report and the wording *connections*, on 7 December, and all are built (next section).
 
 Limits of the amendments' runs (for the operator):
 
@@ -727,6 +735,78 @@ Limits of the amendments' runs (for the operator):
 4. **The b values of B1 and B2** match the speed of A1 and A2 on the substrate (within 0.3%); they do not make the settings equal in
    anything else: a higher b also lowers the level at which forms break.
 5. Development seeds only; the predictions were mine, written down before the run so that it could disagree with them, and it did.
+
+## The approved proposals of 7 December 2026
+
+After the amendments the operator approved four proposals (the mode switch, the approval, and the four as recommended): (1) loop-mediated
+dissolution, (2) recurrence with difference, (3) the entropy account in the primary report, (4) the wording of intelligence. Development
+seeds only; nothing registered or sealed. Each rule and prediction was written into the design note (section "The approved proposals",
+under "Amendments of 7 December 2026") before the run it governs.
+
+- **Proposal 1, loop-mediated dissolution (revision R3).** `Params.lam` (default 0): a loop raises the breakdown probability of the cell it
+  stands on by `lam`. A world with `lam` above 0 recomputes the form levels and the breakdowns tick by tick from the random numbers its
+  substrate stored (`Draws`; `make_substrate(..., keep_draws=True)`, and automatically when `lam` > 0), so the arms and the values of
+  `lam` of one seed share their random numbers. At `lam` = 0 a recomputing world reproduces the precomputed substrate bit for bit (tested
+  for every arm, with births, cascade and geography; `online=True` makes a `lam` = 0 run record where its loops stood). Arm P is refused
+  when `lam` > 0 (it permutes events that then depend on the loops). `Run.substrate` is the substrate a run had; `loop_dissolution(sub)`
+  reads breakdown under loops against elsewhere. 13 tests (34 cases) and 39 planted bugs, all caught.
+- **Test F1** (`dev/extras/feedback_test.py`, output `dev/extras/feedback_test_output.txt`, data `dev/feedback_test.json`; the SR-1 setting,
+  100 seeds 700101–700200, `lam` in {0, 0.05, 0.10, 0.20}, arms R, S and N, forks at tick 5,000; 735 s). The conservation argument holds:
+  σ is 42.0 in every run, so `lam` changes the timing and the form of the supply, not its amount. **The coupling speeds the circulation**
+  (ω rises with `lam`: +0.0093 in R at 0.20, +16%, and +0.0061 in S, +10%, every contrast p ≤ 0.0003; the heat arm N, which has no loop
+  standing, does not move at all) **and does not buy the loops opportunity**: links and births per loop-tick do not change (R +0.00000
+  and +0.00003, p ≥ 0.57), connections per loop-tick rise by 8% in R (+0.00009, SE 0.00007, not distinguished) and by 11% in S
+  (+0.00013, one-sided p = 0.011). **Lifetime falls** with `lam` in R (−503 ticks at 0.20, SE 226, two-sided p = 0.028; the prediction that
+  survival rises is contradicted) and in S (−303, not distinguished), through more extinctions and not through smaller surviving
+  populations; the lift in links and births after a cull is not changed by the coupling (p ≥ 0.2). The reading declared in advance for
+  this pattern is *speed without opportunity*: the dissolution that loops cause speeds the circulation of entropy through the system and
+  costs the loops more than it gives them in this model. The limit of the test is that loops cannot move: collapse that frees a loop to go
+  elsewhere (a line of flight) cannot happen here, so "deterritorialization gives creative opportunities" is tested only as the
+  re-use of a place.
+- **Proposal 2, recurrence with difference (revision R4).** `Params.traits` (default False, and then the earlier model bit for bit, whatever
+  the other trait parameters say): each loop carries two traits in [0, 1], `early` (it divides when its store reaches 30 − round(14x), so
+  anywhere from 30 down to 16) and `linking` (a candidate pair links with probability 0.05 × (1 + 6 × the mean of the two loops' linking)).
+  A child's traits depend on `birth_kind`: `copy`, exactly its parent's (repetition without difference); `one`, its parent's with each trait
+  changed with probability `mu` by `mut_step` up or down and kept within [0, 1] (repetition with difference from one parent); `several`,
+  each trait taken from a loop chosen at random among those standing on the four cells next to the child's when the births step began (its
+  parent is one of them), then changed as in `one` (repetition with difference from several parents, in which the two traits of one child
+  may come from different loops). The draws come from an inheritance stream of its own, so the three kinds of one seed share the substrate,
+  the first loops and the numbers that decide whether, and which way, a trait changes; forks carry the traits. 25 test functions (48 cases)
+  and 67 planted bugs.
+- **Exploration of the traits** (development seeds 700201–700240, 40 runs per configuration; descriptive; both parts were run before H1 was
+  declared). Part A (`dev/extras/trait_balance.py`, output `dev/extras/trait_balance_output.txt`, data `dev/trait_balance.json`; 14
+  configurations, 772 s). The traits matter: the viability index runs from 0.548 to 0.750 over the nine monomorphic pairs of first loops.
+  One pair, early 1 and linking 0 (divide at a store of 16, link at the base rate), is within one standard error of the best on all five
+  outcomes (none, cull, starve, thin, shift): the shocks agree on what to carry, more births and little linking. So there is no trade-off
+  between the shocks in this trait space, and difference can pay only as a search, not as an insurance. A mixture is worth no more than the
+  mean of its parts (n = 9 and 19). At μ = 0.2 and step 0.1, populations from first loops with random traits are nearly clones by the fork
+  tick (variance of the traits 0.000, 0.003 and 0.017 in copy, one and several) and only about half the runs have a loop alive then, so the
+  contrasts between kinds had n of 11 to 14 and nothing was distinguished. Part B (`dev/extras/trait_difference.py`, output
+  `dev/extras/trait_difference_output.txt`, data `dev/trait_difference.json`; the same 40 seeds, 709 s) makes the difference large: first
+  loops with all traits 0, all 0.5 or random, and mutation weak (μ 0.2, step 0.1) or strong (μ 0.5, step 0.25). The strong setting gives a
+  variance of 0.026 to 0.055 in each trait at the fork tick in the kinds one and several, against 0.000 in copy; from first loops at 0 it
+  also raises the mean (early 0.45 to 0.50, linking 0.23 to 0.27), because a trait cannot go below 0, and that is a drift toward the better
+  value for early and away from it for linking. **No kind beats exact copy on the viability index from any start.** Several minus copy is
+  −0.056 (SE 0.041, n = 19), +0.020 (SE 0.050, n = 16) and +0.016 (SE 0.060, n = 8) from first loops at 0, at 0.5 and at random; one minus
+  copy is −0.034 (SE 0.047), +0.040 (SE 0.065) and −0.146 (SE 0.038, n = 12, p = 0.002, against difference). The three copy rows repeat part
+  A's in every seed. The setting of H1 (first loops at 0, μ 0.5, step 0.25) was fixed by a rule about the adequacy of the manipulation,
+  written before part B reported (the design note has the rule and the numbers).
+- **Test H1** (`dev/extras/recurrence_test.py`) is declared in the design note, with its setting, outcomes, contrasts and reading rules, before
+  any run on seeds 700301–700500 (the script as committed at `7530fb8`). Its result is added when the run has finished; until then this
+  entry is a placeholder and nothing is claimed.
+- **Proposal 3, the entropy account in the primary report.** `primary-report` prints, per arm, σ, the stock, ω, τ, the throughput of loops,
+  their share of the dissipation and the capture of the supply, with two-sided sign-flip contrasts R minus S and R minus P over the seeds
+  with a loop alive at T in both arms. The primary file is format 4 (a row holds its run's account over ticks 1,000–5,999 and the
+  circulation of its substrate; an older file reports "not recorded"). The two primary files of the third version were re-run at
+  format 4 on their own seeds (`dev/primary_p2_setting_v4.json`, 1,043 s; `dev/primary_p1_setting_v4.json`, 1,877 s; reports in
+  `dev/extras/primary_p2_setting_v4_report.txt` and `primary_p1_setting_v4_report.txt`): **every field of the format-3 files is identical in
+  all 800 and 600 rows**, and the account and the circulation are the only additions. At the SR-1 setting R takes 11 points more of the
+  free supply than S, passes 8 points more of the dissipation through its loops and circulates 5% more slowly (ω 0.0579 against 0.0616;
+  each p = 5e-06 over the 81 seeds with a loop alive at T in both arms); R against P differs in none of the three (p ≥ 0.72); at the SR-2
+  setting, where the supply is abundant, R and S are alike in all three (p ≥ 0.60). Reporting only: no run changed.
+- **Proposal 4, the word.** The measure that stands in for the accumulation of positive connections is called *connections* in any
+  write-up: links that stood at least 100 ticks, per loop-tick (`new_couplings`). Nothing here measures intelligence; self-prediction, which
+  was ticked earlier, waits.
 
 ## Decisions of the first version (section 7 of the note; taken 5 December on the operator's delegation; each reversible until registration)
 
