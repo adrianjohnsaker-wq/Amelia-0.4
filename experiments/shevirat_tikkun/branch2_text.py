@@ -273,8 +273,8 @@ def get_wikipedia(target_tokens: int, raw_root: Path) -> tuple[list[dict], list[
     batch = 0
     while total < target_tokens and batch < 400:
         batch += 1
-        params = {"action": "query", "generator": "random", "grnnamespace": "0", "grnfilterredir": "nonredirects", "grnlimit": "10",
-                  "prop": "revisions", "rvlimit": "1", "rvprop": "ids|content", "rvslots": "main",
+        params = {"action": "query", "generator": "random", "grnnamespace": "0", "grnfilterredir": "nonredirects", "grnlimit": "1",
+                  "prop": "revisions", "rvprop": "ids|content", "rvslots": "main",
                   "format": "json", "formatversion": "2", "maxlag": "5"}
         url = "https://en.wikipedia.org/w/api.php?" + urlencode(params)
         payload = url_fetch(url)
@@ -527,7 +527,7 @@ def main() -> None:
                 writer.writerow({"corpus": corpus, **{k: d[k] for k in ("doc_id", "source", "n_tokens", "url")},
                                  "zone_counts": json.dumps(d["zone_counts"])})
     summary = {
-        "branch": 2, "protocol_version": "1.7", "confirmatory": True,
+        "branch": 2, "protocol_version": "1.9", "confirmatory": True,
         "retrieved_at_utc": RETRIEVED,
         "counts": {"theory_laden_tokens": int(kh_hist.sum()), "general_encyclopedia_tokens": int(wiki_hist.sum()),
                    "random_strings": int(rand_hist.sum()), "theory_laden_documents": len(kh_docs),
