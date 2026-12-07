@@ -32,6 +32,8 @@ This file maps each point of the overview review, and the two requested addition
 - **Abstract, shuffle novelty.** "About 0.0005" is replaced by the range 0.0004 to 0.0006, from the five comparisons above.
 - **Abstract, study count.** "Seven pre-registered studies" is replaced by "seven numbered registers (nine sealed registrations, counting the three R1 tests)". The index lists nine sealed registrations.
 - **§5.6, R5 viability reference.** Corrected as in row 2.
+- **§5.3, viability range.** The sentence on viable output after the first grid step now reads "between 0.455 and 0.460", matching Table 5 (0.4597 at β = 0.05 rounds to 0.460).
+- **Table 5 layout.** Numeric columns widened in the Word build so that values do not wrap.
 
 ## Open items (need the authors)
 
