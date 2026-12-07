@@ -1712,6 +1712,12 @@ def test_the_move_step_draws_from_its_own_stream_and_the_same_amount_every_tick_
     loops, inh, mv = _state(w.rng), _state(w.inh_rng), _state(w.mv_rng)
     assert w._moves() == 1
     assert _state(w.rng) == loops and _state(w.inh_rng) == inh and _state(w.mv_rng) != mv
+    # several loops move at once: the order they go in is drawn from the move stream as well, and the other two streams do not notice
+    w = _mobile_world(seed=5)
+    w.reset_loops({cell(1, 1): 5, cell(3, 3): 6, cell(5, 5): 7}, {cell(c[0], c[1]): (0.1, 0.2, 1.0) for c in ((1, 1), (3, 3), (5, 5))})
+    loops, inh, mv = _state(w.rng), _state(w.inh_rng), _state(w.mv_rng)
+    assert w._moves() == 3
+    assert _state(w.rng) == loops and _state(w.inh_rng) == inh and _state(w.mv_rng) != mv
     # a world in which nobody can move uses the same numbers of the stream every tick: one uniform number per cell
     a, b = _mobile_world(seed=5), _mobile_world(seed=5)
     a.reset_loops({cell(3, 3): 5}, {cell(3, 3): (0.0, 0.0, 0.0)})
@@ -1755,6 +1761,8 @@ def test_a_fork_of_a_mobile_world_continues_it_exactly_and_a_replicate_has_a_mov
             assert _state(f.mv_rng) not in (_state(f.rng), _state(f.inh_rng))                    # and it is none of the other two streams of the fork
     assert _state(w.mv_rng) not in (_state(w.rng), _state(w.inh_rng))
     assert len({repr(v) for v in streams.values()}) == len(streams) and _state(w.mv_rng) not in streams.values()
+    w.step()
+    assert _state(w.fork("none", 0).mv_rng) != streams[("none", 0)]                              # the tick the fork is made at is part of its stream
 
 
 def test_the_moving_trait_is_handed_on_like_the_other_two_and_stays_between_0_and_1():
