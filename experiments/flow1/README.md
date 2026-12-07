@@ -911,7 +911,7 @@ under "Amendments of 7 December 2026") before the run it governs.
   next test on new seeds (about 400 for 80% power at the size seen), not a result of this one.
 - **Test H2a, test H1 from the middle** (`dev/extras/recurrence_test.py --variant=h2a`; output `dev/extras/recurrence_test_h2a_output.txt`,
   data `dev/recurrence_test_h2a.json`; 200 seeds 701001–701200, kinds copy, one and several, first loops with both traits at 0.5, μ 0.5,
-  step 0.25, forks at tick 5,000 in the batteries of H1; 9,943 s on four workers shared with a mutation check; run from the snapshot of
+  step 0.25, forks at tick 5,000 in the batteries of H1; 9,943 s on four workers shared with other runs (part C, F2 and the mutation checks); run from the snapshot of
   `d417803`; declared in the design note before any run). The reading by H1's rules, printed by the script: **nothing seen**; the reading
   predicted, search and not insurance, was not reached. H2a.1 is not distinguished (several minus copy on the viability index −0.0375, SE
   0.0246, 50 pairs, two-sided p = 0.141; one parent minus copy −0.0457, SE 0.0253, 52 pairs; the corner's were −0.086 and −0.104). H2a.2
