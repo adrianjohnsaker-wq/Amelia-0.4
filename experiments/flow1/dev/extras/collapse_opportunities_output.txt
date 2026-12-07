@@ -1,0 +1,35 @@
+DEVELOPMENT ONLY. Probe C1: links and births per loop-tick in the 1,000 ticks after a collapse at tick 5000 (setting SR-1 (A1), seeds 700831-700930, default strengths, 4 replicates; 207 s)
+
+arm R: 77 of 100 runs have a loop alive at the fork tick (median 17 loops there)
+    kind     seeds links/loop-tick births/loop-tick   loop-ticks     links    births alive at T
+    none        77        0.00083          0.00056      15547.8     11.83      8.06      0.951
+    cull        77        0.00146          0.00096      16546.3     23.72     15.52      0.958
+    starve      77        0.00104          0.00071      15040.2     14.71      9.93      0.932
+    thin        77        0.00050          0.00037        833.1      0.61      0.56      0.058
+    shift       77        0.00125          0.00094       8490.9     12.71      9.60      0.688
+    collapse minus the undisturbed fork, paired by seed (seeds with a rate in both):
+      cull    links   n=77    +0.00064 (SE 0.00008)  one-sided p=5e-06     two-sided p=5e-06     supported
+      cull    births  n=77    +0.00040 (SE 0.00005)  one-sided p=5e-06     two-sided p=5e-06     supported
+      starve  links   n=77    +0.00021 (SE 0.00006)  one-sided p=0.000405  two-sided p=0.000825  (comparator)
+      starve  births  n=77    +0.00015 (SE 0.00004)  one-sided p=0.000195  two-sided p=0.000415  (comparator)
+      thin    links   n=77    -0.00033 (SE 0.00010)  one-sided p=1         two-sided p=0.000925  (comparator)
+      thin    births  n=77    -0.00019 (SE 0.00007)  one-sided p=0.995     two-sided p=0.01      (comparator)
+      shift   links   n=77    +0.00042 (SE 0.00008)  one-sided p=5e-06     two-sided p=5e-06     supported
+      shift   births  n=77    +0.00038 (SE 0.00007)  one-sided p=5e-06     two-sided p=5e-06     supported
+
+arm S: 68 of 100 runs have a loop alive at the fork tick (median 11 loops there)
+    kind     seeds links/loop-tick births/loop-tick   loop-ticks     links    births alive at T
+    none        68        0.00082          0.00061      10438.3      8.27      6.11      0.816
+    cull        68        0.00160          0.00112      11720.7     18.18     12.89      0.893
+    starve      68        0.00097          0.00071      10249.5      9.85      7.27      0.882
+    thin        68        0.00025          0.00010        477.9      0.13      0.06      0.000
+    shift       68        0.00084          0.00063      10705.6      8.58      6.36      0.853
+    collapse minus the undisturbed fork, paired by seed (seeds with a rate in both):
+      cull    links   n=68    +0.00077 (SE 0.00007)  one-sided p=5e-06     two-sided p=5e-06     supported
+      cull    births  n=68    +0.00052 (SE 0.00005)  one-sided p=5e-06     two-sided p=5e-06     supported
+      starve  links   n=68    +0.00014 (SE 0.00007)  one-sided p=0.0279    two-sided p=0.0557    (comparator)
+      starve  births  n=68    +0.00011 (SE 0.00006)  one-sided p=0.0316    two-sided p=0.0641    (comparator)
+      thin    links   n=68    -0.00057 (SE 0.00010)  one-sided p=1         two-sided p=5e-06     (comparator)
+      thin    births  n=68    -0.00051 (SE 0.00005)  one-sided p=1         two-sided p=5e-06     (comparator)
+      shift   links   n=68    +0.00002 (SE 0.00007)  one-sided p=0.386     two-sided p=0.773     not distinguished
+      shift   births  n=68    +0.00002 (SE 0.00005)  one-sided p=0.343     two-sided p=0.687     not distinguished

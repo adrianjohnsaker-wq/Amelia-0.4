@@ -5,7 +5,7 @@ Each mutant is a small change to flow1_model.py, flow1_measures.py or flow1_prob
 passes. A mutant marked equivalent changes the code without changing any property the suite can state (see its note); it is expected
 to survive.
 
-    python3 mutation_check.py            # about ten minutes on four cores
+    python3 mutation_check.py            # about fourteen minutes on four cores
     python3 mutation_check.py "stream" "tick late"     # only the mutants whose names contain one of these
 
 Model mutants are run against test_flow1.py and test_flow1_measures.py (the viability controls exercise the forks); measures mutants
@@ -149,6 +149,36 @@ MUTANTS = [
     (MEASURES, "G5 evaluated on too few series", "    if len(usable) < n:\n", "    if len(usable) < n - 2:\n", ""),
     (MEASURES, "G5 plants nothing", '    for label, strength in (("noise", 0.0), ("planted", q)):\n', '    for label, strength in (("noise", 0.0), ("planted", 0.0)):\n', ""),
     (MEASURES, "differences taken on levels", "    y = np.diff(total_store[-window - 1:])\n", "    y = total_store[-window:]\n", ""),
+    # ---- the entropy account (the amendments of 7 December 2026)
+    (MEASURES, "circulation reads the stock from the first tick", "    stock = float(sub.bound_cells[burn_in:].mean())\n", "    stock = float(sub.bound_cells.mean())\n", ""),
+    (MEASURES, "circulation counts the burn-in as freed", "    freed = float((np.diff(sub.ev_ptr)[burn_in:] * p.e).mean())\n", "    freed = float((np.diff(sub.ev_ptr) * p.e).mean())\n", ""),
+    (MEASURES, "circulation forgets e", "    freed = float((np.diff(sub.ev_ptr)[burn_in:] * p.e).mean())\n", "    freed = float((np.diff(sub.ev_ptr)[burn_in:]).mean())\n", ""),
+    (MEASURES, "circulation speed is the residence time", '            "omega_bound": freed / stock if stock > 0 else float("nan"),\n', '            "omega_bound": stock / freed if stock > 0 else float("nan"),\n', ""),
+    (MEASURES, "circulation residence time of nothing is zero", '            "tau_bound": stock / freed if freed > 0 else float("inf"),\n', '            "tau_bound": stock / freed if freed > 0 else 0.0,\n', ""),
+    (MEASURES, "circulation speed of an empty stock is zero", '            "omega_bound": freed / stock if stock > 0 else float("nan"),\n', '            "omega_bound": freed / stock if stock > 0 else 0.0,\n', ""),
+    (MEASURES, "circulation overflow share over one tick of influx", "    influx = p.n_in * p.e * T\n", "    influx = p.n_in * p.e\n", ""),
+    (MEASURES, "circulation accepts a burn-in at the horizon", '    if not 0 <= burn_in < T:\n        raise ValueError("burn_in must lie in 0..T-1")\n    freed =',
+     '    if not 0 <= burn_in <= T:\n        raise ValueError("burn_in must lie in 0..T-1")\n    freed =', ""),
+    (MEASURES, "account accepts a burn-in at the horizon", '    if not 0 <= burn_in < T:\n        raise ValueError("burn_in must lie in 0..T-1")\n    after =',
+     '    if not 0 <= burn_in <= T:\n        raise ValueError("burn_in must lie in 0..T-1")\n    after =', ""),
+    (MEASURES, "account reads the stock at the end of the tick", "    before = np.concatenate(([initial_total], after[:-1])).astype(np.int64)\n", "    before = after\n", ""),
+    (MEASURES, "account forgets the ambient in the stock", "* (p.n_in * p.e + p.ambient) - heat     # undissipated", "* (p.n_in * p.e) - heat     # undissipated", ""),
+    (MEASURES, "account takes the heat itself for the production", "    sigma = np.diff(heat, prepend=0)\n", "    sigma = heat\n", ""),
+    (MEASURES, "account drops the first tick's production", "    sigma = np.diff(heat, prepend=0)\n", "    sigma = np.diff(heat, prepend=heat[0])\n", ""),
+    (MEASURES, "account ignores the uptake in through", "    through = uptake - np.diff(held, prepend=initial_held)\n", "    through = -np.diff(held, prepend=initial_held)\n", ""),
+    (MEASURES, "account ignores the change of holdings", "    through = uptake - np.diff(held, prepend=initial_held)\n", "    through = uptake\n", ""),
+    (MEASURES, "account starts the holdings at zero", "    through = uptake - np.diff(held, prepend=initial_held)\n", "    through = uptake - np.diff(held, prepend=0)\n", ""),
+    (MEASURES, "account window starts a tick late", "    w = slice(burn_in, T)\n    supply", "    w = slice(burn_in + 1, T)\n    supply", ""),
+    (MEASURES, "account leaves the ambient out of the supply", "    supply = int(released[w].sum()) + p.ambient * (T - burn_in)\n", "    supply = int(released[w].sum())\n", ""),
+    (MEASURES, "account counts the burn-in's ambient in the supply", "    supply = int(released[w].sum()) + p.ambient * (T - burn_in)\n", "    supply = int(released[w].sum()) + p.ambient * T\n", ""),
+    (MEASURES, "account takes the stock over every tick", "    sig, stk = float(sigma[w].mean()), float(before[w].mean())\n", "    sig, stk = float(sigma[w].mean()), float(before.mean())\n", ""),
+    (MEASURES, "account takes the loop share over every tick", '"loop_share": float(through[w].sum() / sigma[w].sum()) if', '"loop_share": float(through.sum() / sigma[w].sum()) if', ""),
+    (MEASURES, "account turns the residence time into the speed", '            "tau": stk / sig if sig > 0 else float("inf"),\n', '            "tau": sig / stk if sig > 0 else float("inf"),\n', ""),
+    (MEASURES, "account speed of an empty stock is zero", '            "omega": sig / stk if stk > 0 else float("nan"),\n', '            "omega": sig / stk if stk > 0 else 0.0,\n', ""),
+    (MEASURES, "account loop share of nothing is zero", 'if sigma[w].sum() > 0 else float("nan"),\n', 'if sigma[w].sum() > 0 else 0.0,\n', ""),
+    (MEASURES, "account capture of no supply is zero", 'if supply > 0 else float("nan")}', 'if supply > 0 else 0.0}', ""),
+    (MEASURES, "account reads recycling runs too", "    if p.recycle:\n        raise ValueError(\"`through` is", "    if False:\n        raise ValueError(\"`through` is", ""),
+    (MEASURES, "run account forgets the bodies in the starting holdings", "    held0 = p.n0 * (p.s0 + p.body_q)\n    return entropy_account", "    held0 = p.n0 * p.s0\n    return entropy_account", ""),
     # ---- the probe's decisions (the selection rule SR-1, the frozen setting, the seeds, the files)
     (PROBE, "supply tie goes to the higher ambient", '            key = (round(abs(share - rule["alive_target"]), 9), amb, n_in)\n',
      '            key = (round(abs(share - rule["alive_target"]), 9), -amb, n_in)\n', ""),

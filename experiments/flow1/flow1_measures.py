@@ -20,6 +20,10 @@ Decisions of the operator that this module implements (see README.md):
                     horizon, in which a loop is still alive at the horizon; creative or captured by `classify_v`
   dependence        on first differences, with the G5 gate at 28 of 32 planted and at most 4 of 32 noise (`g5_gate`)
 Substrate descriptors for the pre-declared parameter-selection rule are in `substrate_stats`: they read the substrate alone, never an arm.
+
+The entropy account (the operator's amendment of 7 December 2026, base materialism as entropy): `circulation` reads how fast energy goes
+round the bound account from the substrate alone, and `entropy_account` (`run_account` for a Run) reads the whole ledger of a run as the
+production of entropy (the heat series' rise), the speed at which it circulates, and how much of it passes through loops.
 """
 from __future__ import annotations
 
@@ -278,6 +282,79 @@ def substrate_stats(sub, n_perm=5, seed=0):
     base = float(np.mean([(ev[1:] & near[:-1][rng.permutation(T - 1)]).sum() / n_ev for _ in range(n_perm)]))
     return {"hot_cold": hot_cold, "follow": follow, "follow_base": base, "follow_excess": follow - base,
             "per_tick": float(per_tick.mean()), "fano": float(per_tick.var() / per_tick.mean())}
+
+
+# --------------------------------------------------------------------------------------------------------------------------
+# the entropy account (the operator's amendment of 7 December 2026): the ledger read as the production and circulation of entropy
+# --------------------------------------------------------------------------------------------------------------------------
+
+BURN_IN = 1000        # ticks left out before an account is read: every cell starts at init_level, far from the level it settles at
+
+
+def circulation(sub, burn_in=BURN_IN):
+    """How fast energy goes round the bound account, read from the substrate alone (no arm, no loop), over ticks burn_in .. T-1.
+      freed         quanta freed by breakdown per tick (events times e), mean
+      stock         quanta bound in the cells at the end of a tick, mean
+      omega_bound   freed / stock: the circulation speed of the bound account, per tick
+      tau_bound     stock / freed: the mean time a quantum stays bound before a breakdown frees it (Little's law), 1 / omega_bound
+      mean_level    the mean form level; overflow_share the share of the influx lost at the ceiling (nan without influx)
+    With the influx fixed, what leaves the bound account per tick is fixed by conservation (the influx less the overflow), so a
+    transmission of breakdown cannot change `freed`: it can change `stock`, and with it the speed."""
+    p, T = sub.params, sub.params.T
+    if not 0 <= burn_in < T:
+        raise ValueError("burn_in must lie in 0..T-1")
+    freed = float((np.diff(sub.ev_ptr)[burn_in:] * p.e).mean())
+    stock = float(sub.bound_cells[burn_in:].mean())
+    influx = p.n_in * p.e * T
+    return {"freed": freed, "stock": stock,
+            "omega_bound": freed / stock if stock > 0 else float("nan"),
+            "tau_bound": stock / freed if freed > 0 else float("inf"),
+            "mean_level": float(sub.mean_level[burn_in:].mean()),
+            "overflow_share": float(sub.overflow_q.sum() / influx) if influx else float("nan")}
+
+
+def entropy_account(series, p, initial_total, initial_held, burn_in=BURN_IN):
+    """The ledger of one run read as an entropy account over ticks burn_in .. T-1. `series` is a run's series, `initial_total` and
+    `initial_held` the quanta in the world and in the loops' holdings before the first tick.
+      sigma       quanta dissipated per tick, the mean rise of the heat series: the production of entropy
+      stock       quanta not yet dissipated (bound + held + flow = total - heat), mean at the start of a tick
+      omega       sigma / stock: the circulation speed of the whole account, per tick; tau = stock / sigma is the mean time a quantum
+                  stays undissipated (inf when nothing is dissipated)
+      through     quanta that left the loops' holdings per tick: uptake less the change of held. With recycle off, that is what the
+                  loops dissipate (upkeep, links, births, the ceiling and the remains of the dead)
+      loop_share  through / sigma: the share of the entropy production that passed through loops (nan when sigma is 0)
+      capture     uptake / (released + ambient): the share of the free supply that loops took (nan without a supply)
+    Every line is an integer sum taken from the ledger's own series, so the identities hold exactly: over the whole run the sum of
+    sigma is the final heat, and the stock plus the heat is the starting total plus the influx so far."""
+    if p.recycle:
+        raise ValueError("`through` is the loops' dissipation only when recycle is off")
+    heat = np.asarray(series["heat"], np.int64)
+    held = np.asarray(series["held"], np.int64)
+    uptake = np.asarray(series["uptake"], np.int64)
+    released = np.asarray(series["released"], np.int64)
+    T = len(heat)
+    if not 0 <= burn_in < T:
+        raise ValueError("burn_in must lie in 0..T-1")
+    after = initial_total + np.arange(1, T + 1, dtype=np.int64) * (p.n_in * p.e + p.ambient) - heat     # undissipated, end of each tick
+    before = np.concatenate(([initial_total], after[:-1])).astype(np.int64)
+    sigma = np.diff(heat, prepend=0)
+    through = uptake - np.diff(held, prepend=initial_held)
+    w = slice(burn_in, T)
+    supply = int(released[w].sum()) + p.ambient * (T - burn_in)
+    sig, stk = float(sigma[w].mean()), float(before[w].mean())
+    return {"sigma": sig, "stock": stk,
+            "omega": sig / stk if stk > 0 else float("nan"),
+            "tau": stk / sig if sig > 0 else float("inf"),
+            "through": float(through[w].mean()),
+            "loop_share": float(through[w].sum() / sigma[w].sum()) if sigma[w].sum() > 0 else float("nan"),
+            "capture": float(uptake[w].sum() / supply) if supply > 0 else float("nan")}
+
+
+def run_account(run, sub, burn_in=BURN_IN):
+    """`entropy_account` of a run made by flow1_model.run_arm (every loop starts with the store s0 and body_q)."""
+    p = run.params
+    held0 = p.n0 * (p.s0 + p.body_q)
+    return entropy_account(run.series, p, sub.bound0 + held0, held0, burn_in)
 
 
 # --------------------------------------------------------------------------------------------------------------------------

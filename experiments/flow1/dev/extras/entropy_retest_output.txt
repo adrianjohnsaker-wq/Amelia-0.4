@@ -1,0 +1,109 @@
+DEVELOPMENT ONLY. The retest of base materialism as entropy: 100 seeds (700831-700930), arms R, S, N, T = 6000, burn-in 1000 (402 s)
+
+M1  the substrate's circulation (mean over seeds)
+         cascade  b      freed/tick   tau_bound omega_bound  mean level  follow_excess
+    A0   0.00     0.250     29.858      19.005     0.0526       0.887         -0.001
+    A1   0.10     0.250     29.932      14.700     0.0680       0.688          0.170
+    A2   0.20     0.250     29.965      11.698     0.0855       0.548          0.292
+    B1   0.00     0.318     29.951      14.731     0.0679       0.689         -0.001
+    B2   0.00     0.394     29.984      11.694     0.0855       0.548         -0.002
+    M1 supported (A: tau falls, follow_excess rises, freed within 1%: True; B: follow_excess within 0.02 of 0: True)
+    b matched to the cascade settings on these seeds: B1/A1 tau 14.731/14.700, B2/A2 11.694/11.698
+
+E1  arm N across the settings (per seed: lifetime, uptake, births, links formed and new couplings all equal)
+    identical in 100 of 100 seeds: E1 supported
+
+restricted mean lifetime (ticks, censored at 6000), mean (SE), and runs alive at T
+         R                          S                          N                         
+    A0    5425.1 (133.8)  alive  79  4821.4 (164.8)  alive  57   123.9 (  4.1)  alive   0
+    A1    5247.3 (148.4)  alive  69  4933.4 (155.0)  alive  52   123.9 (  4.1)  alive   0
+    A2    5277.1 (145.0)  alive  70  4840.1 (168.1)  alive  59   123.9 (  4.1)  alive   0
+    B1    5447.7 (122.5)  alive  77  5169.1 (139.6)  alive  64   123.9 (  4.1)  alive   0
+    B2    5526.1 (107.8)  alive  80  5092.8 (144.1)  alive  63   123.9 (  4.1)  alive   0
+
+E2-E4  paired by seed, lifetime differences
+    E2  R(A1) - R(A0)                              -177.8 (SE 211.1)  one-sided p=0.798     two-sided p=0.404      not distinguished  (80% power at about 526)
+    E2  R(A2) - R(A1)                               +29.7 (SE 212.7)  one-sided p=0.445     two-sided p=0.89       not distinguished  (80% power at about 530)
+    E3  R(A1) - R(B1)                              -200.4 (SE 195.7)  one-sided p=0.844     two-sided p=0.311      not distinguished  (80% power at about 487)
+    E3  R(A2) - R(B2)                              -249.1 (SE 172.4)  one-sided p=0.924     two-sided p=0.152      not distinguished  (80% power at about 429)
+    E4  (R-S)(A2) - (R-S)(A0)                      -166.6 (SE 327.0)  one-sided p=0.694     two-sided p=0.612      not distinguished  (80% power at about 814)
+    descriptive, no prediction:
+    R(A2) - R(A0)                                  -148.0 (SE 196.5)  two-sided p=0.455
+    R(B1) - R(A0)  speed alone                      +22.6 (SE 195.9)  two-sided p=0.907
+    R(B2) - R(A0)  speed alone                     +101.0 (SE 174.9)  two-sided p=0.567
+    S(A2) - S(A0)                                   +18.6 (SE 235.8)  two-sided p=0.937
+    S(B2) - S(A0)                                  +271.4 (SE 228.0)  two-sided p=0.236
+    (R-S)(A0)                                      +603.6 (SE 221.8)  two-sided p=0.0075
+    (R-S)(A1)                                      +314.0 (SE 190.2)  two-sided p=0.104
+    (R-S)(A2)                                      +437.0 (SE 225.1)  two-sided p=0.0547
+    (R-S)(B1)                                      +278.6 (SE 179.3)  two-sided p=0.123
+    (R-S)(B2)                                      +433.3 (SE 177.0)  two-sided p=0.0157
+
+the entropy account of each run (mean over seeds; window = ticks 1000..5999)
+         arm    sigma     stock    omega     tau     through loop_share  capture
+    A0   R     42.017     866.6   0.0489   20.63      14.219     0.338    0.475
+    A0   S     42.027     809.6   0.0522   19.26       9.734     0.232    0.324
+    A0   N     42.000     615.5   0.0682   14.65       0.000     0.000    0.000
+    A1   R     42.020     735.9   0.0578   17.51      13.828     0.329    0.461
+    A1   S     42.028     688.1   0.0616   16.37      10.575     0.252    0.352
+    A1   N     42.001     488.0   0.0861   11.62       0.000     0.000    0.000
+    A2   R     42.015     646.5   0.0659   15.39      13.915     0.331    0.464
+    A2   S     42.021     594.5   0.0717   14.15       9.726     0.231    0.323
+    A2   N     42.000     398.5   0.1054    9.49       0.000     0.000    0.000
+    B1   R     42.018     748.7   0.0566   17.82      14.895     0.354    0.496
+    B1   S     42.025     697.7   0.0607   16.60      11.219     0.267    0.373
+    B1   N     42.000     489.2   0.0859   11.65       0.000     0.000    0.000
+    B2   R     42.010     661.1   0.0643   15.74      14.832     0.353    0.494
+    B2   S     42.021     602.4   0.0705   14.34      10.450     0.249    0.348
+    B2   N     42.000     398.6   0.1054    9.49       0.000     0.000    0.000
+    (runs in which the loops are gone for part of the window count their zeros: the shares are over the whole window)
+
+post hoc (written after the lifetime contrasts were read, not declared before the run): paired by seed, over the seeds with a loop alive at T in both
+    arm R, capture
+      A1 - A0  n= 54   +0.0056 (SE 0.0146)  two-sided p=0.703
+      A2 - A0  n= 54   -0.0129 (SE 0.0149)  two-sided p=0.393
+      B1 - A0  n= 59   +0.0159 (SE 0.0149)  two-sided p=0.294
+      B2 - A0  n= 63   +0.0071 (SE 0.0177)  two-sided p=0.693
+      A1 - B1  n= 55   -0.0166 (SE 0.0156)  two-sided p=0.291
+      A2 - B2  n= 61   -0.0201 (SE 0.0142)  two-sided p=0.161
+    arm R, loop_share
+      A1 - A0  n= 54   +0.0047 (SE 0.0104)  two-sided p=0.656
+      A2 - A0  n= 54   -0.0085 (SE 0.0106)  two-sided p=0.427
+      B1 - A0  n= 59   +0.0121 (SE 0.0107)  two-sided p=0.262
+      B2 - A0  n= 63   +0.0060 (SE 0.0127)  two-sided p=0.642
+      A1 - B1  n= 55   -0.0121 (SE 0.0111)  two-sided p=0.28
+      A2 - B2  n= 61   -0.0145 (SE 0.0101)  two-sided p=0.157
+    arm R, omega
+      A1 - A0  n= 54   +0.0079 (SE 0.0005)  two-sided p=5e-06
+      A2 - A0  n= 54   +0.0151 (SE 0.0005)  two-sided p=5e-06
+      B1 - A0  n= 59   +0.0076 (SE 0.0004)  two-sided p=5e-06
+      B2 - A0  n= 63   +0.0147 (SE 0.0006)  two-sided p=5e-06
+      A1 - B1  n= 55   +0.0007 (SE 0.0005)  two-sided p=0.2
+      A2 - B2  n= 61   +0.0005 (SE 0.0006)  two-sided p=0.401
+    arm S, capture
+      A1 - A0  n= 28   +0.0423 (SE 0.0219)  two-sided p=0.0645
+      A2 - A0  n= 34   -0.0100 (SE 0.0145)  two-sided p=0.5
+      B1 - A0  n= 40   +0.0259 (SE 0.0213)  two-sided p=0.231
+      B2 - A0  n= 37   +0.0261 (SE 0.0209)  two-sided p=0.219
+      A1 - B1  n= 33   +0.0031 (SE 0.0182)  two-sided p=0.864
+      A2 - B2  n= 34   -0.0278 (SE 0.0227)  two-sided p=0.229
+    arm S, loop_share
+      A1 - A0  n= 28   +0.0307 (SE 0.0156)  two-sided p=0.0605
+      A2 - A0  n= 34   -0.0066 (SE 0.0103)  two-sided p=0.533
+      B1 - A0  n= 40   +0.0191 (SE 0.0152)  two-sided p=0.216
+      B2 - A0  n= 37   +0.0195 (SE 0.0149)  two-sided p=0.201
+      A1 - B1  n= 33   +0.0023 (SE 0.0130)  two-sided p=0.862
+      A2 - B2  n= 34   -0.0200 (SE 0.0162)  two-sided p=0.226
+    arm S, omega
+      A1 - A0  n= 28   +0.0084 (SE 0.0005)  two-sided p=5e-06
+      A2 - A0  n= 34   +0.0172 (SE 0.0007)  two-sided p=5e-06
+      B1 - A0  n= 40   +0.0086 (SE 0.0006)  two-sided p=5e-06
+      B2 - A0  n= 37   +0.0161 (SE 0.0007)  two-sided p=5e-06
+      A1 - B1  n= 33   -0.0001 (SE 0.0007)  two-sided p=0.876
+      A2 - B2  n= 34   +0.0012 (SE 0.0011)  two-sided p=0.29
+    R minus S, capture, by setting (alive at T in both)
+      A0  n= 44   +0.1196 (SE 0.0151)  two-sided p=5e-06
+      A1  n= 36   +0.0908 (SE 0.0252)  two-sided p=0.00115
+      A2  n= 40   +0.1124 (SE 0.0193)  two-sided p=1e-05
+      B1  n= 50   +0.1203 (SE 0.0152)  two-sided p=5e-06
+      B2  n= 47   +0.1352 (SE 0.0169)  two-sided p=5e-06

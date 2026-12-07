@@ -309,3 +309,151 @@ def test_g5_gate_passes_a_correct_measure_and_fails_when_nothing_is_planted_or_s
     few = fx.g5_gate(series[:20])
     assert few["evaluated"] is False and few["passed"] is None and few["n_usable"] == 20
     assert fx.g5_gate([None] * 5 + series[:31])["evaluated"] is False                # unusable entries are skipped, 31 are not 32
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# the entropy account (the operator's amendment of 7 December 2026)
+# ---------------------------------------------------------------------------------------------------------------------------
+
+def _run_steps(p, seed, arm="N", stores=None):
+    """A world of this seed and arm stepped to the horizon (optionally with hand-placed loops); returns the world and the quanta in
+    the world and in the loops before the first tick."""
+    sub = fm.make_substrate(p, seed)
+    w = fm.World(sub, arm)
+    if stores is not None:
+        w.reset_loops(stores)
+    held0 = int(w.s.sum()) + p.body_q * int(w.occ.sum())
+    total0 = w.initial_total
+    for _ in range(p.T):
+        w.step()
+        w.check_ledger()
+    return w, total0, held0
+
+
+def test_circulation_on_a_substrate_whose_breakdown_is_known_tick_by_tick():
+    # no influx, every cell starts at the top level and breaks down every tick (the exponent is so small that the probability is 1 at
+    # every level above 0): 9 events a tick for 5 ticks, then none. Bound energy after each tick: 360, 270, 180, 90, 0, 0, ...
+    p = fm.Params(L=3, T=10, n_in=0, ambient=0, n0=0, b=1.0, gamma=1e-9, init_level=5, max_level=5)
+    sub = fm.make_substrate(p, 700001)
+    assert np.diff(sub.ev_ptr).tolist() == [9] * 5 + [0] * 5 and sub.bound_cells.tolist() == [360, 270, 180, 90] + [0] * 6
+    c = fx.circulation(sub, burn_in=0)
+    assert c["freed"] == pytest.approx(45.0) and c["stock"] == pytest.approx(90.0)
+    assert c["omega_bound"] == pytest.approx(0.5) and c["tau_bound"] == pytest.approx(2.0)
+    assert c["mean_level"] == pytest.approx(1.0) and math.isnan(c["overflow_share"])            # no influx: no share of it
+    late = fx.circulation(sub, burn_in=5)                                                       # nothing is bound and nothing is freed
+    assert late["freed"] == 0.0 and late["stock"] == 0.0 and math.isnan(late["omega_bound"]) and late["tau_bound"] == math.inf
+    for bad in (-1, 10, 99):
+        with pytest.raises(ValueError):
+            fx.circulation(sub, burn_in=bad)
+
+
+def test_circulation_overflow_share_counts_what_the_ceiling_refuses():
+    # one cell, all the influx lands on it: after 5 raises it is at the top and the rest overflows. Nine cells, 9 raises a tick would
+    # saturate at once; here 18 raises on 9 cells in the first tick put 2 on each cell, and so on: the share is read, not guessed
+    p = fm.Params(L=3, T=400, n_in=9, ambient=0, n0=0, b=0.0)
+    sub = fm.make_substrate(p, 700001)
+    c = fx.circulation(sub, burn_in=0)
+    assert c["freed"] == 0.0 and c["tau_bound"] == math.inf                 # b = 0: nothing ever breaks down
+    assert c["overflow_share"] == pytest.approx(sub.overflow_q.sum() / (9 * 10 * 400))
+    assert 0.8 < c["overflow_share"] < 1.0                                  # 9*400 raises on cells that hold 5 levels each: nearly all overflow
+
+
+def test_a_transmission_of_breakdown_speeds_the_circulation_and_leaves_the_throughput_alone():
+    base = dict(L=8, T=2500, n_in=3, ambient=0, n0=0)
+    c0 = fx.circulation(fm.make_substrate(fm.Params(cascade=0.0, **base), 700001), burn_in=500)
+    c1 = fx.circulation(fm.make_substrate(fm.Params(cascade=0.1, **base), 700001), burn_in=500)
+    c2 = fx.circulation(fm.make_substrate(fm.Params(cascade=0.2, **base), 700001), burn_in=500)
+    assert c0["tau_bound"] > c1["tau_bound"] > c2["tau_bound"] and c0["omega_bound"] < c1["omega_bound"] < c2["omega_bound"]
+    assert c2["tau_bound"] < 0.75 * c0["tau_bound"]
+    assert c0["mean_level"] > c1["mean_level"] > c2["mean_level"]
+    for c in (c0, c1, c2):
+        assert c["freed"] == pytest.approx(30.0, rel=0.02)                  # what leaves the bound account is what comes in
+
+
+def test_entropy_account_of_loops_living_on_their_stores_alone_worked_by_hand():
+    # three loops with 5 quanta each, no influx, no events, no supply: each pays 1 a tick for 5 ticks (the sixth tick it is short and
+    # dies, paying 0), so 3 quanta are dissipated in each of ticks 1-5 and none later. Bound energy stays at 9 * 10 * 2 = 180.
+    p = fm.Params(L=3, T=10, n_in=0, ambient=0, n0=0, b=0.0, link_on=False)
+    w, total0, held0 = _run_steps(p, 700001, stores={0: 5, 4: 5, 8: 5})
+    assert (total0, held0) == (195, 15) and w.series["heat"].tolist() == [3, 6, 9, 12, 15] + [15] * 5
+    a = fx.entropy_account(w.series, p, total0, held0, burn_in=0)
+    # the stock at the start of each tick: 195, 192, 189, 186, 183, then 180 for five ticks: mean 184.5
+    assert a["sigma"] == pytest.approx(1.5) and a["stock"] == pytest.approx(184.5)
+    assert a["omega"] == pytest.approx(1.5 / 184.5) and a["tau"] == pytest.approx(184.5 / 1.5)
+    assert a["through"] == pytest.approx(1.5) and a["loop_share"] == pytest.approx(1.0)
+    assert math.isnan(a["capture"])                                         # there is no supply to take a share of
+    late = fx.entropy_account(w.series, p, total0, held0, burn_in=5)        # the loops are gone: nothing is dissipated
+    assert late["sigma"] == 0.0 and late["tau"] == math.inf and math.isnan(late["loop_share"]) and late["stock"] == pytest.approx(180.0)
+    assert late["omega"] == 0.0
+
+
+def test_entropy_account_when_every_quantum_of_the_supply_is_taken():
+    # three loops on the diagonal of a 3 x 3 torus: their fields cover every cell, and kappa = 1 means a claimed quantum is always
+    # taken, so each tick's 3 ambient quanta are taken whole. Each loop pays 1, so 3 are dissipated and the stores are unchanged on
+    # the whole: stock 240 every tick, sigma 3, omega 3/240, all of it through the loops, the whole supply captured.
+    p = fm.Params(L=3, T=10, n_in=0, ambient=3, n0=0, b=0.0, kappa=1.0, link_on=False, flow_decay=0.2)
+    w, total0, held0 = _run_steps(p, 700001, stores={0: 20, 4: 20, 8: 20})
+    a = fx.entropy_account(w.series, p, total0, held0, burn_in=0)
+    assert a["sigma"] == pytest.approx(3.0) and a["stock"] == pytest.approx(240.0) and a["omega"] == pytest.approx(3.0 / 240.0)
+    assert a["through"] == pytest.approx(3.0) and a["loop_share"] == pytest.approx(1.0) and a["capture"] == pytest.approx(1.0)
+    assert w.series["uptake"].tolist() == [3] * 10
+
+
+def test_entropy_account_through_loops_is_all_of_the_heat_when_nothing_else_makes_heat():
+    # a world with no influx, no events and no flow: the only heat is the loops'. Upkeep, links, births, the deaths: whatever it is,
+    # `through` (uptake less the change of the loops' holdings) must equal sigma tick by tick, so the two means and the share agree.
+    p = fm.Params(L=4, T=120, n_in=0, ambient=0, n0=0, b=0.0, link_on=True, birth=True, q_link=0.5, q_birth=0.5)
+    w, total0, held0 = _run_steps(p, 700003, stores={0: 40, 1: 40, 4: 40, 5: 40})
+    s = w.series
+    assert int(s["formed"].sum()) > 0 and int(s["births"].sum()) > 0 and int(s["deaths"].sum()) > 0       # the cases that were meant to run did
+    a = fx.entropy_account(s, p, total0, held0, burn_in=0)
+    assert a["through"] == pytest.approx(a["sigma"]) and a["loop_share"] == pytest.approx(1.0)
+    assert a["sigma"] * p.T == pytest.approx(int(s["heat"][-1]))             # the sum of the production is the final heat
+
+
+def test_entropy_account_agrees_with_the_worlds_own_accounts_on_real_runs_of_every_arm():
+    p = fm.Params(L=6, T=400, n_in=2, ambient=6, geo=0.4, cascade=0.1, n0=6, birth=True, q_birth=0.05, body_q=1)
+    k = 100
+    for arm in fm.ALL_ARMS:
+        sub = fm.make_substrate(p, 700002)
+        w = fm.World(sub, arm)
+        held0 = int(w.s.sum()) + p.body_q * int(w.occ.sum())               # what the world holds before the first tick, counted from its arrays
+        starts = []
+        for _ in range(p.T):
+            a = w.accounts()
+            starts.append(a["bound"] + a["held"] + a["flow"])               # what the world itself says is not yet dissipated
+            w.step()
+            w.check_ledger()
+        s = w.series
+        acc = fx.entropy_account(s, p, w.initial_total, held0, burn_in=k)
+        assert acc["stock"] == pytest.approx(np.mean(starts[k:]))
+        assert acc["sigma"] * (p.T - k) == pytest.approx(int(s["heat"][-1] - s["heat"][k - 1]))
+        assert acc["omega"] == pytest.approx(acc["sigma"] / acc["stock"]) and acc["tau"] == pytest.approx(1.0 / acc["omega"])
+        through = int(s["uptake"][k:].sum()) - (int(s["held"][-1]) - int(s["held"][k - 1]))             # restated with the window's own ends
+        assert acc["through"] * (p.T - k) == pytest.approx(through)
+        assert acc["loop_share"] == pytest.approx(through / int(s["heat"][-1] - s["heat"][k - 1])) and 0.0 <= acc["loop_share"] <= 1.0
+        supply = int(s["released"][k:].sum()) + p.ambient * (p.T - k)
+        assert acc["capture"] == pytest.approx(int(s["uptake"][k:].sum()) / supply) and 0.0 <= acc["capture"] <= 1.0
+        run = fm.run_arm(sub, arm)
+        assert fx.run_account(run, sub, burn_in=k) == acc                  # the helper reads a Run the same way, with body_q on
+
+
+def test_entropy_account_of_a_world_with_nothing_in_it_has_no_speed_and_no_share():
+    # no quanta in the world, none coming in, none dissipated: the stock is 0, so the speed (a share of the stock) is undefined and not 0,
+    # a quantum never leaves (tau is infinite), and there is no production for loops to have a share of and no supply to take a share of
+    p = fm.Params(L=3, T=6, n_in=0, ambient=0, n0=0, b=0.0, link_on=False)
+    z = np.zeros(p.T, np.int64)
+    a = fx.entropy_account({"heat": z, "held": z, "uptake": z, "released": z}, p, 0, 0, burn_in=0)
+    assert a["sigma"] == 0.0 and a["stock"] == 0.0 and a["through"] == 0.0
+    assert math.isnan(a["omega"]) and a["tau"] == math.inf
+    assert math.isnan(a["loop_share"]) and math.isnan(a["capture"])
+
+
+def test_entropy_account_refuses_what_it_cannot_read():
+    p = fm.Params(L=3, T=10, n_in=0, ambient=0, n0=0, b=0.0, link_on=False)
+    w, total0, held0 = _run_steps(p, 700001, stores={0: 5})
+    for bad in (-1, 10):
+        with pytest.raises(ValueError):
+            fx.entropy_account(w.series, p, total0, held0, burn_in=bad)
+    with pytest.raises(ValueError):
+        fx.entropy_account(w.series, p.with_(recycle=True), total0, held0, burn_in=0)           # `through` is not the loops' heat then
