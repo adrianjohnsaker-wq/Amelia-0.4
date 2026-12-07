@@ -1,0 +1,100 @@
+DEVELOPMENT ONLY. Test F2, the line of flight: 100 seeds (701401-701500), T = 6000, burn-in 1000, lam in [0.0, 0.1, 0.2], conditions ['fixed', 'free'], move_below 10, move_cost 1 (1350 s)
+
+descriptive: means over seeds (window = ticks 1000..5999)
+    cond  arm  lam     sigma    stock    omega     tau     life  alive T     loops | links/lt births/lt  conn/lt  capture | flights/lt |   r_under    r_else
+    fixed R    0.00   42.013    733.0   0.0581   17.45   5194.3     0.72     13.56 |  0.00085  0.00059  0.00113    0.455 |      nan |   0.05676   0.04349
+    fixed R    0.10   42.015    650.4   0.0650   15.48   4904.1     0.60     12.62 |  0.00089  0.00061  0.00122    0.423 |      nan |   0.05673   0.04358
+    fixed R    0.20   42.015    630.7   0.0670   15.01   4639.3     0.56     11.78 |  0.00074  0.00051  0.00118    0.394 |      nan |   0.05781   0.04391
+    fixed S    0.00   42.024    691.4   0.0613   16.45   4983.2     0.58     10.41 |  0.00091  0.00067  0.00122    0.349 |      nan |   0.04728   0.04674
+    fixed S    0.10   42.019    627.4   0.0673   14.93   4320.1     0.35      8.21 |  0.00097  0.00070  0.00137    0.275 |      nan |   0.04626   0.04682
+    fixed S    0.20   42.011    622.2   0.0678   14.81   4591.2     0.52      8.56 |  0.00089  0.00065  0.00135    0.287 |      nan |   0.04668   0.04673
+    fixed N    0.00   41.997    487.5   0.0862   11.61    117.9     0.00      0.00 |      nan      nan  0.00000    0.000 |      nan |       nan   0.04676
+    fixed N    0.10   41.997    487.5   0.0862   11.61    117.9     0.00      0.00 |      nan      nan  0.00000    0.000 |      nan |       nan   0.04676
+    fixed N    0.20   41.997    487.5   0.0862   11.61    117.9     0.00      0.00 |      nan      nan  0.00000    0.000 |      nan |       nan   0.04676
+    free  R    0.00   41.996    935.5   0.0449   22.28   6000.0     1.00     22.89 |  0.00186  0.00141  0.00170    0.797 |   0.0223 |   0.05585   0.04171
+    free  R    0.10   42.003    817.8   0.0514   19.47   6000.0     1.00     22.79 |  0.00201  0.00141  0.00181    0.794 |   0.0231 |   0.05758   0.04087
+    free  R    0.20   42.002    780.4   0.0539   18.58   6000.0     1.00     23.06 |  0.00214  0.00141  0.00189    0.804 |   0.0241 |   0.05848   0.04027
+    free  S    0.00   42.001    928.3   0.0453   22.10   6000.0     1.00     22.77 |  0.00268  0.00201  0.00212    0.808 |   0.0320 |   0.04670   0.04679
+    free  S    0.10   41.997    824.6   0.0509   19.63   6000.0     1.00     22.78 |  0.00277  0.00205  0.00219    0.809 |   0.0326 |   0.04914   0.04551
+    free  S    0.20   42.002    790.9   0.0531   18.83   6000.0     1.00     22.94 |  0.00273  0.00196  0.00216    0.812 |   0.0318 |   0.05077   0.04461
+    free  N    0.00   41.998    487.5   0.0862   11.61     89.2     0.00      0.00 |      nan      nan  0.00000    0.000 |      nan |       nan   0.04676
+    free  N    0.10   41.998    487.5   0.0862   11.61     89.2     0.00      0.00 |      nan      nan  0.00000    0.000 |      nan |       nan   0.04676
+    free  N    0.20   41.998    487.5   0.0862   11.61     89.2     0.00      0.00 |      nan      nan  0.00000    0.000 |      nan |       nan   0.04676
+    (links/lt, births/lt, conn/lt, flights/lt: per loop-tick; r_under / r_else: breakdowns per cell-tick under a loop / without one)
+
+F2.1  the coupling speeds the circulation among the free as it did among the fixed (omega(0.20) - omega(0), paired by seed; predicted positive)
+    fixed R omega(0.20) - omega(0)                       n=100    +0.00897 (SE 0.00099)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00246)
+    fixed S omega(0.20) - omega(0)                       n=100    +0.00646 (SE 0.00074)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00185)
+    free R omega(0.20) - omega(0)                        n=100    +0.00895 (SE 0.00016)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00040)
+    free S omega(0.20) - omega(0)                        n=100    +0.00787 (SE 0.00014)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00035)
+
+F2.2  flight turns speed into opportunity: in R the rise of connections per loop-tick from lam 0 to 0.20 is larger among the free (predicted positive)
+    R [conn(0.20) - conn(0)] free minus fixed            n=100    +0.00013 (SE 0.00010)  one-sided p=0.0806   two-sided p=0.163    not distinguished  (80% power at about 0.00024)
+    R links per loop-tick: [(0.20) - (0)] free minus fixed n=92     +0.00039 (SE 0.00010)  two-sided p=0.000155 (descriptive)
+    R births per loop-tick: [(0.20) - (0)] free minus fixed n=92     +0.00008 (SE 0.00007)  two-sided p=0.27     (descriptive)
+    R conn fixed: (0.20) - (0)                           n=100    +0.00005 (SE 0.00008)  two-sided p=0.514    (descriptive)
+    R conn free: (0.20) - (0)                            n=100    +0.00018 (SE 0.00006)  two-sided p=0.00163  (descriptive)
+
+F2.3  the cost of lam in lifetime in R is smaller among the free (lifetime, censored at T; predicted positive)
+    R [life(0.20) - life(0)] free minus fixed            n=100  +555.00000 (SE 259.64404)  one-sided p=0.0175   two-sided p=0.0347   supported          (80% power at about 646.51367)
+    R life fixed: (0.20) - (0)                           n=100  -555.00000 (SE 259.64404)  two-sided p=0.0347   (descriptive)
+    R life free: (0.20) - (0)                            n=100    +0.00000 (SE 0.00000)  two-sided p=1        (descriptive)
+
+F2.4  place: F2.2 in R exceeds F2.2 in S (the double difference; predicted positive)
+    (R - S) of [conn(0.20) - conn(0)] free minus fixed   n=100    +0.00023 (SE 0.00014)  one-sided p=0.0483   two-sided p=0.0974   supported          (80% power at about 0.00034)
+    S [conn(0.20) - conn(0)] free minus fixed            n=100    -0.00009 (SE 0.00008)  two-sided p=0.246    (descriptive)
+    S links per loop-tick: [(0.20) - (0)] free minus fixed n=93     +0.00006 (SE 0.00010)  two-sided p=0.538    (descriptive)
+    S births per loop-tick: [(0.20) - (0)] free minus fixed n=93     -0.00003 (SE 0.00007)  two-sided p=0.701    (descriptive)
+    S lifetime: [(0.20) - (0)] free minus fixed          n=100  +392.02000 (SE 240.16067)  two-sided p=0.106    (descriptive)
+
+Also reported (descriptive): the free against the fixed at lam = 0 and at 0.20 in R and S, and the loop of collapse (after a cull at tick 5000)
+    R conn lam 0.00: free minus fixed                    n=100    +0.00058 (SE 0.00006)  two-sided p=5e-06    (descriptive)
+    R lifetime lam 0.00: free minus fixed                n=100  +805.70000 (SE 156.01060)  two-sided p=5e-06    (descriptive)
+    R omega lam 0.00: free minus fixed                   n=100    -0.01316 (SE 0.00071)  two-sided p=5e-06    (descriptive)
+    R conn lam 0.20: free minus fixed                    n=100    +0.00071 (SE 0.00007)  two-sided p=5e-06    (descriptive)
+    R lifetime lam 0.20: free minus fixed                n=100 +1360.70000 (SE 181.39223)  two-sided p=5e-06    (descriptive)
+    R omega lam 0.20: free minus fixed                   n=100    -0.01318 (SE 0.00052)  two-sided p=5e-06    (descriptive)
+    S conn lam 0.00: free minus fixed                    n=100    +0.00089 (SE 0.00006)  two-sided p=5e-06    (descriptive)
+    S lifetime lam 0.00: free minus fixed                n=100 +1016.79000 (SE 153.25121)  two-sided p=5e-06    (descriptive)
+    S omega lam 0.00: free minus fixed                   n=100    -0.01606 (SE 0.00060)  two-sided p=5e-06    (descriptive)
+    S conn lam 0.20: free minus fixed                    n=100    +0.00080 (SE 0.00006)  two-sided p=5e-06    (descriptive)
+    S lifetime lam 0.20: free minus fixed                n=100 +1408.81000 (SE 184.18981)  two-sided p=5e-06    (descriptive)
+    S omega lam 0.20: free minus fixed                   n=100    -0.01465 (SE 0.00045)  two-sided p=5e-06    (descriptive)
+    fixed R [cull - none] links per loop-tick: (0.20) - (0) n=45     +0.00012 (SE 0.00015)  two-sided p=0.416    (descriptive)
+    free R [cull - none] links per loop-tick: (0.20) - (0) n=100    +0.00007 (SE 0.00012)  two-sided p=0.552    (descriptive)
+    fixed R [cull - none] births per loop-tick: (0.20) - (0) n=45     +0.00008 (SE 0.00010)  two-sided p=0.423    (descriptive)
+    free R [cull - none] births per loop-tick: (0.20) - (0) n=100    -0.00004 (SE 0.00008)  two-sided p=0.636    (descriptive)
+    fixed S [cull - none] links per loop-tick: (0.20) - (0) n=39     +0.00023 (SE 0.00011)  two-sided p=0.0552   (descriptive)
+    free S [cull - none] links per loop-tick: (0.20) - (0) n=100    -0.00001 (SE 0.00011)  two-sided p=0.909    (descriptive)
+    fixed S [cull - none] births per loop-tick: (0.20) - (0) n=39     +0.00014 (SE 0.00008)  two-sided p=0.102    (descriptive)
+    free S [cull - none] births per loop-tick: (0.20) - (0) n=100    -0.00007 (SE 0.00008)  two-sided p=0.431    (descriptive)
+
+Also reported (descriptive): the share of runs alive at T, and of forks alive at T, in the worlds with a loop alive at the fork tick (means over seeds)
+    cond  arm  lam   runs alive |  none fork  cull fork
+    fixed R    0.00       0.720 |      0.920      0.942
+    fixed R    0.10       0.600 |      0.915      0.915
+    fixed R    0.20       0.560 |      0.904      0.950
+    fixed S    0.00       0.580 |      0.880      0.949
+    fixed S    0.10       0.350 |      0.845      0.857
+    fixed S    0.20       0.520 |      0.806      0.866
+    free  R    0.00       1.000 |      1.000      1.000
+    free  R    0.10       1.000 |      1.000      1.000
+    free  R    0.20       1.000 |      1.000      1.000
+    free  S    0.00       1.000 |      1.000      1.000
+    free  S    0.10       1.000 |      1.000      1.000
+    free  S    0.20       1.000 |      1.000      1.000
+    R none forks alive at T: (0.20) - (0), free minus fixed n=45     -0.01111 (SE 0.03549)  two-sided p=0.876    (descriptive)
+    R cull forks alive at T: (0.20) - (0), free minus fixed n=45     -0.02222 (SE 0.02732)  two-sided p=0.549    (descriptive)
+    S none forks alive at T: (0.20) - (0), free minus fixed n=39     +0.06410 (SE 0.05007)  two-sided p=0.261    (descriptive)
+    S cull forks alive at T: (0.20) - (0), free minus fixed n=39     +0.09615 (SE 0.02848)  two-sided p=0.00375  (descriptive)
+
+F2.5  flight keeps the assemblage alive and busy: at lam = 0 in R, free minus fixed, a replication of part C on fresh seeds (each predicted positive)
+    F2.5(a) R lifetime (censored at T): free minus fixed n=100  +805.70000 (SE 156.01060)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 388.46638)
+    F2.5(b) R alive at T (0 or 1): free minus fixed      n=100    +0.28000 (SE 0.04513)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.11236)
+    F2.5(c) R links per loop-tick: free minus fixed      n=98     +0.00099 (SE 0.00007)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00017)
+    F2.5(d) R births per loop-tick: free minus fixed     n=98     +0.00081 (SE 0.00005)  one-sided p=5e-06    two-sided p=5e-06    supported          (80% power at about 0.00013)
+
+verdicts: F2.1 (free, R) supported; F2.2 not distinguished; F2.3 supported; F2.4 supported
+READING, by the rules declared in the design note: not covered by the declared rules (F2.4 supported with only one of F2.2 and F2.3 supported)
+verdicts: F2.5 a supported; b supported; c supported; d supported
+READING of F2.5, by the rule declared in the design note: flight keeps the assemblage alive and busy

@@ -170,9 +170,15 @@ def interaction(by, arm, f, lam=0.20):
 
 
 def read_f2(v21, v22, v23, v24):
-    """The reading declared in the design note, applied mechanically (the first rule that fits). Arguments are the verdicts."""
+    """The reading declared in the design note, applied mechanically (the first rule that fits). Arguments are the verdicts.
+    AMENDED after the result was read (the data and the tests are as they were): the note's rules do not cover F2.4 supported with only one of
+    F2.2 and F2.3 supported (the first rule needs all three; the second needs F2.4 not supported), and the first version of this function, by
+    the order of its rules, labelled that combination with the second rule's "flight helps, not through the circuit", which says F2.4 is not
+    supported. The run (at commit 35ec561) printed that label; the function now says that the combination is not covered."""
     if v22 == "supported" and v23 == "supported" and v24 == "supported":
         return "line of flight"
+    if (v22 == "supported") != (v23 == "supported") and v24 == "supported":
+        return "not covered by the declared rules (F2.4 supported with only one of F2.2 and F2.3 supported)"
     if v22 == "supported" or v23 == "supported":
         return "flight helps, not through the circuit" + ("  (read with care: " + ", ".join(n for n, v in (("F2.2", v22), ("F2.3", v23)) if v == "CONTRADICTED") + " is contradicted)"
                                                          if "CONTRADICTED" in (v22, v23) else "")

@@ -847,6 +847,55 @@ under "Amendments of 7 December 2026") before the run it governs.
   kind, while the number of loops at the fork tick explains most of the variation. Limits: the comparison starts from the corner of the
   trait square; the traits have no trade-off, so variety could not insure (requisite variety); the strength of mutation was a choice
   made for the adequacy of the manipulation; loops cannot move. Nothing is registered.
+- **Revision R5, mobility (the line of flight; `Params.mobile`, off by default, and then the earlier model bit for bit).** It needs `traits`.
+  A third heritable trait, `moving` in [0, 1], handed on like the other two (`MOBILE_TRAITS`; the founders `middle` put every trait of the
+  first loops at 0.5). After the upkeep (step 8b) every loop whose store is at least `move_cost` and below `move_below` (a loop that is hungry
+  and can pay) moves, with probability `move_p` times its moving, to an empty neighbouring cell chosen uniformly at random (blind: no loop
+  senses where the flow is), carrying its store and its traits; it pays `move_cost` to heat and its links dissolve at once. The movers go one
+  at a time in a random order, so no two take one cell. The draws come from streams of their own (a fixed number every tick), so a mobile
+  world in which every loop has moving 0 is the immobile world series for series, and a fork of a mobile world has a move stream of its own;
+  a mobile world also keeps its moves per tick, and the digest of a run covers them. 16 test functions (51 cases) and 54 planted bugs: the
+  mutation check caught 52 at once, and the two that survived (the order of several movers drawn from the loops' stream; a fork's move
+  stream that ignores the tick it was made at) are caught since two tests were strengthened.
+- **Exploration part C: is mobility a trade-off?** (`dev/extras/mobility_trade_off.py`, output `dev/extras/mobility_trade_off_output.txt`,
+  data `dev/mobility_trade_off_c0.json` to `c3.json`; development seeds 700201–700280; four configurations of (`move_below`, `move_cost`),
+  (10, 1), (16, 1), (10, 2) and (16, 2), tried in that order under a rule written into the design note before the script was built; 5,745 s
+  in all, on four workers shared with other runs). The rule: a trade-off exists if moving 1 against moving 0 differs in sign between two of
+  cull, starve, thin and shift, each by at least two standard errors, and moving 1 makes at least 0.005 moves per loop-tick. **No
+  configuration met it.** Moving 1 beats moving 0 under every shock at (10, 1), (16, 1) and (10, 2), by 2.9 to 10.4 standard errors, and
+  at (16, 2) under thin and shift (3.5 and 9.3) and not distinguishably under cull and starve (+1.0 and +0.9). So mobility as built is a
+  dominant strategy against these shocks and not a trade-off, and **test H2b was not run** (variant h2b of `recurrence_test.py`, with the
+  third trait and the survivors' moving, is in the script, smoke-tested on two seeds, and refuses to run until the constants the rule would
+  have frozen are written into it). What the exploration does show (descriptive): flight is the largest effect on the viability index found so
+  far. At (10, 1) the index is 0.591 (SE 0.022) with moving 0, where 53 of 80 worlds had a loop alive at the fork tick and 60% of the runs
+  were alive at T, and 0.918 to 0.936 with any moving from 0.25 to 1, where all 80 worlds and all runs were: +0.33 to +0.35 (SE 0.02 to
+  0.03), against 0.20 between the best and the worst of the nine pairs of part A. A little flight is enough (0.25 does as well as 1). Where
+  moving costs more, the best value is interior and the same under every shock (the index runs 0.926, 0.912, 0.895, 0.873 from moving 0.25
+  to 1 at (10, 2), and 0.909, 0.889, 0.850, 0.768 at (16, 2), where only 67 of 80 worlds with moving 1 had a loop alive at the fork tick):
+  an optimum, not an insurance. A mixture of moving 0 and 1 is above the mean of its two parts at cost 1 (+0.157, SE 0.016 at (10, 1);
+  +0.111, SE 0.022 at (16, 1)) and not at cost 2 (+0.016, SE 0.030; −0.070, SE 0.032): at cost 1 a minority of movers protects the rest,
+  which is a concavity in the share of movers and not a variety that insures against different shocks.
+- **Test F2, the line of flight** (`dev/extras/flight_test.py`, output `dev/extras/flight_test_output.txt`, data `dev/flight_test.json`; 100
+  seeds 701401–701500; the SR-1 setting, arms R, S and N, `lam` in {0, 0.10, 0.20}, the loops fixed (as in F1) or free (mobility on, moving
+  1 for ever, kind copy, early and linking 0, (`move_below`, `move_cost`) = (10, 1), which stands because part C's rule froze nothing);
+  forks at tick 5,000 of none and cull in R and S; 1,350 s on four workers; run from the script as committed at `35ec561`). F2.1 to F2.4 and
+  their reading were declared in the design note before any of this was built; F2.5 and the survival of forks were added after part C had
+  reported and before any number of F2 existed. **F2.5, flight keeps the assemblage alive and busy (a replication of part C on fresh
+  seeds), is supported in all four parts** (at `lam` = 0 in R, free against fixed: lifetime +805.7 ticks, SE 156.0; alive at T 1.00 against
+  0.72; links per loop-tick 0.00186 against 0.00085; births per loop-tick 0.00141 against 0.00059; each p < 0.00001). **F2.1 is supported
+  in every cell**: omega rises with `lam` among the free as among the fixed (R: +0.00895, SE 0.00016, against +0.00897, SE 0.00099), so
+  flight neither removes nor enlarges the speed; the free circulate more slowly (omega 0.0449 against 0.0581 at `lam` 0) and capture 0.80
+  of the supply against 0.46. **F2.2 is not distinguished** (the rise of connections per loop-tick with `lam` is larger among the free by
+  +0.00013, SE 0.00010, one-sided p = 0.081, where 80% power needed 0.00024). **F2.3 is supported through the ceiling the addendum
+  predicted**: the fixed lose 555 ticks of lifetime with `lam` (SE 260) and the free none, because every free run was alive at T at every
+  `lam`. **F2.4 is marginal** (+0.00023, SE 0.00014, one-sided p = 0.0483, two-sided 0.097) and stands on F2.2's sign. The reading declared
+  in the note has a gap for this combination (F2.2 not supported, F2.3 and F2.4 supported): the script as run printed "flight helps, not
+  through the circuit" by the order of its rules, which contradicts F2.4; `read_f2` was amended afterwards (its docstring says so; the
+  data and tests are untouched) to say that the combination is not covered, and the stored report is the amended one. The reading "line of
+  flight" is not reached: **the conversion of the speed into connections is not shown at the declared threshold**. Descriptive and not
+  predicted: links formed per loop-tick rise with `lam` more among the free than among the fixed (+0.00039, SE 0.00010, p = 0.00016), and
+  connections rise with `lam` among the free (+0.00018, SE 0.00006) and not among the fixed (+0.00005, SE 0.00008): a hypothesis for a
+  next test on new seeds (about 400 for 80% power at the size seen), not a result of this one.
 - **Proposal 3, the entropy account in the primary report.** `primary-report` prints, per arm, σ, the stock, ω, τ, the throughput of loops,
   their share of the dissipation and the capture of the supply, with two-sided sign-flip contrasts R minus S and R minus P over the seeds
   with a loop alive at T in both arms. The primary file is format 4 (a row holds its run's account over ticks 1,000–5,999 and the
