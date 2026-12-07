@@ -5,7 +5,7 @@ Each mutant is a small change to flow1_model.py, flow1_measures.py or flow1_prob
 passes. A mutant marked equivalent changes the code without changing any property the suite can state (see its note); it is expected
 to survive.
 
-    python3 mutation_check.py            # about fourteen minutes on four cores
+    python3 mutation_check.py            # about 27 minutes on four cores (337 planted bugs)
     python3 mutation_check.py "stream" "tick late"     # only the mutants whose names contain one of these
 
 Model mutants are run against test_flow1.py and test_flow1_measures.py (the viability controls exercise the forks); measures mutants

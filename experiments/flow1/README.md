@@ -25,7 +25,7 @@ loop, link, assemblage, site and heat.
 
 ```
 python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py test_flow1_probe.py    # 294 tests, about 100 s
-python3 mutation_check.py                                                  # 337 planted bugs against the suite (an argument selects a group: "trait: "; the time of a full run is given under "Test strength")
+python3 mutation_check.py                                                  # 337 planted bugs against the suite (27 minutes on four cores; an argument selects a group, for instance "trait: ")
 # the second version
 python3 flow1_probe.py select --out dev/frozen_params.json                 # the pre-declared rule SR-1 on the selection seeds (4 minutes)
 python3 flow1_probe.py primary --out dev/primary.json                      # the frozen setting on 200 check seeds, four arms, the fixed battery (about 8 minutes)
@@ -178,7 +178,8 @@ design and not a pass.
 | G5 measure controls | A function (`g5_gate`) with the operator's numbers (28 of 32 planted, at most 4 of 32 noise). Result on the primary development run: 32 of 32 planted and 2 of 32 noise series flagged, pass (the same at the third version's run at the SR-1 setting, which has the same series; 32 of 32 and 0 of 32 at the SR-2 setting). |
 | G6 retention | Not applicable until a run has seeds that can fail; every development seed completed all arms. |
 
-Test strength. `mutation_check.py` plants 211 bugs one at a time: 72 in the model, 52 in the measures and 87 in the probe. The 93 of the
+Test strength. `mutation_check.py` plants 337 bugs one at a time: 168 in the model, 62 in the measures and 107 in the probe. The first 211
+(72, 52 and 87) were there before the approved proposals of 7 December, and the 93 of the
 second version are all still there (one of them, "starve rounds up", restated as "starve rounds the kept stores up" now that starve takes a dose): 57 in the model (unbooked heat of every kind, a release counted twice, the heat arm releasing, S
 or P releasing at the wrong sites, geography ignored or rotated, uniform sites drawn over too few cells, the five perturbations each
 done wrongly, forks that share state with the world they came from, or that share a stream, or that are made a tick late, a wrong
@@ -205,13 +206,43 @@ stock read at the end of a tick or without the ambient flow, the heat itself tak
 uptake or the change of holdings left out of `through`, holdings that start at zero, a window that starts a tick late, a supply
 without the ambient flow or with the burn-in's, the stock and the loop share averaged over every tick, the speed and the time
 swapped, the speed of an empty stock, the loop share of nothing and the capture of no supply taken as zero, a run with recycling
-accepted, and a run's account that forgets the bodies in the starting holdings. The last full run, on the suite as it stood at the end
-of that work (203 tests): 209 caught, 2 survived, 0 crashed, in about 14 minutes on four cores. One survivor is marked equivalent:
-the selection seeds of SR-2 and SR-3 left out of the check that check seeds do not overlap them, which changes nothing today because
-every one of them lies inside SR-1's substrate seeds (700001 to 700100); the union is there for a rule that uses others. The other,
-"account speed of an empty stock is zero", was a real gap: no test gave the account an empty world, where the speed is undefined and
-not 0. A test was added (the 204th) and that mutant, run on its own, is now caught; a second full run was not made, so 210 caught and
-1 equivalent survivor is the state by that check and not by a fresh full run.
+accepted, and a run's account that forgets the bodies in the starting holdings. The approved proposals of 7 December added 126. The
+coupling of loops to dissolution has 39: 29 in the model (`lam` ignored, added to every cell or to the neighbouring cells, scaled by the
+form level or doubled, above one accepted; a recomputed cell without form breaking down; the ceiling loss, the cascade, the bound
+energy, the mean level and the event pointer of a recomputing world; the ledger reading the shared substrate's bound energy; arm S not
+advancing through its pool or starting it again every tick; arm R releasing at the pool's cells; arm P accepted by a recomputing
+world; draws not needed, kept only when asked for, or not the ones used; every world recomputing, or one with `lam` above zero reading
+the shared substrate; a run that reports the shared substrate; forks that share the form levels, the event list or the substrate
+record; a breakdown probability not capped at one) and 10 in the measures (the dissolution under loops: the rate taken per cell of the
+lattice, events elsewhere counting those under loops, cells elsewhere forgetting those that have loops, the ratio inverted or given when
+nothing breaks elsewhere, the share taken of the loops, the burn-in counted, the occupied share over every tick, a burn-in at the
+horizon, and no record of the loops needed). The traits have 67, all in the model: the effect of `early` and of `linking` (ignored,
+reading the other trait, rounding, a switch, one end of the pair counted twice, the ends added or multiplied, the other axis,
+`link_span` ignored), the three kinds of birth (every trait from one parent or from the first loop around, the parents of the parent,
+a child of this tick as a parent, the parent left out, the count of possible parents one out or not kept, a child's traits not set or
+put on the parent's cell, a mutation that always goes up or has a fixed size, a trait passing one or falling below zero, kind copy
+varying, no kind varying, a chance of change the wrong way round, every trait changing whatever `mu` says), the inheritance stream
+(depending on the kind, shared with the loops' stream, ignoring the seed, and in a fork ignoring the replicate, the kind or the tick),
+the founders (neutral ones not zero, random ones all neutral, on the wrong cells, given ones unchecked for shape or range,
+`reset_loops` keeping the old traits or swapping the two), the trait log (the standard deviation or the sample variance, every cell
+instead of the loops alive, an empty world), forks that share the trait arrays, a digest that leaves out the log or the counts of
+possible parents, a run that reports the traits of every cell, and the refusals (a kind of birth or founders outside those allowed,
+`mu` outside [0, 1], a step of zero, a negative span, a span of zero refused, a span that leaves a division unable to pay, a link
+probability of one refused or above one accepted, `link_span` unchecked without traits). The entropy account in the primary report has
+20, all in the probe: the account read from the first tick, a burn-in not shortened for a short run or a third or half of the usual
+one, the circulation read from the first tick or made without loops, an account asked of a run with recycling, the block contrasting
+every seed, reversed, one-sided, against N too, or leaving out arm P or the capture, a single seed tested, the means over the runs
+with a loop alive at T only, an arm listed with part of its account, a file without an account returning a table, the ceiling loss
+not in per cent, a window one tick long, and the primary file format not raised.
+
+The last full run, on the suite as it stands (294 tests), on 7 December 2026: 335 caught, 2 survived, 0 crashed, in 27 minutes on four
+cores. Both survivors are marked equivalent. One is the selection seeds of SR-2 and SR-3 left out of the check that check seeds do not
+overlap them, which changes nothing today because every one of them lies inside SR-1's substrate seeds (700001 to 700100); the union is
+there for a rule that uses others. The other is a breakdown probability that is not capped at one, which gives the same events because
+a uniform draw is below one. A third marked equivalent, the shuffle that starts from the identity, is caught, but only by the
+bit-for-bit regression against the first version. The run before this one (203 tests; 209 caught, 2 survived, in about 14 minutes) had
+left a real gap, "account speed of an empty stock is zero": no test gave the account an empty world, where the speed is undefined and
+not 0. A test was added (the 204th) and this run catches that mutant.
 
 Two things the checks found along the way. In the first version the first run of the script found a real gap, no test of capture with
 several claimants when κ is below 1. In this version the first full run of the new checks left 5 survivors: kinds of fork sharing a
