@@ -1045,7 +1045,7 @@ def _trait_world(seed=1, arm="R", **kw):
 
 
 def _traits_at(w, c):
-    return tuple(float(v) for v in w.tr.reshape(len(fm.TRAITS), -1)[:, c])
+    return tuple(float(v) for v in w.tr.reshape(w.K, -1)[:, c])
 
 
 def _children(w, parents):
@@ -1469,7 +1469,8 @@ def test_the_trait_parameters_are_refused_when_they_are_nonsense_and_only_the_on
         Params(traits=True, **edge).validate()
     with pytest.raises(ValueError, match="traits can only be given"):
         _trait_world(traits=False).reset_loops({cell(1, 1): 5}, {cell(1, 1): (0.1, 0.2)})
-    assert fm.TRAITS == ("early", "linking") and fm.BIRTH_KINDS == ("copy", "one", "several") and fm.FOUNDERS == ("random", "neutral")
+    assert fm.TRAITS == ("early", "linking") and fm.BIRTH_KINDS == ("copy", "one", "several")
+    assert fm.FOUNDERS == ("random", "neutral", "middle") and fm.MOBILE_TRAITS == ("early", "linking", "moving")
 
 
 @pytest.mark.parametrize("arm", ("R", "S"))
@@ -1485,3 +1486,319 @@ def test_traits_in_a_world_that_follows_its_loops_are_those_of_the_precomputed_w
     assert r.digest != off.digest                                                                # a loop that breaks its own cell down changes the run
     with pytest.raises(ValueError):
         World(make_substrate(q, SEEDS[0]), "P")                                                  # as before: no P where the loops make the events
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# mobility (revision R5): loops that can leave their cell
+# ---------------------------------------------------------------------------------------------------------------------------
+
+MOBILE_VARIANTS = {
+    "plain": dict(TRAIT_VARIANTS["plain"], move_below=14, move_cost=1),
+    "cascade_geo": dict(TRAIT_VARIANTS["cascade_geo"], move_below=16, move_cost=2),
+}
+
+
+def _mobile_world(seed=1, arm="R", **kw):
+    """Like _trait_world with mobility on, births off, and nothing in the world but what reset_loops puts there. The loops are given
+    traits (early, linking, moving); a loop that is not given any has moving 0 and never moves."""
+    base = dict(mobile=True, birth=False)
+    base.update(kw)
+    return _trait_world(seed=seed, arm=arm, **base)
+
+
+def test_mobile_by_hand_one_tick_upkeep_first_then_the_move_then_the_ledger():
+    # four loops, moving 1, in a world with nothing to eat. Upkeep takes 1 from each: 11 -> 10, 10 -> 9, 1 -> 0, and the loop with nothing dies.
+    # The move comes after upkeep: only the loop at 9 is below move_below (10) and able to pay move_cost (1): it moves and is left with 8.
+    w = _mobile_world()
+    a, b, c, d = cell(1, 1), cell(1, 4), cell(5, 1), cell(5, 4)
+    w.reset_loops({a: 11, b: 10, c: 1, d: 0}, {x: (0.0, 0.0, 1.0) for x in (a, b, c, d)})
+    w.step()
+    occ = set(int(x) for x in np.flatnonzero(w.occ.reshape(-1)))
+    assert d not in occ and a in occ and c in occ and b not in occ
+    assert w.series["deaths"][0] == 1 and w.moves[0] == 1 and w.series["n_alive"][0] == 3
+    dest = occ - {a, c}
+    assert len(dest) == 1 and dest.pop() in {cell(0, 4), cell(2, 4), cell(1, 3), cell(1, 5)}
+    assert sorted(int(v) for v in w.s.reshape(-1)[sorted(occ)]) == [0, 8, 10]
+    assert w.s.reshape(-1)[a] == 10 and w.s.reshape(-1)[c] == 0
+    moved_to = [x for x in occ if x not in (a, c)][0]
+    assert _traits_at(w, moved_to) == (0.0, 0.0, 1.0) and w.s.reshape(-1)[moved_to] == 8
+    assert w.heat == 3 + 1                                      # three upkeeps (the loop with nothing paid nothing) and one move
+    acc = w.check_ledger()
+    assert acc["held"] == 18 and acc["heat"] == 4 and acc["total"] == 22
+
+
+@pytest.mark.parametrize("cost, store_before, moves", ((1, 10, True), (1, 11, False), (2, 3, True), (2, 2, False), (4, 4, False), (4, 5, True), (0, 3, True)))
+def test_a_loop_moves_only_if_hungry_and_able_to_pay_the_edges_are_these(cost, store_before, moves):
+    # the store that counts is the one after upkeep (1): hungry means below move_below (10), able to pay means at least move_cost
+    w = _mobile_world(move_cost=cost)
+    w.reset_loops({cell(3, 3): store_before}, {cell(3, 3): (0.0, 0.0, 1.0)})
+    w.step()
+    assert int(w.moves[0]) == (1 if moves else 0)
+    alive = np.flatnonzero(w.occ.reshape(-1))
+    assert len(alive) == 1 and (int(alive[0]) != cell(3, 3)) == moves
+    assert int(w.s.sum()) == store_before - 1 - (cost if moves else 0)
+    assert w.heat == 1 + (cost if moves else 0)
+    w.check_ledger()
+    if cost == 0:                                                                                # a free move: the cells it leaves hold nothing, and nothing
+        for _ in range(2):                                                                       # stirs there (the loop that left keeps its traits on a cell
+            w.step()                                                                             # that is empty)
+            w.check_ledger()
+        assert int(w.occ.sum()) == 1
+
+
+def test_a_lone_hungry_loop_goes_to_each_of_its_four_neighbours_equally_often_and_takes_its_traits_with_it():
+    seen = {}
+    for seed in range(1, 201):
+        w = _mobile_world(seed=seed)
+        w.reset_loops({cell(3, 3): 5}, {cell(3, 3): (0.2, 0.3, 1.0)})
+        assert w._moves() == 1
+        (c,) = [int(x) for x in np.flatnonzero(w.occ.reshape(-1))]
+        seen[c] = seen.get(c, 0) + 1
+        assert w.s.reshape(-1)[c] == 4 and w.s.reshape(-1)[cell(3, 3)] == 0 and _traits_at(w, c) == (0.2, 0.3, 1.0) and w.heat == 1
+    assert set(seen) == {cell(2, 3), cell(4, 3), cell(3, 2), cell(3, 4)}
+    assert all(abs(n - 50) < 25 for n in seen.values())                                           # 4 standard deviations of a fair choice of four
+
+
+def test_the_chance_of_a_move_is_move_p_times_moving_and_nothing_else():
+    def share(moving, move_p, n=400):
+        k = 0
+        for seed in range(1, n + 1):
+            w = _mobile_world(seed=seed, move_p=move_p)
+            w.reset_loops({cell(3, 3): 5}, {cell(3, 3): (0.9, 0.9, moving)})
+            k += w._moves()
+        return k / n
+    assert share(0.0, 1.0) == 0.0 and share(1.0, 1.0) == 1.0 and share(1.0, 0.0) == 0.0
+    for moving, move_p, want in ((0.5, 1.0, 0.5), (1.0, 0.5, 0.5), (0.5, 0.5, 0.25), (0.8, 0.5, 0.4)):
+        assert abs(share(moving, move_p) - want) < 4 * (want * (1 - want) / 400) ** 0.5, (moving, move_p)
+
+
+def test_a_loop_with_no_empty_neighbour_stays_and_of_four_hungry_loops_round_one_hole_exactly_one_moves_in():
+    counts = {}
+    for seed in range(1, 81):
+        w = _mobile_world(seed=seed)
+        stores = {c: 20 for c in range(64)}                                                      # every cell holds a loop that is not hungry
+        hole = cell(3, 3)
+        around = (cell(2, 3), cell(4, 3), cell(3, 2), cell(3, 4))
+        del stores[hole]
+        for c in around:
+            stores[c] = 5
+        w.reset_loops(stores, {c: (0.0, 0.0, 1.0) for c in around})
+        assert w._moves() == 1
+        assert int(w.occ.sum()) == 63 and w.occ.reshape(-1)[hole]
+        gone = [c for c in around if not w.occ.reshape(-1)[c]]
+        assert len(gone) == 1
+        counts[gone[0]] = counts.get(gone[0], 0) + 1
+        assert int(w.s.sum()) == 59 * 20 + 3 * 5 + 4 and w.heat == 1
+    assert set(counts) == {cell(2, 3), cell(4, 3), cell(3, 2), cell(3, 4)}
+
+
+@pytest.mark.parametrize("seed", range(1, 21))
+def test_moves_keep_every_loop_its_store_less_the_cost_and_its_traits_and_put_two_loops_on_no_cell(seed):
+    rng = np.random.default_rng(seed)
+    w = _mobile_world(seed=seed, move_cost=2, move_below=8)
+    cells = [int(c) for c in rng.choice(64, size=40, replace=False)]
+    stores = {c: int(rng.integers(0, 14)) for c in cells}
+    traits = {c: (round(float(rng.random()), 3), round(float(rng.random()), 3), float(rng.integers(0, 2))) for c in cells}
+    w.reset_loops(stores, traits)
+    n_moved = w._moves()
+    assert 1 <= n_moved <= 40
+    alive = [int(c) for c in np.flatnonzero(w.occ.reshape(-1))]
+    assert len(alive) == 40                                                                      # no loop lost, none put on a cell that was taken
+    assert int(w.s.sum()) == sum(stores.values()) - 2 * n_moved and w.heat == 2 * n_moved
+    assert sorted(_traits_at(w, c) for c in alive) == sorted(traits.values())                    # the traits went with their loops
+    # a loop that could not move is where it was with what it had: not hungry, or cannot pay, or moving 0
+    for c in cells:
+        if stores[c] >= 8 or stores[c] < 2 or traits[c][2] == 0.0:
+            assert w.occ.reshape(-1)[c] and w.s.reshape(-1)[c] == stores[c] and _traits_at(w, c) == traits[c]
+
+
+def test_a_loop_that_moves_leaves_its_links_behind_and_one_that_takes_the_cell_it_left_gets_none_of_them():
+    took = 0
+    for seed in range(1, 41):
+        w = _mobile_world(seed=seed)
+        a, b, c = cell(3, 3), cell(3, 4), cell(2, 3)
+        # a (hungry, linked to b) can only go to (3, 2); c (hungry) can only go to a's cell, and only after a has left it
+        inert = [cell(1, 3), cell(2, 2), cell(2, 4), cell(4, 3)]
+        w.reset_loops({a: 5, b: 20, c: 5, **{x: 20 for x in inert}}, {a: (0.0, 0.0, 1.0), c: (0.0, 0.0, 1.0)})
+        w.lnk[0][3, 3], w.lb[0][3, 3] = True, 0
+        w._dirty = True
+        n = w._moves()
+        assert w.occ.reshape(-1)[cell(3, 2)] and not w.lnk[0].any() and not w.lnk[1].any()      # a's link to b is gone and nothing took it over
+        assert len(w.link_lifetimes) == 1
+        if w.occ.reshape(-1)[a]:                                                                 # c took the cell a had left
+            took += 1
+            assert n == 2 and w.s.reshape(-1)[a] == 4 and not w.occ.reshape(-1)[c]
+        else:
+            assert n == 1
+    assert took > 5 and took < 35                                                                # both orders of the two loops happen
+
+
+def test_the_move_comes_before_the_links_a_loop_that_leaves_does_not_link_with_the_one_it_left():
+    # move_below above s_link: after upkeep both loops hold 17, enough to link (16) and, for the one that can move, hungry (below 18). a has
+    # only empty cells around it but b's, and none of them touches b: if it moves first there is no pair left to link; if the links came first
+    # they would form (q_link 1) and the move would break them.
+    for seed in range(1, 11):
+        w = _mobile_world(seed=seed, move_below=18, link_on=True, s_link=16, link_cost=1, q_link=1.0, link_span=0.0, early_span=0)
+        a, b = cell(3, 3), cell(3, 4)
+        w.reset_loops({a: 18, b: 18}, {a: (0.0, 0.0, 1.0), b: (0.0, 0.0, 0.0)})
+        w.step()
+        assert w.moves[0] == 1 and w.series["formed"][0] == 0 and not w.lnk[0].any() and not w.lnk[1].any()
+        assert int(w.s.sum()) == 16 + 17 and w.heat == 2 + 1
+        w.check_ledger()
+    w = _mobile_world(seed=1, move_below=18, link_on=True, s_link=16, link_cost=1, q_link=1.0, link_span=0.0, early_span=0)
+    w.reset_loops({cell(3, 3): 18, cell(3, 4): 18}, {})                                           # the same two loops that cannot move do link
+    w.step()
+    assert w.moves[0] == 0 and w.series["formed"][0] == 1 and w.lnk[0][3, 3]
+
+
+def test_the_digest_of_a_mobile_run_covers_the_moves_and_that_of_a_run_that_cannot_move_does_not():
+    import hashlib
+    p = Params(**MOBILE_VARIANTS["plain"]).with_(traits=True, mobile=True, founders="middle", birth_kind="several", mu=0.4)
+    for mobile in (True, False):
+        r = run_arm(make_substrate(p.with_(mobile=mobile), SEEDS[0]), "R")
+        h = hashlib.sha256()
+        for name in fm.SERIES:
+            h.update(r.series[name].tobytes())
+        h.update(r.link_lifetimes.tobytes())
+        h.update(np.sort(r.link_open_ages).tobytes())
+        h.update(r.traits["log"].tobytes())
+        h.update(r.traits["co_hist"].tobytes())
+        if mobile:
+            assert int(r.traits["moves"].sum()) > 0 and h.hexdigest() != r.digest                  # the moves are in the digest
+            h.update(r.traits["moves"].tobytes())
+        else:
+            assert "moves" not in r.traits
+        assert h.hexdigest() == r.digest
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("variant", sorted(MOBILE_VARIANTS))
+def test_a_mobile_world_whose_loops_all_have_moving_zero_is_the_immobile_world_series_for_series(variant, arm):
+    p = Params(**TRAIT_VARIANTS[variant])
+    sub = make_substrate(p, SEEDS[2])
+    base = run_arm(sub, arm)
+    q = p.with_(traits=True, mobile=True, founders="neutral", move_below=MOBILE_VARIANTS[variant]["move_below"], move_cost=MOBILE_VARIANTS[variant]["move_cost"])
+    r = run_arm(make_substrate(q, SEEDS[2]), arm)
+    assert (base.series["births"].sum() > 3 or arm == "N") and r.traits["moves"].sum() == 0              # (the heat arm's loops starve before they divide)
+    for name in fm.SERIES:
+        assert (r.series[name] == base.series[name]).all(), name
+    assert np.array_equal(r.link_lifetimes, base.link_lifetimes) and r.final == base.final
+
+
+@pytest.mark.parametrize("arm", ARMS)
+@pytest.mark.parametrize("variant", sorted(MOBILE_VARIANTS))
+def test_the_accounts_balance_every_tick_in_a_mobile_world_and_in_every_fork_of_it_and_loops_do_move(variant, arm):
+    p = Params(**MOBILE_VARIANTS[variant]).with_(traits=True, mobile=True, founders="middle", birth_kind="several", mu=0.4)
+    r = run_arm(make_substrate(p, SEEDS[0]), arm, check=True, fork_at=100, m=1)
+    assert (r.forks is not None and set(r.forks) == set(fm.PERTURBATIONS)) or arm == "N"        # (no loop is left at tick 100 in the heat arm)
+    assert r.traits["log"].shape == (p.T, 3, 2) and r.traits["final"].shape[0] == 3
+    assert int(r.traits["moves"].sum()) > (20 if arm != "N" else 0)                              # the loops do move in these worlds
+    again = run_arm(make_substrate(p, SEEDS[0]), arm)
+    assert again.digest == run_arm(make_substrate(p, SEEDS[0]), arm).digest
+    assert np.array_equal(again.traits["moves"], r.traits["moves"])                              # forking changes nothing in the run itself
+
+
+def test_a_mobile_world_that_follows_its_loops_balances_too_and_the_moves_change_the_run():
+    p = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, mobile=True, founders="middle", lam=0.15, move_below=14, birth_kind="one", mu=0.4)
+    r = run_arm(make_substrate(p, SEEDS[1]), "R", check=True, fork_at=100, m=1)
+    assert int(r.traits["moves"].sum()) > 20 and r.forks is not None
+    q = p.with_(mobile=False)
+    assert run_arm(make_substrate(q, SEEDS[1]), "R").digest != r.digest
+
+
+def test_the_move_step_draws_from_its_own_stream_and_the_same_amount_every_tick_whatever_the_state():
+    w = _mobile_world(seed=5)
+    w.reset_loops({cell(3, 3): 5, cell(5, 5): 30}, {cell(3, 3): (0.1, 0.2, 1.0), cell(5, 5): (0.3, 0.4, 1.0)})
+    loops, inh, mv = _state(w.rng), _state(w.inh_rng), _state(w.mv_rng)
+    assert w._moves() == 1
+    assert _state(w.rng) == loops and _state(w.inh_rng) == inh and _state(w.mv_rng) != mv
+    # a world in which nobody can move uses the same numbers of the stream every tick: one uniform number per cell
+    a, b = _mobile_world(seed=5), _mobile_world(seed=5)
+    a.reset_loops({cell(3, 3): 5}, {cell(3, 3): (0.0, 0.0, 0.0)})
+    b.reset_loops({}, {})
+    for _ in range(3):
+        assert a._moves() == 0 and b._moves() == 0
+    assert _state(a.mv_rng) == _state(b.mv_rng)
+    ref = fm._rng(5, fm._S_MOVE)
+    for _ in range(3):
+        ref.random((8, 8))
+    assert _state(ref) == _state(a.mv_rng)
+
+
+def test_a_fork_of_a_mobile_world_continues_it_exactly_and_a_replicate_has_a_move_stream_of_its_own():
+    p = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, mobile=True, founders="middle", birth_kind="several", mu=0.4, move_below=14, T=140)
+    w = World(make_substrate(p, SEEDS[0]), "R")
+    for _ in range(80):
+        w.step()
+    assert int(w.moves[:80].sum()) > 5
+    moves, s_mv = w.moves.copy(), _state(w.mv_rng)
+    f = w.fork("none")
+    assert f.moves is not w.moves and f.mv_rng is not w.mv_rng
+    while f.t < f.p.T:
+        f.step()
+        f.check_ledger()
+    assert np.array_equal(w.moves, moves) and _state(w.mv_rng) == s_mv                           # the world is where it was
+    while w.t < w.p.T:
+        w.step()
+    for name in fm.SERIES:
+        assert (w.series[name] == f.series[name]).all(), name
+    assert np.array_equal(w.moves, f.moves) and _state(w.mv_rng) == _state(f.mv_rng)
+    w = World(make_substrate(p, SEEDS[0]), "R")
+    for _ in range(80):
+        w.step()
+    streams = {}
+    for kind in fm.PERTURBATIONS:
+        for j in (0, 1):
+            f = w.fork(kind, j, None if kind == "none" else 0.3)
+            streams[(kind, j)] = _state(f.mv_rng)
+            assert streams[(kind, j)] == _state(w.fork(kind, j, None if kind == "none" else 0.6).mv_rng)    # the dose is not part of the stream
+            assert _state(f.mv_rng) not in (_state(f.rng), _state(f.inh_rng))                    # and it is none of the other two streams of the fork
+    assert _state(w.mv_rng) not in (_state(w.rng), _state(w.inh_rng))
+    assert len({repr(v) for v in streams.values()}) == len(streams) and _state(w.mv_rng) not in streams.values()
+
+
+def test_the_moving_trait_is_handed_on_like_the_other_two_and_stays_between_0_and_1():
+    def child(kind, seed, mu=0.0, step=0.1, moving=0.9):
+        w = _trait_world(seed=seed, mobile=True, birth_kind=kind, mu=mu, mut_step=step)
+        parent, child_at, others = (3, 3), (3, 4), ((2, 4), (4, 4))
+        stores = {cell(*parent): 35}
+        stores.update({cell(*c): 5 for c in others + ((2, 3), (4, 3), (3, 2))})
+        w.reset_loops(stores, {cell(*parent): (0.5, 0.6, moving), cell(*others[0]): (0.1, 0.2, 0.1), cell(*others[1]): (0.3, 0.4, 0.3)})
+        assert w._births() == 1
+        return tuple(round(v, 6) for v in w.tr.reshape(3, -1)[:, cell(*child_at)])
+    assert all(child(k, s) == (0.5, 0.6, 0.9) for k in ("copy", "one") for s in range(1, 30))
+    assert all(child("copy", s, mu=1.0) == (0.5, 0.6, 0.9) for s in range(1, 30))                # kind copy never changes a trait
+    assert {child("one", s, mu=1.0, step=0.25)[2] for s in range(1, 100)} == {0.65, 1.0}          # moving changes by the step, and stops at 1
+    assert {child("one", s, mu=1.0, step=0.25, moving=0.1)[2] for s in range(1, 100)} == {0.35, 0.0}
+    out = [child("several", s) for s in range(1, 301)]
+    counts = [sum(c[2] == v for c in out) for v in (0.1, 0.3, 0.9)]
+    assert sum(counts) == 300 and all(abs(n - 100) < 4 * (300 / 3 * 2 / 3) ** 0.5 for n in counts)   # moving came from one of the three loops
+
+
+def test_the_mobility_parameters_the_founders_and_the_traits_a_hand_made_loop_may_be_given_are_checked():
+    with pytest.raises(ValueError, match="mobile needs traits"):
+        Params(mobile=True, traits=False).validate()
+    Params(mobile=False, traits=False, move_p=0.3, move_cost=7).validate()                       # nothing is checked that does not matter
+    for bad, msg in ((dict(move_p=-0.1), "move_p"), (dict(move_p=1.1), "move_p"), (dict(move_cost=-1), "move_cost"), (dict(move_below=-1), "move_below")):
+        with pytest.raises(ValueError, match=msg):
+            Params(traits=True, mobile=True, **bad).validate()
+    Params(traits=True, mobile=True, move_p=0.0, move_cost=0, move_below=0).validate()
+    sub = make_substrate(Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, mobile=True), SEEDS[0])
+    n0 = sub.params.n0
+    assert fm.trait_names(sub.params) == ("early", "linking", "moving") and fm.trait_names(sub.params.with_(mobile=False)) == fm.TRAITS
+    assert fm.trait_names(sub.params.with_(traits=False, mobile=False)) == ()
+    for bad in (np.zeros((2, n0)), np.zeros((4, n0)), np.full((3, n0), 1.5), np.full((3, n0), -0.1)):
+        with pytest.raises(ValueError, match="founders must be"):
+            World(sub, "R", founders=bad)
+    w = World(sub, "R", founders=np.vstack([np.zeros((2, n0)), np.linspace(0, 1, n0)]))
+    assert np.allclose(sorted(w.tr.reshape(3, -1)[2][w.occ.reshape(-1)]), np.linspace(0, 1, n0))
+    with pytest.raises(ValueError):
+        w.reset_loops({cell(1, 1): 5}, {cell(1, 1): (0.1, 0.2)})                                  # a mobile loop has three traits
+    for kind in ("middle", "neutral"):
+        for mobile in (False, True):
+            q = Params(**TRAIT_VARIANTS["plain"]).with_(traits=True, mobile=mobile, founders=kind)
+            wq = World(make_substrate(q, SEEDS[0]), "R")
+            vals = wq.tr.reshape(len(fm.trait_names(q)), -1)[:, wq.occ.reshape(-1)]
+            assert vals.shape == (3 if mobile else 2, q.n0) and (vals == (0.5 if kind == "middle" else 0.0)).all()
+    with pytest.raises(ValueError, match="founders can only"):
+        World(make_substrate(Params(**TRAIT_VARIANTS["plain"]), SEEDS[0]), "R", founders=np.zeros((2, 12)))

@@ -37,6 +37,7 @@ One tick, in this order (the contract that test G0 checks):
   8. upkeep   every loop pays m quanta to heat. A loop that cannot pay in full pays what it has and dies. A dead loop stays dead:
               its store is zero, its body (if any) goes to heat, or to the flow at its cell if `recycle` is on (the return-circuit
               variant), and its links dissolve.
+  8b. moves   (revision R5, off by default) a hungry loop may leave its cell for an empty neighbouring one, at a cost (below).
   9. links    a loop whose store is at least s_link may join an adjacent unlinked loop (probability q_link), at link_cost paid
               to heat by the loop with the larger store.
  10. births   (revision R1, off by default) a loop whose store is at least s_div may place a child on an empty adjacent cell
@@ -80,6 +81,15 @@ Revisions to the design note's candidate model, all switchable and all recorded 
             the mean and variance of each trait among the loops alive, and a count of births by the number of loops the child could
             take its traits from.
 
+  mobile    (revision R5, the line of flight of the operator's note of 7 December 2026) loops can leave their cell. With `mobile` on (it needs
+            `traits`) a loop carries a third heritable trait, `moving`, in [0, 1], handed on like the other two. After upkeep (step 8b) every
+            loop whose store is at least `move_cost` and below `move_below` (it is hungry) moves, with probability `move_p` times its moving,
+            to an empty neighbouring cell chosen uniformly: it takes its store and its traits with it, pays `move_cost` to heat, and its links
+            dissolve at once. The loops that move are taken one at a time in random order, so no two take one cell. The destination is blind
+            (a loop does not sense where the flow is). The draws come from a stream of their own, a fixed number every tick, so a world with
+            `mobile` on and the moving of every loop at 0 is the immobile world, series for series; `mobile` False, the default, is the
+            earlier model bit for bit. A mobile world also keeps the number of moves per tick (`World.moves`).
+
 Forks (for the viability index). World.fork(kind, replicate, dose) copies the whole state at the current tick, gives the copy its own
 loop stream, and perturbs it by a dose in (0, 1]. Without a dose the strengths are those of the second version (DEFAULT_DOSE):
   cull    every loop is lost with probability dose, 1/2 by default (store to heat; body to heat, or to the flow at its cell if
@@ -107,9 +117,11 @@ import numpy as np
 ARMS = ("R", "N", "S")                       # the three arms of the design
 ALL_ARMS = ARMS + ("P",)                     # P, the permutation arm of the first version, is kept as a diagnostic
 _S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS, _S_UNIFORM, _S_FORK, _S_INHERIT, _S_FORK_INHERIT = 0, 1, 2, 3, 4, 5, 6, 7
+_S_MOVE, _S_FORK_MOVE = 8, 9
 TRAITS = ("early", "linking")                # the heritable traits, in the order of the rows of World.tr
+MOBILE_TRAITS = TRAITS + ("moving",)         # the traits of a world in which loops can move (the third row is the propensity to leave)
 BIRTH_KINDS = ("copy", "one", "several")     # how a child's traits come from its parents (see the module docstring)
-FOUNDERS = ("random", "neutral")             # the traits of the first loops
+FOUNDERS = ("random", "neutral", "middle")   # the traits of the first loops: uniform, all 0, all 0.5
 PERTURBATIONS = ("none", "cull", "starve", "thin", "shift")
 BATTERY = PERTURBATIONS[1:]                  # the perturbations the viability index is taken over; "none" is its baseline and is
                                              # forked too, so a run that is forked has five kinds of fork
@@ -123,6 +135,11 @@ SERIES = ("n_alive", "total_store", "n_assem", "largest", "released", "uptake", 
 
 def _rng(seed, *stream):
     return np.random.Generator(np.random.PCG64(np.random.SeedSequence([int(seed)] + [int(s) for s in stream])))
+
+
+def trait_names(p):
+    """The heritable traits of a world with these parameters, in the order of the rows of World.tr (empty without traits)."""
+    return (MOBILE_TRAITS if p.mobile else TRAITS) if p.traits else ()
 
 
 @dataclass(frozen=True)
@@ -169,6 +186,11 @@ class Params:
     mut_step: float = 0.1      # the size of a change
     early_span: int = 14       # the trait `early` lowers the division store by up to this much
     link_span: float = 6.0     # the trait `linking` raises the link probability by up to this factor
+    # mobility (revision R5)
+    mobile: bool = False       # loops can leave their cell: a third trait, `moving`, in [0, 1] (needs traits)
+    move_below: int = 10       # a loop whose store is below this is hungry and may move
+    move_cost: int = 1         # what a move costs the loop, to heat; a loop with a smaller store does not move
+    move_p: float = 1.0        # a hungry loop with moving x moves with probability move_p * x
     # horizon
     T: int = 3000
 
@@ -208,6 +230,9 @@ class Params:
         need(0.0 <= self.mu <= 1.0, "mu must lie in [0, 1]")
         need(self.mut_step > 0.0, "mut_step must be positive")
         need(self.early_span >= 0 and self.link_span >= 0.0, "early_span and link_span must be non-negative")
+        need(self.move_below >= 0 and self.move_cost >= 0, "move_below and move_cost must be non-negative")
+        need(0.0 <= self.move_p <= 1.0, "move_p must lie in [0, 1]")
+        need(self.traits or not self.mobile, "mobile needs traits: the propensity to move is a trait")
         if self.traits:
             if self.birth:
                 need(self.s_div - self.early_span >= self.birth_cost + self.s_child + self.body_q + self.m,
@@ -372,8 +397,8 @@ class World:
     def __init__(self, sub: Substrate, arm: str, online: bool | None = None, founders=None):
         """`online` None: the world recomputes the substrate from its stored draws exactly when lam > 0. True forces that (it needs the
         substrate's draws, and at lam = 0 it must reproduce the precomputed substrate: a check the tests make); False at lam > 0 is refused.
-        `founders` (a world with traits only): the traits of the first loops as an array of shape (len(TRAITS), n0) with values in [0, 1],
-        in the order of the substrate's start cells, instead of those the parameter `founders` gives."""
+        `founders` (a world with traits only): the traits of the first loops as an array of shape (len(trait_names(p)), n0) with values in
+        [0, 1], in the order of the substrate's start cells, instead of those the parameter `founders` gives."""
         if arm not in ALL_ARMS:
             raise ValueError("arm must be one of " + repr(ALL_ARMS))
         p = sub.params
@@ -407,14 +432,17 @@ class World:
         self.n_assem, self.largest = 0, 0
         self.initial_total = sub.bound0 + p.n0 * (p.s0 + p.body_q)
         self.traits = p.traits
+        self.mobile = p.mobile
+        self.K = len(trait_names(p))                                     # the number of traits (0 without them)
         if self.traits:
-            K = len(TRAITS)
+            K = self.K
             self.inh_rng = _rng(sub.seed, _S_INHERIT)                    # the traits' own stream: the loops' stream is not touched
             self.tr = np.zeros((K, L, L))                                # the traits of the loop on each cell (read where a loop stands)
             self.tr_log = np.zeros((p.T, K, 2))                          # mean and variance of each trait among the loops alive, per tick
             self.co_hist = np.zeros(5, np.int64)                         # births by the number of loops the child could take its traits from
             if founders is None:
-                founders = self.inh_rng.random((K, p.n0)) if p.founders == "random" else np.zeros((K, p.n0))
+                founders = {"random": lambda: self.inh_rng.random((K, p.n0)), "neutral": lambda: np.zeros((K, p.n0)),
+                            "middle": lambda: np.full((K, p.n0), 0.5)}[p.founders]()
             else:
                 founders = np.asarray(founders, float)
                 if founders.shape != (K, p.n0) or (founders < 0).any() or (founders > 1).any():
@@ -422,6 +450,9 @@ class World:
             self.tr.reshape(K, -1)[:, sub.start_cells] = founders
         elif founders is not None:
             raise ValueError("founders can only be given to a world that carries traits")
+        if self.mobile:
+            self.mv_rng = _rng(sub.seed, _S_MOVE)                        # the moves' own stream: neither the loops' nor the traits'
+            self.moves = np.zeros(p.T, np.int64)                         # moves made at each tick
         if self.online:
             self.k = np.full(p.N, p.init_level, np.int64)               # this world's own form levels
             self.prev = np.zeros(p.N, np.int64)                         # the cells that broke down on the previous tick
@@ -455,12 +486,12 @@ class World:
     # ---- hand-built starts (tests, and any experiment that needs a declared initial state) ------------------------------
     def reset_loops(self, stores, traits=None):
         """Replace the loops by {flat cell index: store}. Declares a new starting state: the starting total is recomputed. A world with
-        traits gives them all zero except those in `traits`, {flat cell index: (early, linking)}."""
+        traits gives them all zero except those in `traits`, {flat cell index: (early, linking)} ((early, linking, moving) in a mobile world)."""
         p = self.p
         if self.traits:
             self.tr[:] = 0.0
             for c, v in (traits or {}).items():
-                self.tr.reshape(len(TRAITS), -1)[:, c] = v
+                self.tr.reshape(self.K, -1)[:, c] = v
         elif traits:
             raise ValueError("traits can only be given to a world that carries them")
         self.occ[:] = False
@@ -518,6 +549,9 @@ class World:
         self._equalise()
         # 8: upkeep and death
         deaths = self._upkeep()
+        # 8b: moves (revision R5)
+        if self.mobile:
+            self.moves[t] = self._moves()
         # 9, 10: links, births
         formed = self._link_formation() if p.link_on else 0
         births = self._births() if p.birth else 0
@@ -545,7 +579,7 @@ class World:
         ser["held"][t] = int(self.s.sum()) + p.body_q * n_alive
         if self.traits:
             if n_alive:
-                v = self.tr.reshape(len(TRAITS), -1)[:, self.occ.reshape(-1)]
+                v = self.tr.reshape(self.K, -1)[:, self.occ.reshape(-1)]
                 self.tr_log[t, :, 0] = v.mean(axis=1)
                 self.tr_log[t, :, 1] = v.var(axis=1)
             else:
@@ -636,6 +670,8 @@ class World:
         if self.traits:
             w.tr, w.tr_log, w.co_hist = self.tr.copy(), self.tr_log.copy(), self.co_hist.copy()
             w.inh_rng = copy.deepcopy(self.inh_rng)
+        if self.mobile:
+            w.mv_rng, w.moves = copy.deepcopy(self.mv_rng), self.moves.copy()
         if self.online:
             w.k, w.prev = self.k.copy(), self.prev.copy()
             w.on_overflow, w.on_bound, w.on_mean, w.on_ptr, w.on_loops = (
@@ -662,6 +698,8 @@ class World:
             w.rng = _rng(self.sub.seed, _S_FORK, self.t, PERTURBATIONS.index(kind), replicate)
             if w.traits:
                 w.inh_rng = _rng(self.sub.seed, _S_FORK_INHERIT, self.t, PERTURBATIONS.index(kind), replicate)
+            if w.mobile:
+                w.mv_rng = _rng(self.sub.seed, _S_FORK_MOVE, self.t, PERTURBATIONS.index(kind), replicate)
         if kind == "cull":
             w._kill(w.occ & (w.rng.random(w.occ.shape) < dose))
         elif kind == "starve":
@@ -751,6 +789,35 @@ class World:
                 self.lb[i][gone] = -1
         self._dirty = True
 
+    def _moves(self):
+        """Step 8b (revision R5). Every loop whose store is at least move_cost and below move_below moves, with probability move_p times its
+        moving, to an empty neighbouring cell chosen uniformly. The loops that move are taken one at a time in random order and each looks
+        at the lattice as the ones before it left it, so no two take one cell. A loop takes its store and its traits, pays move_cost to
+        heat, and its links dissolve before the next loop moves (a cell just left can be taken at once without taking its links). The
+        draws come from the world's own move stream, one number per cell every tick whatever the state. Returns the number of moves."""
+        p, L, K = self.p, self.p.L, self.K
+        u = self.mv_rng.random((L, L))
+        want = self.occ & (self.s >= p.move_cost) & (self.s < p.move_below) & (u < p.move_p * self.tr[K - 1])
+        ids = np.flatnonzero(want)
+        if not len(ids):
+            return 0
+        self.mv_rng.shuffle(ids)
+        occf, sf, tr = self.occ.reshape(-1), self.s.reshape(-1), self.tr.reshape(K, -1)
+        moved = 0
+        for c in ids:
+            x, y = divmod(int(c), L)
+            empties = [q for q in (((x + dx) % L) * L + (y + dy) % L for dx, dy in NEIGHBOURS) if not occf[q]]
+            if not empties:
+                continue
+            dest = empties[int(self.mv_rng.integers(len(empties)))]
+            occf[dest], occf[c] = True, False
+            sf[dest], sf[c] = sf[c] - p.move_cost, 0
+            tr[:, dest] = tr[:, c]
+            self.heat += p.move_cost
+            self._prune_links()
+            moved += 1
+        return moved
+
     def _link_formation(self):
         p = self.p
         occ, s = self.occ, self.s
@@ -813,7 +880,7 @@ class World:
         """Set the traits of the loop just placed at flat cell `child`, born to the loop at flat cell `parent`, as birth_kind says.
         `alive0` marks the cells that held a loop before this tick's children were placed: a child is never a parent of a child of
         the same tick. The same numbers are drawn from the inheritance stream whatever the kind, so the stream does not depend on it."""
-        p, L, K = self.p, self.p.L, len(TRAITS)
+        p, L, K = self.p, self.p.L, self.K
         pick = self.inh_rng.random(K)                                  # which parent each trait comes from (kind several)
         change = self.inh_rng.random(K)                                # whether it is changed (kinds one and several)
         sign = self.inh_rng.integers(0, 2, K) * 2 - 1                  # and in which direction
@@ -879,7 +946,8 @@ class Run:
     fork_at: int | None = None
     substrate: Substrate | None = None   # the substrate this run had: the shared one, or, with lam > 0, the one its loops made (not hashed)
     traits: dict | None = None        # a world with traits: {"log": (T, traits, 2) mean and variance among the loops alive, "co_hist": births by the
-                                      # number of loops the child could take its traits from (index 1 to 4), "final": traits of the loops alive}
+                                      # number of loops the child could take its traits from (index 1 to 4), "final": traits of the loops alive,
+                                      # "moves": moves per tick (a mobile world only)}
 
 
 def _persists(fork: World) -> bool:
@@ -944,7 +1012,10 @@ def run_arm(sub: Substrate, arm: str, check: bool = False, fork_at: int | None =
     if w.traits:                                   # the digest of a run without traits is the one it always had
         h.update(w.tr_log.tobytes())
         h.update(w.co_hist.tobytes())
-        traits = {"log": w.tr_log, "co_hist": w.co_hist, "final": w.tr.reshape(len(TRAITS), -1)[:, w.occ.reshape(-1)].copy()}
+        traits = {"log": w.tr_log, "co_hist": w.co_hist, "final": w.tr.reshape(w.K, -1)[:, w.occ.reshape(-1)].copy()}
+        if w.mobile:                               # the digest of a world that cannot move is the one it always had
+            h.update(w.moves.tobytes())
+            traits["moves"] = w.moves
     final = dict(w.accounts(), n_alive=int(w.occ.sum()), n_assem=w.n_assem, largest=w.largest)
     return Run(arm, sub.seed, sub.params, w.series, life, ages, final, h.hexdigest(), forks, fork_at, w.realised(), traits)
 
