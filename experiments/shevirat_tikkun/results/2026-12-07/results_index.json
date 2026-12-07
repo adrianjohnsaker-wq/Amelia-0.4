@@ -47,7 +47,10 @@
         "wilcoxon_p": 0.446401,
         "primary_interpretation": "no registered topology advantage"
       },
-      "artifact_internal_manifest_verification": "5/5 entries validated; all source files are included in this git snapshot."
+      "artifact_internal_manifest_verification": "5/5 entries validated; all source files are included in this git snapshot.",
+      "durable_git_archive_path": "artifact_archives/branch1_run_47716470455.zip",
+      "git_blob_sha1": "134d88fbbc132dd759e53f2edac5cba71f48e26f",
+      "archive_preservation": "Exact downloaded Actions ZIP committed to this repository branch; Git blob SHA and GitHub artifact SHA-256 verified."
     },
     "branch2": {
       "run_id": "47721039149",
@@ -398,7 +401,10 @@
         "pn_count": "69120/3628800",
         "interpretation": "small corpus association; random-letter divergence is larger; no metaphysical inference"
       },
-      "artifact_internal_manifest_verification": "313/313 entries validated against the downloaded artifact before this snapshot; 5 selected result/provenance files are in git and 308 raw corpus/source files remain only in the time-limited workflow artifact."
+      "artifact_internal_manifest_verification": "313/313 entries validated against the downloaded artifact before this snapshot; 5 selected result/provenance files are in git and 308 raw corpus/source files remain only in the time-limited workflow artifact.",
+      "durable_git_archive_path": "artifact_archives/branch2_run_47721039149.zip",
+      "git_blob_sha1": "5633e121ab9fbda2ab872b809d8fcbf53174fe6a",
+      "archive_preservation": "Exact downloaded Actions ZIP committed to this repository branch; Git blob SHA and GitHub artifact SHA-256 verified."
     },
     "branch3": {
       "run_id": "47716470451",
@@ -443,7 +449,10 @@
         "cliffs_delta": 0.6288,
         "interpretation": "intact Whole arm outperformed collapse/reintegration on this benchmark"
       },
-      "artifact_internal_manifest_verification": "7/7 entries validated against the downloaded artifact before this snapshot; 6 result/provenance files are in git and the 267,268,046-byte episode_log.jsonl remains only in the time-limited workflow artifact."
+      "artifact_internal_manifest_verification": "7/7 entries validated against the downloaded artifact before this snapshot; 6 result/provenance files are in git and the 267,268,046-byte episode_log.jsonl remains only in the time-limited workflow artifact.",
+      "durable_git_archive_path": "artifact_archives/branch3_run_47716470451.zip",
+      "git_blob_sha1": "861fe119d88f79adf54a468a49254ddc2c02f472",
+      "archive_preservation": "Exact downloaded Actions ZIP committed to this repository branch; Git blob SHA and GitHub artifact SHA-256 verified."
     }
   },
   "branch1_secondary_model_reanalysis": {
@@ -462,5 +471,5 @@
     "singular_boundary_random_effect": true,
     "role": "sensitivity analysis; does not replace registered paired primary tests"
   },
-  "artifact_retention_note": "Full workflow artifacts are retained until the listed expiry. Branch 2 raw corpus snapshots/input records and Branch 3 episode_log.jsonl are not included in the durable git snapshot; their hashes remain in UPSTREAM_ARTIFACT_SHA256SUMS.txt and the originals are in the linked workflow artifact until expiry."
+  "artifact_retention_note": "Exact ZIPs for all three workflow artifacts are committed under artifact_archives/ and their bytes match the GitHub artifact SHA-256 digests. The GitHub Actions copies expire on the dates listed; the repository copies preserve the complete raw inputs and logs after Actions expiry."
 }
