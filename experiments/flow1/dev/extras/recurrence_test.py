@@ -25,7 +25,10 @@ Every contrast is paired by seed, tested with the sign-flip test (one-sided at 0
 tests; CONTRADICTED when it goes the other way at two-sided 0.05) and printed with the effect 80% power would need. The report ends with the
 reading that the design note declared, applied mechanically by read_h1().
 
-Run from the folder flow1:   python3 dev/extras/recurrence_test.py [--report-only] [--smoke]
+Variants (--variant=NAME, default h1, which is the test as it was run and declared): h1, seeds 700301-700500, first loops at 0; h2a, the same from
+the middle (first loops with both traits at 0.5), seeds 701001-701200, declared in the design note ("The next stage") before it was run.
+
+Run from the folder flow1:   python3 dev/extras/recurrence_test.py [--variant=h2a] [--report-only] [--smoke]
 (--smoke runs two seeds at T = 400 into a scratch file, only to see that the code paths run; its numbers mean nothing.)"""
 import json
 import os
@@ -41,8 +44,16 @@ import flow1_measures as fx                                  # noqa: E402
 import flow1_model as fm                                     # noqa: E402
 
 SMOKE = "--smoke" in sys.argv
-OUT = os.path.join(ROOT, "dev", "recurrence_test_smoke.json" if SMOKE else "recurrence_test.json")
-SEEDS = list(range(700301, 700303 if SMOKE else 700501))
+VARIANTS = {                                                       # name: (first seed, last seed, the traits of the first loops, data file, label)
+    "h1": (700301, 700500, "neutral", "recurrence_test", "H1"),
+    "h2a": (701001, 701200, "mid", "recurrence_test_h2a", "H2a"),
+}
+VARIANT = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--variant=")), "h1")
+if VARIANT not in VARIANTS:
+    raise SystemExit("unknown variant %r; the variants are %s" % (VARIANT, ", ".join(VARIANTS)))
+_FIRST, _LAST, FOUNDERS, _FILE, LABEL = VARIANTS[VARIANT]
+OUT = os.path.join(ROOT, "dev", _FILE + ("_smoke" if SMOKE else "") + ".json")
+SEEDS = list(range(_FIRST, _FIRST + 2 if SMOKE else _LAST + 1))
 T_RUN = 400 if SMOKE else 6000
 FORK_AT = 300 if SMOKE else 5000
 BURN = 100 if SMOKE else fx.BURN_IN
@@ -51,7 +62,7 @@ KINDS = fm.BIRTH_KINDS
 PERT = fm.PERTURBATIONS
 CAL = {"cull": 0.95, "starve": 0.98, "thin": 0.20, "shift": 1.0}
 HALF = {"cull": 0.475, "starve": 0.49, "thin": 0.10, "shift": 0.5}
-FOUNDERS = "neutral"                  # the traits of the first loops: neutral (all 0), mid (all 0.5) or random (uniform)
+                                      # FOUNDERS, the traits of the first loops (neutral: all 0, mid: all 0.5, random: uniform), comes from the variant
 MU, STEP = 0.5, 0.25                  # how often a trait changes in a child of kinds one and several, and by how much
 TRAIT_PARAMS = dict(traits=True, mu=MU, mut_step=STEP, early_span=14, link_span=6.0)
 # the forks that take the difference away, for the kinds one and several: (every loop alive after the shock takes the mean traits of
@@ -185,7 +196,7 @@ def run_all(workers=4, out=OUT):
         parts = list(ex.map(evaluate, SEEDS, chunksize=1))
     rows = [r for part in parts for r in part]
     meta = {"dev_only": True, "smoke": SMOKE, "kinds": list(KINDS), "seeds": [SEEDS[0], SEEDS[-1], len(SEEDS)], "T": T_RUN, "fork_at": FORK_AT, "m": M,
-            "cal": CAL, "half": HALF, "founders": FOUNDERS, "mu": MU, "step": STEP, "mech": {k: list(v) for k, v in MECH.items()}, "selfcheck": saw,
+            "cal": CAL, "half": HALF, "variant": VARIANT, "founders": FOUNDERS, "mu": MU, "step": STEP, "mech": {k: list(v) for k, v in MECH.items()}, "selfcheck": saw,
             "params": base_params().__dict__, "seconds": round(time.time() - t0, 1), "numpy": np.__version__}
     json.dump({"meta": meta, "rows": rows}, open(out, "w"))
     return meta
@@ -269,7 +280,12 @@ def diff(a, b):
     return np.array([a[s] - b[s] for s in common], float)
 
 
+_PRINT = print
+
+
 def report(path=OUT):
+    def print(*a, **k):                                          # noqa: A001  (only the title carries the variant; H1.1 ... H1.5 name the contrasts)
+        _PRINT(*[x.replace("Test H1", "Test " + LABEL) if isinstance(x, str) else x for x in a], **k)
     data = json.load(open(path))
     meta, rows = data["meta"], data["rows"]
     by = {k: [r for r in rows if r["kind"] == k] for k in meta["kinds"]}
@@ -380,6 +396,20 @@ def report(path=OUT):
         r14["v"], r14["n"], r14u["v"], r15["several"]["v"]))
     print("terms for several: (a) the mean reached %+.4f, (b) the difference kept %+.4f" % terms["several"])
     print("READING, by the rules declared in the design note: %s" % read_h1(r11, r14, r14u, r15["several"], terms["several"], r13))
+    if VARIANT == "h2a":
+        print("\nThe predictions declared for H2a in the design note (\"The next stage\"); H2a.1 is the contrast H1.1 above, from the middle")
+        at_fork = lambda k, i: {r["seed"]: r["log_fork"][i][0] for r in by[k] if r["alive_at_fork"]}      # noqa: E731
+        p22e = line("H2a.2 mean early at the fork tick, several minus copy (predicted above 0)", diff(at_fork("several", 0), at_fork("copy", 0)), True)
+        p22l = line("H2a.2 mean linking at the fork tick, copy minus several (predicted above 0)", -diff(at_fork("several", 1), at_fork("copy", 1)), True)
+        both = sorted(set(vi("several")) & set(vi("copy")) & set(vi("several", "hfz")))
+        ta = np.array([vi("several", "hfz")[s] - vi("copy")[s] for s in both], float)
+        tb = np.array([vi("several")[s] - vi("several", "hfz")[s] for s in both], float)
+        p23a = line("H2a.3 (a) hfz minus copy, several: the mean reached (predicted above 0)", ta, True)
+        p23b = line("H2a.3 (b) as it is minus hfz, several: the difference kept (predicted not distinguished from 0)", tb, None)
+        h22 = p22e["v"] == "supported" and p22l["v"] == "supported"
+        h23 = p23a["v"] == "supported" and p23b["p2"] >= 0.05
+        print("H2a verdicts: H2a.1 %s; H2a.2 %s; H2a.3 %s.   Predicted reading: search and not insurance; the reading found is the one printed above." % (
+            r11["v"], "held" if h22 else "NOT held", "held" if h23 else "NOT held"))
 
 
 if __name__ == "__main__":
