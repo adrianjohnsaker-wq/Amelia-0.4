@@ -1,0 +1,123 @@
+DEVELOPMENT ONLY. Exploration part C: is mobility a trade-off? The SR-1 setting, arm R, kind copy, first loops with early 0.5 and linking 0.5.
+
+CONFIGURATION 0: move_below 10, move_cost 1.  seeds 700201-700280 (80), T = 6000, forks at 5000 (m = 4), moves read over the 500 ticks before the fork (2725 s, numpy 2.5.3)
+  value   alive@fork n@fork moves/loop-tick | share of forks alive at T:  none   cull   starve thin   shift  | vi (SE)         | births  links  lifetime  runs alive@T
+  0.0     0.66       15.2    0.0000           | 0.877  0.396  0.830  0.547  0.590  | 0.591 (0.022)  n=53  | 72.2    109.6  4741      0.60
+  0.25    1.00       23.7    0.0143           | 1.000  0.753  0.991  1.000  1.000  | 0.936 (0.006)  n=80  | 181.2   546.7  6000      1.00
+  0.5     1.00       23.2    0.0182           | 1.000  0.700  0.988  1.000  1.000  | 0.922 (0.007)  n=80  | 191.6   504.3  6000      1.00
+  0.75    1.00       22.5    0.0272           | 1.000  0.694  0.978  1.000  1.000  | 0.918 (0.007)  n=80  | 217.3   502.7  6000      1.00
+  1.0     1.00       21.4    0.0286           | 1.000  0.706  0.994  1.000  1.000  | 0.925 (0.006)  n=80  | 229.4   468.8  6000      1.00
+  mix     1.00       21.3    0.0233           | 0.997  0.684  0.963  0.969  0.966  | 0.895 (0.013)  n=80  | 185.4   363.4  5993      0.99
+  Every value against moving 0, on the viability index (paired by seed; descriptive):
+    0.25    minus 0: n=53  +0.3479 (SE 0.0232)  two-sided p=5e-06
+    0.5     minus 0: n=53  +0.3302 (SE 0.0234)  two-sided p=5e-06
+    0.75    minus 0: n=53  +0.3302 (SE 0.0238)  two-sided p=5e-06
+    1.0     minus 0: n=53  +0.3373 (SE 0.0202)  two-sided p=5e-06
+    mix     minus 0: n=53  +0.3255 (SE 0.0240)  two-sided p=5e-06
+  Mixture against the mean of the pure values at 0 and at 1 (seeds with a loop alive at the fork tick in all three; descriptive):
+    cull    n=53  +0.1462 (SE 0.0361)  two-sided p=0.00021
+    starve  n=53  +0.0590 (SE 0.0222)  two-sided p=0.00965
+    thin    n=53  +0.2217 (SE 0.0217)  two-sided p=5e-06
+    shift   n=53  +0.2005 (SE 0.0214)  two-sided p=5e-06
+    none    n=53  +0.0613 (SE 0.0141)  two-sided p=1e-05
+    vi      n=53  +0.1568 (SE 0.0162)  two-sided p=5e-06
+  THE RULE of the note, moving 1 against moving 0 on the share of forks alive at T:
+    cull    moving 1 minus moving 0: n=53  +0.3208 (SE 0.0412)  +7.79 SE   two-sided p=5e-06
+    starve  moving 1 minus moving 0: n=53  +0.1651 (SE 0.0301)  +5.49 SE   two-sided p=5e-06
+    thin    moving 1 minus moving 0: n=53  +0.4528 (SE 0.0437)  +10.37 SE   two-sided p=5e-06
+    shift   moving 1 minus moving 0: n=53  +0.4104 (SE 0.0410)  +10.00 SE   two-sided p=5e-06
+    moves per loop-tick at moving 1: 0.0286 (needs 0.005): yes
+    moving 1 better by at least 2 SE under: cull, starve, thin, shift;  moving 0 better by at least 2 SE under: none
+    PRECONDITION NOT MET
+
+CONFIGURATION 1: move_below 16, move_cost 1.  seeds 700201-700280 (80), T = 6000, forks at 5000 (m = 4), moves read over the 500 ticks before the fork (1278 s, numpy 2.5.3)
+  value   alive@fork n@fork moves/loop-tick | share of forks alive at T:  none   cull   starve thin   shift  | vi (SE)         | births  links  lifetime  runs alive@T
+  0.0     0.66       15.2    0.0000           | 0.877  0.396  0.830  0.547  0.590  | 0.591 (0.022)  n=53  | 72.2    109.6  4741      0.60
+  0.25    1.00       21.1    0.0771           | 1.000  0.644  1.000  1.000  1.000  | 0.911 (0.007)  n=80  | 317.3   2409.6 6000      1.00
+  0.5     1.00       19.5    0.1299           | 1.000  0.650  0.997  1.000  1.000  | 0.912 (0.007)  n=80  | 385.9   2039.7 6000      1.00
+  0.75    1.00       17.5    0.1654           | 1.000  0.619  0.991  1.000  1.000  | 0.902 (0.007)  n=80  | 450.2   1767.1 6000      1.00
+  1.0     1.00       16.1    0.1966           | 1.000  0.556  0.991  1.000  1.000  | 0.887 (0.008)  n=80  | 481.5   1479.0 6000      1.00
+  mix     0.95       16.7    0.1248           | 0.974  0.553  0.974  0.914  0.931  | 0.843 (0.014)  n=76  | 320.1   924.7  5878      0.91
+  Every value against moving 0, on the viability index (paired by seed; descriptive):
+    0.25    minus 0: n=53  +0.3255 (SE 0.0233)  two-sided p=5e-06
+    0.5     minus 0: n=53  +0.3243 (SE 0.0241)  two-sided p=5e-06
+    0.75    minus 0: n=53  +0.3078 (SE 0.0210)  two-sided p=5e-06
+    1.0     minus 0: n=53  +0.2960 (SE 0.0228)  two-sided p=5e-06
+    mix     minus 0: n=50  +0.2637 (SE 0.0286)  two-sided p=5e-06
+  Mixture against the mean of the pure values at 0 and at 1 (seeds with a loop alive at the fork tick in all three; descriptive):
+    cull    n=50  +0.0950 (SE 0.0457)  two-sided p=0.049
+    starve  n=50  +0.0550 (SE 0.0226)  two-sided p=0.0247
+    thin    n=50  +0.1550 (SE 0.0358)  two-sided p=9.5e-05
+    shift   n=50  +0.1400 (SE 0.0317)  two-sided p=0.000115
+    none    n=50  +0.0450 (SE 0.0185)  two-sided p=0.0245
+    vi      n=50  +0.1113 (SE 0.0219)  two-sided p=4.5e-05
+  THE RULE of the note, moving 1 against moving 0 on the share of forks alive at T:
+    cull    moving 1 minus moving 0: n=53  +0.1604 (SE 0.0548)  +2.93 SE   two-sided p=0.00651
+    starve  moving 1 minus moving 0: n=53  +0.1604 (SE 0.0317)  +5.07 SE   two-sided p=5e-06
+    thin    moving 1 minus moving 0: n=53  +0.4528 (SE 0.0437)  +10.37 SE   two-sided p=5e-06
+    shift   moving 1 minus moving 0: n=53  +0.4104 (SE 0.0410)  +10.00 SE   two-sided p=5e-06
+    moves per loop-tick at moving 1: 0.1966 (needs 0.005): yes
+    moving 1 better by at least 2 SE under: cull, starve, thin, shift;  moving 0 better by at least 2 SE under: none
+    PRECONDITION NOT MET
+
+CONFIGURATION 2: move_below 10, move_cost 2.  seeds 700201-700280 (80), T = 6000, forks at 5000 (m = 4), moves read over the 500 ticks before the fork (836 s, numpy 2.5.3)
+  value   alive@fork n@fork moves/loop-tick | share of forks alive at T:  none   cull   starve thin   shift  | vi (SE)         | births  links  lifetime  runs alive@T
+  0.0     0.66       15.2    0.0000           | 0.877  0.396  0.830  0.547  0.590  | 0.591 (0.022)  n=53  | 72.2    109.6  4741      0.60
+  0.25    1.00       22.3    0.0100           | 1.000  0.713  0.991  1.000  1.000  | 0.926 (0.006)  n=80  | 192.4   452.8  6000      1.00
+  0.5     1.00       21.4    0.0125           | 1.000  0.681  0.969  1.000  1.000  | 0.912 (0.008)  n=80  | 209.5   403.5  6000      1.00
+  0.75    1.00       19.9    0.0158           | 1.000  0.650  0.941  0.988  1.000  | 0.895 (0.009)  n=80  | 221.1   373.0  6000      1.00
+  1.0     1.00       18.1    0.0166           | 1.000  0.584  0.934  0.972  1.000  | 0.873 (0.009)  n=80  | 220.2   345.7  6000      1.00
+  mix     0.93       17.0    0.0082           | 0.959  0.517  0.899  0.767  0.838  | 0.755 (0.020)  n=74  | 145.4   222.3  5794      0.91
+  Every value against moving 0, on the viability index (paired by seed; descriptive):
+    0.25    minus 0: n=53  +0.3349 (SE 0.0242)  two-sided p=5e-06
+    0.5     minus 0: n=53  +0.3184 (SE 0.0224)  two-sided p=5e-06
+    0.75    minus 0: n=53  +0.3101 (SE 0.0239)  two-sided p=5e-06
+    1.0     minus 0: n=53  +0.2830 (SE 0.0232)  two-sided p=5e-06
+    mix     minus 0: n=50  +0.1613 (SE 0.0351)  two-sided p=7e-05
+  Mixture against the mean of the pure values at 0 and at 1 (seeds with a loop alive at the fork tick in all three; descriptive):
+    cull    n=50  +0.0375 (SE 0.0481)  two-sided p=0.469
+    starve  n=50  +0.0100 (SE 0.0311)  two-sided p=0.822
+    thin    n=50  +0.0000 (SE 0.0532)  two-sided p=1
+    shift   n=50  +0.0150 (SE 0.0454)  two-sided p=0.786
+    none    n=50  +0.0125 (SE 0.0218)  two-sided p=0.65
+    vi      n=50  +0.0156 (SE 0.0302)  two-sided p=0.62
+  THE RULE of the note, moving 1 against moving 0 on the share of forks alive at T:
+    cull    moving 1 minus moving 0: n=53  +0.1887 (SE 0.0555)  +3.40 SE   two-sided p=0.00187
+    starve  moving 1 minus moving 0: n=53  +0.1132 (SE 0.0360)  +3.15 SE   two-sided p=0.00334
+    thin    moving 1 minus moving 0: n=53  +0.4198 (SE 0.0456)  +9.21 SE   two-sided p=5e-06
+    shift   moving 1 minus moving 0: n=53  +0.4104 (SE 0.0410)  +10.00 SE   two-sided p=5e-06
+    moves per loop-tick at moving 1: 0.0166 (needs 0.005): yes
+    moving 1 better by at least 2 SE under: cull, starve, thin, shift;  moving 0 better by at least 2 SE under: none
+    PRECONDITION NOT MET
+
+CONFIGURATION 3: move_below 16, move_cost 2.  seeds 700201-700280 (80), T = 6000, forks at 5000 (m = 4), moves read over the 500 ticks before the fork (906 s, numpy 2.5.3)
+  value   alive@fork n@fork moves/loop-tick | share of forks alive at T:  none   cull   starve thin   shift  | vi (SE)         | births  links  lifetime  runs alive@T
+  0.0     0.66       15.2    0.0000           | 0.877  0.396  0.830  0.547  0.590  | 0.591 (0.022)  n=53  | 72.2    109.6  4741      0.60
+  0.25    1.00       19.1    0.0577           | 1.000  0.637  0.997  1.000  1.000  | 0.909 (0.006)  n=80  | 377.9   1597.7 6000      1.00
+  0.5     0.99       17.3    0.0849           | 1.000  0.576  0.984  0.997  1.000  | 0.889 (0.009)  n=79  | 434.7   1152.6 5931      0.99
+  0.75    1.00       14.5    0.1061           | 1.000  0.516  0.947  0.938  1.000  | 0.850 (0.010)  n=80  | 460.0   891.1  6000      1.00
+  1.0     0.84       12.6    0.1140           | 0.951  0.489  0.881  0.716  0.985  | 0.768 (0.012)  n=67  | 403.7   621.2  5294      0.78
+  mix     0.79       14.5    0.0172           | 0.905  0.496  0.806  0.528  0.647  | 0.619 (0.020)  n=63  | 157.8   244.9  5384      0.71
+  Every value against moving 0, on the viability index (paired by seed; descriptive):
+    0.25    minus 0: n=53  +0.3231 (SE 0.0243)  two-sided p=5e-06
+    0.5     minus 0: n=52  +0.2969 (SE 0.0236)  two-sided p=5e-06
+    0.75    minus 0: n=53  +0.2618 (SE 0.0238)  two-sided p=5e-06
+    1.0     minus 0: n=44  +0.1804 (SE 0.0275)  two-sided p=5e-06
+    mix     minus 0: n=42  +0.0253 (SE 0.0352)  two-sided p=0.507
+  Mixture against the mean of the pure values at 0 and at 1 (seeds with a loop alive at the fork tick in all three; descriptive):
+    cull    n=35  +0.0500 (SE 0.0523)  two-sided p=0.381
+    starve  n=35  -0.0464 (SE 0.0492)  two-sided p=0.396
+    thin    n=35  -0.1071 (SE 0.0543)  two-sided p=0.0661
+    shift   n=35  -0.1750 (SE 0.0557)  two-sided p=0.00435
+    none    n=35  -0.0036 (SE 0.0305)  two-sided p=1
+    vi      n=35  -0.0696 (SE 0.0316)  two-sided p=0.0368
+  THE RULE of the note, moving 1 against moving 0 on the share of forks alive at T:
+    cull    moving 1 minus moving 0: n=44  +0.0682 (SE 0.0662)  +1.03 SE   two-sided p=0.352
+    starve  moving 1 minus moving 0: n=44  +0.0398 (SE 0.0452)  +0.88 SE   two-sided p=0.461
+    thin    moving 1 minus moving 0: n=44  +0.2102 (SE 0.0602)  +3.49 SE   two-sided p=0.00152
+    shift   moving 1 minus moving 0: n=44  +0.4034 (SE 0.0432)  +9.34 SE   two-sided p=5e-06
+    moves per loop-tick at moving 1: 0.1140 (needs 0.005): yes
+    moving 1 better by at least 2 SE under: thin, shift;  moving 0 better by at least 2 SE under: none
+    PRECONDITION NOT MET
+
+No configuration met the precondition: mobility as built is not a trade-off in this model. H2b is not run; F2 uses (10, 1).

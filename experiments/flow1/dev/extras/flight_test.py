@@ -1,6 +1,8 @@
 """Test F2 of the next stage (declared in the design note, "The next stage", before it was built or run): does the line of flight turn the
 speed that a loop's own dissolution gives the circulation into opportunity? DEVELOPMENT SEEDS ONLY; nothing is registered or sealed. The
-setting, the outcomes, the contrasts, the reading rules and the predictions F2.1 to F2.4 were written into the note before this was run.
+setting, the outcomes, the contrasts, the reading rules and the predictions F2.1 to F2.4 were written into the note before this was run;
+after part C of the exploration had reported (and before any number of this test existed) the note added F2.5, a replication on fresh
+seeds of what part C found (flight keeps the assemblage alive and busy), and the descriptive survival of forks printed at the end.
 Not covered by the tests: the model and the measures it uses (the mobile world, the recomputing world, `loop_dissolution`, `entropy_account`)
 are.
 
@@ -33,7 +35,7 @@ OUT = os.path.join(ROOT, "dev", "flight_test.json")
 SEEDS = list(range(701401, 701501))
 LAMS = (0.0, 0.10, 0.20)
 CONDITIONS = ("fixed", "free")
-MOVE_BELOW, MOVE_COST = 10, 1                              # frozen by part C of the exploration (the design note says how)
+MOVE_BELOW, MOVE_COST = 10, 1                              # part C met its precondition at no configuration, so the note's default (10, 1) stands
 ARMS = ("R", "S", "N")
 FORK_ARMS = ("R", "S")
 FORK_KINDS = ("none", "cull")
@@ -85,7 +87,7 @@ def evaluate(task):
                                 f.step()
                             s = f.series
                             forks.append(dict(kind=kind, rep=j, loop_ticks=int(s["n_alive"][FORK_AT:].sum()), links=int(s["formed"][FORK_AT:].sum()),
-                                              births=int(s["births"][FORK_AT:].sum())))
+                                              births=int(s["births"][FORK_AT:].sum()), alive=bool(s["n_alive"][-1] > 0)))
                 w.step()
             s = w.series
             ages = np.concatenate([(w.t - w.lb[i][w.lnk[i]]) for i in (0, 1)])
@@ -179,6 +181,17 @@ def read_f2(v21, v22, v23, v24):
     return "flight does not make the speed opportunity"
 
 
+def read_f25(v):
+    """F2.5, the replication of part C. v: the four verdicts (a lifetime, b alive at T, c links per loop-tick, d births per loop-tick)."""
+    if all(v[k] == "supported" for k in "abcd"):
+        return "flight keeps the assemblage alive and busy"
+    if v["a"] == "supported" and v["b"] == "supported":
+        return "flight keeps the assemblage alive; per loop-tick it is not busier in both links and births"
+    if "CONTRADICTED" in v.values():
+        return "part C contradicted (at least one prediction goes the other way)"
+    return "part C not replicated"
+
+
 def report(path=OUT):
     data = json.load(open(path))
     rows, meta = data["rows"], data["meta"]
@@ -247,9 +260,36 @@ def report(path=OUT):
             for cond in meta["conditions"]:
                 line("%s %s [cull - none] %s per loop-tick: (0.20) - (0)" % (cond, arm, key), paired(excess(cond, 0.20, arm, key), excess(cond, 0.0, arm, key)), predicted=None)
 
+    def fork_alive(r, kind):
+        fs = [f for f in r["forks"] if f["kind"] == kind]
+        return float(np.mean([f["alive"] for f in fs])) if fs else float("nan")
+    print("\nAlso reported (descriptive): the share of runs alive at T, and of forks alive at T, in the worlds with a loop alive at the fork tick (means over seeds)")
+    print("    %-5s %-4s %-5s %10s | %10s %10s" % ("cond", "arm", "lam", "runs alive", "none fork", "cull fork"))
+    for cond in meta["conditions"]:
+        for arm in FORK_ARMS:
+            for lam in lams:
+                rs = list(by[(cond, lam, arm)].values())
+                fa = lambda kind: float(np.nanmean([fork_alive(r, kind) for r in rs]))        # noqa: E731
+                print("    %-5s %-4s %-5.2f %10.3f | %10.3f %10.3f" % (cond, arm, lam, float(np.mean([r["alive"] for r in rs])), fa("none"), fa("cull")))
+    for arm in FORK_ARMS:
+        for kind in FORK_KINDS:
+            line("%s %s forks alive at T: (0.20) - (0), free minus fixed" % (arm, kind),
+                 np.array(list({s: (fork_alive(by[("free", 0.20, arm)][s], kind) - fork_alive(by[("free", 0.0, arm)][s], kind))
+                                - (fork_alive(by[("fixed", 0.20, arm)][s], kind) - fork_alive(by[("fixed", 0.0, arm)][s], kind))
+                                for s in by[("free", 0.20, arm)] if s in by[("free", 0.0, arm)] and s in by[("fixed", 0.20, arm)] and s in by[("fixed", 0.0, arm)]}.values()), float),
+                 predicted=None)
+
+    print("\nF2.5  flight keeps the assemblage alive and busy: at lam = 0 in R, free minus fixed, a replication of part C on fresh seeds (each predicted positive)")
+    r25 = {}
+    for key, label, f in (("a", "lifetime (censored at T)", life), ("b", "alive at T (0 or 1)", lambda r: float(r["alive"])),
+                          ("c", "links per loop-tick", lambda r: r["links_rate"]), ("d", "births per loop-tick", lambda r: r["births_rate"])):
+        r25[key] = line("F2.5(%s) R %s: free minus fixed" % (key, label), paired(col("free", 0.0, "R", f), col("fixed", 0.0, "R", f)))
+
     verdicts = [r21[("free", "R")]["v"], r22["v"], r23["v"], r24["v"]]
     print("\nverdicts: F2.1 (free, R) %s; F2.2 %s; F2.3 %s; F2.4 %s" % tuple(verdicts))
     print("READING, by the rules declared in the design note: %s" % read_f2(*verdicts))
+    print("verdicts: F2.5 a %s; b %s; c %s; d %s" % tuple(r25[k]["v"] for k in "abcd"))
+    print("READING of F2.5, by the rule declared in the design note: %s" % read_f25({k: r25[k]["v"] for k in "abcd"}))
 
 
 if __name__ == "__main__":
