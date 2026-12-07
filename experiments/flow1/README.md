@@ -1,9 +1,13 @@
-# FLOW-1, stage 0, second version (5 December 2026): DEVELOPMENT ONLY
+# FLOW-1, stage 0, third version (5 to 7 December 2026): DEVELOPMENT ONLY
 
 Nothing in this folder is registered, sealed or evidence for a claim. The first version (arms R, N and a permutation arm that was then
-called S) is committed and pushed as `c3c33f3`. This second version builds the operator's five decisions of 5 December on top of it; it
-is tested and probed on development seeds and is not committed. No existing file outside this folder was changed. Seeds 700001–700999
-are development seeds; a registered run must use others (`flow1_probe.py` refuses any seed outside that range).
+called S) is committed and pushed as `c3c33f3`, and the second (the operator's five decisions of 5 December: lifetime as the outcome,
+a place test, first differences for G5, the viability index, a cascade) as `c55ffa8`. This third version builds the operator's three
+further decisions on top of them: **R minus P as a third primary contrast**, with the correction taken over three; **a second setting
+for P1**, chosen on the heat arm alone by a rule declared first (SR-2), where τ_v and the class mix are read; and **viability strengths
+calibrated to the dose at which half the replicates fail**, by a rule declared first (SR-3). It is tested and probed on development
+seeds and is not committed. No existing file outside this folder was changed. Seeds 700001–700999 are development seeds; a registered
+run must use others (`flow1_probe.py` refuses any seed outside that range).
 
 **Naming.** The first version's third arm, which permutes the run's breakdown sites, is now called **P** and kept as a diagnostic: it
 tests whether a release has to be paired with its own breakdown. **S** is now the arm that releases at uniform random sites: it tests
@@ -17,12 +21,25 @@ loop, link, assemblage, site and heat.
 ## Run it
 
 ```
-python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py test_flow1_probe.py    # 157 tests, about 30 s
-python3 mutation_check.py                                                  # 93 planted bugs against the suite, about 6 minutes
+python3 -m pytest -q -p no:cacheprovider test_flow1.py test_flow1_measures.py test_flow1_probe.py    # 195 tests, about 55 s
+python3 mutation_check.py                                                  # 184 planted bugs against the suite, about 14 minutes
+# the second version
 python3 flow1_probe.py select --out dev/frozen_params.json                 # the pre-declared rule SR-1 on the selection seeds (4 minutes)
-python3 flow1_probe.py primary --out dev/primary.json                      # the frozen setting on 200 check seeds, four arms (about 8 minutes)
-python3 flow1_probe.py primary-report dev/primary.json                     # P1, P2, viability index, class mix, G5 gate
+python3 flow1_probe.py primary --out dev/primary.json                      # the frozen setting on 200 check seeds, four arms, the fixed battery (about 8 minutes)
+python3 flow1_probe.py primary-report dev/primary.json                     # P1, P2, R - P, viability index, class mix, G5 gate
 python3 flow1_probe.py g5gate dev/primary.json
+# the third version
+python3 flow1_probe.py select-p1 --out dev/frozen_p1.json                  # SR-2: the setting for P1, on the heat arm alone (8 minutes)
+python3 flow1_probe.py calibrate dev/frozen_params.json --out dev/calibration_p2_setting.json   # SR-3 (amended A1) at the SR-1 setting (24 minutes)
+python3 flow1_probe.py calibrate dev/frozen_p1.json --out dev/calibration_p1_setting.json       # SR-3 at the SR-2 setting (17 minutes)
+python3 flow1_probe.py calibrate dev/frozen_params.json --out dev/calibration_p2_setting.json --from dev/calibration_p2_setting_stopped.json   # how the file in dev/ was made: the rule applied to the stopped run's evidence (no runs)
+python3 flow1_probe.py calibration-report dev/calibration_p2_setting.json  # dose-response curves and the doses chosen (and the same for the other file)
+python3 flow1_probe.py primary --frozen dev/frozen_params.json --calibration dev/calibration_p2_setting.json --out dev/primary_p2_setting.json   # 13 minutes
+python3 flow1_probe.py primary --frozen dev/frozen_p1.json --calibration dev/calibration_p1_setting.json --out dev/primary_p1_setting.json   # 12 minutes
+python3 flow1_probe.py primary-report dev/primary_p2_setting.json          # P2, R - P and the viability profile at the SR-1 setting
+python3 flow1_probe.py primary-report dev/primary_p1_setting.json          # P1, tau_v and the class mix at the SR-2 setting
+python3 flow1_probe.py family dev/primary_p1_setting.json dev/primary_p2_setting.json    # the three primaries, Holm-adjusted
+python3 dev/extras/size_match_vi.py dev/primary_p2_setting.json            # R minus S on the viability index with the size at the fork tick taken into account (extra)
 # the first version's sweeps (the files in dev/ were written by these; S in them is the permutation arm, shown as P)
 python3 flow1_probe.py sweep E --seeds 32 --T 6000 --window 1000 --out dev/confirm_E.json
 python3 flow1_probe.py show dev/sweep_A.json                               # alive counts, loops, uptake per setting and arm
@@ -43,13 +60,13 @@ and `dev/primary.json` (primary development run).
 |---|---|
 | `flow1_model.py` | The model. Integer energy quanta, so the accounts balance exactly. The tick order is in its docstring. Geography, cascade, the four arms, and forks (`World.fork`, `run_forks`) for the viability index. |
 | `flow1_measures.py` | Lifetime, the paired sign-flip test, the viability index and its classes, substrate descriptors for the selection rule, first differences and the G5 gate, dependence (lagged information against 20 circular shifts). The first version's macro-states, reachable states, capture index and classes are kept as diagnostics. Proposes thresholds; sets none. |
-| `test_flow1.py` | G0–G4, one hand-checked test per mechanism, bit-for-bit reproduction of the first version at `geo = 0`, geography, S at uniform sites, and the forks and perturbations (125 tests). |
-| `test_flow1_measures.py` | The measures on cases with known answers, including viability controls and the G5 gate (23 tests). |
-| `test_flow1_probe.py` | The probe's decisions: the three SR-1 steps including the tie-break, the frozen-setting and seed refusals, relabelling of old files, the G5 series rule, and the primary run end to end on a tiny case (9 tests). |
-| `mutation_check.py` | Plants 93 deliberate bugs one at a time in a scratch copy of the model, the measures or the probe, and runs the tests on each. |
-| `flow1_probe.py` | The development probe: the first version's sweeps and summaries, and the second version's `select`, `primary`, `primary-report` and `g5gate`. |
-| `dev/*.json` | The development outputs cited below. `frozen_params.json` is the frozen setting with its evidence; `primary.json` is the primary development run; `geo_control.json`, `cascade_control.json` and `n_supply.json` are the data of the controls below. |
-| `dev/extras/` | Four small descriptive scripts run after the primary run, each with its printed output beside it (`*_output.txt`): `geo_control.py`, `cascade_control.py` and `n_supply.py` state their question and, where there is one, their prediction in the docstring before they were run; `where_loops_sit.py` is a plain description. They are outside the pre-declared analysis and are not covered by the tests. |
+| `test_flow1.py` | G0–G4, one hand-checked test per mechanism, bit-for-bit reproduction of the first version at `geo = 0`, geography, S at uniform sites, the forks and perturbations, and the doses of the third version (137 tests). |
+| `test_flow1_measures.py` | The measures on cases with known answers, including viability controls, the G5 gate and Holm's correction (26 tests). |
+| `test_flow1_probe.py` | The probe's decisions: the three SR-1 steps including the tie-break, the frozen-setting and seed refusals, relabelling of old files, the G5 series rule, and the primary run end to end on a tiny case; the third version's SR-2 and SR-3 (the nearest dose, its flag and the stop, `calibrate --from`), the family report, the refusals to overwrite evidence, and the report's note on loop counts (32 tests). |
+| `mutation_check.py` | Plants 184 deliberate bugs one at a time in a scratch copy of the model, the measures or the probe, and runs the tests on each. |
+| `flow1_probe.py` | The development probe: the first version's sweeps and summaries, the second version's `select`, `primary`, `primary-report` and `g5gate`, and the third version's `select-p1`, `calibrate`, `calibration-report`, `family` and `primary --calibration`. |
+| `dev/*.json` | The development outputs cited below. `frozen_params.json` is the frozen setting with its evidence; `primary.json` is the primary development run; `geo_control.json`, `cascade_control.json` and `n_supply.json` are the data of the controls below. The third version adds `frozen_p1.json` (SR-2 and its evidence), `calibration_p2_setting_stopped.json` (the run that stopped under SR-3 as first declared, kept as evidence), `calibration_p2_setting.json` and `calibration_p1_setting.json` (the doses, with the runs they rest on), and `primary_p2_setting.json` and `primary_p1_setting.json` (the primary runs at the two settings). `primary.json` is unchanged. |
+| `dev/extras/` | Five small descriptive scripts run after the primary runs, each with its printed output beside it (`*_output.txt`): `geo_control.py`, `cascade_control.py` and `n_supply.py` state their question and, where there is one, their prediction in the docstring before they were run; `where_loops_sit.py` is a plain description; `verify_against_second_version.py` is a check (the third version's run at the SR-1 setting against `dev/primary.json`); `size_match_vi.py` (third version) asks whether R's higher viability index than S's is a matter of the number of loops at the fork tick, and says in its docstring that no prediction preceded it. They are outside the pre-declared analysis and are not covered by the tests. |
 
 ## The model in brief
 
@@ -71,22 +88,32 @@ form an assemblage and share stores), place a child on an empty neighbouring cel
 The substrate (influx, breakdown, ambient flow, start) is generated once per seed and is read-only to the arms, so every arm loses the
 same form at the same times by construction.
 
-**Forks.** `World.fork(kind, replicate)` copies the whole state at the current tick, gives the copy its own random stream, and
-perturbs it. `cull`: every loop is lost with probability ½. `starve`: every store is halved, rounded down. `thin`: from then on each
-quantum of release and of ambient flow is kept with probability ½. `shift`: from then on every release site moves half the lattice along
-the rows. `none` is an exact continuation (the same stream), so a fork without a replicate number reproduces the run it was taken from.
-Every perturbation books what it removes to heat, so the accounts stay exact.
+**Forks.** `World.fork(kind, replicate, dose)` copies the whole state at the current tick, gives the copy its own random stream, and
+perturbs it at a strength `dose` in (0, 1]. `cull`: every loop is lost with probability `dose`. `starve`: every store is cut by
+`dose`, in whole percents and in integers, rounding the kept stores down (a dose of ½ halves them, rounded down). `thin`: from then on
+each quantum of release and of ambient flow is kept with probability 1 − `dose`. `shift`: from then on every release site moves
+round(`dose` · L/2) rows along the lattice (a dose of 1 is half the lattice, the largest displacement there is). Without a dose the
+strengths are those of the second version (½, ½, ½ and 1). `none` is an exact continuation (the same stream), so a fork without a
+replicate number reproduces the run it was taken from. A fork's stream does not depend on its dose, so the replicates share their random
+numbers across doses and a larger cull contains a smaller one. Every perturbation books what it removes to heat, so the accounts stay
+exact.
 
 ## Outcome and measures of the second version
 
 **Lifetime (P1, P2).** The first tick with no loop alive, or the horizon T if one is alive at the end. It is censored at T, so its mean
 over seeds is the restricted mean lifetime and depends on T. Nothing is born from an empty lattice, so the first empty tick is the last.
-Both primaries are paired by seed and tested by a sign-flip randomisation test on the per-seed difference: exact when at most 16
+All three primaries are paired by seed and tested by a sign-flip randomisation test on the per-seed difference: exact when at most 16
 differences are non-zero, otherwise 200,000 random sign patterns with the +1 correction; zero differences carry no sign and are left
-out of the flipping. P1 is R against N, one-sided (R longer). P2 is R against S, two-sided. R against P is a diagnostic.
+out of the flipping. P1 is R against N, one-sided (R longer). P2 is R against S, two-sided. **P3 is R against P, two-sided** (the third
+version: it was a diagnostic), because R − S mixes the flow's origin with where it arrives and R − P holds the place and drops the
+pairing. The three are one family, corrected by **Holm's step-down at α = 0.05**, which is the note's own correction (Holm across the two
+primaries, as in step B) taken over three instead (`holm_adjust`: the i-th smallest p is multiplied by 3 − i + 1, capped at 1 and made
+non-decreasing; it holds the family-wise error rate whatever the dependence between the tests). P1 is read at the SR-2 setting and P2
+and P3 at the SR-1 setting, so the family spans two settings and `family` reads two files.
 
 **Viability index (the capture-versus-creative claim).** At a fork tick t0 = T − h (h = 1,000) each run is copied under each of the
-four perturbations, four replicates each, and under `none`. Persistence is a loop alive at T. The index (VI) is the mean over the four
+four perturbations, four replicates each, and under `none`, at the strengths of the setting (the second version's fixed battery, or the
+third version's calibrated doses: SR-3 below). Persistence is a loop alive at T. The index (VI) is the mean over the four
 perturbations of the share of replicates that persist; `base` is the share under `none`; `breadth` is the number of perturbations
 survived in at least half the replicates; the profile is the share per perturbation. Among runs with a loop alive at T a run is
 *creative* when VI is at or above τ_v and *captured* when it is below it, and *extinct* when no loop is alive. τ_v is proposed (not set)
@@ -100,15 +127,22 @@ one on a flow far above its need has VI 1 and breadth 4; a population living on 
 
 Limits that the operator should know.
 1. **VI conflates robustness with abundance.** More loops make a cull survivable. The size check printed by `primary-report` (rank
-   correlation of VI with the number of loops at the fork tick) is the evidence for how much this matters at the chosen setting.
+   correlation of VI with the number of loops at the fork tick) is the evidence for how much this matters at the chosen setting, and
+   `dev/extras/size_match_vi.py` repeats the R-minus-S contrasts at matched size (third version, below).
 2. **The scalar hides which disturbance is fatal.** The profile is the substantive object; VI is its mean.
-3. **R against N on VI is confounded with supply**: R has more flow than N by construction. R against S has equal energy, so the VI
-   contrast between them is not an abundance effect. `shift` is a no-op in expectation for N (nothing to move) and for S (uniform sites),
-   so a lower `shift` entry in R than in S means R's population became dependent on the place of its release, which is capture by place,
-   not general fragility.
+3. **R against N on VI is confounded with supply**: R has more flow than N by construction. R against S has equal supply, but not an
+   equal population: R has more loops at the fork tick (a median of 18 against 12 at the SR-1 setting), and at the third version's
+   calibrated strengths the R-minus-S contrasts on VI, cull, starve and the undisturbed future are carried by that count (see the primary
+   run at the SR-1 setting, below). The second version's reading of this limit, that equal energy made the contrast free of abundance,
+   was wrong. `shift` is a no-op in expectation for N (nothing to move) and for S (uniform sites), so a lower `shift` entry in R than in
+   S means R's population became dependent on the place of its release, which is capture by place, not general fragility; and it is the
+   component that does not go with the count.
 4. **Conditioning on a loop alive at t0 is a selection effect**, and it is applied separately in each arm.
-5. The disturbances, their strength (one half each), h and the number of replicates are researcher choices. They are mine, made to
-   satisfy "viability based", and need the operator's confirmation before a registration is drafted.
+5. The disturbances, h and the number of replicates are researcher choices. They are mine, made to satisfy "viability based", and
+   need the operator's confirmation before a registration is drafted. The strengths were my choice in the second version (one half
+   each, and half the lattice for `shift`) and were not calibrated; in the third they are the doses at which half the replicates fail,
+   by SR-3, whose grid, target, range and reference arms are mine in turn. `shift` is not calibrated: it stays at the largest
+   displacement, which the heat arm cannot feel at all.
 
 **Dependence and G5.** Dependence is computed on first differences of the population's total store over the last 1,000 ticks, in four
 quantile bins, flagged when the lagged information (lags 1–8) exceeds that of all 20 circular shifts. G5 plants a coupling of strength
@@ -126,27 +160,44 @@ design and not a pass.
 | G2 conservation | Tested exactly (integers, tolerance zero) every tick, for the parameter variants and all arms, and after every perturbation; heat never decreases. |
 | G3 mortality | Tested: with capture off every loop dies within a bound, with and without links and births; the dead stay dead; a dead loop's body goes to heat, or to the flow at its cell in the return-circuit variant, and the books balance. |
 | G4 equal energy | Tested: R, S and P release the same total at the same times; N releases none; S ignores the site totals and R, P and S deposit at the sites they should. |
-| G5 measure controls | A function (`g5_gate`) with the operator's numbers (28 of 32 planted, at most 4 of 32 noise). Result on the primary development run: 32 of 32 planted and 2 of 32 noise series flagged, pass. |
+| G5 measure controls | A function (`g5_gate`) with the operator's numbers (28 of 32 planted, at most 4 of 32 noise). Result on the primary development run: 32 of 32 planted and 2 of 32 noise series flagged, pass (the same at the third version's run at the SR-1 setting, which has the same series; 32 of 32 and 0 of 32 at the SR-2 setting). |
 | G6 retention | Not applicable until a run has seeds that can fail; every development seed completed all arms. |
 
-Test strength. `mutation_check.py` plants 93 bugs one at a time: 57 in the model (unbooked heat of every kind, a release counted twice,
-the heat arm releasing, S or P releasing at the wrong sites, geography ignored or rotated, uniform sites drawn over too few cells, the
-five perturbations each done wrongly, forks that share state with the world they came from, or that share a stream, or that are made a
-tick late, a wrong receptive field in two ways, a capture rule that ignores the number of claimants, loops that never die or die early,
-links surviving their loops, births onto occupied cells, an unpaid child body, a ledger that forgets the ambient flow, a writable
-substrate and others), 18 in the measures (lifetime off by one or not censored, sign-flip tails, flipped zeros, a Monte Carlo p-value
-without the +1, the viability index including its baseline, the class threshold, the follow statistic, hot and cold rows swapped, the
-G5 gate passing on either condition, evaluated on too few series or planting nothing, differences taken on levels) and 18 in the probe
-(the three selection steps including both tie-breaks and the rounding of distances, the refusal of a frozen setting that disagrees
-with its evidence, of overlapping or out-of-range seeds, relabelling of old files, forking the diagnostic arm, and the G5 series rule).
-The last full run, on the suite as it stands (157 tests): 93 caught, 0 survived, 0 crashed, in about six minutes on four cores.
+Test strength. `mutation_check.py` plants 184 bugs one at a time: 72 in the model, 25 in the measures and 87 in the probe. The 93 of the
+second version are all still there (one of them, "starve rounds up", restated as "starve rounds the kept stores up" now that starve takes a dose): 57 in the model (unbooked heat of every kind, a release counted twice, the heat arm releasing, S
+or P releasing at the wrong sites, geography ignored or rotated, uniform sites drawn over too few cells, the five perturbations each
+done wrongly, forks that share state with the world they came from, or that share a stream, or that are made a tick late, a wrong
+receptive field in two ways, a capture rule that ignores the number of claimants, loops that never die or die early, links surviving
+their loops, births onto occupied cells, an unpaid child body, a ledger that forgets the ambient flow, a writable substrate and
+others), 18 in the measures (lifetime off by one or not censored, sign-flip tails, flipped zeros, a Monte Carlo p-value without the
++1, the viability index including its baseline, the class threshold, the follow statistic, hot and cold rows swapped, the G5 gate
+passing on either condition, evaluated on too few series or planting nothing, differences taken on levels) and 18 in the probe (the
+three selection steps including both tie-breaks and the rounding of distances, the refusal of a frozen setting that disagrees with
+its evidence, of overlapping or out-of-range seeds, relabelling of old files, forking the diagnostic arm, and the G5 series rule). The
+third version added 91. In the model: the dose of each perturbation (cull sparing everyone or ignoring its dose, a dose above one or
+of zero accepted, starve's percentage truncated or rounded up, thin keeping the dose instead of its complement, shift moving one row,
+rounding down or running along the columns) and the route of the doses through `run_forks`, `run_arm` and the dose-response runs. In
+the measures: Holm's step-down (no running maximum, no cap at one, Bonferroni, multiplying by the rank, stepping from the largest p,
+accepting a p above one). In the probe: SR-2 (the tie-break, the rounding of distances, the range and its ends, a value from outside
+the grid, reading arm R, the check of a second setting against its evidence), SR-3 (the pooling, the dose and the nearest dose with
+their ties, rounding, range, ends and off-target flag, the stop when nothing was pooled, the check of a calibration against its own
+evidence), `calibrate --from` and its refusals, the primary run's use of a calibration, the family report's arms, tests and
+settings, the refusal to overwrite evidence, and the report's note on loop counts. The last full run, on the suite as it stands (195
+tests): 183 caught, 1 survived, 0 crashed, in about 14 minutes on four cores. The one survivor is marked equivalent: the selection
+seeds of SR-2 and SR-3 left out of the check that check seeds do not overlap them, which changes nothing today because every one of
+them lies inside SR-1's substrate seeds (700001 to 700100); the union is there for a rule that uses others.
 
 Two things the checks found along the way. In the first version the first run of the script found a real gap, no test of capture with
 several claimants when κ is below 1. In this version the first full run of the new checks left 5 survivors: kinds of fork sharing a
 stream, forks made a tick late, a sign-flip that flips zeros, a Monte Carlo p-value without the +1, and a follow statistic that counts
 the cell itself. A test was added for each and each is caught. One planted bug is marked equivalent in law, a shuffle that starts from
 the identity (the repair step then makes n random swaps, which mix nearly as well as a fresh permutation); it is caught, but only by
-the bit-for-bit regression against the first version, so it says nothing about the tests of the new decisions.
+the bit-for-bit regression against the first version, so it says nothing about the tests of the new decisions. In the third version
+the script itself needed repair: four mutants whose target text had come to occur more than once, or no longer occurred, after the
+SR-2 and SR-3 code was added would have stopped the run, and each now names a text that occurs exactly once (the script refuses to
+run a mutant whose text does not). A fault of a different kind was found by reading the numbers, not by a check: the second version's
+report said that equal supply made the R-minus-S viability contrast free of abundance (see the primary run at the SR-1 setting), and
+no test would have caught a claim that was only printed; the report now prints the loop counts and a test pins that.
 
 ## The operator's decisions of 5 December, and what was built
 
@@ -319,6 +370,277 @@ it does not show that virulence does anything against the heat arm (P1 is trivia
 captured. The R − S advantage came back at the same size on 100 fresh seeds (+398, p = 0.08) and was small without the cascade (+121,
 p = 0.56), so how much of it the cascade carries is open. All of it is development-seed description.
 
+## The third version
+
+The operator's three decisions of 5 December (after the second version): R minus P as a third primary contrast, a second setting for P1,
+and viability strengths at the dose at which half the replicates fail. Everything below is development-seed description, run with the
+code as it stands and nothing registered. The second version's findings above stand unchanged: `dev/primary.json` is not touched, and
+the third version's primary run at the SR-1 setting is checked against it (see below).
+
+### The selection rule SR-2 and what it chose
+
+SR-2 is in `flow1_probe.py` and was written before any arm ran at the setting it chooses. It gives the second setting, at which P1, τ_v
+and the class mix are read, **from the heat arm alone**: everything SR-1 froze (the fixed parameters, geo 0.6, cascade 0.10, n_in 3)
+except the ambient flow, which is taken from 16, 18, …, 40 as the one at which arm N has a loop alive at T in the share of the 60
+selection seeds (700001–700060, the seeds of SR-1's supply step) closest to 0.50, provided that share lies in [0.30, 0.70]. Ties go to
+the lower ambient (distances rounded to 9 places, as in SR-1). If no ambient qualifies the selection stops and says so, and the grid is
+not widened by the script. Neither R nor S is run in this step, so no contrast enters the choice. `primary` refuses a frozen file whose
+choice disagrees with the rule applied to its own stored evidence, as for SR-1.
+
+| ambient | 16 | 18 | 20 | 22 | **24** | 26 | 28 to 40 |
+|---|---|---|---|---|---|---|---|
+| share of N runs with a loop alive at T | 0.00 | 0.02 | 0.03 | 0.23 | **0.50** | 0.88 | 1.00 |
+
+SR-2 chose **ambient 24** (490 s on four workers; `dev/frozen_p1.json`, which carries the evidence). The share is exactly the target, so
+no tie arose, and 24 is the only value of the grid inside the range: the curve is steep (two units of ambient flow take N from 0.23 to
+0.50 to 0.88), so a finer grid would have been needed had the target fallen between two of its points. In the first version's sweeps
+(geo 0, no cascade) N at n_in 3 and ambient 24 had 19 of 32 runs alive at 6,000, which is the same neighbourhood. The ambient flow is
+twice the SR-1 setting's (12). The operator's expectation is that R is far from its limit here, which is why P2, R − P and the
+viability profile are read at the SR-1 setting instead; the primary run at this setting (below) shows how far.
+
+### The calibration rule SR-3, where it stopped, and amendment A1
+
+SR-3 is in `flow1_probe.py` and was written before any run of it. It replaces the second version's fixed strengths (a half for cull,
+starve and thin, half the lattice for shift) by **the dose at which half of the replicates fail**. For each of cull, starve and thin and
+at each setting, on selection seeds: the reference runs are taken to the fork tick (5,000); every reference run with a loop alive then is
+forked, four replicates at each dose of 0.02, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.85, 0.90, 0.95, 0.98
+and 0.99; the share of replicates with a loop alive at T is pooled over the reference runs; and the dose chosen is the one whose pooled
+share is closest to one half, provided it lies in [0.25, 0.75] (ties to the lower dose; distances rounded to 9 places). The reference
+runs are the arms and seeds the setting itself uses: **R and S pooled on seeds 700001–700060 at the SR-1 setting** (where the viability
+profile is read) and **arm N on seeds 700001–700100 at the SR-2 setting** (where τ_v is read, from the heat arm's own survivors). Shift
+is not calibrated: half the lattice is the largest displacement there is (a shift by the whole lattice moves nothing), and the heat arm
+cannot feel it. The doses are then used in the forks of the primary run on the check seeds.
+
+Pooled share of replicates with a loop alive at T, by dose (the first line of each block is the undisturbed share). SR-1 setting, R and S
+pooled (79 of 120 reference runs had a loop alive at the fork tick: R 38, S 41; 1,457 s):
+
+```
+undisturbed 0.918
+cull    0.02:0.92  0.1:0.93  0.2:0.94  0.3:0.93  0.5:0.93  0.7:0.92  0.8:0.87  0.85:0.83  0.9:0.71  0.95:0.46  0.98:0.21  0.99:0.09
+starve  0.02:0.90  0.1:0.94  0.2:0.91  0.3:0.90  0.5:0.86  0.7:0.89  0.8:0.86  0.85:0.88  0.9:0.80  0.95:0.83  0.98:0.78  0.99:0.78
+thin    0.02:0.86  0.1:0.72  0.15:0.62 0.2:0.53  0.25:0.40 0.3:0.29  0.4:0.10  0.5:0.02   0.6 and above: 0.00
+```
+
+SR-2 setting, arm N alone (66 of 100 reference runs had a loop alive at the fork tick; 996 s):
+
+```
+undisturbed 0.822
+cull    0.02:0.81  0.1:0.83  0.3:0.88  0.5:0.84  0.6:0.75  0.7:0.67  0.8:0.58  0.85:0.50  0.9:0.38  0.95:0.20  0.98:0.09  0.99:0.06
+starve  0.02:0.88  0.1:0.86  0.3:0.86  0.5:0.80  0.7:0.79  0.8:0.78  0.85:0.78  0.9:0.76  0.95:0.72  0.98:0.73  0.99:0.73
+thin    0.02:0.75  0.05:0.66  0.1:0.53  0.15:0.32  0.2:0.25  0.25:0.11  0.3:0.02  0.4 and above: 0.00
+```
+
+**SR-3 as first declared stopped at the SR-1 setting.** For **starve** no dose of the grid has a pooled share in the range: the curve is
+flat, and the lowest share it reaches is 0.785, at 0.98 and 0.99 (the stores are at most 40 quanta, so from a dose of 0.98 they are
+emptied, and a dose of 0.99 does nothing more). Emptying every store leaves 78 replicates in 100 alive (R 0.88, S 0.70, against 0.97 and
+0.87 undisturbed). The same flat curve is there at the SR-2 setting, where its lowest share (0.72) happens to fall just inside the range.
+In this model the stores are no buffer: a population that loses all of them is refilled from the flow in four replicates out of five. So
+"the dose at which half the replicates fail" **does not exist for starve**, at either setting, and the rule as declared could not give a
+strength for it. The calibration wrote its evidence and stopped; the grid was not widened (a wider grid could not help: a dose of 1 is
+the same as 0.98 on stores of at most 40 quanta). Cull and thin each had a dose in the range.
+
+**Amendment A1, made after seeing the stop, before any check seed was run at that setting.** A kind with no dose in the range no longer
+stops the calibration: it takes the dose whose share is closest to the target (here the strongest starve in effect) and is **flagged
+off target** in the file, in the reports and in the primary run's file. Where a dose is in the range nothing changes (the range is
+symmetric about the target, so the nearest dose is then the rule's dose; this is tested). The stop file is kept as evidence
+(`dev/calibration_p2_setting_stopped.json`); `dev/calibration_p2_setting.json` was made from its per-run evidence by `calibrate --from`,
+which does not run anything again (the runs are deterministic, so a fresh run would have the same runs and the same doses; the command
+checks that the evidence is the reference runs the rule declares). The SR-2 setting's file was written by the rule as first declared and
+passes the amended check unchanged.
+
+| Setting | cull | starve | thin | shift | pooled share at the doses (cull, starve, thin) |
+|---|---|---|---|---|---|
+| SR-1 (R and S pooled) | 0.95 | **0.98, off target** | 0.20 | 1 (not calibrated) | 0.462, **0.785**, 0.535 |
+| SR-2 (N) | 0.85 | 0.95 | 0.10 | 1 (not calibrated) | 0.496, 0.723, 0.530 |
+
+At the SR-1 setting the doses are those of R and S pooled, and they do not bite the two arms alike: at those doses R alone has 0.50, 0.88
+and 0.72 alive for cull, starve and thin, and S alone has 0.43, 0.70 and 0.36. A dose at which half of the pooled replicates fail is not a
+dose at which half of each arm's do, and the difference is the thing the viability profile is for.
+
+### The primary run at the SR-2 setting (P1, τ_v and the class mix)
+
+200 check seeds (700501–700700, disjoint from every selection and calibration seed), geo 0.6, cascade 0.10, n_in 3, **ambient 24**,
+T = 6,000, arms R, N and S (no P), forks at tick 5,000 at the SR-2 doses (cull 0.85, starve 0.95, thin 0.10, shift 1). 706 s on four
+workers. The figures are from `python3 flow1_probe.py primary-report dev/primary_p1_setting.json`, or marked as extra. Descriptive:
+development seeds, nothing registered.
+
+| Arm | Mean lifetime (ticks, censored at 6,000) | Loop alive at T | Loops at the fork tick (median) |
+|---|---|---|---|
+| R | 6,000.0 | 200 of 200 | 38 |
+| N | 5,090.4 | 123 of 200 | 5 |
+| S | 6,000.0 | 200 of 200 | 38 |
+
+1. **P1 is informative here.** R − N = +909.6 ticks (SE 99.3); R longer in 77 seeds, shorter in none, tied in 123 (both alive at T);
+   sign-flip p = 5×10⁻⁶, the floor of 200,000 random patterns (all 77 non-zero differences are positive, so the exact one-sided p is
+   2⁻⁷⁷). The 77 are the seeds in which N went extinct (median extinction at tick 3,668, quartiles 2,715–4,619, the first at 901); in
+   them R outlives N by 2,363 ticks on average (median 2,332, the smallest +22). N has a loop alive at T in 61.5% of the check seeds
+   (123 of 200) against 50% in the selection seeds (60). Where the heat arm can live, release at the breakdown site outlives it; at the
+   SR-1 setting this contrast was trivial because N was extinct in every run.
+2. **R − S is a tie, as it must be where both are at the ceiling.** Both are alive at T in all 200 seeds (no non-zero difference,
+   p = 1). P2 is read at the SR-1 setting only.
+3. **At N's own strengths R and S are at the ceiling of the viability index** (extra detail: R has VI below 1 in 3 of 200 runs, S in 1,
+   the lowest 0.938):
+
+   | Runs with a loop alive at the fork tick | R (200) | N (137) | S (200) |
+   |---|---|---|---|
+   | VI (mean over the four disturbances) | 0.999 | 0.672 | 1.000 |
+   | none (undisturbed) | 1.000 | 0.867 | 1.000 |
+   | cull 0.85 | 1.00 | 0.51 | 1.00 |
+   | starve 0.95 | 1.00 | 0.76 | 1.00 |
+   | thin 0.10 | 1.00 | 0.53 | 1.00 |
+   | shift (half the lattice) | 1.00 | 0.89 | 1.00 |
+   | breadth (mean, 0 to 4) | 4.00 | 3.26 | 4.00 |
+
+   N's shift entry equals its undisturbed share within noise (0.89 against 0.87), because N releases nothing to move. R minus S on VI
+   is −0.001 (SE 0.001, p = 0.63).
+4. **τ_v can now be proposed, and the class mix cannot be read as a claim.** τ_v is 0.875, the 90th percentile of the VI of the 123
+   surviving N runs. Among the runs with a loop alive at T, R has 200 creative and 0 captured, S has 200 and 0, and N has 18 creative and
+   105 captured. R and S have a median of 38 loops at the fork tick to N's 5, so this contrast is the one the second version's limit 3
+   warned of: R against N on VI is confounded with supply, and the one comparison that is not, R against S, is a tie at the ceiling. The
+   rank correlation of VI with the number of loops at the fork tick is 0.76 over 537 runs, against 0.19 at the SR-1 setting in the
+   second version, which is limit 1 at work: here the whole difference between the arms is abundance. The capture-versus-creative claim
+   in the form decided (a class mix against a heat-arm threshold) needs a regime in which N is alive and R and S are not at the
+   ceiling. The two settings looked at are at the two ends: at ambient 12 (SR-1) R and S are fragile and N is dead, at ambient 24
+   (SR-2) N is half alive and R and S are saturated. Whether an intermediate supply serves both (N alive in enough runs for a τ_v, R
+   and S short of the ceiling) was not looked at; the SR-2 evidence has N alive in 0.23 of the selection seeds at ambient 22.
+5. **G5:** 32 of 32 planted series flagged and 0 of 32 noise series, pass.
+
+### The primary run at the SR-1 setting (P2, R minus P and the viability profile at calibrated strengths)
+
+The same 200 check seeds (700501–700700), geo 0.6, cascade 0.10, n_in 3, **ambient 12**, T = 6,000, arms R, N, S and P, forks at tick
+5,000 at the SR-3 doses of this setting (cull 0.95, **starve 0.98 (off target)**, thin 0.20, shift 1). 772 s on four workers. The
+figures are from `python3 flow1_probe.py primary-report dev/primary_p2_setting.json`, or marked as extra. Descriptive: development
+seeds, nothing registered.
+
+**This run is the second version's run with other forks.** The forks of a run have streams of their own, so a change of dose changes
+the viability fields and nothing else. `dev/extras/verify_against_second_version.py` compares the 800 rows (4 arms × 200 seeds) with
+`dev/primary.json`: no field differs outside `vi`, `vi_profile` and `vi_breadth` (the undisturbed share `vi_base` included), and 680 of
+the 2,400 viability fields differ, as they must. So the lifetimes, P2 (+389.2, p = 0.0075) and R − P (+2.4, p = 0.99) are the second
+version's numbers bit for bit, and the second version's account of them (above) stands; what is new is the viability profile.
+
+| Arm | Mean lifetime | Alive at T | Contrast | Mean difference (SE), ticks | Longer / shorter | Sign-flip p |
+|---|---|---|---|---|---|---|
+| R | 5,283.7 | 144 of 200 | P1: R − N, one-sided | +5,169.0 (98.0) | 200 / 0 | 5×10⁻⁶ (the floor) |
+| N | 114.6 | 0 of 200 | P2: R − S, two-sided | +389.2 (144.6) | 74 / 45 | 0.0075 |
+| S | 4,894.5 | 111 of 200 | P3: R − P, two-sided | +2.4 (143.7) | 45 / 50 | 0.99 |
+| P | 5,281.3 | 147 of 200 | | | | |
+
+P1 at this setting is trivial (N is extinct in every run); it is read at the SR-2 setting. P2 and P3 are read here.
+
+**Viability profile at the calibrated strengths** (runs with a loop alive at the fork tick: R 154, S 125, N none; 97 seeds with both
+R and S):
+
+| | R | S | R − S (SE), 97 paired seeds | p |
+|---|---|---|---|---|
+| VI (mean over the four disturbances) | 0.666 | 0.597 | +0.090 (0.019) | 1×10⁻⁵ |
+| none (undisturbed) | 0.94 | 0.88 | +0.077 (0.023) | 0.0018 |
+| cull 0.95 | 0.49 | 0.40 | +0.134 (0.032) | 6×10⁻⁵ |
+| starve 0.98 (off target) | 0.88 | 0.72 | +0.162 (0.037) | 4.5×10⁻⁵ |
+| thin 0.20 | 0.62 | 0.40 | +0.240 (0.039) | 5×10⁻⁶ |
+| shift (half the lattice) | 0.68 | 0.87 | −0.175 (0.036) | 1.5×10⁻⁵ |
+| breadth (mean, 0 to 4) | 3.23 | 2.83 | | |
+
+(The "none" contrast is extra; the rest are the report's. All uncorrected, and the 5×10⁻⁶ entries are at the floor of 200,000
+patterns.)
+
+1. **The calibration did what it was for, on its face.** At the second version's fixed strengths VI was R 0.652 and S 0.661 (R − S
+   −0.006, p = 0.69) because cull and starve sat near the ceiling and thin at the floor (cull 0.96 and 0.91, starve 0.93 and 0.86, thin 0.036 and 0.002 in R and S). At the calibrated doses
+   every component but shift is in mid-range, VI is R 0.666 and S 0.597, and each of the four components separates the arms. Shift is
+   unchanged (R 0.68, S 0.87 against 0.675 and 0.872) because it was not calibrated: same dose, same streams.
+2. **Most of that separation is the number of loops.** R has more loops at the fork tick than S: a median of 18 against 12 over the
+   97 seeds (means 16.8 and 11.6), and the rank correlation of VI with that number is 0.53 over 279 runs (0.19 at the fixed
+   strengths). The extra `dev/extras/size_match_vi.py` repeats the contrasts at matched size. No prediction was written before it was
+   run: the question came from the first look at these numbers. R minus S, in VI units:
+
+   | | VI | none | cull | starve | thin | shift |
+   |---|---|---|---|---|---|---|
+   | all 97 paired seeds | +0.090 | +0.077 | +0.134 | +0.162 | +0.240 | −0.175 |
+   | paired, loop counts within 5 (39 seeds) | +0.021 (0.031) | +0.071 (0.032) | +0.115 (0.052) | +0.077 (0.057) | +0.103 (0.067) | **−0.212 (0.045)** |
+   | paired, loop counts within 3 (25 seeds) | −0.003 (0.038) | +0.070 (0.031) | +0.080 (0.067) | −0.010 (0.062) | +0.100 (0.076) | **−0.180 (0.055)** |
+   | unpaired, stratified by loop count (R 154, S 125 runs) | −0.007 | +0.002 | +0.002 | +0.067 | **+0.125** | **−0.221** |
+   | stratified, permutation p (20,000, within strata) | 0.72 | 1.0 | 1.0 | 0.084 | 0.002 | 5×10⁻⁵ |
+
+   The strata are the pooled quartiles of the loop count (≤ 11, 12–15, 16–18, ≥ 19); R has 22, 21, 53 and 58 runs in them and S has
+   54, 48, 15 and 8, and within every stratum the difference in VI is between −0.028 and +0.029. At equal size the scalar index, cull
+   and the undisturbed future do not separate R from S; what is left is **place** (shift: R loses 0.22 more than S, p 5×10⁻⁵, and it
+   holds in every one of the four ways of looking) and, in the stratified comparison, **quantity** (thin: R +0.125, p 0.002, but
+   +0.100 and +0.103 and not clear in the paired ones). The reading: R's advantage on the scalar index is that its flow builds larger
+   populations, which are harder to cull and to thin; what R is not is more robust than S at a given size, except against a loss of
+   quantity, and what it is, at any size, is bound to the place its flow comes to. Caveats, which are large: the count at the fork
+   tick is itself a consequence of the arm, so matching on it asks whether a population of a given size is more viable under R, not
+   whether R causes viability; the paired comparisons rest on 25 and 39 seeds; the strata are coarse and unbalanced; none of this was
+   corrected for multiple comparisons or declared first.
+3. **The report said the opposite until this was found.** The second version's printed note that R and S having equal supply made their
+   viability contrast "not an abundance effect" was wrong, because equal supply is not an equal population. The report now prints the
+   two medians and says the contrasts are not size-matched, and limit 3 above is corrected.
+4. **Starve is off target and tests little.** No dose of the grid brings the pooled share of replicates below 0.78: emptying every
+   store (0.98 and 0.99) leaves 78 replicates in 100 alive, 88% in R and 72% in S. The stores are no buffer here, so starve is a
+   disturbance the model barely feels (see the calibration section).
+5. **R − P is null again** (the same runs): the spatial profile of the flow, not the pairing of a release with its own breakdown, is
+   what R has over S. P is not forked, so there is no viability contrast with P.
+6. **No class mix at this setting**: τ_v cannot be proposed because no N run survives to the fork tick. R's survivors have VI
+   quartiles 0.56, 0.69, 0.75 (144 runs) and S's 0.50, 0.63, 0.75 (111 runs).
+7. **G5:** 32 of 32 planted series flagged and 2 of 32 noise series, pass (the same series as the second version).
+
+### The three primaries as one family
+
+`python3 flow1_probe.py family dev/primary_p1_setting.json dev/primary_p2_setting.json`. Holm's step-down at α = 0.05 over the three
+(the i-th smallest p multiplied by 3 − i + 1, capped at 1, made non-decreasing). P1 comes from the SR-2 setting's run and P2 and P3
+from the SR-1 setting's, so the family spans two settings and two registered runs.
+
+| | Contrast | Setting | Mean difference (SE), ticks | Longer / shorter of 200 | p | Holm-adjusted p |
+|---|---|---|---|---|---|---|
+| P1 | R − N, one-sided | SR-2, ambient 24 | +909.6 (99.3) | 77 / 0 (123 tied, both alive at T) | 5×10⁻⁶ | 1.5×10⁻⁵ |
+| P2 | R − S, two-sided | SR-1, ambient 12 | +389.2 (144.6) | 74 / 45 | 0.0075 | 0.0149 |
+| P3 | R − P, two-sided | SR-1, ambient 12 | +2.4 (143.7) | 45 / 50 | 0.987 | 0.987 |
+
+On these development seeds P1 and P2 hold after the correction and P3 does not. The 5×10⁻⁶ is the floor of 200,000 random sign
+patterns (the exact one-sided p for P1 is 2⁻⁷⁷), so the adjusted value is the floor times three. None of it is registered: the seeds
+are development seeds, the settings were chosen by looking at related runs, and the figures describe this model at these settings.
+
+### What the third version shows, and what it does not
+
+It shows, on development seeds and in this model:
+
+- **Virulence beats the heat arm where the heat arm can live** (P1): at ambient 24, where N has a loop alive at T in 61.5% of runs,
+  release at the breakdown site outlives N in every seed in which they differ (77 of 77, by 2,363 ticks on average).
+- **Place is what R has over S, and the population is bound to it** (P2, shift): R outlives S by 389 ticks, and in every way of
+  matching or stratifying on the size of the population at the fork tick, moving R's release sites half a lattice costs R about
+  0.2 more survival than it costs S.
+- **The pairing of a release with its own breakdown adds nothing to the place** (P3 null, twice: +2.4 here, −6 at the same setting
+  on fresh seeds in the second version's geography control).
+- **Calibrating the battery makes the profile discriminate, but most of what it then shows is size**: the scalar index, cull and the
+  undisturbed future go with the number of loops at the fork tick; place and, less firmly, quantity do not.
+
+It does not show:
+
+- **Anything about creative against captured.** τ_v and the class mix can be read only at the SR-2 setting, where R and S are at the
+  ceiling of the index (38 loops at the fork tick against N's 5), so the class mix there is supply, and R against S is a tie.
+- **That the profile is calibrated.** Starve has no dose at which half the replicates fail, at either setting.
+- **That the contrasts hold off the development seeds**: nothing here is registered.
+
+Limits of the third version, for the operator (items 2–6 are new, 1 and 7 restate decisions that are mine):
+
+1. **Starve cannot be calibrated** (above). Options: keep it flagged at its maximum (the present amendment A1), drop it from the index
+   (the index over cull, thin and shift can be computed from the stored profiles), or replace it with a harsher disturbance, for
+   example a cut of the stores together with a gap in the flow.
+2. **The class-mix problem.** At ambient 12 N is dead (no τ_v); at ambient 24 R and S saturate and the index is a supply index. A
+   regime in which N lives in enough runs for a τ_v and R and S sit short of the ceiling was not looked at; the SR-2 evidence has N
+   alive in 0.23 of the selection seeds at ambient 22, and SR-2's grid moves in steps of two. An intermediate supply, or common doses
+   at both settings, would be the next thing to try. A heat-arm τ_v read at one setting cannot be carried to the other as it stands,
+   because the doses differ (calibrated on N at the SR-2 setting, on R and S pooled at the SR-1 setting).
+3. **The reference arms for SR-3** (R and S pooled at the SR-1 setting, N alone at the SR-2 setting) and the pooling of arms are my
+   choices. R and S respond very differently at the same dose (at the SR-1 doses R alone has 0.50, 0.88 and 0.72 alive for cull,
+   starve and thin and S alone 0.43, 0.70 and 0.36), so "half the replicates fail" is a property of the pool.
+4. **Amendment A1** to SR-3 (the nearest dose and a flag, in place of a stop) is mine, made after the stop and before any check seed
+   ran at that setting. It needs the operator's confirmation.
+5. **The decision code for P3** is not defined: the note's proposed codes (V1 if P1 passes and every gate passes, V2 if P2 also
+   passes) were written for two primaries and keep R against P as a diagnostic.
+6. **The VI contrast is not size-matched** in the probe, and the size-matched version above is an extra. If the viability profile is
+   to carry a claim, a size-matched contrast (or a size-matched variety measure, which was the operator's first wording of decision 4)
+   should be declared first.
+7. SR-1, SR-2 and SR-3's grids, targets and ranges, h and the number of replicates are researcher choices.
+
 ## Decisions of the first version (section 7 of the note; taken 5 December on the operator's delegation; each reversible until registration)
 
 | Decision | Taken | Basis |
@@ -415,19 +737,33 @@ p = 0.56), so how much of it the cascade carries is open. All of it is developme
 
 1. **The viability index as the reading of "viability based"** (decision 4): the four perturbations and their strength, h = 1,000, four
    replicates, persistence as a loop alive at T, and its limits above. If a different operationalisation is wanted (for example a
-   margin found by raising each disturbance's strength until half the replicates fail, or a size-matched occupancy measure), only
-   `viability_index` and the forks' strengths change.
+   size-matched occupancy measure; the strengths are now SR-3's doses, at which half the replicates fail), only `viability_index` and
+   the forks' strengths change.
 2. **How τ_v is set**: the 90th percentile of the surviving N runs, available only when at least 20 such runs exist, or another rule.
 3. **The horizon.** The restricted mean lifetime depends on T. At the frozen setting a share of R runs is alive at T = 6,000 (see the
    development run), and a longer horizon would lower it.
 4. **The forms of the geography and the cascade, and SR-1's grids and thresholds**, which were mine and declared before any arm ran.
 5. **The correction to SR-1's tie-break** (above): the choice is the one the rule states, not the one the first run printed.
-6. **R − P as a third primary contrast** (my proposal), with the correction taken over three. R − S mixes the flow's origin with the
-   place it arrives; R − P is the contrast that separates them, and it is null here.
-7. **A second setting for P1** (my proposal). N is extinct at every supply of the SR-1 grid, so P1 cannot be read anywhere in it. A
-   richer supply, chosen on arm N alone by a rule declared first (the grid would have to reach past ambient 16; N lived at ambient 24
-   in the first version), would serve P1, τ_v and the class mix, and the present setting would serve P2, R − P and the viability profile.
-   The cost is a second registered run.
-8. **Calibration of the viability battery** (my proposal): each disturbance's strength set on the selection seeds by a rule declared
-   first, or replaced by the dose at which half the replicates fail, so that more than one entry of the profile can discriminate.
-9. **Registration** is not started, and nothing here counts toward it.
+6. **R − P as a third primary contrast** (decided, built): the correction is Holm's over three, which is the note's own correction
+   taken over three. R − S mixes the flow's origin with the place it arrives, and R − P is the contrast that separates them. It is
+   null on these seeds (+2.4 ticks, p = 0.99) and null on 100 fresh seeds in the second version's geography control (−6), so what
+   R has over S here is the place, not the pairing.
+7. **A second setting for P1** (decided, built): SR-2 chose ambient 24 on arm N alone. P1 is informative there (R longer in all 77
+   non-tied seeds, adjusted p = 1.5×10⁻⁵). The cost is a second registered run, and the family spans two settings.
+8. **Calibration of the viability battery** (decided, built): SR-3, the dose at which half the replicates fail, at each setting.
+9. **Amendment A1 to SR-3 and the starve plateau** (mine; needs your word). As first declared the rule stopped, because no dose of
+   starve brings the pooled share of replicates near a half (the stores are no buffer: emptying them leaves 78% alive). I amended it
+   after seeing the stop and before any check seed ran at that setting: a kind with no dose in range takes the nearest dose and is
+   flagged off target. Alternatives: keep it as it is, drop starve from the index, or replace it with a harsher disturbance (a cut of
+   the stores together with a gap in the flow).
+10. **The class-mix regime.** The capture-versus-creative claim, in the form decided (a class mix against a heat-arm threshold),
+    cannot be read at either setting: at ambient 12 N is dead, at ambient 24 R and S are at the ceiling of the index and the mix is
+    supply. An intermediate supply, or common doses at both settings, is untried. If none serves, the claim may not be readable in this
+    model without changing the outcome measure.
+11. **The reference arms for SR-3** (R and S pooled at the SR-1 setting, N alone at the SR-2 setting) and the pooling of arms. R and S
+    respond very differently at the same dose, so "half the replicates fail" is a property of the pool.
+12. **The viability contrast is not size-matched.** Equal supply gives R more loops at the fork tick, and at the calibrated strengths
+    the scalar index, cull and the undisturbed future go with that count; place (shift) does not. If the profile is to carry a claim,
+    a size-matched contrast, or a size-matched variety measure (your first wording of decision 4), has to be declared first.
+13. **The decision code for P3.** The note's V1 and V2 were written for two primaries.
+14. **Registration** is not started, and nothing here counts toward it.

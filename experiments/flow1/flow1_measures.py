@@ -225,6 +225,23 @@ def signflip_test(d, alternative="greater", n_mc=200000, seed=0, exact_max=16):
     return dict(out, p=(hits / len(sums)) if exact else (hits + 1) / (len(sums) + 1), exact=exact)
 
 
+def holm_adjust(pvals):
+    """Holm's step-down adjustment of a family of p-values, which holds the family-wise error rate whatever the dependence between the
+    tests. With the p-values sorted ascending, the i-th (counting from 1) is multiplied by m - i + 1, capped at 1, and made
+    non-decreasing by a running maximum. Returned in the order given. A hypothesis of the family is rejected at level alpha when its
+    adjusted p-value is at most alpha. The three primary contrasts (P1, P2 and R minus P) are one family."""
+    p = np.asarray(pvals, float)
+    if p.ndim != 1 or len(p) == 0 or not np.all((p >= 0.0) & (p <= 1.0)):
+        raise ValueError("holm_adjust wants a non-empty list of p-values in [0, 1]")
+    m = len(p)
+    adjusted = np.empty(m)
+    running = 0.0
+    for rank, idx in enumerate(np.argsort(p, kind="stable")):
+        running = max(running, min(1.0, (m - rank) * p[idx]))
+        adjusted[idx] = running
+    return adjusted.tolist()
+
+
 # --------------------------------------------------------------------------------------------------------------------------
 # substrate descriptors for the pre-declared selection rule (read the substrate alone: no arm, no loop)
 # --------------------------------------------------------------------------------------------------------------------------

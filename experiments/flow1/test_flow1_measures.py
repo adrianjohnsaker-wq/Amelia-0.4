@@ -166,6 +166,35 @@ def test_signflip_test_monte_carlo_agrees_with_the_binomial_value():
     assert r["mean"] == pytest.approx(0.25) and r["n"] == 40
 
 
+def test_holm_adjust_cases_worked_by_hand():
+    # sorted: 0.01 (x3 = 0.03), 0.03 (x2 = 0.06), 0.04 (x1 = 0.04, lifted to the running maximum 0.06); returned in the order given
+    assert fx.holm_adjust([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    # the three primary contrasts of the second version's data: 5e-6 x3, 0.00747 x2, 0.987 x1
+    assert fx.holm_adjust([0.987, 5e-6, 0.00747]) == pytest.approx([0.987, 1.5e-5, 0.01494])
+    # the cap at 1, the single test (no correction), and ties (both tied values take the factor of the first of them)
+    assert fx.holm_adjust([0.6, 0.7]) == pytest.approx([1.0, 1.0])
+    assert fx.holm_adjust([0.37]) == pytest.approx([0.37])
+    assert fx.holm_adjust([0.02, 0.5, 0.02]) == pytest.approx([0.06, 0.5, 0.06])
+    assert fx.holm_adjust([0.0, 0.0, 0.0]) == [0.0, 0.0, 0.0]
+
+
+def test_holm_adjust_is_never_below_the_raw_value_never_above_one_and_ignores_the_order_given():
+    rng = np.random.default_rng(5)
+    for _ in range(50):
+        p = rng.random(3) ** 3                                           # small values are the interesting ones
+        a = fx.holm_adjust(p)
+        assert all(x <= y <= 1.0 + 1e-15 for x, y in zip(p, a))
+        perm = rng.permutation(3)
+        assert fx.holm_adjust(p[perm]) == pytest.approx(np.asarray(a)[perm])
+        assert [a[i] for i in np.argsort(p, kind="stable")] == sorted(a)                  # the adjustment keeps the order of the p-values
+
+
+def test_holm_adjust_refuses_what_is_not_a_list_of_p_values():
+    for bad in ([], [0.5, 1.2], [-0.1, 0.5], [float("nan"), 0.5], [[0.1, 0.2]], 0.5):
+        with pytest.raises(ValueError):
+            fx.holm_adjust(bad)
+
+
 # ---------------------------------------------------------------------------------------------------------------------------
 # the viability index
 # ---------------------------------------------------------------------------------------------------------------------------

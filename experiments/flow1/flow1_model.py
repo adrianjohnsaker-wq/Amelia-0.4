@@ -54,14 +54,17 @@ Revisions to the design note's candidate model, all switchable and all recorded 
             the same rows. geo = 0 is the first version and reproduces its substrates and its R, N and permutation runs bit for bit.
             The ambient flow stays uniform.
 
-Forks (for the viability index). World.fork(kind, replicate) copies the whole state at the current tick, gives the copy its own loop
-stream, and perturbs it:
-  cull    every loop is lost with probability 1/2 (store to heat; body to heat, or to the flow at its cell if `recycle` is on)
-  starve  every store is halved, rounded down; what is removed goes to heat
-  thin    from then on each quantum of release and of ambient flow is kept with probability 1/2; the rest goes to heat
-  shift   from then on every release site is moved L//2 rows along the lattice
+Forks (for the viability index). World.fork(kind, replicate, dose) copies the whole state at the current tick, gives the copy its own
+loop stream, and perturbs it by a dose in (0, 1]. Without a dose the strengths are those of the second version (DEFAULT_DOSE):
+  cull    every loop is lost with probability dose, 1/2 by default (store to heat; body to heat, or to the flow at its cell if
+          `recycle` is on)
+  starve  every store is cut by the share dose, rounded down, 1/2 by default (halved); what is removed goes to heat
+  thin    from then on each quantum of release and of ambient flow is kept with probability 1 - dose, 1/2 by default; the rest goes to
+          heat
+  shift   from then on every release site is moved round(dose * L//2) rows along the lattice, L//2 rows by default (dose 1)
 Every perturbation keeps the accounts exact: what leaves a store or a flow enters heat, so the total is unchanged. A fork never
-touches the world it was copied from, and fork("none") without a replicate number is an exact continuation of it.
+touches the world it was copied from, and fork("none") without a replicate number is an exact continuation of it. The dose is not part
+of a fork's random stream, so the replicates of one kind share their random numbers across doses.
 
 Randomness: numpy Generator(PCG64) streams from SeedSequence([seed, stream, ...]); no stream is shared between the substrate, the
 displacement, the initial placement, the loops, the uniform release sites and the forks. Every arm of a seed reads the same
@@ -81,6 +84,8 @@ _S_SUBSTRATE, _S_DISPLACE, _S_PLACE, _S_LOOPS, _S_UNIFORM, _S_FORK = 0, 1, 2, 3,
 PERTURBATIONS = ("none", "cull", "starve", "thin", "shift")
 BATTERY = PERTURBATIONS[1:]                  # the perturbations the viability index is taken over; "none" is its baseline and is
                                              # forked too, so a run that is forked has five kinds of fork
+DEFAULT_DOSE = {"cull": 0.5, "starve": 0.5, "thin": 0.5, "shift": 1.0}     # the fixed battery of the second version; the probe's rule SR-3
+                                                                           # sets the strengths of the calibrated battery
 FIELD = ((0, 0), (-1, 0), (1, 0), (0, -1), (0, 1))          # a loop's receptive field: its cell and the four neighbours
 NEIGHBOURS = ((-1, 0), (1, 0), (0, -1), (0, 1))
 SERIES = ("n_alive", "total_store", "n_assem", "largest", "released", "uptake", "deaths", "births", "formed",
@@ -432,25 +437,36 @@ class World:
         w.rng = copy.deepcopy(self.rng)
         return w
 
-    def fork(self, kind="none", replicate=None):
-        """A copy of this world at this tick, perturbed as `kind` says (see the module docstring). `replicate` None keeps the loop
-        stream where it is, so fork("none") continues exactly as this world would; a number gives the copy a stream of its own
-        (the same seed, tick, kind and replicate always give the same stream). This world is not changed."""
+    def fork(self, kind="none", replicate=None, dose=None):
+        """A copy of this world at this tick, perturbed as `kind` says at strength `dose` (see the module docstring; None is the
+        default strength of the kind). `replicate` None keeps the loop stream where it is, so fork("none") continues exactly as this
+        world would; a number gives the copy a stream of its own (the same seed, tick, kind and replicate always give the same
+        stream, whatever the dose). This world is not changed."""
         if kind not in PERTURBATIONS:
             raise ValueError("kind must be one of " + repr(PERTURBATIONS))
+        if kind == "none":
+            if dose is not None:
+                raise ValueError("the undisturbed fork has no dose")
+        else:
+            dose = DEFAULT_DOSE[kind] if dose is None else float(dose)
+            if not 0.0 < dose <= 1.0:
+                raise ValueError("a dose must lie in (0, 1], not %r" % (dose,))
         w = self._clone()
         if replicate is not None:
             w.rng = _rng(self.sub.seed, _S_FORK, self.t, PERTURBATIONS.index(kind), replicate)
         if kind == "cull":
-            w._kill(w.occ & (w.rng.random(w.occ.shape) < 0.5))
+            w._kill(w.occ & (w.rng.random(w.occ.shape) < dose))
         elif kind == "starve":
-            half = w.s // 2
-            w.heat += int((w.s - half).sum())
-            w.s = half
+            kept = w.s * (100 - int(np.floor(dose * 100 + 0.5))) // 100            # whole percents, in integers: 50 gives w.s // 2
+            w.heat += int((w.s - kept).sum())
+            w.s = kept
         elif kind == "thin":
-            w.thin = 0.5
+            w.thin = 1.0 - dose
         elif kind == "shift":
-            w.shift = (self.p.L // 2) * self.p.L
+            rows = int(np.floor(dose * (self.p.L // 2) + 0.5))
+            if rows < 1:
+                raise ValueError("a shift dose of %r moves no row" % (dose,))
+            w.shift = rows * self.p.L
         if w._dirty:
             w._relabel()
         return w
@@ -622,14 +638,23 @@ class Run:
     fork_at: int | None = None
 
 
-def run_forks(world: World, kinds=PERTURBATIONS, m: int = 4, check: bool = False):
-    """From the present state of `world` (which is not changed), run m forks of each kind to the horizon. Returns
-    {kind: [True if a loop is alive at the horizon, per replicate]}. With check, the accounts are tested every tick of every fork."""
+def _persists(fork: World) -> bool:
+    """Run a fork to the horizon; True if a loop is alive at the end."""
+    while fork.t < fork.p.T:
+        fork.step()
+    return bool(fork.occ.any())
+
+
+def run_forks(world: World, kinds=PERTURBATIONS, m: int = 4, check: bool = False, doses=None):
+    """From the present state of `world` (which is not changed), run m forks of each kind to the horizon, at the strengths in `doses`
+    ({kind: dose}; a kind that is missing, or doses None, has its default strength). Returns {kind: [True if a loop is alive at the
+    horizon, per replicate]}. With check, the accounts are tested every tick of every fork."""
+    doses = doses or {}
     out = {}
     for kind in kinds:
         res = []
         for j in range(m):
-            f = world.fork(kind, j)
+            f = world.fork(kind, j, doses.get(kind))
             if check:
                 f.check_ledger()
             while f.t < f.p.T:
@@ -641,17 +666,24 @@ def run_forks(world: World, kinds=PERTURBATIONS, m: int = 4, check: bool = False
     return out
 
 
-def run_arm(sub: Substrate, arm: str, check: bool = False, fork_at: int | None = None, kinds=PERTURBATIONS, m: int = 4) -> Run:
+def run_dose_response(world: World, kind: str, grid, m: int = 4):
+    """From the present state of `world` (which is not changed), run m forks of `kind` at each dose of `grid` to the horizon.
+    Returns {dose: [True if a loop is alive at the horizon, per replicate]}. Replicate j has the same stream at every dose."""
+    return {d: [_persists(world.fork(kind, j, d)) for j in range(m)] for d in grid}
+
+
+def run_arm(sub: Substrate, arm: str, check: bool = False, fork_at: int | None = None, kinds=PERTURBATIONS, m: int = 4,
+            doses=None) -> Run:
     """Run one arm to the horizon. With fork_at = t0, the state after t0 ticks is forked (m replicates of each kind) and the forks are
     run to the horizon before the run goes on; the forks use streams of their own, so the run itself, and its digest, are the same
-    with or without them. No forks are made if no loop is alive at t0."""
+    with or without them. No forks are made if no loop is alive at t0. `doses` sets the strengths of the forks (see run_forks)."""
     w = World(sub, arm)
     forks = None
     if check:
         w.check_ledger()
     for _ in range(sub.params.T):
         if fork_at is not None and w.t == fork_at and w.occ.any():
-            forks = run_forks(w, kinds, m, check)
+            forks = run_forks(w, kinds, m, check, doses)
         w.step()
         if check:
             w.check_ledger()

@@ -1,0 +1,4 @@
+800 rows compared (4 arms x 200 seeds)
+fields that differ outside the viability index and its profile: 0
+viability fields that differ (expected, the strengths changed): 680 of 2400
+old fork meta [1000, 4], new fork meta [1000, 4, {'cull': 0.95, 'starve': 0.98, 'thin': 0.2, 'shift': 1.0}]

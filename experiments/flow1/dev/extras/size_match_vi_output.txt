@@ -1,0 +1,24 @@
+DEVELOPMENT ONLY. dev/primary_p2_setting.json: R minus S on the viability index and its profile, with the size at the fork tick taken into account
+strengths: calibrated (SR-3): cull 0.95, starve 0.98, thin 0.2, shift 1
+
+97 seeds with a loop alive at the fork tick in both arms: loops at the fork tick, median R 18, S 12 (mean 16.8, 11.6)
+
+(1) paired, seeds with the two loop counts within a tolerance
+    within n    VI                     none                   cull                   starve                 thin                   shift                 
+    any    97   +0.090 (0.019) p=1e-05    +0.077 (0.023) p=0.00179  +0.134 (0.032) p=6e-05    +0.162 (0.037) p=4.5e-05  +0.240 (0.039) p=5e-06    -0.175 (0.036) p=1.5e-05 
+    5      39   +0.021 (0.031) p=0.534    +0.071 (0.032) p=0.0516   +0.115 (0.052) p=0.043    +0.077 (0.057) p=0.221    +0.103 (0.067) p=0.158    -0.212 (0.045) p=3e-05   
+    3      25   -0.003 (0.038) p=1        +0.070 (0.031) p=0.0654   +0.080 (0.067) p=0.309    -0.010 (0.062) p=1        +0.100 (0.076) p=0.249    -0.180 (0.055) p=0.00391 
+
+(2) unpaired, every run with a loop alive at the fork tick (R 154, S 125), strata at the pooled quartiles of the loop count [11.0, 15.0, 18.0]
+    stratum   R runs  S runs   mean VI R   mean VI S   R minus S
+    0             22      54       0.548       0.520      +0.029
+    1             21      48       0.601       0.625      -0.024
+    2             53      15       0.680       0.700      -0.020
+    3             58       8       0.722       0.750      -0.028
+    stratified (weights nR*nS/(nR+nS)), permutation p over 20,000 relabellings within strata:
+      VI      unstratified +0.070   stratified -0.007   p = 0.7242   (4 strata)
+      none    unstratified +0.057   stratified +0.002   p = 1   (4 strata)
+      cull    unstratified +0.094   stratified +0.002   p = 1   (4 strata)
+      starve  unstratified +0.155   stratified +0.067   p = 0.0841   (4 strata)
+      thin    unstratified +0.227   stratified +0.125   p = 0.00195   (4 strata)
+      shift   unstratified -0.197   stratified -0.221   p = 5e-05   (4 strata)

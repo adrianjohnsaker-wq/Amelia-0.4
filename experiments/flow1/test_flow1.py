@@ -522,6 +522,120 @@ def test_shift_moves_every_release_site_half_the_lattice_along_the_rows():
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
+# doses: the strength of each perturbation is a number in (0, 1], and the old fixed strengths are the defaults
+# ---------------------------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("kind", fm.BATTERY)
+def test_the_default_dose_of_every_kind_is_the_fixed_battery_of_the_second_version(kind):
+    assert fm.DEFAULT_DOSE == {"cull": 0.5, "starve": 0.5, "thin": 0.5, "shift": 1.0}
+    sub = make_substrate(Params(**FORK_P), SEEDS[0])
+    w = advance(World(sub, "R"), 250)
+    a, b, c = (finish(w.fork(kind, 2, d)) for d in (None, fm.DEFAULT_DOSE[kind], fm.DEFAULT_DOSE[kind]))
+    for k in fm.SERIES:
+        assert (a.series[k] == b.series[k]).all() and (b.series[k] == c.series[k]).all()
+    other = finish(w.fork(kind, 2, 0.25 if kind == "shift" else 0.9))                 # a different dose is a different future
+    assert any(not (a.series[k] == other.series[k]).all() for k in fm.SERIES)
+
+
+def test_a_dose_must_lie_in_zero_to_one_and_move_at_least_one_row_for_a_shift():
+    w = advance(World(make_substrate(Params(**FORK_P), SEEDS[0]), "R"), 50)
+    for bad in (0.0, -0.1, 1.01, 2):
+        with pytest.raises(ValueError):
+            w.fork("cull", 0, bad)
+    for kind in fm.BATTERY:
+        assert w.fork(kind, 0, 1.0) is not None                              # 1 is allowed
+    with pytest.raises(ValueError):
+        w.fork("none", 0, 0.5)                                               # the undisturbed fork has no dose
+    with pytest.raises(ValueError):
+        w.fork("shift", 0, 0.1)                                              # round(0.1 * 4) = 0 rows
+    assert w.fork("shift", 0, 0.125).shift == w.p.L                          # 0.5 rows rounds up to 1 row
+
+
+def test_cull_at_a_dose_removes_each_loop_with_that_probability_and_dose_one_removes_all():
+    p = Params(L=12, n0=100, T=10, n_in=0, ambient=0, init_level=0, flow_decay=0.0, body_q=2)
+    w = World(make_substrate(p, 1), "R")
+    for dose in (0.2, 0.8):
+        gone = [100 - int(w.fork("cull", j, dose).occ.sum()) for j in range(40)]
+        assert abs(np.mean(gone) / 100 - dose) < 0.03 and 0 < min(gone) and max(gone) < 100
+    f = w.fork("cull", 0, 1.0)
+    assert int(f.occ.sum()) == 0 and f.check_ledger()["heat"] == 100 * (p.s0 + p.body_q)
+
+
+def test_the_replicates_of_a_kind_share_their_random_numbers_across_doses_so_a_larger_cull_contains_a_smaller_one():
+    p = Params(L=12, n0=100, T=10, n_in=0, ambient=0, init_level=0, flow_decay=0.0)
+    w = World(make_substrate(p, 1), "R")
+    small, large = w.fork("cull", 3, 0.3), w.fork("cull", 3, 0.7)
+    assert (large.occ <= small.occ).all() and large.occ.sum() < small.occ.sum()          # the survivors of the larger dose survive the smaller
+    assert w.fork("cull", 3, 0.3).rng.random() == w.fork("cull", 3, 0.8).rng.random()     # and the stream after the draw is the same
+
+
+def test_starve_at_a_dose_cuts_every_store_by_that_share_in_whole_percents_rounding_down():
+    w = isolated()
+    w.reset_loops({cell(1, 1): 7, cell(2, 2): 20, cell(3, 3): 1, cell(4, 4): 0, cell(5, 5): 100})
+    f = w.fork("starve", 0, 0.3)
+    assert [int(f.s[x, x]) for x in (1, 2, 3, 4)] == [4, 14, 0, 0]               # floor(7 * 0.7), floor(20 * 0.7), floor(0.7), 0
+    a = f.check_ledger()
+    assert a["heat"] == (7 - 4) + (20 - 14) + 1 + (100 - 70) and a["held"] == 4 + 14 + 70
+    g = w.fork("starve", 0, 0.07)
+    assert int(g.s[5, 5]) == 93                                                  # 100 * (1 - 0.07) in floats is 92.99999999999999
+    assert int(w.fork("starve", 0, 1.0).s.sum()) == 0 and w.fork("starve", 0, 1.0).occ.sum() == 5
+    assert (w.fork("starve", 0, 0.5).s == w.s // 2).all()
+    # the percent is the nearest whole one, not the one below: 0.29 * 100 is 28.999999999999996 and 0.57 * 100 is 56.99999999999999 in floats
+    assert int(w.fork("starve", 0, 0.29).s[5, 5]) == 71 and int(w.fork("starve", 0, 0.57).s[5, 5]) == 43
+    assert int(w.fork("starve", 0, 0.995).s[5, 5]) == 0 and int(w.fork("starve", 0, 0.005).s[5, 5]) == 99      # 0.5 percent rounds up to one percent
+
+
+def test_thin_at_a_dose_keeps_each_quantum_with_probability_one_minus_the_dose():
+    p = Params(T=300, n0=0, ambient=40, flow_decay=0.0, n_in=3)
+    sub = make_substrate(p, SEEDS[0])
+    offered = 40 * 300 + p.rel_q * len(sub.ev_cell)
+    f = finish(World(sub, "R").fork("thin", 0, 0.8))
+    assert abs(int(f.f.sum()) - offered * 0.2) < 5 * (offered * 0.2 * 0.8) ** 0.5
+    assert f.check_ledger()["heat"] >= offered * 0.7
+    nothing = finish(World(sub, "R").fork("thin", 0, 1.0))
+    assert int(nothing.f.sum()) == 0 and nothing.check_ledger()["flow"] == 0           # a dose of 1 keeps nothing
+
+
+def test_shift_at_a_dose_moves_round_dose_times_half_the_lattice_rows():
+    p = Params(T=120, n0=0, ambient=0, flow_decay=0.0, geo=0.6)
+    sub = make_substrate(p, SEEDS[0])
+    base = finish(World(sub, "R"))
+    for dose, rows in ((0.25, 1), (0.5, 2), (0.75, 3), (1.0, 4), (0.4, 2), (0.375, 2)):
+        moved = finish(World(sub, "R").fork("shift", 0, dose))
+        assert (moved.f == np.roll(base.f, rows, axis=0)).all(), (dose, rows)
+
+
+def test_the_doses_reach_the_forks_of_a_run_and_a_dose_response_covers_a_grid():
+    p = Params(T=200, n0=20, ambient=40, n_in=3)
+    sub = make_substrate(p, SEEDS[0])
+    assert run_arm(sub, "R", fork_at=100, m=2).forks["cull"] == [True, True]                     # half the loops of a rich world persist
+    r = run_arm(sub, "R", fork_at=100, m=2, doses={"cull": 1.0})
+    assert r.forks["cull"] == [False, False] and r.forks["none"] == [True, True] and r.forks["thin"] == [True, True]
+    w = advance(World(sub, "R"), 100)
+    curve = fm.run_dose_response(w, "cull", (0.1, 0.5, 1.0), m=3)
+    assert list(curve) == [0.1, 0.5, 1.0] and curve[0.1] == [True] * 3 and curve[0.5] == [True] * 3 and curve[1.0] == [False] * 3
+    assert fm.run_forks(w, ("cull", "none"), 2, False, {"cull": 1.0}) == {"cull": [False, False], "none": [True, True]}
+    assert fm.run_forks(w, ("cull",), 2, False, None) == {"cull": [True, True]}
+
+
+def test_a_dose_response_forks_every_replicate_at_every_dose_in_order_and_leaves_the_world_alone():
+    sub = make_substrate(Params(T=200, n0=20, ambient=40, n_in=3), SEEDS[0])
+    w = advance(World(sub, "R"), 100)
+    before = (w.t, w.s.copy(), w.occ.copy(), w.heat)
+    calls, real = [], w.fork
+
+    def recorder(kind="none", replicate=None, dose=None):
+        calls.append((kind, replicate, dose))
+        return real(kind, replicate, dose)
+
+    w.fork = recorder
+    curve = fm.run_dose_response(w, "starve", (0.2, 0.9), m=3)
+    assert calls == [("starve", j, d) for d in (0.2, 0.9) for j in range(3)] and list(curve) == [0.2, 0.9]
+    assert all(len(v) == 3 for v in curve.values())
+    assert (w.t, w.heat) == (before[0], before[3]) and (w.s == before[1]).all() and (w.occ == before[2]).all()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
 # mechanisms, each against a number worked out by hand
 # ---------------------------------------------------------------------------------------------------------------------------
 
