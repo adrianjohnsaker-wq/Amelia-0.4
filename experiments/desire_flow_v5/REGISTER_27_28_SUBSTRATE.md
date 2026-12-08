@@ -43,3 +43,10 @@ Each seed runs one run per arm. The runner runs only the two arms of its registe
 4. A chunk is committed only when its row count is correct. Completed chunks are not rerun.
 5. Each register: join chunks in seed order and run `analyze_v8.py REG <joined.jsonl>`. Results written to `REGISTER_27_RESULT.md` and `REGISTER_28_RESULT.md`.
 6. Any departure from this file is reported as a departure.
+
+## Departures (recorded after the run began)
+
+- **Stopped early.** The user directed that the four chunks in flight finish and the rest stop. Register 27 therefore has 200 of 300 registered seeds: 17 010–17 209, four complete chunks of 100 rows each. Register 28 (17 310–17 609) has no data. The chunk files for seeds 17 210 onward were not produced to completion and are not committed.
+- **Second wave interrupted.** Four chunks (27: 17 210–17 259 and 17 260–17 309; 28: 17 310–17 359 and 17 360–17 409) were started by the queue and stopped after about four minutes, with no complete rows. They were deleted, not committed.
+- **Unbuffered output.** The chunks ran without `python3 -u`, so rows reached the disk in bulk. Later runs will use `-u`.
+- **Diagnostic on seed 0.** `diag_v8.py` reran the CANON pilot (seed 0; see Pilots above) to log permeability, activation, score margins and cycling. It reproduces the pilot's sequence digest exactly. It is a diagnostic only and changes no registered design.
