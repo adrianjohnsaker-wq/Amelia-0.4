@@ -1,0 +1,13 @@
+Register 14: external stream read back at exits. Seeds 13110-13409, n = 300
+primary: mean rho = -0.00647, 95% CI [-0.04441, +0.03239], seeds with finite rho = 300 of 300
+verdict: NOT SUPPORTED
+check stream_none: runs with routed outflow > 0 = 0 of 300; runs with finite rho = 0 of 300
+check stream arm: stream arrivals per run mean 1994.8 (expected about 0.1 x 20 000 = 2 000)
+descriptive stream - base [novel_viable_per_event]: mean +0.00531, 95% CI [+0.00512, +0.00549]
+descriptive stream - base [viable_per_event]: mean +0.45055, 95% CI [+0.44551, +0.45555]
+descriptive pooled stream outflow S by zone: [59887, 59972, 60286, 59627, 59750, 60059, 59926, 59741, 59451, 59745]
+descriptive pooled routed outflow R by zone: [1026323, 1789247, 877092, 1776562, 775632, 953267, 1161034, 1209333, 878505, 1224091]
+descriptive routed outflow per unit of stream, R/S by zone: [17.138, 29.835, 14.549, 29.795, 12.981, 15.872, 19.374, 20.243, 14.777, 20.489]
+descriptive pooled exit counts X by zone: [284337, 618208, 264306, 873889, 152465, 217771, 435467, 394874, 266953, 382092]
+descriptive exit share by zone: [0.0731, 0.1589, 0.0679, 0.2246, 0.0392, 0.056, 0.1119, 0.1015, 0.0686, 0.0982]
+descriptive rho(stream outflow, exit counts), per run: mean -0.00489, 95% CI [-0.04343, +0.03436], n = 300
