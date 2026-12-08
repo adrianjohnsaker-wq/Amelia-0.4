@@ -2,7 +2,7 @@
 
 *Pre-registered experiments in an artificial life substrate, with the registered results of the corrected output rule*
 
-Working draft v0.9 for internal review. **This version supersedes v0.7.** Registers R1–R13 in v0.7 ran under the v5 output rule, which discarded the desire walk's later choices from the output whenever processing was on (§4.3). Those results are withdrawn from the claims of this paper. This version reports the registers run under the corrected rule (v6): Registers 16, 17 and 18. Register 20 is described in §5.4 and is added when complete. Empirical sentences follow the result documents in the repository. Sections marked *reading* are interpretation and are not tested.
+Working draft v0.9 for internal review. **This version supersedes v0.7.** Registers R1–R13 in v0.7 ran under the v5 output rule, which discarded the desire walk's later choices from the output whenever processing was on (§4.3). Those results are withdrawn from the claims of this paper. This version reports the registers run under the corrected rule (v6): Registers 16, 17, 18 and 20. Empirical sentences follow the result documents in the repository. Sections marked *reading* are interpretation and are not tested.
 
 ---
 
@@ -12,7 +12,7 @@ Gilles Deleuze and Félix Guattari describe desire as productive: it couples flo
 
 Routing through the gates raises novel viable output per event from 0.00139 to 0.00203 (difference +0.00064, 98.75% interval [+0.00046, +0.00082]). It raises viable output per event from 0.49 to 0.90 (Register 16). The Numogram's particular arrangement is not yet shown to add to this. A degree-preserving shuffle of the gates gives more novelty per event, but when the shuffle is matched to the canonical arrangement on which zone pairs are reachable through the gates, the difference disappears (Register 17). The canonical arrangement leaves 16 of the 90 ordered zone pairs unreachable through its gates, and routes between those pairs take non-gated jumps. Reachability accounts for the arrangement contrast at the resolution tested. A connection–viability trade across a density family, reported in an earlier draft, does not hold under the corrected rule: novelty falls with density, and viability does not fall (Register 18).
 
-What the experiments support is therefore that routing through the Numogram's gates raises creative output in this substrate. What they do not yet support is that the Numogram's specific arrangement does so beyond the reachability it provides. A matched test of that question is reported in §5.4.
+What the experiments support is therefore that routing through the Numogram's gates raises creative output in this substrate. What they do not support is that the Numogram's specific arrangement does so beyond the reachability and path structure it provides. A further test that matches both (Register 20, §5.4) finds no difference in novel viable output per event (+0.000074, 97.5% interval [−0.000077, +0.000230]), and its pre-specified jump check fails, so no Numogram-specific claim is made.
 
 ---
 
@@ -89,7 +89,7 @@ Two properties of this definition bear on the comparisons. First, output length 
 | R16 | Processing against none; canonical against shuffle (baseline) | 13710–14009 | Analysed; in this paper (§5.1, §5.2) |
 | R17 | Reachability-matched control for the arrangement contrast | 14010–14309 | Analysed; in this paper (§5.2) |
 | R18 | Density family under the corrected rule | 14310–14609 | Analysed; in this paper (§5.3) |
-| R20 | Numogram against a reachability- and path-matched comparison | 14910–15209 | Designed and reported in §5.4 |
+| R20 | Numogram against a reachability- and path-matched comparison | 14910–15209 | Analysed; in this paper (§5.4) |
 
 ### 4.2 Registrations not in this paper
 
@@ -178,7 +178,22 @@ Both signs are opposite to the registered direction. The trade across density is
 
 Section 5.2 leaves one gap. The reachability-matched shuffle matches which pairs are reachable, but not how many jumps a run takes. Jump frequency is an outcome of the walk, and it cannot be fixed by construction, because the walk's choices depend on the routes taken. Register 20 therefore matches reachability and the path-length profile of the gate graph (the histogram of shortest gate-path hop counts), and reports jump frequency as a pre-specified check with a tolerance of 10% of the canonical jump count. The registration fixes the reading in advance: a Numogram-specific claim is made only if the novelty contrast differs positively and the jump check passes. If the jump check fails, the result is reported as a path-matched contrast with unmatched jumps, and no Numogram-specific claim is made. A smoke test on consumed seed 8100 found 29 jumps for the path-matched arm and 108 for the canonical arm, so the jump check is expected to fail. The design is in `REGISTER_20_PATH_MATCHED.md`.
 
-*[Result to be inserted when Register 20 is complete.]*
+Register 20 ran on seeds 14910–15209 (n = 300), paired by seed, with the reading fixed before the run.
+
+**Table 5.** Register 20, arm summaries (mean over 300 seeds). Events are identical across arms in every run.
+
+| Arm | Viable per event | Novel viable per event | Novel viable per run | Distinct outputs per run | Jumps per run |
+|---|---|---|---|---|---|
+| CANON | 0.90138 | 0.00193 | 25.1 | 143.2 | 62.57 |
+| SHUFP | 0.90075 | 0.00186 | 24.1 | 134.5 | 68.91 |
+
+- **P1. Novel viable per event, CANON − SHUFP: not distinguished.** The mean is +0.000074, with a 97.5% interval of [−0.000077, +0.000230].
+- **P2. Viable per event, CANON − SHUFP: not distinguished.** The mean is +0.000633, with a 97.5% interval of [−0.008966, +0.010041].
+- **Jump check: fails.** Jumps per run are 62.57 for the canonical arrangement and 68.91 for the path-matched shuffle, a difference of 10.1% against a registered tolerance of 10%.
+
+The registration fixed the reading in advance. A Numogram-specific claim requires P1 to differ positively and the jump check to pass. P1 does not differ, and the jump check fails. The Numogram's arrangement therefore does not add novel viable output beyond its reachable set and its hop-count histogram at the resolution tested. P1's interval bounds any such arrangement effect to about ±0.00015 per event, which is smaller than the routing effect of Register 16 (+0.00064). That is a bound, not an equivalence claim, and it does not show the effect is zero.
+
+Two points qualify the result. Jump frequency varies widely by seed (per-seed SHUFP/CANON ratios run from about 0.2 to 8), so the arm means hide a spread that the registration did not model. And the matched construction controls two static properties of the gate graph, not the walk's use of them.
 
 ---
 
@@ -186,7 +201,7 @@ Section 5.2 leaves one gap. The reachability-matched shuffle matches which pairs
 
 **Tested.** Routing through the canonical gate graph raises novel viable output per event above a flow without routing (Register 16, C1), and it raises viable output per event (C2). Under the corrected rule, the arrangement contrast of the baseline is explained by reachability (Register 17). The connection–viability trade across density does not hold (Register 18). Each claim is limited to its register's seeds and conditions.
 
-**Reading: the aim.** The aim of the study is that the Numogram and its processing increase creative production. On the evidence so far, the first half of the aim holds in this substrate: routing through the Numogram's gates increases novel viable output relative to no routing. The second half, that the Numogram's arrangement does so specifically, is not yet supported. The arrangement contrast is explained by reachability, and §5.4 is the test that bears on it.
+**Reading: the aim.** The aim of the study is that the Numogram and its processing increase creative production. On the evidence, the first half of the aim holds in this substrate: routing through the Numogram's gates increases novel viable output relative to no routing (Register 16). The second half, that the Numogram's arrangement does so specifically, is not supported. The arrangement contrast is explained by reachability (Register 17), and a comparison that also matches path structure finds no novelty difference (Register 20). Register 20's jump check failed, so its result is not a jump-matched comparison either.
 
 **Reading: desire as a productive flow.** That desire increases creative production is taken here as the setting, not as a finding. The model makes desire productive in three senses (intensity feeds events, endorsement is additive, and there is no lack term), and routing acts on the flow those senses produce. The paper does not show that desire is productive in Deleuze and Guattari's sense.
 
@@ -200,7 +215,7 @@ Section 5.2 leaves one gap. The reachability-matched shuffle matches which pairs
 
 1. **One substrate.** The results hold for the v5 parameters, the v6 routing rule, and the canonical gate set with its reachable pairs. Other substrates and parameter values are untested.
 2. **Output length is not matched.** Novelty is defined on full outputs, and routed outputs are longer. A length-matched comparison of routed and unrouted outputs is not registered.
-3. **The Numogram's arrangement is not shown to matter beyond reachability.** Register 17 explains the arrangement contrast by reachability at the resolution tested. Register 20 (§5.4) tests the remaining gap, and its result is reported when complete.
+3. **The Numogram's arrangement is not shown to matter beyond reachability and path structure.** Register 17 explains the arrangement contrast by reachability. Register 20 (§5.4) matches path structure as well, and finds no novelty difference at the resolution tested. Its jump check failed, and frequency of jumps was not matched by construction.
 4. **Jump frequency is not matched by construction** (Register 17, §5.2).
 5. **The density trade is not supported under v6** (Register 18). The earlier trade claim is withdrawn.
 6. **Viability is a modelling choice.** It is defined on desire's own endorsements, so routing through endorsed pairs is viable by construction more often. A different viability definition would move the results.
@@ -215,7 +230,7 @@ Section 5.2 leaves one gap. The reachability-matched shuffle matches which pairs
 
 In this artificial life substrate, routing a desire flow through the Numogram's gates raises novel viable output per event above the same flow without routing, and it raises viable output per event. The result holds under the corrected output rule and is reported with its viability counterpart. Routing through a connected gate graph also raises novelty, but the Numogram's arrangement does not add beyond the reachability its gates provide at the resolution tested. The connection–viability trade of an earlier draft does not hold under the corrected rule.
 
-The claim the paper can make is that routing raises creative output in this substrate. The claim that the Numogram's arrangement specifically does so is the subject of §5.4.
+The claim the paper can make is that routing raises creative output in this substrate. The claim that the Numogram's arrangement specifically does so is not supported: it does not survive matching reachability and path structure (§5.2, §5.4), and the matched comparison's jump check failed.
 
 ---
 
@@ -250,7 +265,7 @@ Full commit hashes. Each seal is the registration's commit, made before the regi
 | R16 | v6 baseline: processing and arrangement | 13710–14009 | `360ab585` (`REGISTER_16_V6_BASELINE.md`) | `REGISTER_16_RESULT.md` (`261edbff`) |
 | R17 | reachability-matched control | 14010–14309 | `8ebfcd65` (`REGISTER_17_REACHABILITY_CONTROL.md`) | `REGISTER_17_RESULT.md` (`5bb753f8`) |
 | R18 | density family under v6 | 14310–14609 | `408422fd` (`REGISTER_18_DENSITY_V6.md`) | `REGISTER_18_RESULT.md` (`00887825`) |
-| R20 | Numogram against path-matched comparison | 14910–15209 | *[to be added at seal]* (`REGISTER_20_PATH_MATCHED.md`) | *[to be added]* |
+| R20 | Numogram against path-matched comparison | 14910–15209 | `dd6b2682` (`REGISTER_20_PATH_MATCHED.md`) | `REGISTER_20_RESULT.md` (to be recorded at its commit) |
 
 Module and rule: `flow16.py` (routing, v6), `SPEC_v6_ROUTING.md`. Runners and analysers: `run16.py`, `analyze_register16.py`, and the corresponding files for R17 and R18.
 

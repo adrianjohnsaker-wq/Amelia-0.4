@@ -1,0 +1,15 @@
+Register 20: CANON against path-matched SHUFP. Seeds 14910-15209, n = 300
+primary P1 novel viable per event, CANON - SHUFP: mean +0.000074, 97.5% CI [-0.000077, +0.000230]  NOT DISTINGUISHED
+primary P2 viable per event, CANON - SHUFP: mean +0.000633, 97.5% CI [-0.008966, +0.010041]  NOT DISTINGUISHED
+
+jump check: CANON 62.57 per run, SHUFP 68.91 per run; difference 10.1% of CANON; FAILS (tolerance 10%)
+
+arm summaries (mean over seeds):
+  CANON: events 12958.9; viable/event 0.90138; novel viable/event 0.00193; novel viable/run 25.1; distinct/run 143.2
+  SHUFP: events 12958.9; viable/event 0.90075; novel viable/event 0.00186; novel viable/run 24.1; distinct/run 134.5
+
+checks and descriptive readings (not tested):
+  CANON: unreachable pairs 16.00; jumps per run 62.57; runs with any jump 300 of 300; gate steps per run 38902.2; mean flow length 4.007; length-1 flows per run 0.343
+  SHUFP: unreachable pairs 16.00; jumps per run 68.91; runs with any jump 300 of 300; gate steps per run 38896.0; mean flow length 4.007; length-1 flows per run 0.273
+  seeds where CANON and SHUFP have the same event count: 300 of 300
+  per-seed jump ratio SHUFP/CANON: median 1.195, 5th pct 0.175, 95th pct 8.000
