@@ -1,0 +1,17 @@
+Register 17: reachability control (v6). Seeds 14010-14309, n = 300
+primary C5 novel viable per event, SHUFR - CANON: mean -0.000029, 98.75% CI [-0.000191, +0.000131]  NOT DISTINGUISHED
+primary C6 viable per event, SHUFR - CANON: mean +0.004438, 98.75% CI [-0.007464, +0.016695]  NOT DISTINGUISHED
+primary C7 novel viable per event, SHUFR - SHUF: mean -0.000280, 98.75% CI [-0.000449, -0.000105]  DIFFERS (negative)
+primary C8 viable per event, SHUFR - SHUF: mean +0.024063, 98.75% CI [+0.011372, +0.036627]  DIFFERS (positive)
+
+arm summaries (mean over seeds):
+  CANON: events 12953.2; viable/event 0.89675; novel viable/event 0.00195; novel viable/run 25.3; distinct/run 143.3
+  SHUF: events 12953.2; viable/event 0.87712; novel viable/event 0.00220; novel viable/run 28.5; distinct/run 148.1
+  SHUFR: events 12953.2; viable/event 0.90118; novel viable/event 0.00192; novel viable/run 24.9; distinct/run 142.2
+
+checks and reachability:
+  events identical across arms: runs that differ = 0 of 300
+  CANON: unreachable ordered pairs 16.00 (min 16, max 16); jumps per run 80.63; runs with any jump 300 of 300; mean flow length 4.007; length-1 flows per run 0.310
+  SHUF: unreachable ordered pairs 0.05 (min 0, max 16); jumps per run 0.26; runs with any jump 1 of 300; mean flow length 4.009; length-1 flows per run 0.050
+  SHUFR: unreachable ordered pairs 16.00 (min 16, max 16); jumps per run 63.90; runs with any jump 300 of 300; mean flow length 4.006; length-1 flows per run 0.277
+  reachability matched: runs where SHUFR unreachable pairs differ from CANON = 0 of 300
