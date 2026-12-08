@@ -1,0 +1,14 @@
+Register 18: density family (v6). Seeds 14310-14609, n = 300
+primary P1 slope of novel viable per event on density: mean -0.00038, 97.5% CI [-0.00055, -0.00021]  novelty rises: NOT SUPPORTED
+primary P2 slope of viable per event on density: mean +0.02333, 97.5% CI [+0.00635, +0.04131]  viability falls: NOT SUPPORTED
+trade across density (P1 and P2 both): NOT SUPPORTED
+
+arm summaries (mean over seeds):
+  D020 (d=0.2): viable/event 0.86402; novel viable/event 0.00170; novel viable/run 22.1; distinct/run 112.9; unreachable pairs 22.12; jumps/run 835.3; flow length 4.000; length-1 flows/run 7.660
+  D040 (d=0.4): viable/event 0.88636; novel viable/event 0.00225; novel viable/run 29.2; distinct/run 174.0; unreachable pairs 0.88; jumps/run 41.8; flow length 4.005; length-1 flows/run 0.073
+  D060 (d=0.6): viable/event 0.88503; novel viable/event 0.00224; novel viable/run 29.0; distinct/run 202.5; unreachable pairs 0.00; jumps/run 0.0; flow length 4.003; length-1 flows/run 0.063
+  D080 (d=0.8): viable/event 0.89226; novel viable/event 0.00186; novel viable/run 24.1; distinct/run 196.0; unreachable pairs 0.00; jumps/run 0.0; flow length 4.001; length-1 flows/run 0.073
+  D100 (d=1.0): viable/event 0.88440; novel viable/event 0.00152; novel viable/run 19.7; distinct/run 198.6; unreachable pairs 0.00; jumps/run 0.0; flow length 3.999; length-1 flows/run 0.157
+
+checks: events identical across densities: runs that differ = 0 of 300
+        D100 has no unreachable pairs in 300 of 300 runs
