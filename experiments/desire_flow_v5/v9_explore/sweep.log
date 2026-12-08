@@ -1,0 +1,17 @@
+tau=0.0   w=1.0 leak=0.0   dwell=0.092 cross/ev=3.632 gap=1.1012279190004308 novel_viable/ev=0.00000 distinct=18 zoneH=0.693 gateH=0.941 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.0   w=1.0 leak=0.05  dwell=0.092 cross/ev=3.632 gap=1.1014652014652015 novel_viable/ev=0.00000 distinct=18 zoneH=0.693 gateH=0.941 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.0   w=0.0 leak=0.0   dwell=0.092 cross/ev=3.632 gap=1.1012279190004308 novel_viable/ev=0.00000 distinct=18 zoneH=0.693 gateH=0.941 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.0   w=0.0 leak=0.05  dwell=0.092 cross/ev=3.632 gap=1.1014652014652015 novel_viable/ev=0.00000 distinct=18 zoneH=0.693 gateH=0.941 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.05  w=1.0 leak=0.0   dwell=0.097 cross/ev=3.614 gap=1.106831222258309 novel_viable/ev=0.00000 distinct=19 zoneH=0.692 gateH=0.948 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.05  w=1.0 leak=0.05  dwell=0.097 cross/ev=3.612 gap=1.107574641417862 novel_viable/ev=0.00000 distinct=19 zoneH=0.692 gateH=0.949 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.05  w=0.0 leak=0.0   dwell=0.097 cross/ev=3.614 gap=1.106831222258309 novel_viable/ev=0.00000 distinct=19 zoneH=0.692 gateH=0.948 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.05  w=0.0 leak=0.05  dwell=0.097 cross/ev=3.612 gap=1.107574641417862 novel_viable/ev=0.00000 distinct=19 zoneH=0.692 gateH=0.949 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.2   w=1.0 leak=0.0   dwell=0.208 cross/ev=3.169 gap=1.262135203199842 novel_viable/ev=0.00000 distinct=25 zoneH=0.679 gateH=1.069 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.2   w=1.0 leak=0.05  dwell=0.206 cross/ev=3.176 gap=1.2596471341974274 novel_viable/ev=0.00000 distinct=25 zoneH=0.680 gateH=1.068 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.2   w=0.0 leak=0.0   dwell=0.208 cross/ev=3.169 gap=1.2622910339037459 novel_viable/ev=0.00000 distinct=24 zoneH=0.679 gateH=1.068 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.2   w=0.0 leak=0.05  dwell=0.205 cross/ev=3.178 gap=1.258623661208913 novel_viable/ev=0.00000 distinct=24 zoneH=0.679 gateH=1.067 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.5   w=1.0 leak=0.0   dwell=0.273 cross/ev=2.910 gap=1.3747949331683833 novel_viable/ev=0.00000 distinct=19 zoneH=0.660 gateH=1.094 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.5   w=1.0 leak=0.05  dwell=0.274 cross/ev=2.906 gap=1.3766461099291736 novel_viable/ev=0.00000 distinct=19 zoneH=0.659 gateH=1.095 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.5   w=0.0 leak=0.0   dwell=0.273 cross/ev=2.910 gap=1.3747949331683833 novel_viable/ev=0.00000 distinct=19 zoneH=0.660 gateH=1.094 phi 18.56->18.56 tail_period=None topW=0.984
+tau=0.5   w=0.0 leak=0.05  dwell=0.274 cross/ev=2.906 gap=1.3766461099291736 novel_viable/ev=0.00000 distinct=19 zoneH=0.659 gateH=1.095 phi 18.56->18.56 tail_period=None topW=0.984
+written summary.json
