@@ -71,6 +71,60 @@ def shuffled_topology(seed):
     return Topology(shuffled_edges(seed))
 
 
+def _reachable_pairs(edges):
+    adj = {z: set() for z in range(N)}
+    for i, j, _w in edges:
+        if i != j:
+            adj[i].add(j)
+    R = set()
+    for s0 in range(N):
+        seen = {s0}
+        q = deque([s0])
+        while q:
+            u = q.popleft()
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v)
+                    q.append(v)
+        R |= {(s0, t) for t in seen if t != s0}
+    return frozenset(R)
+
+
+CANON_REACH = _reachable_pairs(_orange_edges())
+REACH_MATCH_ATTEMPTS = 2000
+
+
+def reach_matched_edges(seed):
+    """Degree-preserving double-edge swaps of the canonical non-loop gates, accepted only if the set of
+    reachable ordered pairs equals the canonical set (74 of 90). Self-loops and weights are carried.
+    Deterministic per seed. Returns (edges, accepted_swaps)."""
+    rng = random.Random(seed * 104729 + 11)
+    edges = [tuple(e) for e in _orange_edges()]
+    loops = [e for e in edges if e[0] == e[1]]
+    rest = [e for e in edges if e[0] != e[1]]
+    accepted = 0
+    for _ in range(REACH_MATCH_ATTEMPTS):
+        x, y = rng.sample(range(len(rest)), 2)
+        (a, b, w1), (c, d, w2) = rest[x], rest[y]
+        if a == d or c == b:
+            continue
+        present = {(i, j) for i, j, _ in rest}
+        if (a, d) in present or (c, b) in present or (a, d) == (c, b):
+            continue
+        cand = list(rest)
+        cand[x] = (a, d, w1)
+        cand[y] = (c, b, w2)
+        if _reachable_pairs(cand + loops) == CANON_REACH:
+            rest = cand
+            accepted += 1
+    return rest + loops, accepted
+
+
+def reach_matched_topology(seed):
+    edges, _acc = reach_matched_edges(seed)
+    return Topology(edges)
+
+
 def route(a, b, Wp, top=CANON_TOP):
     """Return (nodes, gates_traversed, is_jump). nodes starts with a."""
     if a == b:
@@ -91,7 +145,14 @@ def route(a, b, Wp, top=CANON_TOP):
 def run_cfg(seed, cfg=None, P=PARAMS):
     c = {"proc": "flow", "gates": "canonical", "stream": False, "stream_cells": "uniform", "record": "single"}
     c.update(cfg or {})
-    top = CANON_TOP if c["gates"] == "canonical" else shuffled_topology(seed)
+    if c["gates"] == "canonical":
+        top = CANON_TOP
+    elif c["gates"] == "shuffled":
+        top = shuffled_topology(seed)
+    elif c["gates"] == "reach_matched":
+        top = reach_matched_topology(seed)
+    else:
+        raise ValueError(c["gates"])
     T, K, eps, kappa = P["T"], P["K"], P["eps"], P["kappa"]
     desire_rng = random.Random(seed * 7919 + 1)
     stream_rng = random.Random(seed * 40503 + 9)
@@ -191,5 +252,6 @@ def run_cfg(seed, cfg=None, P=PARAMS):
         "S_total": S_total,
         "X_outer": sum(X[z] for z in OUTER),
         "X_total": sum(X),
+        "unreachable_pairs": 90 - len(CANON_REACH) if c["gates"] == "canonical" else 90 - len(_reachable_pairs([(i, j, top.GW[(i, j)]) for (i, j) in top.GW])),
         "rho": rho,
     }
