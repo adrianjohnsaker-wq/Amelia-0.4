@@ -45,6 +45,9 @@ Use this file to locate everything needed to check a figure in the manuscript. C
 | R11 refrain | 12210–12509 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register11_12210-12509.jsonl` (chunks `chunk_R11_*`) |
 | R12 residual subject | 12510–12809 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register12_12510-12809.jsonl` (chunks `chunk_R12_*`) |
 | R13 in-degree control | 12810–13109 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register13_12810-13109.jsonl` (chunks `chunk_R13_*`) |
+| R14 external stream read back at exits | 13110–13409 | `4c4c0e67` (`REGISTER_14_EXTERNAL_STREAM.md`, with `flow14.py`, `run14.py`, `analyze_register14.py`) | `analyze_register14.py` | `REGISTER_14_RESULT.md` (data and analysis `09f07ca5`) | `register14_13110-13409.jsonl` (chunks `chunk_R14_*`) |
+
+Register 14 runs in six 50-seed chunks (`run14.py`, run in sequence). Its analysis is `analysis_register14.txt`.
 
 Programme 8–13 runs in 50-seed chunks (`run13_chunk.py`, `run_programme_chain.sh`; `run_programme_resume.sh` after the container restart). Its analysis is `analysis_register8_13.txt`.
 

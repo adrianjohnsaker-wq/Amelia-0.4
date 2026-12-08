@@ -2,7 +2,7 @@
 
 *Pre-registered experiments on canonical wiring, its controls and a rewiring path, with a reading of connective desire*
 
-Working draft v0.7 for internal review. Status: Registers 1–13 analysed; the two figures are generated from the per-seed data by `make_figures.py`. Empirical sentences follow the result documents and `SEED_SET_FIGURES.md`. Section 6 is marked **[THEORY — each claim marked as tested or as a reading]**: its claims are tested where a register is named and are otherwise readings. Section 7 is marked **[tested in part; one test not run]**. Register labels: R1a is the complete-graph control (seeds 8570–8689), R1b the topology test (seeds 8330–8389), H-open the open-topology test (seeds 8390–8449), and R2 to R13 the registers of the same numbers (R8–R13 are the programme in `REGISTER_8_13_PROGRAMME.md`, with results in `REGISTER_8_13_RESULT.md`).
+Working draft v0.8 for internal review. Status: Registers 1–14 analysed; the two figures are generated from the per-seed data by `make_figures.py`. Empirical sentences follow the result documents and `SEED_SET_FIGURES.md`. Section 6 is marked **[THEORY — each claim marked as tested or as a reading]**: its claims are tested where a register is named and are otherwise readings. Section 7 is marked **[tested; each proposal with its result]**. Register labels: R1a is the complete-graph control (seeds 8570–8689), R1b the topology test (seeds 8330–8389), H-open the open-topology test (seeds 8390–8449), and R2 to R14 the registers of the same numbers (R8–R13 are the programme in `REGISTER_8_13_PROGRAMME.md`, with results in `REGISTER_8_13_RESULT.md`; R14 is in `REGISTER_14_EXTERNAL_STREAM.md`, with results in `REGISTER_14_RESULT.md`).
 
 ---
 
@@ -14,7 +14,7 @@ Across seven numbered registers (nine sealed registrations, counting the three R
 
 Registers 8 to 13 test the broader claims of §3, §6 and §7 on fresh seeds, with decision rules sealed in advance. The connection–viability trade holds across a family of topologies, from sparse to complete. Its cause is not in-degree alone. Each positive-flow feature of desire (intensity feedback and additive endorsement) has a measurable consequence, and removing additive endorsement collapses both novelty and viability. Inclusive recording of routed passages raises novelty and lowers viability. A refrain mechanism is not supported in its registered form, and a residual summary is faithful to the walk without steering it. Per event and per step can give different readings where the event rate changes, and the per-step values are reported beside the registered ones.
 
-The theoretical reading is ours: connective desire appears here as a trade between connection and viability, and the canonical arrangement as a stratum that holds a more viable, less novel form. The three syntheses from *Anti-Oedipus* (disjunctive, conjunctive, and the refrain) are now tested in part (§7). One test, which needs an external input the model lacks, is not run.
+The theoretical reading is ours: connective desire appears here as a trade between connection and viability, and the canonical arrangement as a stratum that holds a more viable, less novel form. The three syntheses from *Anti-Oedipus* (disjunctive, conjunctive, and the refrain) are tested in §7. The second disjunctive test needs an external input the model lacks; once that input was added (Register 14), routing did not follow the stream's distribution across zones.
 
 ---
 
@@ -126,7 +126,7 @@ Viability is defined on desire's own couplings, W_d, and processing feeds W_p, w
 
 Each register fixes its seeds, cells, outcome, decision rule and analysis before it is run. The seed ranges are disjoint across registers, and the consumed ranges are listed in `REVIEW_INDEX.md`. Intervals are percentile bootstraps over seeds (10 000 resamples, `random.Random(12345)`). The seed is the inferential unit, and comparisons are paired by seed. Confidence levels follow each register's multiplicity rule, which is 95% for single primaries, 97.5% for two tests, and 98.75% for the four comparisons of R5. Equivalence in R5 uses margins of 10% of a reference value fixed from R2. The full rules and every registered statistic are in `METHODS_STATISTICS.md`, and the implementation in `IMPLEMENTATION.md`.
 
-Registers 8 to 13 test the broader claims of §3, §6 and §7 (`REGISTER_8_13_PROGRAMME.md`, sealed at `255d3cc5`, fresh seeds 11410–13109). Each claim is turned into a measured contrast with its decision rule fixed in advance. They use a variant module, `flow12.py`, which reproduces the v5 model exactly in its default configuration (checked on a consumed seed before sealing). Register 8 removes or reverses each positive-flow feature (intensity feedback, additive endorsement). Register 9 measures the connection–viability trade over a density family of topologies. Register 10 compares inclusive, single-label and no recording, holding the total recorded mass constant. Register 11 adds a refrain mechanism with and without a ceiling. Register 12 tests whether a residual summary is faithful to the walk, and checks that it does not change the output. Register 13 compares an in-degree-only control with the degree-preserving shuffle. The second §7 test, which reads the record back at exits from an external stream, needs an input the model does not have and is not run.
+Registers 8 to 13 test the broader claims of §3, §6 and §7 (`REGISTER_8_13_PROGRAMME.md`, sealed at `255d3cc5`, fresh seeds 11410–13109). Each claim is turned into a measured contrast with its decision rule fixed in advance. They use a variant module, `flow12.py`, which reproduces the v5 model exactly in its default configuration (checked on a consumed seed before sealing). Register 8 removes or reverses each positive-flow feature (intensity feedback, additive endorsement). Register 9 measures the connection–viability trade over a density family of topologies. Register 10 compares inclusive, single-label and no recording, holding the total recorded mass constant. Register 11 adds a refrain mechanism with and without a ceiling. Register 12 tests whether a residual summary is faithful to the walk, and checks that it does not change the output. Register 13 compares an in-degree-only control with the degree-preserving shuffle. The second §7 test, which reads the record back at exits from an external stream, is registered as Register 14 (`REGISTER_14_EXTERNAL_STREAM.md`, sealed at `4c4c0e67`, fresh seeds 13110–13409). It adds an input the model did not have, and it is reported in §5.16.
 
 Descriptive intervals in this paper use the same bootstrap convention and are labelled as descriptive. They are not registered tests.
 
@@ -161,6 +161,7 @@ Table 3 summarises every registered verdict and the main descriptive estimates. 
 | R11 | uncapped vs capped, saturation | 12210–12509 (300) | +0.00475 [+0.00461, +0.00489] | SUPPORTED (97.5%) |
 | R12 | identity; faithfulness | 12510–12809 (300) | 0 mismatches; r = 0.99468 [0.99461, 0.99476] | FAITHFUL (95%) |
 | R13 | RI − C1 and C5 − RI, novelty | 12810–13109 (300) | −0.00037 [−0.00057, −0.00017]; +0.00073 [+0.00054, +0.00092] | BEYOND IN-DEGREE (97.5%) |
+| R14 | readback: mean Spearman ρ, stream outflow against routed outflow across 10 zones | 13110–13409 (300) | −0.00647 [−0.04441, +0.03239] | NOT SUPPORTED (95%) |
 
 ### 5.1 Processing adds novelty over the flow alone (Q1)
 
@@ -381,6 +382,26 @@ The registered measure is per event, and Registers 8 to 10 change the event rate
 
 Per step, the novel viable output of D+, D0 and Dm is the same within 3%. The per-event novelty rise in D0 and Dm therefore comes from the lower event count. What intensity feedback changes is the volume of viable output, which falls by about three-quarters when the feedback is removed. Inclusive recording gives about 11% more novel viable output per step than single labelling. The uncapped refrain reduces novel viable output per step. These readings are candidates for a further registration.
 
+### 5.16 External stream read back at exits (R14)
+
+§7 proposed a second disjunctive test: that the record, read back at exits, follows an input the model does not have. Register 14 adds that input. At each step, with probability 0.1, one unit of external input is written to a cell of the processing record chosen uniformly from the 100 cells. Desire and routing both read this record. For each zone the stream written from it is compared with the routed outflow from it, and the registered statistic is the Spearman correlation across the ten zones, per run. The test used seeds 13110–13409 with 300 runs per arm: a base arm with no stream, a stream arm, and a consistency arm that records no routing (`REGISTER_14_EXTERNAL_STREAM.md`, sealed at `4c4c0e67`; `REGISTER_14_RESULT.md`).
+
+The primary is NOT SUPPORTED. The mean correlation is −0.00647, with a 95% interval of [−0.04441, +0.03239] over 300 seeds, none excluded. Routing outflow does not rank the zones as the stream does. The stream is close to uniform across zones (59 451 to 60 286 units per zone, pooled), so the ranking has little to follow. Routed outflow per unit of stream varies from 13 to 30 across zones, and that variation comes from the walk. The per-run correlation between stream outflow and final-zone exit counts is also near zero (mean −0.00489, [−0.04343, +0.03436]).
+
+The stream also changes what the model does, and the readback is confounded with that. It writes the record that desire's walks read, so it alters the walks and with them the routing outflow. The design cannot separate the two, and no decoupled null was registered. The verdict is reported as it stands. A readback alone would need a version of the test in which the stream does not reach desire's walks.
+
+**Table 13.** Stream arm against base, paired by seed. Descriptive, not registered.
+
+| Outcome | Base | Stream | Difference [95% interval] |
+|---|---|---|---|
+| Events per run | 12 968 | 12 968 | 0 (identical in every run) |
+| Novel viable per event | 0.00418 | 0.00948 | +0.00531 [+0.00512, +0.00549] |
+| Viable per event | 0.52162 | 0.97217 | +0.45055 [+0.44551, +0.45555] |
+| Novel viable per run | 54.2 | 122.9 | — |
+| Distinct outputs per run | 288 | 288 | — |
+
+Adding the stream raises viable output per event from about half of events to almost all of them. This was not predicted. The stream changes which tuples desire visits, through W_t. Viability is defined on W_d, which the stream never writes, so the change lies in the visited tuples and not in the viability rule. The cause is not established here and would need a registration of its own. The event count is identical in every run, as expected, since the event draw depends only on intensity. The 288 distinct outputs in every run match the canonical ceiling of §5.8. The per-arm means and these checks were computed after the registered analyser ran, and they are descriptive.
+
 ---
 
 ## 6. Discussion [THEORY — each claim marked as tested or as a reading]
@@ -401,11 +422,13 @@ The tests in §5.9 to §5.14 bear on the claims below. Each claim is marked eith
 
 ---
 
-## 7. Three further syntheses [tested in part; one test not run]
+## 7. Three further syntheses [tested; each proposal with its result]
 
 Deleuze and Guattari's three syntheses frame the tests in this section. The first, connective synthesis, is what the model does: desire endorses couplings, and processing routes through them. The other two were not implemented before this programme. Each proposal is given here with the test that was registered and what it showed.
 
-**Disjunctive synthesis, recorded inclusively (tested: R10, in part).** The proposal was that inclusive recording, writing each passage under every relation it realises, would change novelty and viability against one label per step and against no recording. Recording matters at all: without it, viable output is almost absent (0.013 against 0.519). Inclusive recording raises novel viable output per event (+0.00044) and lowers viability (−0.022), with total recorded mass held constant. Per step, the rise is about 11%. The second test, which would read the record back at exits from an external stream, requires an input the model does not have. It has not been run and is not claimed.
+**Disjunctive synthesis, recorded inclusively (tested: R10, in part).** The proposal was that inclusive recording, writing each passage under every relation it realises, would change novelty and viability against one label per step and against no recording. Recording matters at all: without it, viable output is almost absent (0.013 against 0.519). Inclusive recording raises novel viable output per event (+0.00044) and lowers viability (−0.022), with total recorded mass held constant. Per step, the rise is about 11%. The second test, which reads the record back from an external stream, is reported in the next paragraph.
+
+**Disjunctive synthesis, read back from an external stream (tested: R14; not supported).** The second test asked whether the record, read back at exits, follows an external input. An input the model did not have was added (§5.16). Routing outflow does not rank the zones as the stream does (mean ρ = −0.006, [−0.044, +0.032]), so the proposal is not supported in this form. The readback cannot be separated from the stream's effect on desire's walks, so the result says only that routing does not follow the stream's distribution.
 
 **The refrain (tested: R11; not supported as registered).** The proposal was that consolidating repeated segments, with a decay on each territory and a ceiling on its pull, would give the walk a rhythm of departure and return without saturation. The capped pull did not raise the registered return rate. That diagnostic was already near its ceiling, so the test could show little. The ceiling did reduce saturation relative to no ceiling. The refrain proposal stays open in its current form, and its diagnostic needs redesign before a further registration.
 
@@ -429,7 +452,7 @@ The three proposals share one constraint. Each was tested on fresh registered se
 10. **The per-step readings (§5.15) are post hoc.** They identify what to test next and are not findings.
 11. **The refrain diagnostic was at its ceiling**, so R11 could not show a rise in return rate. A registration with a diagnostic that can move is needed.
 12. **The residual-subject faithfulness has no null comparison**, and the high value partly reflects how concentrated the walk is.
-13. **The external-stream test is not run.** It needs a model input that does not yet exist.
+13. **The external-stream readback is confounded with the stream's effect on desire's walks** (§5.16). The stream is an input the model did not have, and no decoupled null was registered.
 14. **Register 10 uses one of two current encodings in the pinned source** (§2.1). The other encoding is untested.
 
 ---
@@ -440,7 +463,7 @@ Desire routed through the Numogram does more than desire alone, and more than th
 
 The three positive-flow features of §3.0 each have a measurable consequence (Register 8). Recording matters, and inclusive recording shifts the trade toward novelty (Register 10). The refrain proposal is not supported in its registered form, and the residual-subject proposal is faithful but has no effect test by design.
 
-The theory that follows is a reading. The tests in §5.9 to §5.14 bear on its claims without establishing it. The external-stream test for the second §7 proposal has not been run.
+The theory that follows is a reading. The tests in §5.9 to §5.14 bear on its claims without establishing it. The external-stream test for the second §7 proposal was run (Register 14, §5.16). Routing outflow does not follow the stream's distribution across zones, and adding the stream changes which outputs are viable.
 
 ---
 
@@ -489,3 +512,9 @@ Full commit hashes. Each seal is the registration file's commit, made before the
 | Register | Subject | Seeds | Seal (registration) | Result document (commit) |
 |---|---|---|---|---|
 | R8–R13 | positive-flow features; density family; recording; refrain; residual subject; in-degree control | 11410–13109 | `255d3cc5` (`REGISTER_8_13_PROGRAMME.md`; with `flow12.py`, `run13.py`, `analyze_register8_13.py`) | `REGISTER_8_13_RESULT.md` (`f574421f383499e7e3368279538bf17384b8f6d6`) |
+
+### Register 14
+
+| Register | Subject | Seeds | Seal (registration) | Result document (commit) |
+|---|---|---|---|---|
+| R14 | external stream read back at exits | 13110–13409 | `4c4c0e67` (`REGISTER_14_EXTERNAL_STREAM.md`; with `flow14.py`, `run14.py`, `analyze_register14.py`) | `REGISTER_14_RESULT.md`; data and analysis `09f07ca5` |
