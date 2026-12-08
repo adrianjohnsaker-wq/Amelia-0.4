@@ -11,7 +11,8 @@ collapse, recurrence; see "The amendments of 7 December 2026" below) add the ent
 mechanisms to the operator without building them. The third version and the amendments are later commits on the same branch (`git log`).
 No existing file outside this folder was changed. Seeds 700001–701999 are development seeds (700001–700999 until the next stage of 7
 December 2026, below, which extended the range to 701000–701999 for its own tests); a registered
-run must use others (`flow1_probe.py` refuses any seed outside that range).
+run must use others (`flow1_probe.py` refuses any seed outside that range). **The line was closed on 8 December 2026:** the operator's
+verdicts, a summary of what it found and a prior-art pass are in the last section, "Closure of the line and the prior-art pass".
 
 **Naming.** The first version's third arm, which permutes the run's breakdown sites, is now called **P** and kept as a diagnostic: it
 tests whether a release has to be paired with its own breakdown. **S** is now the arm that releases at uniform random sites: it tests
@@ -1083,3 +1084,128 @@ under "Amendments of 7 December 2026") before the run it governs.
     whether the costs and benefits should be balanced so that none dominates, is yours to say.
 19. **Proposals 3 and 4**: the entropy account in the primary report (a reporting change), and whether intelligence stays open as
     self-prediction or takes the reading above.
+
+## Closure of the line and the prior-art pass (8 December 2026)
+
+**FLOW-1 is closed.** The operator closed the line on 7 and 8 December 2026 (verdicts below). Nothing in this folder is registered,
+sealed or evidence for a claim, nothing is running, and no registered run is planned. F3 was proposed and not approved, and H2b was not
+run. The code, the tests, the data and every entry above stay as committed, and the list above, "What the operator needs to confirm
+before a registration is drafted", closes with the line: no registration is drafted. This section records the verdicts, what the line
+found, and the prior-art pass that was run to see whether any claim was left worth testing. Quotations are as sent, with typing slips
+corrected.
+
+### The operator's verdicts
+
+- **7 December 2026, on publication, after F3 was proposed:** "Where this leaves publication. Underpowered and underwhelming. There is
+  nothing here of any significant note worth pursuing." F3 was not approved and not run.
+- **7 December 2026, a new direction.** The operator quoted a line from the continual-learning literature, "you have to periodically
+  inject controlled destruction—reinitialization, pruning, or refactoring—just to keep the system capable of adapting", and asked how
+  virulent base materialism and Landian acceleration link to it. The answer given is under "The reading offered" below. The operator
+  then asked for a prior-art pass (8 December: "Please run that pass").
+- **8 December 2026, after the pass:** "I cannot see - at the moment - any original and provocative entry point that has a core of
+  Bataille, Land and Deleuze and Guattari theory and would move the field forward." And, closing both lines of work (this one and
+  WHEELER-2): "Yes, record both entries and push closed."
+
+### What the line found
+
+Development seeds, in this model, descriptive. The entries above hold the numbers and the limits.
+
+- **The third version's three primaries** (the table in "The three primaries as one family"). R − N (P1) holds at the second setting
+  (+909.6 ticks, R longer in all 77 seeds in which the two differ; at the first setting N is extinct and the contrast is trivial). R − S
+  (P2) is +389.2 ticks (SE 144.6, p 0.0075, Holm-adjusted 0.0149), which is place. R − P (P3) is +2.4 (p 0.987), so the pairing of a
+  release with its own breakdown adds nothing to the place.
+- **F1:** loop-mediated dissolution speeds the circulation of entropy and does not buy the loops opportunity (speed without
+  opportunity). Lifetime falls with `lam` in R.
+- **H1:** exact repetition wins, against one parent and against several. From the middle (H2a) nothing was seen.
+- **Part C:** mobility as built is a dominant strategy against these shocks and not a trade-off, and H2b was not run.
+- **F2:** flight keeps the assemblage alive and busy (F2.5 supported). The reading "line of flight" was not reached: the conversion of
+  the speed into connections is not shown at the declared threshold.
+- **Not shown:** anything about creative against captured, and that any contrast holds off the development seeds.
+
+### The reading offered of why the line found what it found
+
+A reading of the results, offered on 7 December and not tested. The cures for plasticity loss in continual learning (continual
+backprop, shrink-and-perturb, ReDo, primacy-bias resets, prune-and-regrow) all return part of the system to noise. FLOW-1 had
+destruction and flight, but nothing for destruction to repair: nothing in a loop wears out with age or use, so dissolution could only
+subtract. Speed without opportunity, and fixed loops dying faster with dissolution, are what that picture predicts for a world with no
+wear-out, and a learner that consolidates would be the instrument such a claim needs. On the operator's two terms: virulence, as the
+transmission of dissolution along connections, is the opposite design to the contained resets of that literature, whose cybernetic
+partner is Ashby's ultrastability (destruction triggered by the system's own essential variables leaving their bounds, not by a clock);
+and acceleration, read as the gain of a positive feedback between recoverability and destruction, meets a stability limit (reset
+faster than the system recovers and nothing accumulates), which is the old dispute between Land's no-brakes version and Deleuze and
+Guattari's art of dosages. Practice in machine learning sides with dosage, which counts against acceleration as unconditional and for
+it as a gain tuned to recovery speed. It bears on learners only, and the mapping to Bataille, Land and capital is analogy. The
+philosophical references in this paragraph are from memory and unchecked.
+
+### The prior-art pass
+
+Asked for on 8 December 2026 to settle two questions before anything was built: **Q1**, have failure-triggered resets been compared
+with clock-triggered ones at matched destruction? **Q2**, has anyone coupled the reset rate to relearning speed? If both are taken
+there is nothing to publish; if either is open it is a testable claim with a stability threshold in it. All queries were generic. Nothing
+in the repo or the note was touched while it ran.
+
+**Verdict: Q1 is taken, Q2 is open only in a narrow derivative form, and neither clears the operator's bar ("original, innovative and
+provocative").**
+
+**Q1: failure-triggered against clock-triggered resets at matched destruction.** The comparison has been made in at least five fields.
+In the ML papers read, the adaptive side wins, though papers that introduce an adaptive method tend to report that. Matching the
+destruction is the only thin spot, and it is a control, not an idea.
+
+| Source | Setting | Finding | Destruction matched? |
+|---|---|---|---|
+| Lim et al. 2026 (2603.03796) | test-time adaptation | Adaptive "when and where" reset beats a fixed T=20000 reset (mean 38.32 vs 35.86; CCC-Hard 21.36 vs 17.16). They also report recovery delay after resets: 214 batches for periodic full resets vs 32. | Not as far as I read. Their own threshold sweep found extra false-positive resets helped, so reset count is a live confound. |
+| Gerogiannis et al. 2024 (2410.13772); Su et al. 2025 (2506.12389) | non-stationary bandits | Change-detection restarts beat random restarts. Su raises the replacement rate with a Page–Hinkley drift test. | No matched arm in the passages I read. |
+| Pyo, Yu, Merkenschlager & Wingreen 2025 (PMID 40794095) | evolutionary hill-climbing | Mutation probability is tied to relative fitness at a fixed mean rate. | Yes. The best sign of the coupling flips with regime. "Weak mutate more" wins when mutations are frequent and rarely beneficial. |
+| Eliazar & Reuveni 2020 (2003.14116); Keidar et al. 2024 (2409.14419) | restart physics | Among timer protocols, a sharp (clock) restart matches any other. State-dependent resetting is studied separately. | Theory, abstracts only. My reading is that a failure signal is worth only its information about remaining time. |
+| O'Donoghue & Candès 2012 (1204.3982); Li et al. 2024 (2404.03753) | momentum restarts; SAT solvers | Adaptive restart or reset frequency vs fixed. | Adjacent: restarts momentum or search state, not weights. |
+
+Two neighbours point the other way. Chadha 2026 (2609.00874) found learned revision timing never beat the best fixed schedule. Jain &
+Vedam 2026 (2610.36544) show a failure monitor's restart gain is capped by the replacement's success probability, and they found no
+replicated gain in practice. The likeliest result of a matched-dose run is that the adaptive advantage is mostly dose. Ashby's
+ultrastability is the original failure-triggered reset; the index returned only Toutounji & Pasemann 2014 (plasticity that switches on
+when output leaves a homeostatic domain), with no clock comparison.
+
+**Q2: reset rate coupled to relearning speed.** No paper was found that closes the loop: reset rate set from measured relearning
+time, with a derived collapse threshold, in a network with wear. Every ingredient exists, though.
+
+| Source | What it couples | Distance from Q2 |
+|---|---|---|
+| Nikishin et al. 2022 (2205.07802) | Says the best reset frequency "should depend on how fast an algorithm can recover"; recommends 3–10 resets per run. | The idea itself, as an untested sentence. |
+| Dohare et al. (2306.13812), continual backprop | Units under a maturity threshold can't be replaced (100 in their ImageNet sweep); replacement rate is fixed. | A fixed floor, not a measurement. |
+| Besbes, Gur & Zeevi 2014 (1405.3316); Zhao et al. 2021 (2103.05324) | Restart period set by drift budget against relearning cost; batch size scales as (T/V)^(2/3). | Closest theory, in bandits. |
+| Ma et al. 2023 (2310.07418) | Replay ratio raised once critic plasticity stops recovering. | Couples the wear side, not the repair side. |
+| Jain & Vedam 2026 | Restart gain ≤ (1−q)p, positive only above a threshold on p. | A one-shot restart threshold, not a rate. |
+| Error threshold (Ochoa 2006, for GAs; Baake & Gabriel review) | Destruction rate beyond which structures are "destroyed more frequently than selection can reproduce them". | The threshold concept itself, roughly 50 years old. |
+| Skriloff 2026 (2608.23889) | Optimal period × learning rate ∝ task disagreement^−1.18. | Same dimensionless form, for task switching rather than resets. |
+
+Reset cascades (a reset's dip re-triggering the reset) show up three ways. One is a "cooldown" in an anti-jamming paper (PMC13469470).
+Another is refractory-period resetting physics (Evans & Majumdar 2018). The third is Baer's 2008 "upwardly spiraling mutation rate".
+Nothing was found that treats it as a stability threshold for learned-network resets.
+
+**How far to trust "not found".**
+
+- **Search effort:** about 25 searches in the Firecrawl paper index (arXiv, PubMed/PMC, bioRxiv; current to early December 2026), one
+  citation-graph query, one web query and one page scrape. All queries were generic.
+- **Reading depth:** ten papers were read as retrieved passages, not whole papers (Lim et al.; Pyo et al.; Farias and Jozefiak,
+  2410.20098; Ma et al.; Dohare et al.; Su et al.; Nikishin et al.; Besbes et al.; Gerogiannis et al.; Jain and Vedam). The rest are
+  abstract-level.
+- **Wang et al. (2412.20034):** it would have been a fourth direct Q1 hit, but only the abstract was seen and arXiv shows that
+  version as withdrawn, so it was not counted.
+- **Access:** arXiv was not reachable from the container (the egress proxy refused it), so reading depth was limited to what the
+  index returned. Semantic search misses things, so "not found" is weaker than "absent".
+- **From memory, not checked in the index:** Ashby's and Di Paolo's ultrastability beyond Toutounji & Pasemann 2014, Luby, Sinclair
+  and Zuckerman 1993, D'Oro et al. 2023, and Eigen 1971 (seen only through reviews). Every philosophical citation is from memory.
+
+**Not searched.** Destruction triggered by a surplus (idle capacity, saturated loss), rather than by failure or the clock. In the
+papers read, destruction is clocked or triggered by failure, and the near exceptions choose which unit goes by a utility or activity
+score (continual backprop, ReDo). Surplus-triggered destruction may therefore collapse into them as a mechanism. Nothing on it is built
+or planned.
+
+**Against the operator's bar.** What is left is a transplant: the error threshold and loop-gain stability applied to resets in a
+learner with wear, plus a matched-dose control. The only form with a sting is negative: failure-triggered resets' advantage is a dose
+effect, and above a loop-gain threshold they do worse. By the standard set earlier in the line ("honest, but not yet provocative"),
+it was not carried forward. On the philosophy side, one web query found nobody linking accelerationism or deterritorialisation to
+plasticity loss or resets: a gap in the literature, not a testable claim. Bataille, Land and Deleuze and Guattari would add a
+description of the clocked and failure-triggered mechanisms, not a new mechanism, and FLOW-1 found none.
+
+**Status: closed on 8 December 2026.** No further runs, no registration, no submission. Development seeds only; nothing here is sealed.
