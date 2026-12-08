@@ -12,7 +12,7 @@ import math
 import random
 
 from flow_v8 import CLASS_NAME, DEMON, EPS, K, N, Substrate  # sets sys.path for the runtime
-from DynamicNumogram import evolve_trait_step  # noqa: E402
+from DynamicNumogram import deep_gates, evolve_trait_step  # noqa: E402
 from flow5 import PARAMS, choose, sigmoid  # noqa: E402
 
 P_LO, P_HI = 0.2, 0.98
@@ -22,8 +22,12 @@ OUTSIDE_WARP = [z for z in range(10) if z not in WARP]
 
 class FreeSubstrate(Substrate):
     def __init__(self, tau=0.0, w=1.0, leak=0.0, choice_rng=None, logging=False, jump=0.0, jump_rng=None,
-                 jump_scope="warp"):
+                 jump_scope="warp", gates=None, transfer=True):
         super().__init__()
+        if gates is not None:
+            self.gates = deep_gates(gates)
+            self.p0 = [float(g["permeability"]) for g in self.gates]
+        self.transfer = bool(transfer)
         self.tau, self.w, self.leak = float(tau), float(w), float(leak)
         self.choice_rng = choice_rng
         self.logging = logging
@@ -37,7 +41,7 @@ class FreeSubstrate(Substrate):
         s = self.cur
         tel = self.gov.telemetry()
         readout = self.mem.read_memory_bias()
-        evolve_trait_step(self.zones, self.gates if transfer else [],
+        evolve_trait_step(self.zones, self.gates if (transfer and self.transfer) else [],
                           float(tel["momentumDampingFactor"]), float(tel["advisoryWeight"]),
                           readout.bias_vector, False)
         if self.leak > 0.0:
@@ -140,12 +144,14 @@ class FreeSubstrate(Substrate):
         return tgt, reading
 
 
-def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0, jump_scope="warp"):
+def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0, jump_scope="warp",
+         gates=None, transfer=True, record_events=False):
     desire_rng = random.Random(seed * 7919 + 1)
     choice_rng = random.Random(seed * 99991 + 17)
     jump_rng = random.Random(seed * 65537 + 101)
     sub = FreeSubstrate(tau=tau, w=w, leak=leak, choice_rng=choice_rng, logging=logging, jump=jump, jump_rng=jump_rng,
-                        jump_scope=jump_scope)
+                        jump_scope=jump_scope, gates=gates, transfer=transfer)
+    events_rec = []
     Wd = [[0.0] * N for _ in range(N)]
     I = 0.0
     events = viable = novel = novel_viable = 0
@@ -175,6 +181,7 @@ def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0, jump
         viable += int(is_viable)
         novel += int(is_novel)
         novel_viable += int(is_viable and is_novel)
+        events_rec.append((key, bool(is_viable), bool(is_novel)))
         flat = [Wd[i][j] + EPS for i in range(N) for j in range(N)]
         a, b = divmod(choose(desire_rng, flat), N)
         Wd[a][b] += 1.0
@@ -182,6 +189,7 @@ def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0, jump
     out = {"seed": seed, "tau": tau, "w": w, "leak": leak, "events": events, "viable": viable,
            "novel_viable": novel_viable, "distinct_outputs": len(archive), "seq_digest": digest.hexdigest(),
            "steps": sub.steps, "zone_seq": zone_seq, "Wd": Wd, "jump": jump, "jump_scope": jump_scope, "jumps": sub.jumps}
+    out["events_rec"] = events_rec
     if logging:
         out["log"] = sub.log
     return out
