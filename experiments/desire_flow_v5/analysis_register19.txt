@@ -1,0 +1,23 @@
+Register 19: v7 feedback. Seeds 14610-14909, n = 300
+primary C1 events per run, FB - ZERO: mean +4043.120000, 99% CI [+4020.263333, +4066.423333]  DIFFERS (positive)
+primary C2 novel viable per run, FB - ZERO: mean +1.366667, 99% CI [-0.453333, +3.230000]  NOT DISTINGUISHED
+primary C3 novel viable per event, FB - ZERO: mean -0.000376, 99% CI [-0.000499, -0.000254]  DIFFERS (negative)
+primary C4 viable per event, FB - ZERO: mean +0.007040, 99% CI [-0.002909, +0.017089]  NOT DISTINGUISHED
+primary C5 events per run, (FB - ZERO) - (FSHUF - ZSHUF): mean -5.810000, 99% CI [-7.830000, -3.826667]  DIFFERS (negative)
+
+arm summaries (mean over seeds):
+  ZERO: events 12969.8; event rate 0.6485; viable/event 0.90258; novel viable/event 0.00192; novel viable/run 24.9; distinct/run 140.5
+  FB: events 17013.0; event rate 0.8506; viable/event 0.90962; novel viable/event 0.00154; novel viable/run 26.2; distinct/run 143.6
+  ZSHUF: events 12969.8; event rate 0.6485; viable/event 0.87734; novel viable/event 0.00223; novel viable/run 28.9; distinct/run 146.7
+  FSHUF: events 17018.8; event rate 0.8509; viable/event 0.89053; novel viable/event 0.00175; novel viable/run 29.7; distinct/run 152.7
+
+checks and descriptive readings (not tested):
+  ZERO: gate steps per run 38940.8; jumps per run 62.09; runs with any jump 300 of 300; mean flow length 4.007; length-1 flows per run 0.357; unreachable pairs 16.00
+  FB: gate steps per run 51069.7; jumps per run 64.19; runs with any jump 300 of 300; mean flow length 4.006; length-1 flows per run 0.310; unreachable pairs 16.00
+  ZSHUF: gate steps per run 39014.0; jumps per run 1.28; runs with any jump 4 of 300; mean flow length 4.008; length-1 flows per run 0.147; unreachable pairs 0.23
+  FSHUF: gate steps per run 51168.2; jumps per run 0.75; runs with any jump 4 of 300; mean flow length 4.007; length-1 flows per run 0.080; unreachable pairs 0.23
+  seeds where ZERO and FB have the same event count: 0 of 300
+  ZERO: novel viable per 1 000 steps 1.244
+  FB: novel viable per 1 000 steps 1.312
+  ZSHUF: novel viable per 1 000 steps 1.446
+  FSHUF: novel viable per 1 000 steps 1.486
