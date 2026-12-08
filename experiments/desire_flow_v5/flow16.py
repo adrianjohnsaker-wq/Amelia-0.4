@@ -143,7 +143,7 @@ def route(a, b, Wp, top=CANON_TOP):
 
 
 def run_cfg(seed, cfg=None, P=PARAMS):
-    c = {"proc": "flow", "gates": "canonical", "stream": False, "stream_cells": "uniform", "record": "single"}
+    c = {"proc": "flow", "gates": "canonical", "d": None, "stream": False, "stream_cells": "uniform", "record": "single"}
     c.update(cfg or {})
     if c["gates"] == "canonical":
         top = CANON_TOP
@@ -151,6 +151,8 @@ def run_cfg(seed, cfg=None, P=PARAMS):
         top = shuffled_topology(seed)
     elif c["gates"] == "reach_matched":
         top = reach_matched_topology(seed)
+    elif c["gates"] == "density":
+        top = Topology(flow12.density_edges(seed, c["d"]))
     else:
         raise ValueError(c["gates"])
     T, K, eps, kappa = P["T"], P["K"], P["eps"], P["kappa"]
