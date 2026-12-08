@@ -164,7 +164,7 @@ Table 3 summarises every registered verdict and the main descriptive estimates. 
 
 ### 5.1 Processing adds novelty over the flow alone (Q1)
 
-Processing raises novel viable output above the flow alone in every register. The ratio of canonical to flow-alone nvp is 2.9 on R1a seeds (0.00397 against 0.00139), 2.6 on R2 seeds (0.00394 against 0.00152), 2.9 on R4 seeds (0.00398 against 0.00137), 3.3 on the confirmatory seeds 8200–8249 (0.00400 against 0.00121) and 3.3 on H-open seeds (0.00405 against 0.00123). The range is reported with its seed sets, and it is not a single figure.
+Processing raises novel viable output above the flow alone in every register. It does not raise novelty as such: flow alone produces more novel tuples per event (0.039 against 0.022 on R4 seeds, §5.8). Processing adds novel viable output because most of the flow's extra novel tuples are not viable. The ratio of canonical to flow-alone nvp is 2.9 on R1a seeds (0.00397 against 0.00139), 2.6 on R2 seeds (0.00394 against 0.00152), 2.9 on R4 seeds (0.00398 against 0.00137), 3.3 on the confirmatory seeds 8200–8249 (0.00400 against 0.00121) and 3.3 on H-open seeds (0.00405 against 0.00123). The range is reported with its seed sets, and it is not a single figure.
 
 The cost of that addition is measured in gate evaluations (R4, seeds 9210–9809). Per 1 000 gate evaluations, the marginal novel viable output added over the flow alone is 0.30 for the canonical diagram, 1.04 for the open topology and 2.61 for the complete graph. The canonical diagram is therefore less economical on this measure than the open topology, with a difference of −0.738 (CI [−0.754, −0.722]), and than the complete graph, with a difference of −2.308 (CI [−2.322, −2.295]). The measure counts gate evaluations only. It is not energy or time.
 
@@ -309,7 +309,7 @@ Register 9 builds topologies with 20, 40, 60, 80 and 100 directed cells on the 1
 
 The slope of novelty on density is +0.10187 per unit density, with a 97.5% interval of [+0.10128, +0.10246]. The slope of viability is −0.66516, with a 97.5% interval of [−0.67947, −0.65116]. Both are SUPPORTED. The trade is therefore present across the family, not only between the canonical arrangement and its neighbours. The density-1.0 arm, the complete grid with uniform weights, reproduces the complete-graph figures of §5.8 (0.080 novel viable per event, 0.16 viable).
 
-Events are the same across densities (about 648 per 1 000 steps), so these per-event slopes are not confounded by event rate.
+Events are the same across densities (about 648 per 1 000 steps), so these per-event slopes are not confounded by event rate. Density also changes in-degree and out-degree together, so R9 does not show whether the trade is due to in-degree. §5.14 tests a different contrast.
 
 ### 5.11 Recording (R10)
 
@@ -361,7 +361,7 @@ Register 13 compares the canonical base (C1), the degree-preserving shuffle (C5)
 
 RI against C1 is −0.00037 for novelty [−0.00057, −0.00017]. C5 against RI is +0.00073 [+0.00054, +0.00092]. The verdict is BEYOND IN-DEGREE. A random base with the canonical in-degree has less novelty than the canonical base, and the shuffle exceeds it. In-degree alone does not account for the shuffle's novelty gain.
 
-RI differs from C5 in out-degree, in self-loop count and in where the canonical weights sit. The test therefore does not show which of these carries the effect.
+RI differs from C5 in out-degree, in self-loop count and in where the canonical weights sit. The test therefore does not show which of these carries the effect. It also does not test the connection–viability trade of §5.10. R13 addresses the shuffle's novelty gain, not that trade, and the paper does not claim that the trade is due to in-degree.
 
 ### 5.15 Per-step reading (post hoc, not registered)
 
