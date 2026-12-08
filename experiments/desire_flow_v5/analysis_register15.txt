@@ -1,0 +1,18 @@
+Register 15: canonical-gate stream, outer exits (0, 3, 6, 9). Seeds 13410-13709, n = 300
+primary A: mean rho = +0.09206, 97.5% CI [+0.07728, +0.10662], seeds with finite rho = 300 of 300
+verdict A: SUPPORTED
+primary B: mean Q(stream) - Q(stream_none) = +0.00000, 97.5% CI [+0.00000, +0.00000], seeds = 300 of 300
+verdict B: NOT SUPPORTED
+check stream_none: runs with routed outflow > 0 = 0 of 300; runs with finite rho = 0 of 300
+check stream arm: arrivals per run mean 2005.3 (expected about 0.1 x 20 000 = 2 000)
+check events: runs where stream and base event counts differ = 0 of 300
+descriptive Q(stream) = outer exit share / outer stream share: mean 1.6796, 97.5% CI [1.6720, 1.6873] (1 = proportional)
+descriptive Q(stream_none): mean 1.6796, 97.5% CI [1.6720, 1.6873]
+descriptive stream - base [novel_viable_per_event]: mean +0.00009, 97.5% CI [-0.00005, +0.00022]
+descriptive stream - base [viable_per_event]: mean -0.00332, 97.5% CI [-0.01038, +0.00384]
+descriptive pooled stream outflow S by zone: [48776, 78871, 72207, 45899, 52765, 61830, 20954, 85421, 68217, 66642]
+descriptive pooled routed outflow R by zone: [1026437, 1782844, 875198, 1776712, 773305, 951799, 1159644, 1205770, 875529, 1220064]
+descriptive routed outflow per unit of stream, R/S by zone: [21.044, 22.605, 12.121, 38.709, 14.656, 15.394, 55.342, 14.116, 12.834, 18.308]
+descriptive pooled exit counts X by zone: [284148, 617052, 262880, 873317, 152018, 216808, 435512, 394441, 265799, 380459]
+descriptive exit share by zone: [0.0732, 0.1589, 0.0677, 0.2249, 0.0392, 0.0558, 0.1122, 0.1016, 0.0685, 0.098]
+descriptive stream share by zone: [0.0811, 0.1311, 0.12, 0.0763, 0.0877, 0.1028, 0.0348, 0.142, 0.1134, 0.1108]
