@@ -1,5 +1,7 @@
 # Result: Registration 15 (canonical-gate stream, outer exits)
 
+**Status: pending model correction. Not in the manuscript.** The verdicts below are not evidence about readback (see the Validity check).
+
 Registration: `REGISTER_15_CANONICAL_STREAM.md`, sealed at commit `50a20372`. Fresh seeds 13410–13709 (n = 300 per arm, 900 runs). Analyser: `analyze_register15.py`, run unchanged. Output: `analysis_register15.txt`. Joined data: `register15_13410-13709.jsonl`.
 
 ## Provenance and departures

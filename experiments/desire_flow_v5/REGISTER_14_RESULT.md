@@ -1,5 +1,7 @@
 # Result: Registration 14 (external stream read back at exits, §7)
 
+**Status: pending model correction. Not in the manuscript.** The model builds its outputs from the routing walk only, so the stream cannot reach the outputs (see `REGISTER_15_RESULT.md`, Validity check). This result is not evidence about readback.
+
 Registration: `REGISTER_14_EXTERNAL_STREAM.md`, sealed at commit `4c4c0e67`. Fresh seeds 13110–13409 (n = 300 per arm, 900 runs). Analyser: `analyze_register14.py`, run unchanged. Output: `analysis_register14.txt`. Joined data: `register14_13110-13409.jsonl` (900 rows, seed order).
 
 ## Provenance and departures

@@ -57,11 +57,12 @@ This file maps each point of the overview review, and the two requested addition
 - **Post hoc.** The per-step readings (§5.15) were computed after the registered analysis and are labelled as such.
 - **Disclosure.** The chunked runs and the container restart during R13 are described in `REGISTER_8_13_RESULT.md`.
 
-## Third round: the external-stream test (v0.8)
+## Third round: the external-stream test (not in the manuscript)
 
 - **Not run is now run.** The second disjunctive test is Register 14 (sealed `4c4c0e67`, fresh seeds 13110–13409, 300 per arm). Primary: NOT SUPPORTED (mean Spearman ρ = −0.00647, 95% interval [−0.04441, +0.03239]). Reported in §5.16, §7, §8 item 13, §9, Table 3 and the appendix.
 - **Confound stated.** The stream writes the record that desire and routing both read, so the readback cannot be separated from the stream's effect on the walks. No decoupled null was registered. This is in §5.16 and §8 item 13.
 - **Descriptive effect.** Adding the stream raises viable output per event from 0.52 to 0.97 (Table 13). This is not predicted or registered and is not claimed; it needs its own registration.
 - **Checks.** The stream-free run reproduces `flow12` exactly (seed 8100, before sealing). The no-routing arm has zero routed outflow. Event counts are identical across arms in every run.
 - **Post hoc.** The per-arm means and the event and distinct-output checks were computed after the registered analyser ran, and are labelled descriptive.
-- **Manuscript.** Now `MANUSCRIPT_v0.8.md`, about 9,670 words.
+- **Manuscript.** Register 14 is not in the manuscript. `MANUSCRIPT_v0.7.md` (about 8,960 words) remains the manuscript until the model correction below is resolved and a clean run exists.
+- **Model defect (affects all processing-on results).** `flow5.run` and every later variant build the output tuple from the routing walk only (`item = [raw[0]]` followed by routed transitions). The desire walk's later choices `raw[1:]` are computed and discarded. `IMPLEMENTATION.md` §3c and §5 state the same rule, so the code matches the written spec. The intended design is that the desire walk's choices reach the output tuple. This changes the output of every processing-on arm, which affects R1 to R15 and needs a corrected model and new runs. Found while analysing Register 15 (`REGISTER_15_RESULT.md`).
