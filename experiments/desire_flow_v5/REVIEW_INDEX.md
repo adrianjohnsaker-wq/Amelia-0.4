@@ -39,6 +39,14 @@ Use this file to locate everything needed to check a figure in the manuscript. C
 | R5 fan-out-only controls | 9810–10209 | `b5a374915efa3788b2c5f2a9cfe67a0e81c0c656` | `analyze_register5.py` | `REGISTER_5_RESULT.md` `0f6eb0f7a23f22d75d41d76788f6e62fda2ac6a8` | `register5_9810-10209.jsonl` |
 | R6 break-point test | 10210–11009 | `be30cde4c8b1fafd5ccf4c78673f5d5d303694b3` | `analyze_register6.py` | `REGISTER_6_RESULT.md` `d748f6608df242f34a96bde016a0c0427a758a1b` | `register6_10210-11009.jsonl` |
 | R7 first-swap ablation | 11010–11409 | `bf192e8ae4b49e8f2a88efb961eb1e710b18fdef` | `analyze_register7.py` | `REGISTER_7_RESULT.md` `4f87773f4a583f62f3bf9c1f98850fea683a4192` | `register7_11010-11409.jsonl` (merged); raw 50-seed chunks `register7_11010-11059.jsonl` through `register7_11360-11409.jsonl` (committed in `777362c005c7293e8fa935502b7040306f03a036`) |
+| R8 positive-flow features | 11410–11609 | `255d3cc5` (programme, with `flow12.py`, `run13.py`, `analyze_register8_13.py`) | `analyze_register8_13.py` | `REGISTER_8_13_RESULT.md` `f574421f383499e7e3368279538bf17384b8f6d6` | `register8_11410-11609.jsonl` (chunks `chunk_R8_*`) |
+| R9 density family | 11610–11909 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register9_11610-11909.jsonl` (chunks `chunk_R9_*`) |
+| R10 recording | 11910–12209 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register10_11910-12209.jsonl` (chunks `chunk_R10_*`) |
+| R11 refrain | 12210–12509 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register11_12210-12509.jsonl` (chunks `chunk_R11_*`) |
+| R12 residual subject | 12510–12809 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register12_12510-12809.jsonl` (chunks `chunk_R12_*`) |
+| R13 in-degree control | 12810–13109 | `255d3cc5` | `analyze_register8_13.py` | `f574421f383499e7e3368279538bf17384b8f6d6` | `register13_12810-13109.jsonl` (chunks `chunk_R13_*`) |
+
+Programme 8–13 runs in 50-seed chunks (`run13_chunk.py`, `run_programme_chain.sh`; `run_programme_resume.sh` after the container restart). Its analysis is `analysis_register8_13.txt`.
 
 Analysis outputs are in `analysis_register*.txt` (R1–R7 as applicable). The R7 output is `analysis_register7_11010-11409.txt`.
 

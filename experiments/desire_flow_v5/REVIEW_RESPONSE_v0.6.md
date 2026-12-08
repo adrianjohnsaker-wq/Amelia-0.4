@@ -48,3 +48,11 @@ This file maps each point of the overview review, and the two requested addition
 - No new runs. No new registrations.
 - The run-length study is described in §5.8 but is not registered or run.
 - Attachments A (FEP-inversion / DESIRE-1) and B (The Desiring Motor) are not in the repository and were not verified. The manuscript uses only B's three-syntheses vocabulary, in §7, labelled as untested design. A is not used.
+
+## Second round: the positions in §3 and the untested claims in §6–§7 (v0.7)
+
+- **Position on positive flow.** §3.0 states three commitments (intensity feedback, additive endorsement, no lack term), what is not claimed, and which feature Register 8 removes.
+- **Claims in §6 and §7 that lacked tests.** Registers 8 to 13 (sealed `255d3cc5`, result `f574421f383499e7e3368279538bf17384b8f6d6`) test the trade across topologies (R9), the in-degree candidate (R13), the positive-flow features (R8), inclusive recording (R10), the refrain (R11) and the residual subject (R12). §6 and §7 now mark each claim as tested, as a reading, or as not run.
+- **Not run.** The second disjunctive test needs an external stream, which the model does not have.
+- **Post hoc.** The per-step readings (§5.15) were computed after the registered analysis and are labelled as such.
+- **Disclosure.** The chunked runs and the container restart during R13 are described in `REGISTER_8_13_RESULT.md`.
