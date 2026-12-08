@@ -1,0 +1,16 @@
+Register 26: stream channels. Seeds 16710-17009, n = 300
+primary P1 stream effect without the Numogram, NONE_STREAM - NONE_OFF: mean +0.052932, 98.75% CI [+0.052166, +0.053712]  DIFFERS (positive)
+primary P2 stream effect with routing, ROUTE_STREAM - ROUTE_OFF: mean +0.030809, 98.75% CI [+0.030305, +0.031307]  DIFFERS (positive)
+primary P3 walk-channel contribution, ROUTE_STREAM - WALK_OFF: mean +0.032343, 98.75% CI [+0.031827, +0.032857]  DIFFERS (positive)
+primary P4 tie-break-channel contribution, ROUTE_STREAM - TIE_OFF: mean -0.001463, 98.75% CI [-0.001922, -0.001015]  DIFFERS (negative)
+
+arm summaries (mean over seeds):
+  NONE_OFF: events 12958.1; viable/event 0.49740; novel viable/event 0.00140; distinct/run 513.2; mean length 4.0000
+  NONE_STREAM: events 12958.1; viable/event 0.53459; novel viable/event 0.05433; distinct/run 3560.4; mean length 4.0000
+  ROUTE_OFF: events 12958.1; viable/event 0.90380; novel viable/event 0.00204; distinct/run 141.8; mean length 4.0070
+  ROUTE_STREAM: events 12958.1; viable/event 0.96265; novel viable/event 0.03285; distinct/run 670.7; mean length 4.1073
+  WALK_OFF: events 12958.1; viable/event 0.12630; novel viable/event 0.00051; distinct/run 450.6; mean length 5.7240
+  TIE_OFF: events 12958.1; viable/event 0.96312; novel viable/event 0.03432; distinct/run 694.9; mean length 4.1074
+
+checks: seeds with identical event counts across all six arms: 300 of 300
+descriptive readback rho, ROUTE_STREAM (n = 300): mean -0.0151, 97.5% CI [-0.0600, +0.0318]
