@@ -1,0 +1,14 @@
+Register 21: routing against a length-matched unrouted walk. Seeds 15210-15509, n = 300
+primary P1 novel viable per event, CANON - LEN: mean -0.001184, 97.5% CI [-0.001271, -0.001101]  DIFFERS (negative)
+primary P2 viable per event, CANON - LEN: mean +0.001834, 97.5% CI [+0.001375, +0.002298]  DIFFERS (positive)
+
+arm summaries (mean over seeds):
+  CANON: events 12969.1; viable/event 0.89966; novel viable/event 0.00191; novel viable/run 24.8; distinct/run 141.5; mean length 4.0067
+  LEN: events 12969.1; viable/event 0.89783; novel viable/event 0.00309; novel viable/run 40.1; distinct/run 182.3; mean length 4.0067
+
+checks and descriptive readings (not tested):
+  seeds where CANON and LEN have identical mean output length: 300 of 300
+  seeds where the two arms have the same event count (same run): 300 of 300
+  CANON: gate steps per run 38931.9; jumps per run 61.95; length-1 flows per run 0.420
+  CANON: novel viable per 1 000 steps 1.238
+  LEN: novel viable per 1 000 steps 2.006

@@ -2,7 +2,7 @@
 
 *Pre-registered experiments in an artificial life substrate, with the registered results of the corrected output rule*
 
-Working draft v0.9 for internal review. **This version supersedes v0.7.** Registers R1–R13 in v0.7 ran under the v5 output rule, which discarded the desire walk's later choices from the output whenever processing was on (§4.3). Those results are withdrawn from the claims of this paper. This version reports the registers run under the corrected rule (v6): Registers 16, 17, 18 and 20. Empirical sentences follow the result documents in the repository. Sections marked *reading* are interpretation and are not tested.
+Working draft v0.9 for internal review. **This version supersedes v0.7.** Registers R1–R13 in v0.7 ran under the v5 output rule, which discarded the desire walk's later choices from the output whenever processing was on (§4.3). Those results are withdrawn from the claims of this paper. This version reports the registers run under the corrected rule (v6): Registers 16, 17, 18, 20 and 21. Register 21, the length-matched control, changes the central claim (§5.5). Empirical sentences follow the result documents in the repository. Sections marked *reading* are interpretation and are not tested.
 
 ---
 
@@ -10,9 +10,9 @@ Working draft v0.9 for internal review. **This version supersedes v0.7.** Regist
 
 Gilles Deleuze and Félix Guattari describe desire as productive: it couples flows and does not wait for a lack to be filled. We ask whether routing a desire flow through the Numogram, a ten-zone diagram whose canonical arrangement has 25 directed gates outside its self-loops, increases creative output in an artificial life substrate. Creative output is measured as **novel viable output**: a four-zone output tuple that has not occurred earlier in the run, whose adjacent zone pairs are all coupled by desire's own endorsements. Output is also reported per event, and viability is reported beside novelty throughout.
 
-Routing through the gates raises novel viable output per event from 0.00139 to 0.00203 (difference +0.00064, 98.75% interval [+0.00046, +0.00082]). It raises viable output per event from 0.49 to 0.90 (Register 16). The Numogram's particular arrangement is not yet shown to add to this. A degree-preserving shuffle of the gates gives more novelty per event, but when the shuffle is matched to the canonical arrangement on which zone pairs are reachable through the gates, the difference disappears (Register 17). The canonical arrangement leaves 16 of the 90 ordered zone pairs unreachable through its gates, and routes between those pairs take non-gated jumps. Reachability accounts for the arrangement contrast at the resolution tested. A connection–viability trade across a density family, reported in an earlier draft, does not hold under the corrected rule: novelty falls with density, and viability does not fall (Register 18).
+Routing through the gates raises novel viable output per event from 0.00139 to 0.00203 (difference +0.00064, 98.75% interval [+0.00046, +0.00082]). It raises viable output per event from 0.49 to 0.90 (Register 16). This comparison does not hold output length fixed, and at matched length the result reverses (§5.5). The Numogram's particular arrangement is not yet shown to add to this. A degree-preserving shuffle of the gates gives more novelty per event, but when the shuffle is matched to the canonical arrangement on which zone pairs are reachable through the gates, the difference disappears (Register 17). The canonical arrangement leaves 16 of the 90 ordered zone pairs unreachable through its gates, and routes between those pairs take non-gated jumps. Reachability accounts for the arrangement contrast at the resolution tested. A connection–viability trade across a density family, reported in an earlier draft, does not hold under the corrected rule: novelty falls with density, and viability does not fall (Register 18).
 
-What the experiments support is therefore that routing through the Numogram's gates raises creative output in this substrate. What they do not support is that the Numogram's specific arrangement does so beyond the reachability and path structure it provides. A further test that matches both (Register 20, §5.4) finds no difference in novel viable output per event (+0.000074, 97.5% interval [−0.000077, +0.000230]), and its pre-specified jump check fails, so no Numogram-specific claim is made.
+A length-matched control (Register 21, §5.5) changes the reading. At matched output length, routing lowers novel viable output per event (routing minus unrouted walk: −0.00118, 97.5% interval [−0.00127, −0.00110]), and viability is essentially unchanged (+0.0018). Once output length is held fixed, routing does not raise creative output in this substrate, and Register 16's novelty gain is explained by length. The Numogram's specific arrangement is not supported either: it does not add novelty beyond its reachable set and path structure (Register 17; Register 20, §5.4), and Register 20's jump check failed.
 
 ---
 
@@ -90,6 +90,7 @@ Two properties of this definition bear on the comparisons. First, output length 
 | R17 | Reachability-matched control for the arrangement contrast | 14010–14309 | Analysed; in this paper (§5.2) |
 | R18 | Density family under the corrected rule | 14310–14609 | Analysed; in this paper (§5.3) |
 | R20 | Numogram against a reachability- and path-matched comparison | 14910–15209 | Analysed; in this paper (§5.4) |
+| R21 | routing against a length-matched unrouted walk | 15210–15509 | Analysed; in this paper (§5.5) |
 
 ### 4.2 Registrations not in this paper
 
@@ -126,7 +127,7 @@ Register 16 compares three arms on seeds 13710–14009, paired by seed: no routi
 | C3. Novel viable per event, SHUF − CANON | +0.000229 | [+0.000040, +0.000417] | differs (positive) |
 | C4. Viable per event, SHUF − CANON | −0.029760 | [−0.042331, −0.017038] | differs (negative) |
 
-Routing through the gates raises novel viable output per event (C1), and it roughly doubles viable output per event (C2). Q1 is therefore supported in the sense registered: the routed flow yields more novel viable output than the unrouted flow. Two readings must travel with it. The unrouted output is a four-zone tuple and the routed output is longer (§3.4), so part of the novelty difference is a difference in tuple length. And routing reduces the number of distinct outputs per run from 510 to 146: most viable routed output repeats an earlier tuple, and the novel part is a small fraction of it.
+Routing through the gates raises novel viable output per event (C1), and it roughly doubles viable output per event (C2). Without length control, Q1 is supported in the sense registered: the routed flow yields more novel viable output than the unrouted flow. §5.5 shows that this gain does not survive matching output length. Two readings must travel with it. The unrouted output is a four-zone tuple and the routed output is longer (§3.4), so part of the novelty difference is a difference in tuple length. And routing reduces the number of distinct outputs per run from 510 to 146: most viable routed output repeats an earlier tuple, and the novel part is a small fraction of it.
 
 C3 and C4 compare two gate arrangements. Their reading depends on reachability (§5.2).
 
@@ -197,15 +198,33 @@ Two points qualify the result. Jump frequency varies widely by seed (per-seed SH
 
 ---
 
+### 5.5 Routing does not raise novel viable output at matched length (Q1 with length control; Register 21)
+
+The routed outputs of Register 16 are longer than the unrouted four-zone tuples, and novelty is counted on full tuples. Register 21 removes that difference. For each event in the routed arm (CANON), an unrouted walk of the same length (LEN) is built from the same starting zone, with the desire walk's weights, excluding self-steps, and without gates or W_p. The two arms share one run, so events are identical and output length is identical in every event. Seeds 15210–15509 (n = 300), paired by seed, at 97.5%.
+
+**Table 6.** Register 21, arm summaries (mean over 300 seeds). Mean length is identical in the two arms in every seed.
+
+| Arm | Viable per event | Novel viable per event | Novel viable per run | Distinct outputs per run | Mean length |
+|---|---|---|---|---|---|
+| CANON (routed) | 0.89966 | 0.00191 | 24.8 | 141.5 | 4.0067 |
+| LEN (unrouted, matched length) | 0.89783 | 0.00309 | 40.1 | 182.3 | 4.0067 |
+
+- **P1. Novel viable per event, CANON − LEN: differs, negative.** The mean is −0.001184, with a 97.5% interval of [−0.001271, −0.001101].
+- **P2. Viable per event, CANON − LEN: differs, positive but tiny.** The mean is +0.001834, with a 97.5% interval of [+0.001375, +0.002298]. The routed arm's viability is 0.2% above the unrouted arm's.
+
+The registered reading was fixed before the run. P1 differs negatively, so the routing claim of Register 16 does not hold at matched output length. Routing reduces novel viable output per event by about 40% relative to the length-matched walk, and per run it reduces novel viable output from 40 to 25 and distinct outputs from 182 to 142. The gain Register 16 reported was a length effect.
+
+The control is one construction, a walk continuation with self-steps excluded. A different unrouted null, such as a uniform zone choice, could give a different result, and this is not tested. Routed and unrouted outputs also differ in which zones they visit and how often those zones repeat, and the control matches length only.
+
 ## 6. Discussion
 
-**Tested.** Routing through the canonical gate graph raises novel viable output per event above a flow without routing (Register 16, C1), and it raises viable output per event (C2). Under the corrected rule, the arrangement contrast of the baseline is explained by reachability (Register 17). The connection–viability trade across density does not hold (Register 18). Each claim is limited to its register's seeds and conditions.
+**Tested.** Routing through the canonical gate graph raises novel viable output per event above a flow without routing (Register 16, C1), but this gain is a length effect: at matched output length, routing lowers novel viable output per event (Register 21, P1). Routing raises viable output per event slightly at matched length (P2). Under the corrected rule, the arrangement contrast of the baseline is explained by reachability (Register 17). The connection–viability trade across density does not hold (Register 18). Each claim is limited to its register's seeds and conditions.
 
-**Reading: the aim.** The aim of the study is that the Numogram and its processing increase creative production. On the evidence, the first half of the aim holds in this substrate: routing through the Numogram's gates increases novel viable output relative to no routing (Register 16). The second half, that the Numogram's arrangement does so specifically, is not supported. The arrangement contrast is explained by reachability (Register 17), and a comparison that also matches path structure finds no novelty difference (Register 20). Register 20's jump check failed, so its result is not a jump-matched comparison either.
+**Reading: the aim.** The aim of the study is that the Numogram and its processing increase creative production. On the evidence, the aim does not hold in this substrate once output length is held fixed. Routing through the Numogram's gates raises novel viable output relative to no routing (Register 16), but only because routed outputs are longer. At matched length, routing lowers novel viable output per event (Register 21). The Numogram-specific claim is not supported either: the arrangement contrast is explained by reachability (Register 17), and a comparison that also matches path structure finds no novelty difference (Register 20). Register 20's jump check failed, so it is not a jump-matched comparison.
 
 **Reading: desire as a productive flow.** That desire increases creative production is taken here as the setting, not as a finding. The model makes desire productive in three senses (intensity feeds events, endorsement is additive, and there is no lack term), and routing acts on the flow those senses produce. The paper does not show that desire is productive in Deleuze and Guattari's sense.
 
-**Reading: why routing raises novelty.** Routing sends the flow along gate paths, so an output visits more zones than the raw walk does. Longer outputs are more often novel (§3.4), and the record of routed passages makes later routes differ from earlier ones. Both are properties of the rule as defined. Which of them carries the rise is not separated here.
+**Reading: what routing does to outputs.** Routing makes outputs longer, which raises their novelty as counted (Register 16). At matched length, routed outputs repeat earlier tuples more often: 142 distinct outputs per run against 182 for the walk (Register 21). The registers do not identify the mechanism of that repetition. The record of routed passages, which steers later routes through the same gate paths, is a candidate and is not tested here.
 
 **Reading: the novelty–repetition trade under routing.** Routing raises novel viable output per event but reduces distinct outputs per run, so much of the viable output repeats. A measure of creative production that rewards novelty alone would count the rise; one that rewards distinct outputs would not. The paper reports both.
 
@@ -214,7 +233,7 @@ Two points qualify the result. Jump frequency varies widely by seed (per-seed SH
 ## 7. What the experiments do not show
 
 1. **One substrate.** The results hold for the v5 parameters, the v6 routing rule, and the canonical gate set with its reachable pairs. Other substrates and parameter values are untested.
-2. **Output length is not matched.** Novelty is defined on full outputs, and routed outputs are longer. A length-matched comparison of routed and unrouted outputs is not registered.
+2. **Output length is matched in Register 21 only.** Registers 16 to 20 compare arms whose outputs differ in length. Register 21 is the length-matched test, and its control is one construction (§5.5).
 3. **The Numogram's arrangement is not shown to matter beyond reachability and path structure.** Register 17 explains the arrangement contrast by reachability. Register 20 (§5.4) matches path structure as well, and finds no novelty difference at the resolution tested. Its jump check failed, and frequency of jumps was not matched by construction.
 4. **Jump frequency is not matched by construction** (Register 17, §5.2).
 5. **The density trade is not supported under v6** (Register 18). The earlier trade claim is withdrawn.
@@ -228,9 +247,9 @@ Two points qualify the result. Jump frequency varies widely by seed (per-seed SH
 
 ## 8. Conclusion
 
-In this artificial life substrate, routing a desire flow through the Numogram's gates raises novel viable output per event above the same flow without routing, and it raises viable output per event. The result holds under the corrected output rule and is reported with its viability counterpart. Routing through a connected gate graph also raises novelty, but the Numogram's arrangement does not add beyond the reachability its gates provide at the resolution tested. The connection–viability trade of an earlier draft does not hold under the corrected rule.
+In this artificial life substrate, routing a desire flow through the Numogram's gates raises novel viable output per event above the same flow without routing, but that gain is a length effect. At matched output length, routing lowers novel viable output per event and per run, and leaves viability essentially unchanged (Register 21). The Numogram's arrangement does not add novelty beyond its reachable set and path structure (Registers 17 and 20), and Register 20's jump check failed. The connection–viability trade of an earlier draft does not hold under the corrected rule (Register 18).
 
-The claim the paper can make is that routing raises creative output in this substrate. The claim that the Numogram's arrangement specifically does so is not supported: it does not survive matching reachability and path structure (§5.2, §5.4), and the matched comparison's jump check failed.
+The paper therefore does not support the aim that the Numogram and its processing increase creative production in this substrate. What it supports is narrower: routing increases the length of outputs and the number of viable outputs, and at matched length it makes outputs repeat more often.
 
 ---
 
@@ -272,6 +291,8 @@ Module and rule: `flow16.py` (routing, v6), `SPEC_v6_ROUTING.md`. Runners and an
 ### Withdrawn under the v5 rule
 
 R1–R13 (seeds 8330–13109) and R14 (seeds 13110–13409) and R15 (seeds 13410–13709): ran under the v5 output rule, which discarded the desire walk's later choices. Their result documents are in the repository and are not evidence about the corrected model.
+
+| R21 | routing against a length-matched unrouted walk | 15210–15509 | `6388ad3e` (`REGISTER_21_LENGTH_MATCHED.md`) | `REGISTER_21_RESULT.md` (`analysis_register21.txt`, `register21_15210-15509.jsonl`) |
 
 ### Not in this paper
 
