@@ -16,15 +16,20 @@ from DynamicNumogram import evolve_trait_step  # noqa: E402
 from flow5 import PARAMS, choose, sigmoid  # noqa: E402
 
 P_LO, P_HI = 0.2, 0.98
+WARP = (3, 6)
+OUTSIDE_WARP = [z for z in range(10) if z not in WARP]
 
 
 class FreeSubstrate(Substrate):
-    def __init__(self, tau=0.0, w=1.0, leak=0.0, choice_rng=None, logging=False):
+    def __init__(self, tau=0.0, w=1.0, leak=0.0, choice_rng=None, logging=False, jump=0.0, jump_rng=None):
         super().__init__()
         self.tau, self.w, self.leak = float(tau), float(w), float(leak)
         self.choice_rng = choice_rng
         self.logging = logging
         self.log = []
+        self.jump = float(jump)
+        self.jump_rng = jump_rng
+        self.jumps = 0
 
     def step(self, bias, transfer=True, uniform_rng=None, score_bias="desire"):
         s = self.cur
@@ -44,6 +49,19 @@ class FreeSubstrate(Substrate):
             self.anti_lock_steps += 1
 
         options = [g for g in self.gates if bool(g["isOpen"]) and int(g["source"]) == s]
+        if self.jump > 0.0 and s in WARP and self.jump_rng.random() < self.jump:
+            # EXTENSION (not the substrate): non-gated jump out of the closed class {3, 6}. Adds nothing to
+            # flux, permeability or memory; changes position only.
+            tgt = self.jump_rng.choice(OUTSIDE_WARP)
+            self.jumps += 1
+            self.steps += 1
+            self.cur = tgt
+            if self.logging:
+                phi = sum(float(g["flux"]) * (1.0 - float(g["resistance"])) for g in self.gates if bool(g["isOpen"]))
+                self.log.append({"step": self.steps, "src": s, "tgt": tgt, "kind": "jump", "gate": None,
+                                 "demon": "jump", "cls": "jump", "span": None, "flux": None, "perm_taken": None,
+                                 "phi": phi, "n_options": len(options), "desire_flip": False, "bias_taken": 0.0})
+            return tgt, "jump"
         chosen = None
         if not options:
             tgt, kind = s, "no_option"
@@ -116,10 +134,11 @@ class FreeSubstrate(Substrate):
         return tgt, reading
 
 
-def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False):
+def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0):
     desire_rng = random.Random(seed * 7919 + 1)
     choice_rng = random.Random(seed * 99991 + 17)
-    sub = FreeSubstrate(tau=tau, w=w, leak=leak, choice_rng=choice_rng, logging=logging)
+    jump_rng = random.Random(seed * 65537 + 101)
+    sub = FreeSubstrate(tau=tau, w=w, leak=leak, choice_rng=choice_rng, logging=logging, jump=jump, jump_rng=jump_rng)
     Wd = [[0.0] * N for _ in range(N)]
     I = 0.0
     events = viable = novel = novel_viable = 0
@@ -155,7 +174,7 @@ def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False):
         I += P["gam"]
     out = {"seed": seed, "tau": tau, "w": w, "leak": leak, "events": events, "viable": viable,
            "novel_viable": novel_viable, "distinct_outputs": len(archive), "seq_digest": digest.hexdigest(),
-           "steps": sub.steps, "zone_seq": zone_seq, "Wd": Wd}
+           "steps": sub.steps, "zone_seq": zone_seq, "Wd": Wd, "jump": jump, "jumps": sub.jumps}
     if logging:
         out["log"] = sub.log
     return out

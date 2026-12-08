@@ -1,0 +1,9 @@
+tau=0.0  j=0.0   warp=0.833 zoneH=0.791 distinct=23.0 viable/ev=0.003 novel_viable/ev=0.00000 jumps/ev=0.000
+tau=0.0  j=0.02  warp=0.189 zoneH=1.330 distinct=188.0 viable/ev=0.232 novel_viable/ev=0.00004 jumps/ev=0.015
+tau=0.0  j=0.1   warp=0.062 zoneH=1.307 distinct=231.7 viable/ev=0.279 novel_viable/ev=0.00005 jumps/ev=0.025
+tau=0.0  j=0.3   warp=0.022 zoneH=1.235 distinct=242.7 viable/ev=0.295 novel_viable/ev=0.00004 jumps/ev=0.026
+tau=0.5  j=0.0   warp=1.000 zoneH=0.664 distinct=18.2 viable/ev=0.084 novel_viable/ev=0.00000 jumps/ev=0.000
+tau=0.5  j=0.02  warp=0.712 zoneH=1.630 distinct=1216.2 viable/ev=0.050 novel_viable/ev=0.00015 jumps/ev=0.057
+tau=0.5  j=0.1   warp=0.335 zoneH=2.163 distinct=1699.2 viable/ev=0.022 novel_viable/ev=0.00017 jumps/ev=0.133
+tau=0.5  j=0.3   warp=0.144 zoneH=2.186 distinct=1984.0 viable/ev=0.009 novel_viable/ev=0.00017 jumps/ev=0.173
+written summary_jump.json

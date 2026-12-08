@@ -62,3 +62,37 @@ A. Keep the trap as the finding. Study entry and absorption: when desire takes t
 B. Add a gate out of {3, 6}. This changes the Numogram, so it is an extension, labelled as such, and its target
    must be chosen before a registration.
 C. Allow non-gated jumps out of Warp. This breaks the rule that information flows through gates.
+
+## 7. Extension C: non-gated jump out of Warp (exploratory, labelled)
+
+Chosen by the user from the options in section 6. This breaks the rule that information passes through gates,
+so every result here is for the extension, not the Numogram substrate.
+
+Rule: from zone 3 or 6, with probability j per step, the walk jumps to a zone outside {3, 6}, uniform, drawn from a
+separate generator. A jump uses one of the four steps. It runs the substrate time step and skips gate selection.
+It adds nothing to flux, permeability or the memory record.
+
+Sweep (v9_jump/sweep_jump.py; seeds 17700–17705, unregistered; means over seeds):
+
+| tau | jump j | share in Warp | zone entropy (nats) | distinct outputs | viable/event | novel viable/event | jumps/event |
+|---|---|---|---|---|---|---|---|
+| 0 (greedy) | 0 | 0.833 | 0.79 | 23 | 0.003 | 0.00000 | 0 |
+| 0 | 0.02 | 0.189 | 1.33 | 188 | 0.232 | 0.00004 | 0.015 |
+| 0 | 0.1 | 0.062 | 1.31 | 232 | 0.279 | 0.00005 | 0.025 |
+| 0 | 0.3 | 0.022 | 1.24 | 243 | 0.295 | 0.00004 | 0.026 |
+| 0.5 | 0 | 1.000 | 0.66 | 18 | 0.084 | 0.00000 | 0 |
+| 0.5 | 0.02 | 0.712 | 1.63 | 1216 | 0.050 | 0.00015 | 0.057 |
+| 0.5 | 0.1 | 0.335 | 2.16 | 1699 | 0.022 | 0.00017 | 0.133 |
+| 0.5 | 0.3 | 0.144 | 2.19 | 1984 | 0.009 | 0.00017 | 0.173 |
+
+Reading (descriptive):
+- Jumps free the flow. The Warp trap disappears at j ≥ 0.02 under both selection rules, and the flow spreads over
+  the zones.
+- Diversity rises sharply, with distinct outputs up roughly 10–100 times.
+- Viability falls as diversity rises. A jumped walk lands on zone pairs the desire endorsement has not reinforced,
+  so most of its outputs are not viable. Novel viable output stays below 0.0002 per event in every cell.
+- So the binding constraint is now the desire endorsement, not the gate graph. The flow moves, but few of the
+  moves are viable.
+
+Not established: any claim that the extension raises creative output. That needs a registered comparison with
+pre-declared seeds, rates and measures, and a spec for the jump rule. Nothing here is registered.

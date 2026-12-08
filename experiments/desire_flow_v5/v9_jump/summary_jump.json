@@ -1,0 +1,90 @@
+[
+ {
+  "share_warp": 0.8329557650426014,
+  "zone_entropy": 0.7908483951520081,
+  "distinct": 23.0,
+  "viable_per_event": 0.003321534831230122,
+  "novel_viable_per_event": 0.0,
+  "jumps_per_event": 0.0,
+  "tau": 0.0,
+  "jump": 0.0,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.18863420616420692,
+  "zone_entropy": 1.33003927319175,
+  "distinct": 188.0,
+  "viable_per_event": 0.2317204077893479,
+  "novel_viable_per_event": 3.8866314245251006e-05,
+  "jumps_per_event": 0.014972806432322093,
+  "tau": 0.0,
+  "jump": 0.02,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.062461422256008294,
+  "zone_entropy": 1.3067943441990828,
+  "distinct": 231.66666666666666,
+  "viable_per_event": 0.2791482745854042,
+  "novel_viable_per_event": 5.175090080593979e-05,
+  "jumps_per_event": 0.025328921292156872,
+  "tau": 0.0,
+  "jump": 0.1,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.021554344881980773,
+  "zone_entropy": 1.234543883248756,
+  "distinct": 242.66666666666666,
+  "viable_per_event": 0.29548263636433625,
+  "novel_viable_per_event": 3.891360074688821e-05,
+  "jumps_per_event": 0.026315612644954526,
+  "tau": 0.0,
+  "jump": 0.3,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.9996482769816075,
+  "zone_entropy": 0.6637865722199837,
+  "distinct": 18.166666666666668,
+  "viable_per_event": 0.08400020519134092,
+  "novel_viable_per_event": 0.0,
+  "jumps_per_event": 0.0,
+  "tau": 0.5,
+  "jump": 0.0,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.7122378996098903,
+  "zone_entropy": 1.6296886064810672,
+  "distinct": 1216.1666666666667,
+  "viable_per_event": 0.050267139288597495,
+  "novel_viable_per_event": 0.0001543249672694356,
+  "jumps_per_event": 0.05682010898108589,
+  "tau": 0.5,
+  "jump": 0.02,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.33477236211425193,
+  "zone_entropy": 2.1628185928611177,
+  "distinct": 1699.1666666666667,
+  "viable_per_event": 0.021569489268891715,
+  "novel_viable_per_event": 0.0001671710300764846,
+  "jumps_per_event": 0.13347929363848487,
+  "tau": 0.5,
+  "jump": 0.1,
+  "n_seeds": 6
+ },
+ {
+  "share_warp": 0.1443479261298758,
+  "zone_entropy": 2.186187331684969,
+  "distinct": 1984.0,
+  "viable_per_event": 0.008843296407256722,
+  "novel_viable_per_event": 0.0001671710300764846,
+  "jumps_per_event": 0.1729373250540781,
+  "tau": 0.5,
+  "jump": 0.3,
+  "n_seeds": 6
+ }
+]
