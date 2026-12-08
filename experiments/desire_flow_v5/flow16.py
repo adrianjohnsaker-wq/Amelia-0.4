@@ -14,61 +14,74 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import flow12  # noqa: E402
-from flow5 import N, PARAMS, sigmoid, choose, _orange_edges  # noqa: E402
+from flow5 import N, PARAMS, sigmoid, choose, _orange_edges, shuffled_edges  # noqa: E402
 from flow14 import spearman  # noqa: E402
 
 STREAM_P = 0.1
 KAPPA_EXT = 1.0
 OUTER = (0, 3, 6, 9)
-GATE_W = {(i, j): w for i, j, w in _orange_edges() if i != j}
-ADJ = {z: sorted(j for (i, j) in GATE_W if i == z) for z in range(N)}
 CANON_CELLS = [(i, j) for i, j, _w in _orange_edges()]
 CANON_WEIGHTS = [w for _i, _j, w in _orange_edges()]
 
 
-def _shortest_paths(a, b):
-    """All shortest gate paths a -> b (fewest gates), as node tuples. Empty if unreachable."""
-    dist = {a: 0}
-    q = deque([a])
-    while q:
-        u = q.popleft()
-        for v in ADJ[u]:
-            if v not in dist:
-                dist[v] = dist[u] + 1
-                q.append(v)
-    if b not in dist:
-        return []
-    target = dist[b]
-    out = []
+class Topology:
+    """Routing graph built from an edge list (i, j, w). Self-loops are not used for routing."""
 
-    def dfs(path):
-        u = path[-1]
-        if len(path) - 1 == target:
-            if u == b:
-                out.append(tuple(path))
-            return
-        for v in ADJ[u]:
-            if dist.get(v) == len(path) and v not in path:
-                dfs(path + [v])
+    def __init__(self, edges):
+        self.GW = {(i, j): w for i, j, w in edges if i != j}
+        self.ADJ = {z: sorted(j for (i, j) in self.GW if i == z) for z in range(N)}
+        self.SP = {(a, b): self._shortest_paths(a, b) for a in range(N) for b in range(N) if a != b}
 
-    dfs([a])
-    return out
+    def _shortest_paths(self, a, b):
+        """All shortest gate paths a -> b (fewest gates), as node tuples. Empty if unreachable."""
+        dist = {a: 0}
+        q = deque([a])
+        while q:
+            u = q.popleft()
+            for v in self.ADJ[u]:
+                if v not in dist:
+                    dist[v] = dist[u] + 1
+                    q.append(v)
+        if b not in dist:
+            return []
+        target = dist[b]
+        out = []
+
+        def dfs(path):
+            u = path[-1]
+            if len(path) - 1 == target:
+                if u == b:
+                    out.append(tuple(path))
+                return
+            for v in self.ADJ[u]:
+                if dist.get(v) == len(path) and v not in path:
+                    dfs(path + [v])
+
+        dfs([a])
+        return out
 
 
-SP = {(a, b): _shortest_paths(a, b) for a in range(N) for b in range(N) if a != b}
+CANON_TOP = Topology(_orange_edges())
+GATE_W = CANON_TOP.GW
+SP = CANON_TOP.SP
 
 
-def route(a, b, Wp):
+def shuffled_topology(seed):
+    """Degree-preserving shuffle of the canonical gates (flow5.shuffled_edges); weights carried."""
+    return Topology(shuffled_edges(seed))
+
+
+def route(a, b, Wp, top=CANON_TOP):
     """Return (nodes, gates_traversed, is_jump). nodes starts with a."""
     if a == b:
         return (a,), [], False
-    paths = SP[(a, b)]
+    paths = top.SP[(a, b)]
     if not paths:
         return (a, b), [], True
     best = None
     for p in paths:
         gates = list(zip(p[:-1], p[1:]))
-        score = sum(GATE_W[g] + Wp[g[0]][g[1]] for g in gates)
+        score = sum(top.GW[g] + Wp[g[0]][g[1]] for g in gates)
         key = (-score, p)
         if best is None or key < best[0]:
             best = (key, p, gates)
@@ -76,8 +89,9 @@ def route(a, b, Wp):
 
 
 def run_cfg(seed, cfg=None, P=PARAMS):
-    c = {"proc": "flow", "stream": False, "stream_cells": "uniform", "record": "single"}
+    c = {"proc": "flow", "gates": "canonical", "stream": False, "stream_cells": "uniform", "record": "single"}
     c.update(cfg or {})
+    top = CANON_TOP if c["gates"] == "canonical" else shuffled_topology(seed)
     T, K, eps, kappa = P["T"], P["K"], P["eps"], P["kappa"]
     desire_rng = random.Random(seed * 7919 + 1)
     stream_rng = random.Random(seed * 40503 + 9)
@@ -123,7 +137,7 @@ def run_cfg(seed, cfg=None, P=PARAMS):
             item = [raw[0]]
             segments = []
             for k in range(1, K):
-                nodes, gates, is_jump = route(raw[k - 1], raw[k], Wp)
+                nodes, gates, is_jump = route(raw[k - 1], raw[k], Wp, top)
                 item.extend(nodes[1:])
                 segments.append((gates, is_jump))
                 gate_steps += len(gates)
