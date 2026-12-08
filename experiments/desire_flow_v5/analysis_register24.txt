@@ -1,0 +1,8 @@
+Register 24: feedback variant (zeta = 0.05). Seeds 16110-16409, n = 300
+primary P1 novel viable per event, CANON - WALK: mean -0.001035, 97.5% CI [-0.001109, -0.000962]  DIFFERS (negative)
+primary P2 novel viable per event, CANON - UNI: mean -0.000385, 97.5% CI [-0.000438, -0.000329]  DIFFERS (negative)
+
+arm summaries (mean over seeds):
+  CANON: events 17016.94667; viable_per_event 0.90515; novel_viable_per_event 0.00154; distinct_outputs 147.50000; mean_flow_length 4.00555
+  WALK: events 17016.94667; viable_per_event 0.90357; novel_viable_per_event 0.00258; distinct_outputs 189.81333; mean_flow_length 4.00555
+  UNI: events 17016.94667; viable_per_event 0.00539; novel_viable_per_event 0.00193; distinct_outputs 6654.52000; mean_flow_length 4.00555

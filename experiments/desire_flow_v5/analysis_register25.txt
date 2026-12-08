@@ -1,0 +1,9 @@
+Register 25: readback variant (stream into the record). Seeds 16410-16709, n = 300
+primary P1 readback rho (STREAM, seeds with finite rho n = 300): mean -0.0009, 97.5% CI [-0.0443, +0.0424]  NOT SUPPORTED (lower bound not above 0)
+primary P2 novel viable per event, STREAM - NOSTREAM: mean +0.030774, 97.5% CI [+0.030331, +0.031217]  DIFFERS (positive)
+
+descriptive: seeds whose output sequence differs between NOSTREAM and STREAM: 300 of 300
+
+arm summaries (mean over seeds):
+  NOSTREAM: events 12949.34333; viable_per_event 0.89918; novel_viable_per_event 0.00193; distinct_outputs 140.05000; mean_flow_length 4.00659
+  STREAM: events 12949.34333; viable_per_event 0.96243; novel_viable_per_event 0.03270; distinct_outputs 670.67667; mean_flow_length 4.10636

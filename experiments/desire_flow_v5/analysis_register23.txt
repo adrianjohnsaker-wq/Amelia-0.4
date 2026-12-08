@@ -1,0 +1,8 @@
+Register 23: novel connections per event. Seeds 15810-16109, n = 300
+primary P1 novel connections per event, CANON - WALK: mean -0.000073, 97.5% CI [-0.000084, -0.000061]  DIFFERS (negative)
+primary P2 novel connections per event, CANON - UNI: mean +0.000061, 97.5% CI [+0.000051, +0.000072]  DIFFERS (positive)
+
+arm summaries (mean over seeds), with the tuple measure as descriptive:
+  CANON: events 12971.57667; conn_per_event 0.00124; novel_viable_per_event 0.00192; viable_per_event 0.89977; mean_flow_length 4.00678
+  WALK: events 12971.57667; conn_per_event 0.00131; novel_viable_per_event 0.00314; viable_per_event 0.89715; mean_flow_length 4.00678
+  UNI: events 12971.57667; conn_per_event 0.00118; novel_viable_per_event 0.00219; viable_per_event 0.00486; mean_flow_length 4.00678

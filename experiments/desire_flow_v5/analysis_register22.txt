@@ -1,0 +1,7 @@
+Register 22: uniform null for the length-matched result. Seeds 15510-15809, n = 300
+primary P1 novel viable per event, CANON - UNI: mean -0.000342, 97.5% CI [-0.000412, -0.000269]  DIFFERS (negative)
+primary P2 viable per event, CANON - UNI: mean +0.893429, 97.5% CI [+0.885453, +0.900833]  DIFFERS (positive)
+
+arm summaries (mean over seeds):
+  CANON: events 12932.81000; viable_per_event 0.89876; novel_viable_per_event 0.00199; distinct_outputs 145.01000; mean_flow_length 4.00677
+  UNI: events 12932.81000; viable_per_event 0.00533; novel_viable_per_event 0.00233; distinct_outputs 6114.53333; mean_flow_length 4.00677
