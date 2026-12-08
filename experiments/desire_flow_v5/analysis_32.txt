@@ -1,0 +1,9 @@
+Register 32: seeds 18710-19009 (n=300), CANON vs NOTRANSFER
+primary P1 novel viable per event, CANON - NOTRANSFER: mean +0.000003, 97.5% CI [-0.000005, +0.000010]  NOT DISTINGUISHED
+primary P2 viable per event, CANON - NOTRANSFER: mean -0.003411, 97.5% CI [-0.009967, -0.000566]  DIFFERS (negative)
+CANON: n=300 novel viable/ev 0.000088; novel viable/run 1.14; seeds with >=1 novel viable 127; warp_closed 300/300
+  nv_steps: region Plex 0.385 Warp 0.230 Time-Circuit 0.385; classes chronodemon 0.173, amphidemon 0.045, xenodemon 0.068, dwell 0.650, jump 0.065; syzygy share of cross 0.487
+  all_steps: region Plex 0.361 Warp 0.099 Time-Circuit 0.540; classes chronodemon 0.268, amphidemon 0.218, xenodemon 0.197, dwell 0.306, jump 0.010; syzygy share of cross 0.504
+NOTRANSFER: n=300 novel viable/ev 0.000085; novel viable/run 1.11; seeds with >=1 novel viable 123; warp_closed 300/300
+  nv_steps: region Plex 0.387 Warp 0.244 Time-Circuit 0.370; classes chronodemon 0.157, amphidemon 0.040, xenodemon 0.069, dwell 0.665, jump 0.069; syzygy share of cross 0.478
+  all_steps: region Plex 0.357 Warp 0.096 Time-Circuit 0.547; classes chronodemon 0.270, amphidemon 0.219, xenodemon 0.192, dwell 0.309, jump 0.010; syzygy share of cross 0.500
