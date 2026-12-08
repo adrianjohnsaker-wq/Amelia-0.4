@@ -1,0 +1,39 @@
+# WHEELER-2 post hoc diagnostics, output (8 December 2026). Post hoc: not registered, not a gate, no part of the reading.
+# The registered reading is in results/analysis.json. Run from experiments/wheeler2:  python3 -I posthoc/posthoc_diagnostics.py ; bun posthoc/posthoc_diagnostics.ts
+
+=========== python (descriptive) ===========
+STUDY, 44 included windows
+  mean A 0.4048  SD A 0.1104   (calibration reference: mean 0.3173, SD 0.0875)
+  r(A, steps) = -0.146   (calibration -0.327)
+  r(A, syzygy-runs) = -0.384;  r(runs, steps) = +0.731;  partial r(A, runs | steps) = -0.410
+  r(A, distinct syzygies visited) = -0.778
+  OLS slope of A on steps: study -0.00041 per step; calibration fit -0.00188 per step
+  windows with exactly 180 steps: 29; their mean A 0.3986, SD 0.1051
+  calibration fit predicts A = 0.3453 at 180 steps; residual SD 0.0827
+CALIBRATION, 48 windows
+  r(A, steps) = -0.327; r(A, runs) = -0.508; r(runs, steps) = +0.488; partial r(A, runs | steps) = -0.423
+  mean syzygy-runs per window: calibration 44.7 (mean steps 195); study 180-step windows 33.2
+PATH vs INTERFERENCE windows
+  mean A: path 0.4305 (n=23, SD 0.1226); interference 0.3766 (n=21, SD 0.0898)
+  difference +0.0539 in A = +0.62 reference SDs; Welch SE 0.0322; t = 1.67; approx 95% CI -0.011 to +0.119
+  mean steps: path 154, interference 159; windows under 131 steps: path 6, interference 4
+  full 180-step windows only: path n=14 mean A 0.4167; interference n=15 mean A 0.3817; difference +0.0350
+  mean B: path 0.5881, interference 0.6161; difference (interference - path) +0.0280 = +0.35 reference SDs of B
+  mean B in the study 0.6015 (reference 0.5738)
+CHOICES over all 48: path 26; longest run 6
+
+=========== bun (Monte Carlo on the registered machinery) ===========
+1. replicated: n=44 T=15.5230 p=0.072345 (registered T=15.5230 p=0.072345)
+   null SD of T = 10.606; T/SD = 1.464
+2. mean zA = 1.000; path 23, interference 21; level part of T = 2.000; covariance part = 13.523
+   share of the null variance that is the level: 0.391
+3. largest positive contributions to T: w2(P,60st)=3.47 w43(P,60st)=2.88 w10(P,180st)=2.67 w24(P,120st)=2.65 w13(P,105st)=2.61 w31(P,180st)=2.58 w7(P,180st)=2.39 w42(P,180st)=2.37
+   most negative contributions to T: w36(I,180st)=-2.88 w16(I,180st)=-2.29 w3(I,135st)=-2.00 w33(I,180st)=-1.73 w23(P,180st)=-1.36
+   drop top 1: T=12.06 | drop top 2: T=9.17 | drop top 3: T=6.51 | drop top 4: T=3.86 | drop top 5: T=1.25
+   leave-one-out T range: 12.06 to 18.41
+4. full 180-step windows only: n=29 (path 14) T=4.863 p=0.2771; mean zA 0.929
+5. centred on the study's own mean (EXCLUDED by the registration): T=13.523 p=0.0513
+   centred, full windows only: T=5.792 p=0.1841
+6. type I of the registered test on these 44 windows: 0.0489
+   power, accord planted as the registered rule (sign of zA, which is almost always +): 0.1:0.104 0.2:0.279 0.3:0.486 0.4:0.792 0.5:0.923 0.6:0.988 0.8:1.000 1:1.000
+   power, accord planted around the study mean (sign of zA - 1.00):        0.1:0.097 0.2:0.200 0.3:0.363 0.4:0.554 0.5:0.733 0.6:0.877 0.8:0.999 1:1.000

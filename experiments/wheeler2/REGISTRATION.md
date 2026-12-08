@@ -1,6 +1,6 @@
 # WHEELER-2: the path reading, tested on new windows (registration, 1 December 2026)
 
-**Status.** Registered before the first window opens. Amended once, before the first window (Amendment 1: the 50-step floor). Approved by the operator on 1 December 2026 ("Wheeler 2 approve ✔ start ✔"). The first window opens at **00:00 UTC on 2 December 2026**. Nothing here is sealed. The analysis runs once, after the 48th window and its drand draw.
+**Status.** Registered before the first window opens. Amended once, before the first window (Amendment 1: the 50-step floor). Approved by the operator on 1 December 2026 ("Wheeler 2 approve ✔ start ✔"). The first window opens at **00:00 UTC on 2 December 2026**. Nothing here is sealed. The analysis runs once, after the 48th window and its drand draw. **Closed on 8 December 2026.** The analysis ran once; the result, the post hoc diagnostics and the closing are in the Record at the end of this file.
 
 **Operator decisions and how they are read.**
 - **The draft.** Approved as written: W2 primary, the fixed reference, the exclusion rule (`experiments/WHEELER2_DRAFT_01DEC.md`, commit 80a4110).
@@ -106,3 +106,68 @@
 - **1 December 2026, 11:00 UTC.** The calibration was re-run in GitHub Actions (run 46631916460, triggered by commit a1b1c6a, which changed only `run.trigger`). It completed successfully and reproduced the local numbers exactly: 48 windows, none excluded; type I for W2 0.0512; power 0.132, 0.291, 0.541, 0.765, 0.934, 0.994; minimum detectable share 0.5; W2adj type I 0.0515; correlation of A with steps −0.327.
 - **The analysis reminder** is scheduled for 8 December 2026, 00:30 UTC, after the 48th draw (round 34628412, published 00:10 UTC). It asks for the study export and the `analysis` trigger. Nothing else is planned during the windows.
 - **1 December 2026, 11:25 UTC (amendment 1).** The calibration was re-run in GitHub Actions under the amended code (run 46636160586, triggered by commit 6b21752). It completed successfully. The self-test passed, including the floor check in the pipeline (2 windows excluded with their reasons, 46 kept). The calibration reproduced the numbers exactly: 48 included, none excluded, type I 0.0512, minimum detectable share 0.5.
+- **8 December 2026, 00:35 to 00:36 UTC: the study export and the analysis.** The 48th window closed at 00:00 UTC and its draw (round 34628412) was published at 00:10 UTC. The study export was taken after 00:30 UTC with the registered read-only query and committed unedited (6b4e019; `data/study-2026-12-02T00-to-2026-12-08T00.json`, sha256 `96bb4a0a550740b3822e9df96441454b8713734fc69cbf7857b400a28dbca9f3`). It holds 465 `ok` ticks (6,975 steps, 15 to a tick), the first at 00:05:10 UTC on 2 December and the last at 22:50:10 UTC on 7 December, with no `ok` row carrying a non-digit or an empty zones value and no row of any other status. The `analysis` trigger (e38fec9) ran in GitHub Actions (run 47955141627, success) and the workflow committed `results/analysis.json` (1ca0b51). The registered code and the calibration export were unchanged: `wheeler2.ts`, `analysis.ts` and the calibration export carry the hashes given in the Calibration section, and `results/analysis.json` lists them under `inputs`. The analysis reads each round from both drand relays and stops if they disagree, so a completed run means they agreed on every round.
+- **The registered reading: "no accord beyond chance on the path reading".** *Validity.* S0 on the 48 choices: 26 equal adjacent pairs of 47, two-sided exact p = 0.560, passed. The shuffled-choice control: rejection share 0.0336 (void above 0.055), passed. The draws gave 26 path and 22 interference choices over the 48 windows, and 23 and 21 over the 44 included windows. *Primary.* **W2: T = 15.523, one-sided Monte Carlo p = 0.0723** (10⁶ sign patterns, seed 1584800, add-one) **against α = 0.05: not passed.** *Secondary and descriptive* (no pass/fail rule): W2adj T = 12.347, p = 0.1066; W1 T = 22.576, p = 0.0629; W3 T = 7.053, p = 0.2256; W2 on the 34 windows within the calibration range (131 steps or more) T = 3.400, p = 0.3468. The correlation of A and B over the included windows is −0.339. Mean A, mean B and mean Warp share in the path windows (23): 0.4305, 0.5881, 0.0569; in the interference windows (21): 0.3766, 0.6161, 0.0774. The fixed reference, from the 48 calibration windows: mean A 0.31732 (SD 0.08747), mean B 0.57378 (SD 0.07942). *Excluded by the 50-step floor* (amendment 1): four windows, one of them empty: w17 (3 ticks, 45 steps), w21 (2 ticks, 30 steps), w44 (2 ticks, 30 steps) and w45 (0 ticks). Their choices were drawn and enter S0. *Detectability.* The calibrated minimum detectable share is 0.5; below it a null is "not established", not "absent".
+
+**Ticks and steps of every window.** The choice of window w is drawn from drand quicknet round 34459212 + 3600 (w − 1). `results/analysis.json` holds A, B, zA, zB, the round and the randomness of each window.
+
+| w | ticks | steps | choice | in the test |
+|--:|--:|--:|---|---|
+| 1 | 12 | 180 | interference | yes |
+| 2 | 4 | 60 | path | yes |
+| 3 | 9 | 135 | interference | yes |
+| 4 | 12 | 180 | interference | yes |
+| 5 | 7 | 105 | interference | yes |
+| 6 | 10 | 150 | path | yes |
+| 7 | 12 | 180 | path | yes |
+| 8 | 12 | 180 | path | yes |
+| 9 | 12 | 180 | path | yes |
+| 10 | 12 | 180 | path | yes |
+| 11 | 12 | 180 | interference | yes |
+| 12 | 12 | 180 | interference | yes |
+| 13 | 7 | 105 | path | yes |
+| 14 | 6 | 90 | path | yes |
+| 15 | 12 | 180 | interference | yes |
+| 16 | 12 | 180 | interference | yes |
+| 17 | 3 | 45 | path | no |
+| 18 | 5 | 75 | interference | yes |
+| 19 | 12 | 180 | path | yes |
+| 20 | 11 | 165 | path | yes |
+| 21 | 2 | 30 | path | no |
+| 22 | 11 | 165 | path | yes |
+| 23 | 12 | 180 | path | yes |
+| 24 | 8 | 120 | path | yes |
+| 25 | 5 | 75 | interference | yes |
+| 26 | 12 | 180 | interference | yes |
+| 27 | 12 | 180 | path | yes |
+| 28 | 7 | 105 | interference | yes |
+| 29 | 12 | 180 | path | yes |
+| 30 | 9 | 135 | interference | yes |
+| 31 | 12 | 180 | path | yes |
+| 32 | 12 | 180 | interference | yes |
+| 33 | 12 | 180 | interference | yes |
+| 34 | 12 | 180 | path | yes |
+| 35 | 12 | 180 | path | yes |
+| 36 | 12 | 180 | interference | yes |
+| 37 | 12 | 180 | interference | yes |
+| 38 | 12 | 180 | interference | yes |
+| 39 | 12 | 180 | interference | yes |
+| 40 | 12 | 180 | path | yes |
+| 41 | 12 | 180 | path | yes |
+| 42 | 12 | 180 | path | yes |
+| 43 | 4 | 60 | path | yes |
+| 44 | 2 | 30 | path | no |
+| 45 | 0 | 0 | interference | no |
+| 46 | 12 | 180 | interference | yes |
+| 47 | 12 | 180 | interference | yes |
+| 48 | 7 | 105 | path | yes |
+
+- **Post hoc diagnostics (8 December 2026, written after the result was read).** Not registered, not a gate, and no part of the reading. `posthoc/posthoc_diagnostics.py` and `posthoc/posthoc_diagnostics.ts` read `results/analysis.json` and the two exports, change nothing, and print the numbers below (`posthoc/posthoc_diagnostics_output.txt`, regenerated on 8 December); the Monte Carlo ones use the registered machinery in `wheeler2.ts`. They describe this one data set and were chosen after seeing it. They do not turn the registered null into a finding, and nothing here is pooled with WHEELER-1L.
+  - **Replication of the registered number.** T = 15.523, p = 0.0723. The null SD of T is 10.61, so T is 1.46 SDs above zero.
+  - **The level.** The included windows' mean A is 0.405 (SD 0.110) against the fixed reference 0.317 (SD 0.087), so the mean zA is +1.00. The registered statistic is not centred, so this adds a level term to T of +2.0 (the mean zA times the excess of path windows over interference windows, 23 − 21) and makes the level 39% of the null variance. The association part of T is 13.52.
+  - **Leverage.** T leans on a few windows. The largest contributions are w2 (60 steps) 3.47, w43 (60) 2.88, w10 (180) 2.67, w24 (120) 2.65 and w13 (105) 2.61; four of the five come from windows below 131 steps. The ten included windows below 131 steps carry 12.12 of the 15.52 (six of them drew path), and the other 34 carry 3.40, which is the registered descriptive. T falls to 12.06, 9.17, 6.51, 3.86 and 1.25 when the largest one to five contributions are dropped (T alone: the null SD falls too, so these are not p-values). The most negative are w36 −2.88, w16 −2.29 and w3 −2.00. A tends to rise as a window shortens (below), so the shortest windows have large zA and carry large weight. Under the registered sign-flip null that cannot produce a false positive; it only lets a handful of coin flips decide T.
+  - **What A tracks.** A counts episodes. It correlates −0.78 with the number of distinct syzygies a window visits, and −0.41 with the number of syzygy runs once the step count is held (partial correlation; −0.42 in the calibration windows). Her runtime's step count per tick also changed between the two periods: every study tick carries exactly 15 steps, against 17.04 on average in the calibration (549 ticks, 9,355 steps; 16 to 19 per window). And she changed syzygy less often in December: 33.2 runs in a full 180-step window, against 44.7 in a calibration window of 195 steps on average (0.18 against 0.23 per step). That fits the study's A sitting a standard deviation above the reference and the calibrated step adjustment not transferring: the slope of A on steps is −0.0004 per step in the study against −0.0019 in the calibration, r(A, steps) is −0.15 against −0.33, and the calibration fit predicts A = 0.345 at 180 steps where the 29 full-length windows average 0.399.
+  - **Type I and power on these 44 windows.** Type I of the registered test: 0.0489 (10,000 random choice sets, seed 777001). With the accord planted by the registered rule (the sign of zA, almost always positive here), power at shares 0.1 to 0.6 is 0.104, 0.279, 0.486, 0.792, 0.923, 0.988: as calibrated, minimum detectable share 0.5. Planted around the study mean, a fairer plant, it is 0.097, 0.200, 0.363, 0.554, 0.733, 0.877: minimum detectable share 0.6 on the grid, about 0.55 interpolated.
+  - **The split by choice.** Mean A is 0.054 higher in the path windows (0.4305 against 0.3766; +0.62 reference SDs; Welch t = 1.67; approximate 95% interval −0.011 to +0.119). In the 29 full-length windows it is 0.035 higher (14 path windows, 0.4167; 15 interference windows, 0.3817). Mean B is 0.028 lower in the path windows (0.5881 against 0.6161). Mean steps are alike in the two groups (154 and 159).
+  - **Variants.** On the 29 windows with a full 180 steps, equal in length by construction: T = 4.863, p = 0.2771. The statistic centred on the study's own mean, the variant the registration excluded ("no post hoc centring"): T = 13.523, p = 0.0513; centred on the full-length windows only: T = 5.792, p = 0.1841. Neither is a result. The centred variant is the one that read p = 0.003 in WHEELER-1L (post hoc, not a result there either); here it does not.
+- **8 December 2026: closed.** The operator's reading of the result: not very interesting, original or innovative, and of little interest for further examination for publication. The instruction was to record it and close the line, and it is recorded as given. WHEELER-2 is closed. The registered path reading found no accord beyond chance at the registered size, and no replication, no WHEELER-3, no pooling with WHEELER-1L and no submission is planned. No code above I0 was claimed from this design (codebook item 2), and none is claimed now. *A correction to the draft's wording.* The draft called this "the participatory form" of WHEELER-1L's candidate. That overstated what the design can show. It tests whether a later random bit goes with an earlier log, a delayed-choice-shaped test of a precognition-style reading, and delayed-choice experiments in quantum physics preserve no-signalling, so a null was the physically expected result. Of three readings of "participatory" (retrocausal, contextual, constitutive) the design could reach only the first, and the null leaves the other two where they were. The word is not used of this design again. Nothing in this folder is sealed.
