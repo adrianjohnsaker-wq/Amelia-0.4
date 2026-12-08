@@ -1,0 +1,18 @@
+Register 16: v6 baseline. Seeds 13710-14009, n = 300
+primary C1 novel viable per event, CANON - NONE: mean +0.000638, 98.75% CI [+0.000458, +0.000821]  DIFFERS (positive)
+primary C2 viable per event, CANON - NONE: mean +0.404889, 98.75% CI [+0.377478, +0.432254]  DIFFERS (positive)
+primary C3 novel viable per event, SHUF - CANON: mean +0.000229, 98.75% CI [+0.000040, +0.000417]  DIFFERS (positive)
+primary C4 viable per event, SHUF - CANON: mean -0.029760, 98.75% CI [-0.042331, -0.017038]  DIFFERS (negative)
+
+arm summaries (mean over seeds):
+  NONE: events 12954.4; viable/event 0.49462; novel viable/event 0.00139; novel viable/run 18.1; distinct/run 509.8
+  CANON: events 12954.4; viable/event 0.89951; novel viable/event 0.00203; novel viable/run 26.3; distinct/run 146.1
+  SHUF: events 12954.4; viable/event 0.86975; novel viable/event 0.00226; novel viable/run 29.3; distinct/run 149.3
+
+checks:
+  events identical across arms: runs that differ = 0 of 300
+  CANON: jumps per run 68.32; gate steps per run 38882.3; mean flow length 4.007; length-1 flows per run 0.507; runs with any jump 300 of 300
+  SHUF: jumps per run 0.06; gate steps per run 38967.9; mean flow length 4.008; length-1 flows per run 0.043; runs with any jump 1 of 300
+  NONE: novel viable per 1 000 steps 0.903
+  CANON: novel viable per 1 000 steps 1.315
+  SHUF: novel viable per 1 000 steps 1.463
