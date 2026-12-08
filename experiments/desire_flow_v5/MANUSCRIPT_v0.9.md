@@ -223,18 +223,11 @@ Four registrations on fresh seeds test whether the Register 21 result depends on
 - **Uniform null (R22).** Routing lowers novel viable output per event against a uniform unrouted null of the same length (−0.00034, 97.5% interval [−0.00041, −0.00027]). The uniform null is almost never viable (0.5% of events against 90% for routing), so this comparison is weaker than the walk-control result and is not read as a second confirmation.
 - **A second measure (R23).** Novel connections (adjacent pairs first seen in a viable output) per event: routing is below the walk control (−0.00007) and above the uniform null (+0.00006). The gain is about 5% of the rate and depends on the null. It does not support a routing gain in connection coverage.
 - **Feedback variant (R24).** With routed output feeding back into intensity (ζ = 0.05), routing still lowers novel viable output per event against both nulls (−0.00104 against the walk control; −0.00039 against the uniform null).
-- **Readback variant (R25).** A stream written to the record does not reach the routed record's zone profile: the rank readback is not supported (mean ρ −0.0009, interval [−0.044, +0.042]). The stream does change the outputs: novel viable output per event rises from 0.0019 to 0.0327, viability from 0.90 to 0.96, and distinct outputs from 140 to 671 per run, with events identical. The stream enters the model through the record's tie-break in routing and through the desire walk's weights, and the registration did not separate the two. Register 26 (§5.7) tests whether the Numogram is involved, and finds that it is not: the stream's novelty appears with routing switched off.
+- **Readback variant (R25): withdrawn.** The stream wrote the record directly, so it reached desire's walk without passing through the Numogram's gates or zones. That breaks the requirement that information pass through the gates and zones, and the result is not a finding about the Numogram. It is to be redone under a compliant specification.
 
-### 5.7 The stream's novelty does not come through the Numogram (Register 26)
+### 5.7 Stream arms withdrawn (Register 26)
 
-Register 26 (seeds 16710–17009, n = 300, six arms, `REGISTER_26_RESULT.md`) separates the stream's two channels: desire's walk, which reads W_t = W_d + W_p, and the routing tie-break, which reads W_p. The no-routing arms are the decisive ones.
-
-- **Without routing, the stream raises novel viable output per event from 0.0014 to 0.054 (P1, 98.75% interval [+0.052, +0.054]).** The effect is about 39 times the baseline and is larger than the effect with routing. The stream's novelty does not need the Numogram.
-- **With routing, the stream's effect is smaller (0.031; P2).** Routing lowers the stream-driven novelty, and it raises viability from 0.53 to 0.96.
-- **The tie-break channel contributes a small negative amount (−0.0015; P4).**
-- **The walk-off arm (P3) is not a clean isolate.** Switching off the walk's reading of W_p also changes routing's regime (viability falls to 0.13, mean length rises to 5.7), so P3 is reported as registered and not used for the conclusion.
-
-The conclusion is that the stream's novelty is a property of the desire walk reading a record, not of the Numogram.
+Register 26 (`REGISTER_26_RESULT.md`) measured the stream's effect on novelty with and without routing. Its stream arms are withdrawn. The stream wrote the record directly, so the input reached desire's walk without passing through the Numogram's gates or zones, including in the arm with no routing at all. That violates the requirement that information pass through the gates and zones, so the arms cannot show anything about the Numogram. The result that the stream's novelty appears without routing describes the non-compliant model, and it is not claimed here. The registered routing tests in §5.1–§5.5 do not use the stream and are unaffected.
 
 ## 6. Discussion
 
@@ -259,9 +252,7 @@ The conclusion is that the stream's novelty is a property of the desire walk rea
 5. **The density trade is not supported under v6** (Register 18). The earlier trade claim is withdrawn.
 6. **Viability is a modelling choice.** It is defined on desire's own endorsements, so routing through endorsed pairs is viable by construction more often. A different viability definition would move the results.
 7. **Registers 14 and 15 are not included.** They ran under the defective rule and are withdrawn until a corrected readback test is run.
-8. **The readback test is run once, under the corrected rule (Register 25, §5.6), with a clear result.** The stream reaches the outputs and changes their novelty; the rank readback of the record against the stream's origins is not supported. The effect enters through the whole model, not through routing alone.
-9. **The earlier registers R1–R13 are withdrawn.** They ran under the v5 output rule and are not evidence about the corrected model.
-10. **The zone names come from one encoding.** The second encoding in the pinned source is not used.
+8. **The readback test is withdrawn.** The one run (Register 25) used a stream that bypassed the Numogram's gates and zones, contrary to the requirement. No readback result is claimed. A compliant test needs a new specification.
 
 ---
 
