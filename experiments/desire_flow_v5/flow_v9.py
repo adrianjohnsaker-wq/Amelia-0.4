@@ -21,7 +21,8 @@ OUTSIDE_WARP = [z for z in range(10) if z not in WARP]
 
 
 class FreeSubstrate(Substrate):
-    def __init__(self, tau=0.0, w=1.0, leak=0.0, choice_rng=None, logging=False, jump=0.0, jump_rng=None):
+    def __init__(self, tau=0.0, w=1.0, leak=0.0, choice_rng=None, logging=False, jump=0.0, jump_rng=None,
+                 jump_scope="warp"):
         super().__init__()
         self.tau, self.w, self.leak = float(tau), float(w), float(leak)
         self.choice_rng = choice_rng
@@ -29,6 +30,7 @@ class FreeSubstrate(Substrate):
         self.log = []
         self.jump = float(jump)
         self.jump_rng = jump_rng
+        self.jump_scope = jump_scope
         self.jumps = 0
 
     def step(self, bias, transfer=True, uniform_rng=None, score_bias="desire"):
@@ -49,10 +51,14 @@ class FreeSubstrate(Substrate):
             self.anti_lock_steps += 1
 
         options = [g for g in self.gates if bool(g["isOpen"]) and int(g["source"]) == s]
-        if self.jump > 0.0 and s in WARP and self.jump_rng.random() < self.jump:
-            # EXTENSION (not the substrate): non-gated jump out of the closed class {3, 6}. Adds nothing to
-            # flux, permeability or memory; changes position only.
-            tgt = self.jump_rng.choice(OUTSIDE_WARP)
+        in_scope = (s in WARP) if self.jump_scope == "warp" else True
+        if self.jump > 0.0 and in_scope and self.jump_rng.random() < self.jump:
+            # EXTENSION (not the substrate): non-gated jump. scope "warp": from {3, 6} to a zone outside it.
+            # scope "any": from any zone to a uniform other zone. Adds nothing to flux, permeability or memory.
+            if self.jump_scope == "warp":
+                tgt = self.jump_rng.choice(OUTSIDE_WARP)
+            else:
+                tgt = self.jump_rng.choice([z for z in range(10) if z != s])
             self.jumps += 1
             self.steps += 1
             self.cur = tgt
@@ -134,11 +140,12 @@ class FreeSubstrate(Substrate):
         return tgt, reading
 
 
-def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0):
+def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0, jump_scope="warp"):
     desire_rng = random.Random(seed * 7919 + 1)
     choice_rng = random.Random(seed * 99991 + 17)
     jump_rng = random.Random(seed * 65537 + 101)
-    sub = FreeSubstrate(tau=tau, w=w, leak=leak, choice_rng=choice_rng, logging=logging, jump=jump, jump_rng=jump_rng)
+    sub = FreeSubstrate(tau=tau, w=w, leak=leak, choice_rng=choice_rng, logging=logging, jump=jump, jump_rng=jump_rng,
+                        jump_scope=jump_scope)
     Wd = [[0.0] * N for _ in range(N)]
     I = 0.0
     events = viable = novel = novel_viable = 0
@@ -174,7 +181,7 @@ def run9(seed, tau=0.0, w=1.0, leak=0.0, P=PARAMS, logging=False, jump=0.0):
         I += P["gam"]
     out = {"seed": seed, "tau": tau, "w": w, "leak": leak, "events": events, "viable": viable,
            "novel_viable": novel_viable, "distinct_outputs": len(archive), "seq_digest": digest.hexdigest(),
-           "steps": sub.steps, "zone_seq": zone_seq, "Wd": Wd, "jump": jump, "jumps": sub.jumps}
+           "steps": sub.steps, "zone_seq": zone_seq, "Wd": Wd, "jump": jump, "jump_scope": jump_scope, "jumps": sub.jumps}
     if logging:
         out["log"] = sub.log
     return out
