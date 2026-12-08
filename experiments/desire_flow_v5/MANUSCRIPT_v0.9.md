@@ -216,6 +216,15 @@ The registered reading was fixed before the run. P1 differs negatively, so the r
 
 The control is one construction, a walk continuation with self-steps excluded. A different unrouted null, such as a uniform zone choice, could give a different result, and this is not tested. Routed and unrouted outputs also differ in which zones they visit and how often those zones repeat, and the control matches length only.
 
+### 5.6 Robustness and variants (Registers 22–25)
+
+Four registrations on fresh seeds test whether the Register 21 result depends on its construction (`REGISTERS_22_25_RESULT.md`).
+
+- **Uniform null (R22).** Routing lowers novel viable output per event against a uniform unrouted null of the same length (−0.00034, 97.5% interval [−0.00041, −0.00027]). The uniform null is almost never viable (0.5% of events against 90% for routing), so this comparison is weaker than the walk-control result and is not read as a second confirmation.
+- **A second measure (R23).** Novel connections (adjacent pairs first seen in a viable output) per event: routing is below the walk control (−0.00007) and above the uniform null (+0.00006). The gain is about 5% of the rate and depends on the null. It does not support a routing gain in connection coverage.
+- **Feedback variant (R24).** With routed output feeding back into intensity (ζ = 0.05), routing still lowers novel viable output per event against both nulls (−0.00104 against the walk control; −0.00039 against the uniform null).
+- **Readback variant (R25).** A stream written to the record does not reach the routed record's zone profile: the rank readback is not supported (mean ρ −0.0009, interval [−0.044, +0.042]). The stream does change the outputs: novel viable output per event rises from 0.0019 to 0.0327, viability from 0.90 to 0.96, and distinct outputs from 140 to 671 per run, with events identical. The stream enters the model through the record's tie-break in routing and through the desire walk's weights, and the registration did not separate the two. This effect is not shown to involve the Numogram's gates.
+
 ## 6. Discussion
 
 **Tested.** Routing through the canonical gate graph raises novel viable output per event above a flow without routing (Register 16, C1), but this gain is a length effect: at matched output length, routing lowers novel viable output per event (Register 21, P1). Routing raises viable output per event slightly at matched length (P2). Under the corrected rule, the arrangement contrast of the baseline is explained by reachability (Register 17). The connection–viability trade across density does not hold (Register 18). Each claim is limited to its register's seeds and conditions.
@@ -239,7 +248,7 @@ The control is one construction, a walk continuation with self-steps excluded. A
 5. **The density trade is not supported under v6** (Register 18). The earlier trade claim is withdrawn.
 6. **Viability is a modelling choice.** It is defined on desire's own endorsements, so routing through endorsed pairs is viable by construction more often. A different viability definition would move the results.
 7. **Registers 14 and 15 are not included.** They ran under the defective rule and are withdrawn until a corrected readback test is run.
-8. **The readback test is not run.** Whether the record or an external stream reaches the output has not been tested under the corrected rule.
+8. **The readback test is run once, under the corrected rule (Register 25, §5.6), with a clear result.** The stream reaches the outputs and changes their novelty; the rank readback of the record against the stream's origins is not supported. The effect enters through the whole model, not through routing alone.
 9. **The earlier registers R1–R13 are withdrawn.** They ran under the v5 output rule and are not evidence about the corrected model.
 10. **The zone names come from one encoding.** The second encoding in the pinned source is not used.
 
