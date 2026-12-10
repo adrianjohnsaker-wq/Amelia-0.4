@@ -169,10 +169,12 @@ def cmd_gen(out):
         labels[tid] = {"arm": r["arm"], "record": ids[idx], "correct": "A" if opts[0] == idx else "B", "i": r["i"], "distractor_i": recs[j]["i"]}
     trng = random.Random(CFG["ORDER"] + 1)
     trng.shuffle(trials)
+    new_labels = {}
     for n, t in enumerate(trials):
         new = "T{:03d}".format(n + 1)
-        labels[new] = labels.pop(t["trial"])
+        new_labels[new] = labels[t["trial"]]
         t["trial"] = new
+    labels = new_labels
     rpack = sorted(({"record": ids[idx], "sheet": r["sheet"]} for idx, r in enumerate(recs)), key=lambda d: d["record"])
     per = math.ceil(len(rpack) / RENDERERS)
     for k in range(RENDERERS):

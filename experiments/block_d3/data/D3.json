@@ -1,0 +1,36 @@
+{
+ "binomial_p_pattern_above_half": 5.421010862427522e-20,
+ "difference": 0.0,
+ "family_alpha": 0.008333333333333333,
+ "majority_accuracy": {
+  "null": 1.0,
+  "pattern": 1.0
+ },
+ "min_gap": 0.15,
+ "n_trials": {
+  "null": 64,
+  "pattern": 64
+ },
+ "null_binomial_p_above_half": 5.421010862427522e-20,
+ "pairwise_judge_agreement": [
+  0.96875,
+  0.9921875,
+  0.9765625
+ ],
+ "per_judge_accuracy": {
+  "judge_1_choices.json": {
+   "null": 1.0,
+   "pattern": 0.984375
+  },
+  "judge_2_choices.json": {
+   "null": 0.984375,
+   "pattern": 0.96875
+  },
+  "judge_3_choices.json": {
+   "null": 1.0,
+   "pattern": 1.0
+  }
+ },
+ "perm_p_difference": 1.0,
+ "verdict": "FAIL"
+}
