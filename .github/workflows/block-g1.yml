@@ -1,0 +1,48 @@
+name: Block G1
+
+on:
+  push:
+    branches: ["block-g1-20261210"]
+    paths:
+      - "experiments/block_g1/SEALED_REGISTRATION_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: block-g1
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-g1-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - name: Preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          REG_SHA="$(cat experiments/block_g1/SEALED_REGISTRATION_SHA.txt)"
+          git cat-file -e "${REG_SHA}^{commit}"
+          git diff --quiet "$REG_SHA" HEAD -- experiments/block_g1/REGISTRATION.md experiments/block_g1/run.py experiments/p316/DynamicNumogram.py FullNumogram.py
+          test ! -e experiments/block_g1/results/G1.json
+      - run: python experiments/block_g1/run.py --out experiments/block_g1/results
+      - run: cat experiments/block_g1/results/REPORT.md
+      - name: Commit result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/block_g1/results
+          git commit -m "Block G1: archive result [skip ci]"
+          git push origin HEAD:block-g1-20261210
