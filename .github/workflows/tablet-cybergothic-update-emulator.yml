@@ -14,10 +14,11 @@ jobs:
       - name: Reconstruct isolated update fixture
         run: |
           cat research/cybergothic/tablet_export_test/update_pair.part{0,1,2,3,4,5,6}.b64 | base64 -d > /tmp/fixture.tar.zst
-          echo '006efb659de2ae1c599541475ab1e5143c66d4f756550746feb68608d575c0ff  /tmp/fixture.tar.zst' | sha256sum -c -
+          echo 'c329056dc14c293444f958235afe568d6410931b0778d43dd6787090240b0e63  /tmp/fixture.tar.zst' | sha256sum -c -
           tar --zstd -xf /tmp/fixture.tar.zst -C /tmp
-          echo '7550a78010b8239c3e3b02bcc529540c5e294d6a60ed80aaec0fb83d54aeea74  /tmp/update-fixture-before.apk' | sha256sum -c -
-          echo '086aae175618e1e67394d231579719d2e4ebe5c20fb907c5c5ef70a56a5b196f  /tmp/update-fixture-after.apk' | sha256sum -c -
+          echo 'ff6bf25ea99e94c047e99771aaebbd06226cd82b3ac7a62af394f0451748eb6d  /tmp/triple-before.apk' | sha256sum -c -
+          echo 'e293df5248f5119f6e966be67270bd62f0bc563e2e07723f0436045b46d54a55  /tmp/triple-after.apk' | sha256sum -c -
+          echo 'f1e0c8751c7e02ee5801abe53100ea5360aa5490b4791fa454089a50ad3847ed  /tmp/triple-rollback.apk' | sha256sum -c -
       - name: Enable emulator acceleration when available
         run: |
           if [ -e /dev/kvm ]; then
