@@ -19,16 +19,16 @@ jobs:
           mkdir -p out report toolwork
           cd toolwork
           npm install --no-audit --no-fund pyodide@0.26.4
-          cp -a node_modules/pyodide ../out/pyodide
           node <<'NODE' | tee ../report/runtime.txt
           const {loadPyodide}=require("pyodide");
           (async()=>{
             const p=await loadPyodide({env:{PYTHONHASHSEED:"0"}});
             try { await p.loadPackage("lzma"); console.log("LZMA_PACKAGE_OK"); }
             catch(e) { console.log("LZMA_PACKAGE_FAILED",String(e)); }
-            console.log(p.runPython("import sys, platform; print('PYTHON',sys.version); print('HASH',sys.flags.hash_randomization); import concurrent.futures; print('FUTURES_OK'); import lzma; print('LZMA_OK')"));
+            console.log(p.runPython("import sys, platform; print('PYTHON',sys.version); print('HASH',sys.flags.hash_randomization); from concurrent.futures import ProcessPoolExecutor, as_completed; print('FUTURES_OK'); import lzma; print('LZMA_OK')"));
           })().catch(e=>{console.error(String(e));process.exitCode=1;});
           NODE
+          cp -a node_modules/pyodide ../out/pyodide
       - name: Include Android signing utilities
         if: always()
         shell: bash
