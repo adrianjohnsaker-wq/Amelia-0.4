@@ -1,0 +1,48 @@
+name: Block B2 prime
+
+on:
+  push:
+    branches: ["block-b2prime-20261210"]
+    paths:
+      - "experiments/block_b2p/SEALED_REGISTRATION_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: block-b2p
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-b2prime-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - name: Preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          REG_SHA="$(cat experiments/block_b2p/SEALED_REGISTRATION_SHA.txt)"
+          git cat-file -e "${REG_SHA}^{commit}"
+          git diff --quiet "$REG_SHA" HEAD -- experiments/block_b2p/REGISTRATION.md experiments/block_b2p/run.py experiments/block_b/run.py
+          test ! -e experiments/block_b2p/results/B2PRIME.json
+      - run: python experiments/block_b2p/run.py --out experiments/block_b2p/results
+      - run: cat experiments/block_b2p/results/REPORT.md
+      - name: Commit result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/block_b2p/results
+          git commit -m "Block B2 prime: archive result [skip ci]"
+          git push origin HEAD:block-b2prime-20261210
