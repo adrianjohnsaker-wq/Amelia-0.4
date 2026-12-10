@@ -1,0 +1,58 @@
+name: Phase 1 Amendment 1 (A4b)
+
+on:
+  push:
+    branches: ["phase1-gate1-replications-20261210"]
+    paths:
+      - "experiments/phase1/SEALED_AMENDMENT1_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase1b-a4b
+  cancel-in-progress: false
+
+jobs:
+  a4b:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-gate1-replications-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preflight sealed amendment
+        shell: bash
+        run: |
+          set -euo pipefail
+          AM_SHA="$(cat experiments/phase1/SEALED_AMENDMENT1_SHA.txt)"
+          git cat-file -e "${AM_SHA}^{commit}"
+          git diff --quiet "$AM_SHA" HEAD -- experiments/phase1/AMENDMENT_1.md experiments/phase1/a4b.py experiments/phase1/run.py
+          test "$(sha256sum FullNumogram.py | cut -d' ' -f1)" = "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8"
+          test "$(sha256sum experiments/p320/run.py | cut -d' ' -f1)" = "1a9fd4c751dfb0188149a6adf241a993ddad9bb70a0b97a7ebba1965fdf4cb26"
+          test ! -e experiments/phase1/results_a4b/A4b.json
+          python -m py_compile experiments/phase1/a4b.py
+      - run: pip install numpy scipy
+      - run: python experiments/phase1/a4b.py --out experiments/phase1/results_a4b
+      - run: cat experiments/phase1/results_a4b/REPORT.md
+      - name: Commit A4b result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/phase1/results_a4b/A4b.json experiments/phase1/results_a4b/REPORT.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Phase 1 Amendment 1: archive A4b result [skip ci]"
+            git push origin HEAD:phase1-gate1-replications-20261210
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-a4b
+          path: experiments/phase1/results_a4b/
+          retention-days: 90
