@@ -25,7 +25,7 @@ jobs:
             const p=await loadPyodide({env:{PYTHONHASHSEED:"0"}});
             try { await p.loadPackage("lzma"); console.log("LZMA_PACKAGE_OK"); }
             catch(e) { console.log("LZMA_PACKAGE_FAILED",String(e)); }
-            console.log(p.runPython("import sys, platform; print('PYTHON',sys.version); print('HASH',sys.flags.hash_randomization); from concurrent.futures import ProcessPoolExecutor, as_completed; print('FUTURES_OK'); import lzma; print('LZMA_OK')"));
+            console.log(p.runPython("import sys, platform; print('PYTHON',sys.version); print('HASH',sys.flags.hash_randomization); import concurrent.futures; concurrent.futures.ProcessPoolExecutor = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('Parallel execution disabled')); from concurrent.futures import ProcessPoolExecutor, as_completed; print('SERIAL_IMPORT_OK'); import lzma; print('LZMA_OK')"));
           })().catch(e=>{console.error(String(e));process.exitCode=1;});
           NODE
           cp -a node_modules/pyodide ../out/pyodide
