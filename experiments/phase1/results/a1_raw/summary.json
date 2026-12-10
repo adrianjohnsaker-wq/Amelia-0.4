@@ -1,0 +1,828 @@
+{
+  "canonical_efficacy": {
+    "canonical_score": 0.6014747709810875,
+    "held": false,
+    "rank_p": 1.0,
+    "rewire_scores": [
+      0.9287317154255319,
+      0.89506224143026,
+      0.9026531102245863,
+      0.9281776374113475,
+      0.8957640735815603,
+      0.9169714095744681,
+      0.8328023419030733,
+      0.8733700871749409,
+      0.8851119237588653,
+      0.8203355865839244,
+      0.8801760121158393,
+      0.9362764110520094,
+      0.8532755245271868,
+      0.9082770020685579,
+      0.9001505245271868,
+      0.8802868277186762,
+      0.7450410017730497,
+      0.9308556811465721,
+      0.8451906028368794,
+      0.9261552526595744,
+      0.9336722443853428,
+      0.9047216681442081,
+      0.9280114140070922,
+      0.8318003841607565
+    ]
+  },
+  "focal_geometry_means": {
+    "BLANK": {
+      "A": {
+        "edge_breadth": 23.510416666666668,
+        "motif_entropy": 4.920184959140218,
+        "non_echo_breadth": 103.9375,
+        "probe_divergence": 0.7102864583333334
+      },
+      "B": {
+        "edge_breadth": 22.229166666666668,
+        "motif_entropy": 4.459237345696755,
+        "non_echo_breadth": 101.82291666666667,
+        "probe_divergence": 0.6816594957729469
+      },
+      "all": {
+        "edge_breadth": 23.833333333333332,
+        "motif_entropy": 4.798681127412008,
+        "non_echo_breadth": 133.47916666666666,
+        "probe_divergence": 0.7006258772901891
+      }
+    },
+    "DONOR_PFM": {
+      "A": {
+        "edge_breadth": 22.958333333333332,
+        "motif_entropy": 4.62126604471018,
+        "non_echo_breadth": 94.61458333333333,
+        "probe_divergence": 0.6890816066576088
+      },
+      "B": {
+        "edge_breadth": 21.583333333333332,
+        "motif_entropy": 4.1837889206972285,
+        "non_echo_breadth": 92.11458333333333,
+        "probe_divergence": 0.6524286684782609
+      },
+      "all": {
+        "edge_breadth": 23.583333333333332,
+        "motif_entropy": 4.4978512259860945,
+        "non_echo_breadth": 120.95833333333333,
+        "probe_divergence": 0.6758903341090426
+      }
+    },
+    "FRESH": {
+      "A": {
+        "edge_breadth": 22.09375,
+        "motif_entropy": 4.5702801753771185,
+        "non_echo_breadth": 81.91666666666667,
+        "probe_divergence": 0.6584496244716184
+      },
+      "B": {
+        "edge_breadth": 21.5,
+        "motif_entropy": 4.768972425015284,
+        "non_echo_breadth": 93.0,
+        "probe_divergence": 0.6329009567481884
+      },
+      "all": {
+        "edge_breadth": 22.677083333333332,
+        "motif_entropy": 4.751245602943007,
+        "non_echo_breadth": 112.79166666666667,
+        "probe_divergence": 0.6439624542885638
+      }
+    },
+    "FULL_OWN": {
+      "A": {
+        "edge_breadth": 23.135416666666668,
+        "motif_entropy": 4.654496809547627,
+        "non_echo_breadth": 96.01041666666667,
+        "probe_divergence": 0.693972675120773
+      },
+      "B": {
+        "edge_breadth": 21.677083333333332,
+        "motif_entropy": 4.216456604654374,
+        "non_echo_breadth": 92.86458333333333,
+        "probe_divergence": 0.6579353959088164
+      },
+      "all": {
+        "edge_breadth": 23.635416666666668,
+        "motif_entropy": 4.529546860726044,
+        "non_echo_breadth": 121.73958333333333,
+        "probe_divergence": 0.6808981027445331
+      }
+    },
+    "STATIC_CANONICAL": {
+      "A": {
+        "edge_breadth": 18.666666666666668,
+        "motif_entropy": 4.116014744943573,
+        "non_echo_breadth": 68.30208333333333,
+        "probe_divergence": 0.7046063556763285
+      },
+      "B": {
+        "edge_breadth": 19.072916666666668,
+        "motif_entropy": 3.954166188230704,
+        "non_echo_breadth": 69.69791666666667,
+        "probe_divergence": 0.6701931423611112
+      },
+      "all": {
+        "edge_breadth": 20.0625,
+        "motif_entropy": 4.114248409358753,
+        "non_echo_breadth": 88.91666666666667,
+        "probe_divergence": 0.6912192486702129
+      }
+    }
+  },
+  "gain_loss_vs_blank": {
+    "DONOR_PFM": {
+      "mean_gain": 4.208333333333333,
+      "mean_loss": 16.729166666666668
+    },
+    "FRESH": {
+      "mean_gain": 26.458333333333332,
+      "mean_loss": 47.145833333333336
+    },
+    "FULL_OWN": {
+      "mean_gain": 2.1354166666666665,
+      "mean_loss": 13.875
+    },
+    "STATIC_CANONICAL": {
+      "mean_gain": 13.53125,
+      "mean_loss": 58.09375
+    }
+  },
+  "interpretation": "Development reconfigured the accessible transition geometry under independent probes. Mature donor PFM reproduced the geometry relationship across both probe halves. The canonical Numogram did not uniquely exceed all degree-preserving rewires on the registered addressability score.",
+  "pfm_transfer": {
+    "A": {
+      "mean_advantage": 0.23450980277421044,
+      "p_upper": 1.999960000799984e-05
+    },
+    "B": {
+      "mean_advantage": 0.2796269124314567,
+      "p_upper": 1.999960000799984e-05
+    },
+    "held": true
+  },
+  "primary_geometry": {
+    "half_directions": {
+      "edge_breadth": {
+        "A": -0.375,
+        "B": -0.5520833333333334
+      },
+      "motif_entropy": {
+        "A": -0.26568814959259063,
+        "B": -0.2427807410423808
+      },
+      "non_echo_breadth": {
+        "A": -7.927083333333333,
+        "B": -8.958333333333334
+      },
+      "probe_divergence": {
+        "A": -0.01631378321256043,
+        "B": -0.023724099864130453
+      }
+    },
+    "held": true,
+    "multivariate": {
+      "T": 0.7142665696265813,
+      "components": {
+        "edge_breadth": {
+          "holm_p": 0.0018599628007439852,
+          "mean_difference": -0.19791666666666666,
+          "p_two_sided": 0.0018599628007439852
+        },
+        "motif_entropy": {
+          "holm_p": 7.999840003199936e-05,
+          "mean_difference": -0.26913426668596374,
+          "p_two_sided": 1.999960000799984e-05
+        },
+        "non_echo_breadth": {
+          "holm_p": 7.999840003199936e-05,
+          "mean_difference": -11.739583333333334,
+          "p_two_sided": 1.999960000799984e-05
+        },
+        "probe_divergence": {
+          "holm_p": 7.999840003199936e-05,
+          "mean_difference": -0.019727774545655982,
+          "p_two_sided": 1.999960000799984e-05
+        }
+      },
+      "p": 1.999960000799984e-05
+    },
+    "surviving_components": [
+      "non_echo_breadth",
+      "motif_entropy",
+      "edge_breadth",
+      "probe_divergence"
+    ]
+  },
+  "provenance": {
+    "amendment_sha256": "d0045bc6c6ac6b1c5757b6782abb5bf61153a9050b430d1aa1e40fb509d83d09",
+    "engine_sha256": "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6",
+    "raw_responses_sha256": "843d9fa58966987b2c4ea580cb905a48d7f13d1c7d3cdad4dace87c9ac6fe58f",
+    "registration_sha256": "776f0a98a1b83102389eccd57eba8eb6107cd9055b353e26e2392dc854c7a206",
+    "runner_sha256": "1a9fd4c751dfb0188149a6adf241a993ddad9bb70a0b97a7ebba1965fdf4cb26"
+  },
+  "rewired_controls": [
+    {
+      "addressability_score": 0.9287317154255319,
+      "controller": 0,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.28125,
+          "motif_entropy": 6.483225150495493,
+          "non_echo_breadth": 153.67708333333334,
+          "probe_divergence": 0.6821595712560387
+        },
+        "B": {
+          "edge_breadth": 28.395833333333332,
+          "motif_entropy": 6.229013801593534,
+          "non_echo_breadth": 146.22916666666666,
+          "probe_divergence": 0.6358848977204107
+        },
+        "all": {
+          "edge_breadth": 28.927083333333332,
+          "motif_entropy": 6.459565568310906,
+          "non_echo_breadth": 186.13541666666666,
+          "probe_divergence": 0.6574447307180851
+        }
+      },
+      "seed": 3916000
+    },
+    {
+      "addressability_score": 0.89506224143026,
+      "controller": 1,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 27.666666666666668,
+          "motif_entropy": 6.137969476251066,
+          "non_echo_breadth": 139.60416666666666,
+          "probe_divergence": 0.7030389020984299
+        },
+        "B": {
+          "edge_breadth": 26.479166666666668,
+          "motif_entropy": 6.188395546449042,
+          "non_echo_breadth": 139.0,
+          "probe_divergence": 0.6608662628321256
+        },
+        "all": {
+          "edge_breadth": 27.802083333333332,
+          "motif_entropy": 6.2759877337526975,
+          "non_echo_breadth": 174.32291666666666,
+          "probe_divergence": 0.6872249810690012
+        }
+      },
+      "seed": 3916001
+    },
+    {
+      "addressability_score": 0.9026531102245863,
+      "controller": 2,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 29.0,
+          "motif_entropy": 6.536458271683632,
+          "non_echo_breadth": 149.60416666666666,
+          "probe_divergence": 0.7657582748339371
+        },
+        "B": {
+          "edge_breadth": 28.885416666666668,
+          "motif_entropy": 6.471558530925484,
+          "non_echo_breadth": 152.1875,
+          "probe_divergence": 0.7448765851449276
+        },
+        "all": {
+          "edge_breadth": 29.0,
+          "motif_entropy": 6.600511153787034,
+          "non_echo_breadth": 181.47916666666666,
+          "probe_divergence": 0.758630630817819
+        }
+      },
+      "seed": 3916002
+    },
+    {
+      "addressability_score": 0.9281776374113475,
+      "controller": 3,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.354166666666668,
+          "motif_entropy": 6.453343545324259,
+          "non_echo_breadth": 154.47916666666666,
+          "probe_divergence": 0.7387860431763285
+        },
+        "B": {
+          "edge_breadth": 27.28125,
+          "motif_entropy": 6.409671658303442,
+          "non_echo_breadth": 147.34375,
+          "probe_divergence": 0.7337510850694444
+        },
+        "all": {
+          "edge_breadth": 28.416666666666668,
+          "motif_entropy": 6.545601208547409,
+          "non_echo_breadth": 184.25,
+          "probe_divergence": 0.7353752262485224
+        }
+      },
+      "seed": 3916003
+    },
+    {
+      "addressability_score": 0.8957640735815603,
+      "controller": 4,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.583333333333332,
+          "motif_entropy": 5.894443963336477,
+          "non_echo_breadth": 132.1875,
+          "probe_divergence": 0.6502396588164251
+        },
+        "B": {
+          "edge_breadth": 24.947916666666668,
+          "motif_entropy": 5.745997930358886,
+          "non_echo_breadth": 114.875,
+          "probe_divergence": 0.6215537250905797
+        },
+        "all": {
+          "edge_breadth": 28.78125,
+          "motif_entropy": 5.936198538289646,
+          "non_echo_breadth": 162.92708333333334,
+          "probe_divergence": 0.6340083850472814
+        }
+      },
+      "seed": 3916004
+    },
+    {
+      "addressability_score": 0.9169714095744681,
+      "controller": 5,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 24.333333333333332,
+          "motif_entropy": 6.204210676163971,
+          "non_echo_breadth": 129.46875,
+          "probe_divergence": 0.6869279796950484
+        },
+        "B": {
+          "edge_breadth": 25.166666666666668,
+          "motif_entropy": 6.071489084728094,
+          "non_echo_breadth": 128.17708333333334,
+          "probe_divergence": 0.6673318614130435
+        },
+        "all": {
+          "edge_breadth": 26.916666666666668,
+          "motif_entropy": 6.234321291047856,
+          "non_echo_breadth": 154.17708333333334,
+          "probe_divergence": 0.6753957040484634
+        }
+      },
+      "seed": 3916005
+    },
+    {
+      "addressability_score": 0.8328023419030733,
+      "controller": 6,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 26.6875,
+          "motif_entropy": 4.820435817063707,
+          "non_echo_breadth": 101.57291666666667,
+          "probe_divergence": 0.7203540157004831
+        },
+        "B": {
+          "edge_breadth": 26.760416666666668,
+          "motif_entropy": 4.874415605745491,
+          "non_echo_breadth": 106.75,
+          "probe_divergence": 0.7043539590881642
+        },
+        "all": {
+          "edge_breadth": 27.895833333333332,
+          "motif_entropy": 4.929474576539055,
+          "non_echo_breadth": 135.48958333333334,
+          "probe_divergence": 0.709499782986111
+        }
+      },
+      "seed": 3916006
+    },
+    {
+      "addressability_score": 0.8733700871749409,
+      "controller": 7,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 27.927083333333332,
+          "motif_entropy": 5.604315953848966,
+          "non_echo_breadth": 108.26041666666667,
+          "probe_divergence": 0.7131607129378018
+        },
+        "B": {
+          "edge_breadth": 26.614583333333332,
+          "motif_entropy": 5.631855328772351,
+          "non_echo_breadth": 110.90625,
+          "probe_divergence": 0.7101696954257246
+        },
+        "all": {
+          "edge_breadth": 28.645833333333332,
+          "motif_entropy": 5.712610778289218,
+          "non_echo_breadth": 140.48958333333334,
+          "probe_divergence": 0.7052723408872636
+        }
+      },
+      "seed": 3916007
+    },
+    {
+      "addressability_score": 0.8851119237588653,
+      "controller": 8,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.125,
+          "motif_entropy": 6.533277048847845,
+          "non_echo_breadth": 158.97916666666666,
+          "probe_divergence": 0.7213942670591788
+        },
+        "B": {
+          "edge_breadth": 27.28125,
+          "motif_entropy": 6.223628934043511,
+          "non_echo_breadth": 140.66666666666666,
+          "probe_divergence": 0.6698015738224637
+        },
+        "all": {
+          "edge_breadth": 28.21875,
+          "motif_entropy": 6.493547109283736,
+          "non_echo_breadth": 183.16666666666666,
+          "probe_divergence": 0.6942519600509751
+        }
+      },
+      "seed": 3916008
+    },
+    {
+      "addressability_score": 0.8203355865839244,
+      "controller": 9,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 25.947916666666668,
+          "motif_entropy": 5.21899570688459,
+          "non_echo_breadth": 115.09375,
+          "probe_divergence": 0.6326485601600241
+        },
+        "B": {
+          "edge_breadth": 27.84375,
+          "motif_entropy": 5.3963606564884286,
+          "non_echo_breadth": 132.71875,
+          "probe_divergence": 0.6634350467995169
+        },
+        "all": {
+          "edge_breadth": 28.770833333333332,
+          "motif_entropy": 5.410062357173248,
+          "non_echo_breadth": 159.5,
+          "probe_divergence": 0.6520061087101063
+        }
+      },
+      "seed": 3916009
+    },
+    {
+      "addressability_score": 0.8801760121158393,
+      "controller": 10,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 25.302083333333332,
+          "motif_entropy": 5.840651225582016,
+          "non_echo_breadth": 129.5,
+          "probe_divergence": 0.7033950879378019
+        },
+        "B": {
+          "edge_breadth": 25.833333333333332,
+          "motif_entropy": 5.819517408759444,
+          "non_echo_breadth": 130.03125,
+          "probe_divergence": 0.6859832616243962
+        },
+        "all": {
+          "edge_breadth": 27.166666666666668,
+          "motif_entropy": 5.9368531162915055,
+          "non_echo_breadth": 159.98958333333334,
+          "probe_divergence": 0.6910345559988179
+        }
+      },
+      "seed": 3916010
+    },
+    {
+      "addressability_score": 0.9362764110520094,
+      "controller": 11,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.020833333333332,
+          "motif_entropy": 5.743112296102538,
+          "non_echo_breadth": 118.52083333333333,
+          "probe_divergence": 0.6172028325030193
+        },
+        "B": {
+          "edge_breadth": 27.229166666666668,
+          "motif_entropy": 5.850783727304939,
+          "non_echo_breadth": 130.25,
+          "probe_divergence": 0.6147248641304348
+        },
+        "all": {
+          "edge_breadth": 28.416666666666668,
+          "motif_entropy": 5.882188868900531,
+          "non_echo_breadth": 156.6875,
+          "probe_divergence": 0.6148932707225178
+        }
+      },
+      "seed": 3916011
+    },
+    {
+      "addressability_score": 0.8532755245271868,
+      "controller": 12,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 26.583333333333332,
+          "motif_entropy": 5.940973877396549,
+          "non_echo_breadth": 127.38541666666667,
+          "probe_divergence": 0.5816597316576086
+        },
+        "B": {
+          "edge_breadth": 23.447916666666668,
+          "motif_entropy": 5.873478386775133,
+          "non_echo_breadth": 117.59375,
+          "probe_divergence": 0.5738484110809179
+        },
+        "all": {
+          "edge_breadth": 27.53125,
+          "motif_entropy": 6.006431095065101,
+          "non_echo_breadth": 155.61458333333334,
+          "probe_divergence": 0.5749505947104019
+        }
+      },
+      "seed": 3916012
+    },
+    {
+      "addressability_score": 0.9082770020685579,
+      "controller": 13,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 29.0,
+          "motif_entropy": 6.375757666398442,
+          "non_echo_breadth": 156.5625,
+          "probe_divergence": 0.7592289873943237
+        },
+        "B": {
+          "edge_breadth": 28.447916666666668,
+          "motif_entropy": 6.289638439075672,
+          "non_echo_breadth": 144.1875,
+          "probe_divergence": 0.7095622924214976
+        },
+        "all": {
+          "edge_breadth": 29.0,
+          "motif_entropy": 6.450601963492498,
+          "non_echo_breadth": 187.09375,
+          "probe_divergence": 0.7352369953272755
+        }
+      },
+      "seed": 3916013
+    },
+    {
+      "addressability_score": 0.9001505245271868,
+      "controller": 14,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.21875,
+          "motif_entropy": 6.214127664375154,
+          "non_echo_breadth": 140.22916666666666,
+          "probe_divergence": 0.7600250981280193
+        },
+        "B": {
+          "edge_breadth": 28.166666666666668,
+          "motif_entropy": 6.231771221839176,
+          "non_echo_breadth": 146.36458333333334,
+          "probe_divergence": 0.7529650701992753
+        },
+        "all": {
+          "edge_breadth": 28.885416666666668,
+          "motif_entropy": 6.320828608059045,
+          "non_echo_breadth": 178.64583333333334,
+          "probe_divergence": 0.7531998005319148
+        }
+      },
+      "seed": 3916014
+    },
+    {
+      "addressability_score": 0.8802868277186762,
+      "controller": 15,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 26.833333333333332,
+          "motif_entropy": 6.07651776847533,
+          "non_echo_breadth": 140.44791666666666,
+          "probe_divergence": 0.5954059103260869
+        },
+        "B": {
+          "edge_breadth": 26.03125,
+          "motif_entropy": 6.2812887502216705,
+          "non_echo_breadth": 148.59375,
+          "probe_divergence": 0.6250153325030193
+        },
+        "all": {
+          "edge_breadth": 27.416666666666668,
+          "motif_entropy": 6.309337098148347,
+          "non_echo_breadth": 182.51041666666666,
+          "probe_divergence": 0.6106995927526595
+        }
+      },
+      "seed": 3916015
+    },
+    {
+      "addressability_score": 0.7450410017730497,
+      "controller": 16,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.729166666666668,
+          "motif_entropy": 5.566868247666135,
+          "non_echo_breadth": 119.92708333333333,
+          "probe_divergence": 0.7201346429649759
+        },
+        "B": {
+          "edge_breadth": 27.21875,
+          "motif_entropy": 5.444947499711946,
+          "non_echo_breadth": 107.86458333333333,
+          "probe_divergence": 0.7168216428894928
+        },
+        "all": {
+          "edge_breadth": 28.979166666666668,
+          "motif_entropy": 5.587881223126799,
+          "non_echo_breadth": 143.04166666666666,
+          "probe_divergence": 0.7147863221224882
+        }
+      },
+      "seed": 3916016
+    },
+    {
+      "addressability_score": 0.9308556811465721,
+      "controller": 17,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 27.770833333333332,
+          "motif_entropy": 6.549528072830203,
+          "non_echo_breadth": 156.83333333333334,
+          "probe_divergence": 0.6931364639945652
+        },
+        "B": {
+          "edge_breadth": 26.927083333333332,
+          "motif_entropy": 6.549944986335761,
+          "non_echo_breadth": 147.14583333333334,
+          "probe_divergence": 0.694085899758454
+        },
+        "all": {
+          "edge_breadth": 28.1875,
+          "motif_entropy": 6.670439334861694,
+          "non_echo_breadth": 186.86458333333334,
+          "probe_divergence": 0.6910111808325945
+        }
+      },
+      "seed": 3916017
+    },
+    {
+      "addressability_score": 0.8451906028368794,
+      "controller": 18,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.291666666666668,
+          "motif_entropy": 6.10872109989479,
+          "non_echo_breadth": 131.58333333333334,
+          "probe_divergence": 0.7094809122131642
+        },
+        "B": {
+          "edge_breadth": 27.010416666666668,
+          "motif_entropy": 6.025528418665769,
+          "non_echo_breadth": 133.98958333333334,
+          "probe_divergence": 0.7010963919082126
+        },
+        "all": {
+          "edge_breadth": 28.666666666666668,
+          "motif_entropy": 6.183893130158469,
+          "non_echo_breadth": 163.16666666666666,
+          "probe_divergence": 0.7029887891548464
+        }
+      },
+      "seed": 3916018
+    },
+    {
+      "addressability_score": 0.9261552526595744,
+      "controller": 19,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 25.895833333333332,
+          "motif_entropy": 6.673087756392329,
+          "non_echo_breadth": 153.48958333333334,
+          "probe_divergence": 0.7187865621225846
+        },
+        "B": {
+          "edge_breadth": 26.666666666666668,
+          "motif_entropy": 6.629494853966445,
+          "non_echo_breadth": 152.0625,
+          "probe_divergence": 0.7335989394625604
+        },
+        "all": {
+          "edge_breadth": 27.802083333333332,
+          "motif_entropy": 6.76180044973865,
+          "non_echo_breadth": 185.90625,
+          "probe_divergence": 0.7291152990174351
+        }
+      },
+      "seed": 3916019
+    },
+    {
+      "addressability_score": 0.9336722443853428,
+      "controller": 20,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.989583333333332,
+          "motif_entropy": 6.388917090669131,
+          "non_echo_breadth": 146.33333333333334,
+          "probe_divergence": 0.697417770606884
+        },
+        "B": {
+          "edge_breadth": 27.3125,
+          "motif_entropy": 6.355056741929975,
+          "non_echo_breadth": 144.16666666666666,
+          "probe_divergence": 0.7018075841636473
+        },
+        "all": {
+          "edge_breadth": 29.0,
+          "motif_entropy": 6.479434991565633,
+          "non_echo_breadth": 177.85416666666666,
+          "probe_divergence": 0.6973790378435284
+        }
+      },
+      "seed": 3916020
+    },
+    {
+      "addressability_score": 0.9047216681442081,
+      "controller": 21,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.625,
+          "motif_entropy": 6.695436069771128,
+          "non_echo_breadth": 161.98958333333334,
+          "probe_divergence": 0.7496048931914252
+        },
+        "B": {
+          "edge_breadth": 27.59375,
+          "motif_entropy": 6.738437813607531,
+          "non_echo_breadth": 161.10416666666666,
+          "probe_divergence": 0.7531915194746377
+        },
+        "all": {
+          "edge_breadth": 28.927083333333332,
+          "motif_entropy": 6.8224965827288235,
+          "non_echo_breadth": 191.66666666666666,
+          "probe_divergence": 0.7480532238105791
+        }
+      },
+      "seed": 3916021
+    },
+    {
+      "addressability_score": 0.9280114140070922,
+      "controller": 22,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 28.489583333333332,
+          "motif_entropy": 6.336291130442312,
+          "non_echo_breadth": 152.61458333333334,
+          "probe_divergence": 0.7160007642663042
+        },
+        "B": {
+          "edge_breadth": 28.0,
+          "motif_entropy": 6.434134205107829,
+          "non_echo_breadth": 149.17708333333334,
+          "probe_divergence": 0.7081446256038647
+        },
+        "all": {
+          "edge_breadth": 28.979166666666668,
+          "motif_entropy": 6.487001470333195,
+          "non_echo_breadth": 185.65625,
+          "probe_divergence": 0.7135872626699172
+        }
+      },
+      "seed": 3916022
+    },
+    {
+      "addressability_score": 0.8318003841607565,
+      "controller": 23,
+      "geometry_means": {
+        "A": {
+          "edge_breadth": 27.59375,
+          "motif_entropy": 6.0456726912097425,
+          "non_echo_breadth": 128.23958333333334,
+          "probe_divergence": 0.6318701407759663
+        },
+        "B": {
+          "edge_breadth": 28.770833333333332,
+          "motif_entropy": 6.2621202610500415,
+          "non_echo_breadth": 143.77083333333334,
+          "probe_divergence": 0.6802972618508454
+        },
+        "all": {
+          "edge_breadth": 29.0,
+          "motif_entropy": 6.25313027492838,
+          "non_echo_breadth": 168.5,
+          "probe_divergence": 0.6574903267213358
+        }
+      },
+      "seed": 3916023
+    }
+  ],
+  "schema": "amelia-p320-accessibility-geometry-v1"
+}

@@ -1,0 +1,25 @@
+{
+  "decision": {
+    "eligible_lineages": 149,
+    "matched_lineages": 149,
+    "passage_beyond_entry_reported": true,
+    "pfm_advantage": 0.793876264724086,
+    "pfm_carriage": true,
+    "portable_transformation": true,
+    "tensor_advantage": 0.0,
+    "tensor_carriage_reported": false,
+    "topology_only_valid": true,
+    "verdict": "PASS",
+    "warp_vs_baseline_p": 1.999960000799984e-05,
+    "warp_vs_nonwarp_p": 1.999960000799984e-05
+  },
+  "science_digest": "c56250e782f8c5df2fbc545aca459dc09763ce1c9fb8312a7010ecb1e728a49e",
+  "seeds": {
+    "PERM_BASE": 3927000,
+    "PROBE_BASE": 3925000,
+    "SEED_BASE": 3920000
+  },
+  "smoke": false,
+  "summary_sha256": "a09d732da90ca8f5547783ed01c53f68bdbd9e1bb5ac1a5289b4369d37f6656b",
+  "test": "A2"
+}

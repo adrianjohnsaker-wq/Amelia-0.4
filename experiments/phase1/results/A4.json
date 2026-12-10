@@ -1,0 +1,61 @@
+{
+  "calibration": {
+    "draws": 999,
+    "fpr_conjunction": 0.013333333333333334,
+    "fpr_p_le_0.01": 0.013333333333333334,
+    "null_reps": 300,
+    "pass": false,
+    "power_conjunction_at_0.3sd": 0.52,
+    "power_reps": 100
+  },
+  "frozen_hashes": {
+    "FullNumogram.py": {
+      "actual": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8",
+      "expected": "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8",
+      "ok": true
+    },
+    "experiments/p316/DynamicNumogram.py": {
+      "actual": "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6",
+      "expected": "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6",
+      "ok": true
+    },
+    "experiments/p317/run.py": {
+      "actual": "1a8fd1961b897ec970c7d6987bd9f3502c82221f13bace683563e4dafdb820c3",
+      "expected": "1a8fd1961b897ec970c7d6987bd9f3502c82221f13bace683563e4dafdb820c3",
+      "ok": true
+    },
+    "experiments/p320/run.py": {
+      "actual": "1a9fd4c751dfb0188149a6adf241a993ddad9bb70a0b97a7ebba1965fdf4cb26",
+      "expected": "1a9fd4c751dfb0188149a6adf241a993ddad9bb70a0b97a7ebba1965fdf4cb26",
+      "ok": true
+    },
+    "experiments/warp_t1/run.py": {
+      "actual": "e4d72c8405a021dfac175db377be95957292c7d403364956d87ab4d5f65c3819",
+      "expected": "e4d72c8405a021dfac175db377be95957292c7d403364956d87ab4d5f65c3819",
+      "ok": true
+    },
+    "experiments/warp_t2/run.py": {
+      "actual": "39603c770f1435dbc305a43206596066ad2e15927af507eb2db5af1061b50afd",
+      "expected": "39603c770f1435dbc305a43206596066ad2e15927af507eb2db5af1061b50afd",
+      "ok": true
+    }
+  },
+  "frozen_hashes_ok": true,
+  "python": "3.12.16",
+  "replay": {
+    "p320": {
+      "committed_digest": "8552eac4c1710c75039da76c9d4df7f3d21054b49f69184040a6b4935e3f8c36",
+      "identical": true,
+      "replay_digest": "8552eac4c1710c75039da76c9d4df7f3d21054b49f69184040a6b4935e3f8c36"
+    },
+    "warp_t2": {
+      "committed_digest": "214935066406c2b64852e40b9d35c6953011e54ac4a036aa159f2b6448ac0795",
+      "identical": true,
+      "replay_digest": "214935066406c2b64852e40b9d35c6953011e54ac4a036aa159f2b6448ac0795"
+    }
+  },
+  "replay_ok": true,
+  "smoke": false,
+  "test": "A4",
+  "verdict": "FAIL"
+}

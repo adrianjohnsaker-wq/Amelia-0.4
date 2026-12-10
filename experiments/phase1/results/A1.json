@@ -1,0 +1,36 @@
+{
+  "decision": {
+    "canonical_address_privilege_descriptive": false,
+    "canonical_rank_p": 1.0,
+    "canonical_score": 0.6014747709810875,
+    "developmental_geometry_reconfigured": true,
+    "mature_pfm_transfer": true,
+    "multivariate_p": 1.999960000799984e-05,
+    "surviving_components": [
+      "non_echo_breadth",
+      "motif_entropy",
+      "edge_breadth",
+      "probe_divergence"
+    ],
+    "transfer_A": {
+      "mean_advantage": 0.23450980277421044,
+      "p_upper": 1.999960000799984e-05
+    },
+    "transfer_B": {
+      "mean_advantage": 0.2796269124314567,
+      "p_upper": 1.999960000799984e-05
+    },
+    "verdict": "PASS"
+  },
+  "science_digest": "95492a90639d1b772497b01346b711a318123f0e81cc241127050c56b965523d",
+  "seeds": {
+    "DONOR_SEED": 3914000,
+    "LINEAGE_BASE": 3910000,
+    "PERM_BASE": 3917000,
+    "PROBE_BASE": 3915000,
+    "REWIRE_BASE": 3916000
+  },
+  "smoke": false,
+  "summary_sha256": "5005ad2f0c71513abefeefb0dc6113b5b3b00846877dcba25b15bb58c68758ed",
+  "test": "A1"
+}
