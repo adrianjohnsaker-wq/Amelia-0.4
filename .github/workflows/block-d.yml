@@ -1,0 +1,118 @@
+name: Block D communication
+
+on:
+  push:
+    branches: ["block-d-communication-20261210"]
+    paths:
+      - "experiments/block_d/SEALED_REGISTRATION_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: block-d
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-d-communication-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          REG_SHA="$(cat experiments/block_d/SEALED_REGISTRATION_SHA.txt)"
+          git cat-file -e "${REG_SHA}^{commit}"
+          git diff --quiet "$REG_SHA" HEAD -- experiments/block_d/REGISTRATION.md experiments/block_d/run.py
+          test ! -e experiments/block_d/results/BLOCKD.json
+          python - <<'PY'
+          import json
+          b=json.load(open("experiments/block_c/results/BLOCKC.json"))
+          print("block B result present", b)
+          PY
+          test "$(sha256sum FullNumogram.py | cut -d' ' -f1)" = "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8"
+          test "$(sha256sum experiments/p316/DynamicNumogram.py | cut -d' ' -f1)" = "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6"
+          test "$(sha256sum experiments/p317/run.py | cut -d' ' -f1)" = "1a8fd1961b897ec970c7d6987bd9f3502c82221f13bace683563e4dafdb820c3"
+          test "$(sha256sum experiments/warp_t1/run.py | cut -d' ' -f1)" = "e4d72c8405a021dfac175db377be95957292c7d403364956d87ab4d5f65c3819"
+          test "$(sha256sum experiments/warp_t2/run.py | cut -d' ' -f1)" = "39603c770f1435dbc305a43206596066ad2e15927af507eb2db5af1061b50afd"
+          python -m py_compile experiments/block_d/run.py
+
+  test:
+    needs: preflight
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: d2, args: "d2"}
+          - {name: can-0, args: "d1 --condition canonical --shard 0 --shards 8"}
+          - {name: can-1, args: "d1 --condition canonical --shard 1 --shards 8"}
+          - {name: can-2, args: "d1 --condition canonical --shard 2 --shards 8"}
+          - {name: can-3, args: "d1 --condition canonical --shard 3 --shards 8"}
+          - {name: can-4, args: "d1 --condition canonical --shard 4 --shards 8"}
+          - {name: can-5, args: "d1 --condition canonical --shard 5 --shards 8"}
+          - {name: can-6, args: "d1 --condition canonical --shard 6 --shards 8"}
+          - {name: can-7, args: "d1 --condition canonical --shard 7 --shards 8"}
+          - {name: mem-0, args: "d1 --condition memoryless --shard 0 --shards 4"}
+          - {name: mem-1, args: "d1 --condition memoryless --shard 1 --shards 4"}
+          - {name: mem-2, args: "d1 --condition memoryless --shard 2 --shards 4"}
+          - {name: mem-3, args: "d1 --condition memoryless --shard 3 --shards 4"}
+          - {name: rew-0, args: "d1 --condition rewired --shard 0 --shards 4"}
+          - {name: rew-1, args: "d1 --condition rewired --shard 1 --shards 4"}
+          - {name: rew-2, args: "d1 --condition rewired --shard 2 --shards 4"}
+          - {name: rew-3, args: "d1 --condition rewired --shard 3 --shards 4"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-d-communication-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python experiments/block_d/run.py ${{ matrix.args }} --out experiments/block_d/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blockd-${{ matrix.name }}
+          path: experiments/block_d/results/
+          retention-days: 90
+
+  collect:
+    needs: test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-d-communication-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blockd-*
+          merge-multiple: true
+          path: experiments/block_d/results
+      - run: python experiments/block_d/run.py gate --out experiments/block_d/results
+      - run: cat experiments/block_d/results/REPORT.md
+      - name: Commit result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/block_d/results
+          if ! git diff --cached --quiet; then
+            git commit -m "Block D: archive result [skip ci]"
+            git push origin HEAD:block-d-communication-20261210
+          fi
