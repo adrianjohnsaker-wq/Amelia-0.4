@@ -1,0 +1,66 @@
+{
+  "alpha": 0.00625,
+  "features": {
+    "bias_mag": {
+      "adjusted_contrast_mean": 1.5209726081617624e-05,
+      "attenuation_ci95": [
+        0.1549402048035103,
+        0.2803149528915621
+      ],
+      "attenuation_point": 0.215728553862368,
+      "raw_contrast_mean": 1.9393446180556808e-05,
+      "uptake_slope_mean": 2.4260767065512696e-05,
+      "uptake_slope_p": 1.999960000799984e-05
+    },
+    "hysteresis": {
+      "adjusted_contrast_mean": 0.002659943412322601,
+      "attenuation_ci95": [
+        0.3425263155581492,
+        0.7688909206573057
+      ],
+      "attenuation_point": 0.47813602231094066,
+      "raw_contrast_mean": 0.005097005208333171,
+      "uptake_slope_mean": 0.012170842056088782,
+      "uptake_slope_p": 1.999960000799984e-05
+    },
+    "strain_hhi": {
+      "adjusted_contrast_mean": 2.1232168927500165e-05,
+      "attenuation_ci95": [
+        0.8189480929994644,
+        3.1018623319609624
+      ],
+      "attenuation_point": 1.2139665751321298,
+      "raw_contrast_mean": -9.923124167589613e-05,
+      "uptake_slope_mean": -0.00047924763867502446,
+      "uptake_slope_p": 1.999960000799984e-05
+    },
+    "strain_mass": {
+      "adjusted_contrast_mean": 0.0026433106185479154,
+      "attenuation_ci95": [
+        0.278422757814424,
+        0.45633691295696716
+      ],
+      "attenuation_point": 0.3511446862155242,
+      "raw_contrast_mean": 0.0040738059200450955,
+      "uptake_slope_mean": 0.0077776031903554034,
+      "uptake_slope_p": 1.999960000799984e-05
+    }
+  },
+  "meta": {
+    "b2p_runner_sha256": "99d3d387165c1a36867f6005f7311c4ee77a97019e888529944dfdd53eec0f86",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "registration_sha256": "dc583361adec2e2dd4260ce6fa322b9eb6180b98a26f05aae37ba9c2fc54ece3",
+    "runner_sha256": "837949c6b356c7d44f026070dda6bad493618458cbd8350f5756b779b39fb615",
+    "smoke": false
+  },
+  "n_lineages": 192,
+  "selfcheck_replay_identical": true,
+  "test": "B2doubleprime",
+  "tried": 248,
+  "uptake_valid_minus_scrambled": {
+    "mean": 0.22460937499999997,
+    "p_one_sided": 1.999960000799984e-05
+  },
+  "verdict": "PARTIALLY_MEDIATED"
+}
