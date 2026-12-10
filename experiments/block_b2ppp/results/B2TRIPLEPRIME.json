@@ -1,0 +1,84 @@
+{
+  "H2_effect_persists_under_full_uptake": true,
+  "H3_path_descriptors_close_the_effect": true,
+  "alpha": 0.005555555555555556,
+  "features": {
+    "bias_mag": {
+      "clamped_full_uptake_contrast": 5.5961371527776956e-05,
+      "clamped_over_real_ci95": [
+        0.8619846710981688,
+        3.5508697283205644
+      ],
+      "clamped_over_real_point": 2.181272204364717,
+      "clamped_p_one_sided": 0.0007199856002879943,
+      "closure_ci95": [
+        0.9850398209101718,
+        1.00864407300421
+      ],
+      "free_contrast_max_abs": 6.938893903907228e-17,
+      "path_adjusted_contrast": 7.223815235641353e-08,
+      "real_contrast": 2.5655381944444382e-05
+    },
+    "hysteresis": {
+      "clamped_full_uptake_contrast": 0.014076963975694258,
+      "clamped_over_real_ci95": [
+        1.4632430844461806,
+        2.5061493084244373
+      ],
+      "clamped_over_real_point": 1.9629406593606493,
+      "clamped_p_one_sided": 1.999960000799984e-05,
+      "closure_ci95": [
+        1.0479218165876056,
+        1.1245816657406433
+      ],
+      "free_contrast_max_abs": 1.1102230246251565e-15,
+      "path_adjusted_contrast": -0.0006191432689072808,
+      "real_contrast": 0.007171365017360879
+    },
+    "strain_hhi": {
+      "clamped_full_uptake_contrast": 0.0004909288765278272,
+      "clamped_over_real_ci95": [
+        -11.082204996344082,
+        0.21430791651470646
+      ],
+      "clamped_over_real_point": -3.920942333272874,
+      "clamped_p_one_sided": 0.03615927681446371,
+      "closure_ci95": [
+        1.6613639491076744,
+        3.7909842590148495
+      ],
+      "free_contrast_max_abs": 2.220446049250313e-16,
+      "path_adjusted_contrast": 0.00014998659529819218,
+      "real_contrast": -0.00012520685967805115
+    },
+    "strain_mass": {
+      "clamped_full_uptake_contrast": 0.010153168991873634,
+      "clamped_over_real_ci95": [
+        1.4259934725546661,
+        2.5805255257076563
+      ],
+      "clamped_over_real_point": 1.9438815685810098,
+      "clamped_p_one_sided": 1.999960000799984e-05,
+      "closure_ci95": [
+        1.0087839734840838,
+        1.014462267336629
+      ],
+      "free_contrast_max_abs": 6.217248937900877e-15,
+      "path_adjusted_contrast": -5.9988035040894234e-05,
+      "real_contrast": 0.005223141757182883
+    }
+  },
+  "machinery_free_contrast_zero": true,
+  "meta": {
+    "b2p_runner_sha256": "99d3d387165c1a36867f6005f7311c4ee77a97019e888529944dfdd53eec0f86",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "registration_sha256": "6d62cec9e7ac37d01e82dc042274140178bcfb58e4a6b2ead6ce06eca7a518ea",
+    "runner_sha256": "200bdeb054f11e1fc71be516f8bcddf575689fdc6813ec466874ed93c2acefe6",
+    "smoke": false
+  },
+  "n_lineages": 192,
+  "test": "B2triplePrime",
+  "tried": 249,
+  "verdict": "UPTAKE_NOT_SOLE_PATH_CLOSED"
+}
