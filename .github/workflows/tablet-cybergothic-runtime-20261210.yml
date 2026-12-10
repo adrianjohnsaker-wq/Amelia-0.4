@@ -29,6 +29,19 @@ jobs:
           })().catch(e=>{console.error(String(e));process.exitCode=1;});
           NODE
           cp -a node_modules/pyodide ../out/pyodide
+      - name: Obtain matching headless Chromium for local UI testing
+        shell: bash
+        run: |
+          cd toolwork
+          npm install --no-audit --no-fund playwright@1.62.0
+          PLAYWRIGHT_BROWSERS_PATH="$(pwd)/browser-cache" npx playwright install chromium-headless-shell
+          mkdir -p ../browser-out
+          cp -a browser-cache/chromium_headless_shell-* ../browser-out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tablet-cybergothic-test-browser
+          path: browser-out/
+          retention-days: 3
       - name: Include Android signing utilities
         if: always()
         shell: bash
