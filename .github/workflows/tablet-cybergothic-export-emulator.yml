@@ -14,7 +14,7 @@ jobs:
       - name: Reconstruct the isolated test APK
         run: |
           cat research/cybergothic/tablet_export_test/test_apk.part{0,1,2,3,4,5,6}.b64 | base64 -d > /tmp/cybergothic-export-test.apk
-          echo 'fbe53f15e3387e7767c7b07fa89210429ed08850b6410c8cfa92a0b4a4ff8258  /tmp/cybergothic-export-test.apk' | sha256sum -c -
+          echo '8146cf3067cd44888323af055c6f8c1b5d360a6b4744b0e5d3bbb72e29dbd0aa  /tmp/cybergothic-export-test.apk' | sha256sum -c -
       - name: Enable emulator acceleration when available
         run: |
           if [ -e /dev/kvm ]; then
