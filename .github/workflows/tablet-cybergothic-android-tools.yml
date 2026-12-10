@@ -1,0 +1,30 @@
+name: Prepare isolated Android build tools
+on:
+  push:
+    branches: [research/tablet-cybergothic-runtime-20261210]
+    paths: [.github/workflows/tablet-cybergothic-android-tools.yml]
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtain verified Android bytecode tools
+        shell: bash
+        run: |
+          mkdir -p out
+          curl -fsSL https://github.com/baksmali/smali/releases/download/v3.0.10/baksmali-3.0.10-fat-release.jar -o out/baksmali.jar
+          curl -fsSL https://github.com/baksmali/smali/releases/download/v3.0.10/smali-3.0.10-fat-release.jar -o out/smali.jar
+          echo '37ae4a41a8886e15c20b8362fa4250f96bbdb55e1a608199ad8b5dff068b588f  out/baksmali.jar' | sha256sum -c -
+          echo '32fa0e88a6c397b3922201adf5f3e534fbaed5a663c71d0c558c3ddce0af844a  out/smali.jar' | sha256sum -c -
+          platform="$(find "$ANDROID_HOME/platforms" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          build="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          cp "$platform/android.jar" out/android.jar
+          cp "$build/lib/d8.jar" out/d8.jar
+          sha256sum out/* > out/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tablet-cybergothic-android-tools
+          path: out/
+          retention-days: 3
