@@ -1,0 +1,770 @@
+[
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.056; activation concentration (HHI) 0.113; hysteresis tension at window end 0.886; total strain at window end 5.589; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.056; activation concentration (HHI) 0.143; hysteresis tension at window end 0.640; total strain at window end 5.589; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.843; total strain at window end 3.517; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.517; share of steps in zones 3 and 6 1.000",
+  "record": "R080",
+  "trial": "T001"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.804; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.724; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.816; total strain at window end 3.409; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.147; hysteresis tension at window end 0.660; total strain at window end 3.409; share of steps in zones 3 and 6 1.000",
+  "record": "R002",
+  "trial": "T002"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.836; total strain at window end 3.396; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.150; hysteresis tension at window end 0.682; total strain at window end 3.396; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.778; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.726; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R115",
+  "trial": "T003"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.775; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.731; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.344; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.667; total strain at window end 3.344; share of steps in zones 3 and 6 1.000",
+  "record": "R089",
+  "trial": "T004"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.836; total strain at window end 3.410; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.686; total strain at window end 3.410; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.116; hysteresis tension at window end 0.815; total strain at window end 3.501; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.662; total strain at window end 3.501; share of steps in zones 3 and 6 1.000",
+  "record": "R040",
+  "trial": "T005"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.117; hysteresis tension at window end 0.794; total strain at window end 2.572; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.572; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.800; total strain at window end 2.512; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.152; hysteresis tension at window end 0.687; total strain at window end 2.512; share of steps in zones 3 and 6 1.000",
+  "record": "R123",
+  "trial": "T006"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.030; activation concentration (HHI) 0.118; hysteresis tension at window end 0.801; total strain at window end 2.368; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.030; activation concentration (HHI) 0.155; hysteresis tension at window end 0.727; total strain at window end 2.368; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.775; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.728; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R016",
+  "trial": "T007"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.782; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.719; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.810; total strain at window end 3.249; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.671; total strain at window end 3.249; share of steps in zones 3 and 6 1.000",
+  "record": "R066",
+  "trial": "T008"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.725; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.543; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.670; total strain at window end 3.543; share of steps in zones 3 and 6 1.000",
+  "record": "R027",
+  "trial": "T009"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.791; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.739; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.774; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.734; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R114",
+  "trial": "T010"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.488; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.151; hysteresis tension at window end 0.672; total strain at window end 3.488; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.834; total strain at window end 3.641; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.148; hysteresis tension at window end 0.688; total strain at window end 3.641; share of steps in zones 3 and 6 1.000",
+  "record": "R010",
+  "trial": "T011"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.812; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.157; hysteresis tension at window end 0.710; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.796; total strain at window end 2.599; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.691; total strain at window end 2.599; share of steps in zones 3 and 6 1.000",
+  "record": "R088",
+  "trial": "T012"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.116; hysteresis tension at window end 0.815; total strain at window end 3.501; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.662; total strain at window end 3.501; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.290; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.149; hysteresis tension at window end 0.667; total strain at window end 3.290; share of steps in zones 3 and 6 1.000",
+  "record": "R063",
+  "trial": "T013"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.811; total strain at window end 3.302; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.669; total strain at window end 3.302; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.836; total strain at window end 3.396; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.150; hysteresis tension at window end 0.682; total strain at window end 3.396; share of steps in zones 3 and 6 1.000",
+  "record": "R096",
+  "trial": "T014"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.804; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.724; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.819; total strain at window end 3.568; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.146; hysteresis tension at window end 0.655; total strain at window end 3.568; share of steps in zones 3 and 6 1.000",
+  "record": "R015",
+  "trial": "T015"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.820; total strain at window end 3.426; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.655; total strain at window end 3.426; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.834; total strain at window end 3.641; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.148; hysteresis tension at window end 0.688; total strain at window end 3.641; share of steps in zones 3 and 6 1.000",
+  "record": "R079",
+  "trial": "T016"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.794; total strain at window end 2.558; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.558; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.800; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R106",
+  "trial": "T017"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.725; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.811; total strain at window end 3.363; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.146; hysteresis tension at window end 0.669; total strain at window end 3.363; share of steps in zones 3 and 6 1.000",
+  "record": "R093",
+  "trial": "T018"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.048; activation concentration (HHI) 0.114; hysteresis tension at window end 0.846; total strain at window end 4.571; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.048; activation concentration (HHI) 0.144; hysteresis tension at window end 0.631; total strain at window end 4.571; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.799; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R094",
+  "trial": "T019"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.812; total strain at window end 3.375; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.668; total strain at window end 3.375; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.715; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R052",
+  "trial": "T020"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.065; activation concentration (HHI) 0.111; hysteresis tension at window end 0.894; total strain at window end 6.716; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.066; activation concentration (HHI) 0.135; hysteresis tension at window end 0.634; total strain at window end 6.784; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.054; activation concentration (HHI) 0.110; hysteresis tension at window end 0.876; total strain at window end 5.148; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.058; activation concentration (HHI) 0.145; hysteresis tension at window end 0.620; total strain at window end 5.559; share of steps in zones 3 and 6 1.000",
+  "record": "R075",
+  "trial": "T021"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.843; total strain at window end 3.517; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.517; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.780; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.722; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R095",
+  "trial": "T022"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.810; total strain at window end 3.249; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.671; total strain at window end 3.249; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.772; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.736; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R001",
+  "trial": "T023"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.046; activation concentration (HHI) 0.114; hysteresis tension at window end 0.833; total strain at window end 4.323; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.046; activation concentration (HHI) 0.144; hysteresis tension at window end 0.640; total strain at window end 4.323; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.812; total strain at window end 3.559; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.147; hysteresis tension at window end 0.667; total strain at window end 3.559; share of steps in zones 3 and 6 1.000",
+  "record": "R061",
+  "trial": "T024"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.117; hysteresis tension at window end 0.808; total strain at window end 2.590; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.151; hysteresis tension at window end 0.719; total strain at window end 2.590; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.189; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.665; total strain at window end 3.189; share of steps in zones 3 and 6 1.000",
+  "record": "R046",
+  "trial": "T025"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.051; activation concentration (HHI) 0.113; hysteresis tension at window end 0.848; total strain at window end 5.006; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.139; hysteresis tension at window end 0.630; total strain at window end 5.006; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.030; activation concentration (HHI) 0.118; hysteresis tension at window end 0.801; total strain at window end 2.368; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.030; activation concentration (HHI) 0.155; hysteresis tension at window end 0.727; total strain at window end 2.368; share of steps in zones 3 and 6 1.000",
+  "record": "R062",
+  "trial": "T026"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.839; total strain at window end 3.619; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.144; hysteresis tension at window end 0.682; total strain at window end 3.619; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.780; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.722; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R044",
+  "trial": "T027"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.775; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.731; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.815; total strain at window end 3.567; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.146; hysteresis tension at window end 0.663; total strain at window end 3.567; share of steps in zones 3 and 6 1.000",
+  "record": "R111",
+  "trial": "T028"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.543; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.670; total strain at window end 3.543; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.832; total strain at window end 3.229; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.691; total strain at window end 3.229; share of steps in zones 3 and 6 1.000",
+  "record": "R103",
+  "trial": "T029"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.116; hysteresis tension at window end 0.815; total strain at window end 3.501; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.662; total strain at window end 3.501; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.775; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.728; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R098",
+  "trial": "T030"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.849; total strain at window end 3.592; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.145; hysteresis tension at window end 0.670; total strain at window end 3.592; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.775; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.731; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R049",
+  "trial": "T031"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.810; total strain at window end 2.494; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.153; hysteresis tension at window end 0.716; total strain at window end 2.494; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.047; activation concentration (HHI) 0.109; hysteresis tension at window end 0.807; total strain at window end 4.252; share of steps in zones 3 and 6 0.000\nWindow 2 (steps 13-24): mean bias magnitude 0.049; activation concentration (HHI) 0.158; hysteresis tension at window end 0.950; total strain at window end 4.374; share of steps in zones 3 and 6 0.000",
+  "record": "R039",
+  "trial": "T032"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.788; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.744; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.050; activation concentration (HHI) 0.113; hysteresis tension at window end 0.877; total strain at window end 4.875; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.144; hysteresis tension at window end 0.647; total strain at window end 4.875; share of steps in zones 3 and 6 1.000",
+  "record": "R019",
+  "trial": "T033"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.802; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.724; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.816; total strain at window end 3.153; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.661; total strain at window end 3.153; share of steps in zones 3 and 6 1.000",
+  "record": "R105",
+  "trial": "T034"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.331; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.667; total strain at window end 3.331; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.316; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.145; hysteresis tension at window end 0.666; total strain at window end 3.316; share of steps in zones 3 and 6 1.000",
+  "record": "R056",
+  "trial": "T035"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.813; total strain at window end 3.368; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.149; hysteresis tension at window end 0.667; total strain at window end 3.368; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.820; total strain at window end 2.577; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.701; total strain at window end 2.577; share of steps in zones 3 and 6 1.000",
+  "record": "R117",
+  "trial": "T036"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.316; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.145; hysteresis tension at window end 0.666; total strain at window end 3.316; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.331; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.667; total strain at window end 3.331; share of steps in zones 3 and 6 1.000",
+  "record": "R051",
+  "trial": "T037"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.723; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.849; total strain at window end 3.592; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.145; hysteresis tension at window end 0.670; total strain at window end 3.592; share of steps in zones 3 and 6 1.000",
+  "record": "R092",
+  "trial": "T038"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.033; activation concentration (HHI) 0.118; hysteresis tension at window end 0.818; total strain at window end 2.650; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.033; activation concentration (HHI) 0.151; hysteresis tension at window end 0.704; total strain at window end 2.650; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.772; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.737; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R090",
+  "trial": "T039"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.820; total strain at window end 2.577; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.701; total strain at window end 2.577; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.807; total strain at window end 3.426; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.674; total strain at window end 3.426; share of steps in zones 3 and 6 1.000",
+  "record": "R034",
+  "trial": "T040"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.117; hysteresis tension at window end 0.808; total strain at window end 2.590; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.151; hysteresis tension at window end 0.719; total strain at window end 2.590; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.410; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.671; total strain at window end 3.410; share of steps in zones 3 and 6 1.000",
+  "record": "R047",
+  "trial": "T041"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.117; hysteresis tension at window end 0.794; total strain at window end 2.572; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.572; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.809; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.715; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R084",
+  "trial": "T042"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.059; activation concentration (HHI) 0.112; hysteresis tension at window end 0.892; total strain at window end 6.030; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.059; activation concentration (HHI) 0.142; hysteresis tension at window end 0.637; total strain at window end 6.030; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.715; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R020",
+  "trial": "T043"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.834; total strain at window end 3.641; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.148; hysteresis tension at window end 0.688; total strain at window end 3.641; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.041; activation concentration (HHI) 0.115; hysteresis tension at window end 0.814; total strain at window end 3.621; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.147; hysteresis tension at window end 0.665; total strain at window end 3.621; share of steps in zones 3 and 6 1.000",
+  "record": "R007",
+  "trial": "T044"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.811; total strain at window end 3.373; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.667; total strain at window end 3.373; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.823; total strain at window end 2.550; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.550; share of steps in zones 3 and 6 1.000",
+  "record": "R100",
+  "trial": "T045"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.056; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 5.660; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.060; activation concentration (HHI) 0.142; hysteresis tension at window end 0.633; total strain at window end 6.015; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.816; total strain at window end 3.153; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.661; total strain at window end 3.153; share of steps in zones 3 and 6 1.000",
+  "record": "R109",
+  "trial": "T046"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.780; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.719; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.806; total strain at window end 3.178; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.036; activation concentration (HHI) 0.152; hysteresis tension at window end 0.678; total strain at window end 3.178; share of steps in zones 3 and 6 1.000",
+  "record": "R048",
+  "trial": "T047"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.041; activation concentration (HHI) 0.115; hysteresis tension at window end 0.841; total strain at window end 3.706; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.041; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.706; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.054; activation concentration (HHI) 0.110; hysteresis tension at window end 0.876; total strain at window end 5.148; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.058; activation concentration (HHI) 0.145; hysteresis tension at window end 0.620; total strain at window end 5.559; share of steps in zones 3 and 6 1.000",
+  "record": "R116",
+  "trial": "T048"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.840; total strain at window end 3.603; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.149; hysteresis tension at window end 0.681; total strain at window end 3.603; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.814; total strain at window end 3.221; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.664; total strain at window end 3.221; share of steps in zones 3 and 6 1.000",
+  "record": "R009",
+  "trial": "T049"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.775; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.731; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.791; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.739; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R064",
+  "trial": "T050"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.799; total strain at window end 2.566; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.688; total strain at window end 2.566; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.843; total strain at window end 3.517; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.517; share of steps in zones 3 and 6 1.000",
+  "record": "R128",
+  "trial": "T051"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.050; activation concentration (HHI) 0.114; hysteresis tension at window end 0.875; total strain at window end 4.850; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.142; hysteresis tension at window end 0.647; total strain at window end 4.850; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.723; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R104",
+  "trial": "T052"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.817; total strain at window end 3.358; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.149; hysteresis tension at window end 0.660; total strain at window end 3.358; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.715; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R024",
+  "trial": "T053"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.814; total strain at window end 3.221; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.664; total strain at window end 3.221; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.803; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.721; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R017",
+  "trial": "T054"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.798; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.729; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.833; total strain at window end 3.330; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.690; total strain at window end 3.330; share of steps in zones 3 and 6 1.000",
+  "record": "R118",
+  "trial": "T055"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.118; hysteresis tension at window end 0.807; total strain at window end 2.428; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.154; hysteresis tension at window end 0.719; total strain at window end 2.428; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.772; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.159; hysteresis tension at window end 0.735; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R059",
+  "trial": "T056"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.798; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.730; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.725; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R045",
+  "trial": "T057"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.054; activation concentration (HHI) 0.109; hysteresis tension at window end 0.898; total strain at window end 5.307; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.058; activation concentration (HHI) 0.144; hysteresis tension at window end 0.633; total strain at window end 5.690; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.837; total strain at window end 3.490; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.145; hysteresis tension at window end 0.686; total strain at window end 3.490; share of steps in zones 3 and 6 1.000",
+  "record": "R029",
+  "trial": "T058"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.059; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 6.200; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.063; activation concentration (HHI) 0.139; hysteresis tension at window end 0.634; total strain at window end 6.490; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.840; total strain at window end 3.603; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.149; hysteresis tension at window end 0.681; total strain at window end 3.603; share of steps in zones 3 and 6 1.000",
+  "record": "R021",
+  "trial": "T059"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.843; total strain at window end 3.517; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.517; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.799; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R023",
+  "trial": "T060"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.344; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.667; total strain at window end 3.344; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.048; activation concentration (HHI) 0.110; hysteresis tension at window end 0.874; total strain at window end 4.429; share of steps in zones 3 and 6 0.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.156; hysteresis tension at window end 0.950; total strain at window end 4.556; share of steps in zones 3 and 6 0.000",
+  "record": "R082",
+  "trial": "T061"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.814; total strain at window end 3.221; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.664; total strain at window end 3.221; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.054; activation concentration (HHI) 0.110; hysteresis tension at window end 0.876; total strain at window end 5.148; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.058; activation concentration (HHI) 0.145; hysteresis tension at window end 0.620; total strain at window end 5.559; share of steps in zones 3 and 6 1.000",
+  "record": "R003",
+  "trial": "T062"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.543; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.670; total strain at window end 3.543; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.716; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R124",
+  "trial": "T063"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.814; total strain at window end 2.603; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.708; total strain at window end 2.603; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.115; hysteresis tension at window end 0.841; total strain at window end 3.390; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.679; total strain at window end 3.390; share of steps in zones 3 and 6 1.000",
+  "record": "R078",
+  "trial": "T064"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.796; total strain at window end 2.599; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.691; total strain at window end 2.599; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.839; total strain at window end 3.218; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.152; hysteresis tension at window end 0.681; total strain at window end 3.218; share of steps in zones 3 and 6 1.000",
+  "record": "R022",
+  "trial": "T065"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.543; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.670; total strain at window end 3.543; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.795; total strain at window end 2.585; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.695; total strain at window end 2.585; share of steps in zones 3 and 6 1.000",
+  "record": "R097",
+  "trial": "T066"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.059; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 6.200; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.063; activation concentration (HHI) 0.139; hysteresis tension at window end 0.634; total strain at window end 6.490; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.794; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.157; hysteresis tension at window end 0.693; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R012",
+  "trial": "T067"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.811; total strain at window end 3.373; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.667; total strain at window end 3.373; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.788; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.706; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R008",
+  "trial": "T068"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.056; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 5.660; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.060; activation concentration (HHI) 0.142; hysteresis tension at window end 0.633; total strain at window end 6.015; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.117; hysteresis tension at window end 0.838; total strain at window end 2.672; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.684; total strain at window end 2.672; share of steps in zones 3 and 6 1.000",
+  "record": "R072",
+  "trial": "T069"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.041; activation concentration (HHI) 0.115; hysteresis tension at window end 0.841; total strain at window end 3.766; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.041; activation concentration (HHI) 0.144; hysteresis tension at window end 0.678; total strain at window end 3.766; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.836; total strain at window end 3.410; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.686; total strain at window end 3.410; share of steps in zones 3 and 6 1.000",
+  "record": "R065",
+  "trial": "T070"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.798; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.729; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.772; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.159; hysteresis tension at window end 0.735; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R070",
+  "trial": "T071"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.811; total strain at window end 3.488; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.147; hysteresis tension at window end 0.668; total strain at window end 3.488; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.117; hysteresis tension at window end 0.794; total strain at window end 2.572; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.572; share of steps in zones 3 and 6 1.000",
+  "record": "R074",
+  "trial": "T072"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.410; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.671; total strain at window end 3.410; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.819; total strain at window end 3.534; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.144; hysteresis tension at window end 0.658; total strain at window end 3.534; share of steps in zones 3 and 6 1.000",
+  "record": "R113",
+  "trial": "T073"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.837; total strain at window end 3.432; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.683; total strain at window end 3.432; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.819; total strain at window end 3.568; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.146; hysteresis tension at window end 0.655; total strain at window end 3.568; share of steps in zones 3 and 6 1.000",
+  "record": "R036",
+  "trial": "T074"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.800; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.723; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R031",
+  "trial": "T075"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.812; total strain at window end 3.375; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.668; total strain at window end 3.375; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.814; total strain at window end 2.603; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.708; total strain at window end 2.603; share of steps in zones 3 and 6 1.000",
+  "record": "R026",
+  "trial": "T076"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.834; total strain at window end 3.400; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.687; total strain at window end 3.400; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.116; hysteresis tension at window end 0.814; total strain at window end 3.516; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.147; hysteresis tension at window end 0.662; total strain at window end 3.516; share of steps in zones 3 and 6 1.000",
+  "record": "R126",
+  "trial": "T077"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.814; total strain at window end 3.336; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.662; total strain at window end 3.336; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.820; total strain at window end 2.577; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.701; total strain at window end 2.577; share of steps in zones 3 and 6 1.000",
+  "record": "R091",
+  "trial": "T078"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.806; total strain at window end 3.178; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.036; activation concentration (HHI) 0.152; hysteresis tension at window end 0.678; total strain at window end 3.178; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.117; hysteresis tension at window end 0.838; total strain at window end 2.672; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.684; total strain at window end 2.672; share of steps in zones 3 and 6 1.000",
+  "record": "R120",
+  "trial": "T079"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.796; total strain at window end 2.599; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.691; total strain at window end 2.599; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.782; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.719; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R112",
+  "trial": "T080"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.780; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.722; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.796; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.736; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R053",
+  "trial": "T081"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.839; total strain at window end 3.218; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.152; hysteresis tension at window end 0.681; total strain at window end 3.218; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.834; total strain at window end 3.400; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.687; total strain at window end 3.400; share of steps in zones 3 and 6 1.000",
+  "record": "R085",
+  "trial": "T082"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.795; total strain at window end 2.585; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.695; total strain at window end 2.585; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.725; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R110",
+  "trial": "T083"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.782; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.719; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.839; total strain at window end 3.218; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.152; hysteresis tension at window end 0.681; total strain at window end 3.218; share of steps in zones 3 and 6 1.000",
+  "record": "R086",
+  "trial": "T084"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.056; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 5.660; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.060; activation concentration (HHI) 0.142; hysteresis tension at window end 0.633; total strain at window end 6.015; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.816; total strain at window end 3.409; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.147; hysteresis tension at window end 0.660; total strain at window end 3.409; share of steps in zones 3 and 6 1.000",
+  "record": "R011",
+  "trial": "T085"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.823; total strain at window end 2.550; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.550; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.781; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.718; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R042",
+  "trial": "T086"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.800; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.843; total strain at window end 3.517; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.517; share of steps in zones 3 and 6 1.000",
+  "record": "R101",
+  "trial": "T087"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.723; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.036; activation concentration (HHI) 0.116; hysteresis tension at window end 0.835; total strain at window end 3.136; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.036; activation concentration (HHI) 0.150; hysteresis tension at window end 0.686; total strain at window end 3.136; share of steps in zones 3 and 6 1.000",
+  "record": "R050",
+  "trial": "T088"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.781; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.718; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.118; hysteresis tension at window end 0.793; total strain at window end 2.554; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.152; hysteresis tension at window end 0.697; total strain at window end 2.554; share of steps in zones 3 and 6 1.000",
+  "record": "R083",
+  "trial": "T089"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.290; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.149; hysteresis tension at window end 0.667; total strain at window end 3.290; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.117; hysteresis tension at window end 0.838; total strain at window end 2.672; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.151; hysteresis tension at window end 0.684; total strain at window end 2.672; share of steps in zones 3 and 6 1.000",
+  "record": "R067",
+  "trial": "T090"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.814; total strain at window end 3.357; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.665; total strain at window end 3.357; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.047; activation concentration (HHI) 0.110; hysteresis tension at window end 0.844; total strain at window end 4.163; share of steps in zones 3 and 6 0.000\nWindow 2 (steps 13-24): mean bias magnitude 0.049; activation concentration (HHI) 0.157; hysteresis tension at window end 0.950; total strain at window end 4.292; share of steps in zones 3 and 6 0.000",
+  "record": "R038",
+  "trial": "T091"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.791; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.739; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.833; total strain at window end 3.366; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.687; total strain at window end 3.366; share of steps in zones 3 and 6 1.000",
+  "record": "R119",
+  "trial": "T092"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.029; activation concentration (HHI) 0.120; hysteresis tension at window end 0.804; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.029; activation concentration (HHI) 0.159; hysteresis tension at window end 0.717; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.800; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R035",
+  "trial": "T093"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.809; total strain at window end 3.385; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.674; total strain at window end 3.385; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.774; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.734; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R058",
+  "trial": "T094"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.811; total strain at window end 3.373; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.667; total strain at window end 3.373; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.849; total strain at window end 3.592; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.145; hysteresis tension at window end 0.670; total strain at window end 3.592; share of steps in zones 3 and 6 1.000",
+  "record": "R081",
+  "trial": "T095"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.811; total strain at window end 3.302; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.669; total strain at window end 3.302; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.118; hysteresis tension at window end 0.791; total strain at window end 2.551; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.152; hysteresis tension at window end 0.704; total strain at window end 2.551; share of steps in zones 3 and 6 1.000",
+  "record": "R025",
+  "trial": "T096"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.119; hysteresis tension at window end 0.781; total strain at window end 2.350; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.030; activation concentration (HHI) 0.155; hysteresis tension at window end 0.717; total strain at window end 2.350; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.051; activation concentration (HHI) 0.113; hysteresis tension at window end 0.848; total strain at window end 5.006; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.139; hysteresis tension at window end 0.630; total strain at window end 5.006; share of steps in zones 3 and 6 1.000",
+  "record": "R069",
+  "trial": "T097"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.789; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.157; hysteresis tension at window end 0.704; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.839; total strain at window end 3.218; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.152; hysteresis tension at window end 0.681; total strain at window end 3.218; share of steps in zones 3 and 6 1.000",
+  "record": "R125",
+  "trial": "T098"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.046; activation concentration (HHI) 0.114; hysteresis tension at window end 0.833; total strain at window end 4.323; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.046; activation concentration (HHI) 0.144; hysteresis tension at window end 0.640; total strain at window end 4.323; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.811; total strain at window end 3.302; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.669; total strain at window end 3.302; share of steps in zones 3 and 6 1.000",
+  "record": "R006",
+  "trial": "T099"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.410; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.671; total strain at window end 3.410; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.033; activation concentration (HHI) 0.118; hysteresis tension at window end 0.818; total strain at window end 2.650; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.033; activation concentration (HHI) 0.151; hysteresis tension at window end 0.704; total strain at window end 2.650; share of steps in zones 3 and 6 1.000",
+  "record": "R032",
+  "trial": "T100"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.794; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.157; hysteresis tension at window end 0.693; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.788; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.744; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R041",
+  "trial": "T101"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.811; total strain at window end 3.488; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.147; hysteresis tension at window end 0.668; total strain at window end 3.488; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.716; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R099",
+  "trial": "T102"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.036; activation concentration (HHI) 0.116; hysteresis tension at window end 0.835; total strain at window end 3.136; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.036; activation concentration (HHI) 0.150; hysteresis tension at window end 0.686; total strain at window end 3.136; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.807; total strain at window end 3.426; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.674; total strain at window end 3.426; share of steps in zones 3 and 6 1.000",
+  "record": "R030",
+  "trial": "T103"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.331; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.667; total strain at window end 3.331; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.819; total strain at window end 3.510; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.146; hysteresis tension at window end 0.657; total strain at window end 3.510; share of steps in zones 3 and 6 1.000",
+  "record": "R102",
+  "trial": "T104"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.715; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.036; activation concentration (HHI) 0.116; hysteresis tension at window end 0.804; total strain at window end 3.154; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.036; activation concentration (HHI) 0.150; hysteresis tension at window end 0.682; total strain at window end 3.154; share of steps in zones 3 and 6 1.000",
+  "record": "R121",
+  "trial": "T105"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.785; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.715; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.723; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R033",
+  "trial": "T106"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.543; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.670; total strain at window end 3.543; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.051; activation concentration (HHI) 0.109; hysteresis tension at window end 0.805; total strain at window end 4.657; share of steps in zones 3 and 6 0.000\nWindow 2 (steps 13-24): mean bias magnitude 0.053; activation concentration (HHI) 0.154; hysteresis tension at window end 0.950; total strain at window end 4.657; share of steps in zones 3 and 6 0.000",
+  "record": "R077",
+  "trial": "T107"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.041; activation concentration (HHI) 0.115; hysteresis tension at window end 0.841; total strain at window end 3.706; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.041; activation concentration (HHI) 0.146; hysteresis tension at window end 0.676; total strain at window end 3.706; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.834; total strain at window end 3.535; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.147; hysteresis tension at window end 0.688; total strain at window end 3.535; share of steps in zones 3 and 6 1.000",
+  "record": "R013",
+  "trial": "T108"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.806; total strain at window end 3.178; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.036; activation concentration (HHI) 0.152; hysteresis tension at window end 0.678; total strain at window end 3.178; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.048; activation concentration (HHI) 0.110; hysteresis tension at window end 0.874; total strain at window end 4.429; share of steps in zones 3 and 6 0.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.156; hysteresis tension at window end 0.950; total strain at window end 4.556; share of steps in zones 3 and 6 0.000",
+  "record": "R055",
+  "trial": "T109"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.798; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.730; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.189; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.665; total strain at window end 3.189; share of steps in zones 3 and 6 1.000",
+  "record": "R122",
+  "trial": "T110"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.801; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.723; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.772; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.737; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R127",
+  "trial": "T111"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.814; total strain at window end 3.221; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.664; total strain at window end 3.221; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.811; total strain at window end 3.302; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.150; hysteresis tension at window end 0.669; total strain at window end 3.302; share of steps in zones 3 and 6 1.000",
+  "record": "R108",
+  "trial": "T112"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.834; total strain at window end 3.400; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.687; total strain at window end 3.400; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.806; total strain at window end 3.113; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.151; hysteresis tension at window end 0.675; total strain at window end 3.113; share of steps in zones 3 and 6 1.000",
+  "record": "R057",
+  "trial": "T113"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.781; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.718; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.050; activation concentration (HHI) 0.114; hysteresis tension at window end 0.875; total strain at window end 4.850; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.142; hysteresis tension at window end 0.647; total strain at window end 4.850; share of steps in zones 3 and 6 1.000",
+  "record": "R071",
+  "trial": "T114"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.028; activation concentration (HHI) 0.120; hysteresis tension at window end 0.800; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.028; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.030; activation concentration (HHI) 0.118; hysteresis tension at window end 0.804; total strain at window end 2.341; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.030; activation concentration (HHI) 0.155; hysteresis tension at window end 0.724; total strain at window end 2.341; share of steps in zones 3 and 6 1.000",
+  "record": "R076",
+  "trial": "T115"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.810; total strain at window end 3.488; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.151; hysteresis tension at window end 0.672; total strain at window end 3.488; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.849; total strain at window end 3.592; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.145; hysteresis tension at window end 0.670; total strain at window end 3.592; share of steps in zones 3 and 6 1.000",
+  "record": "R068",
+  "trial": "T116"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.810; total strain at window end 3.249; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.150; hysteresis tension at window end 0.671; total strain at window end 3.249; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.047; activation concentration (HHI) 0.109; hysteresis tension at window end 0.807; total strain at window end 4.252; share of steps in zones 3 and 6 0.000\nWindow 2 (steps 13-24): mean bias magnitude 0.049; activation concentration (HHI) 0.158; hysteresis tension at window end 0.950; total strain at window end 4.374; share of steps in zones 3 and 6 0.000",
+  "record": "R060",
+  "trial": "T117"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.814; total strain at window end 2.543; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.707; total strain at window end 2.543; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.812; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.157; hysteresis tension at window end 0.710; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R087",
+  "trial": "T118"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.116; hysteresis tension at window end 0.836; total strain at window end 3.419; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.148; hysteresis tension at window end 0.682; total strain at window end 3.419; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.037; activation concentration (HHI) 0.116; hysteresis tension at window end 0.813; total strain at window end 3.290; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.037; activation concentration (HHI) 0.149; hysteresis tension at window end 0.667; total strain at window end 3.290; share of steps in zones 3 and 6 1.000",
+  "record": "R054",
+  "trial": "T119"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.059; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 6.200; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.063; activation concentration (HHI) 0.139; hysteresis tension at window end 0.634; total strain at window end 6.490; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.834; total strain at window end 3.535; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.039; activation concentration (HHI) 0.147; hysteresis tension at window end 0.688; total strain at window end 3.535; share of steps in zones 3 and 6 1.000",
+  "record": "R005",
+  "trial": "T120"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.050; activation concentration (HHI) 0.114; hysteresis tension at window end 0.875; total strain at window end 4.850; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.050; activation concentration (HHI) 0.142; hysteresis tension at window end 0.647; total strain at window end 4.850; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.054; activation concentration (HHI) 0.109; hysteresis tension at window end 0.898; total strain at window end 5.307; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.058; activation concentration (HHI) 0.144; hysteresis tension at window end 0.633; total strain at window end 5.690; share of steps in zones 3 and 6 1.000",
+  "record": "R028",
+  "trial": "T121"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.116; hysteresis tension at window end 0.812; total strain at window end 3.375; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.148; hysteresis tension at window end 0.668; total strain at window end 3.375; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.774; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.734; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R014",
+  "trial": "T122"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.796; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.736; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.033; activation concentration (HHI) 0.117; hysteresis tension at window end 0.826; total strain at window end 2.740; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.033; activation concentration (HHI) 0.151; hysteresis tension at window end 0.696; total strain at window end 2.740; share of steps in zones 3 and 6 1.000",
+  "record": "R073",
+  "trial": "T123"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.119; hysteresis tension at window end 0.781; total strain at window end 2.350; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.030; activation concentration (HHI) 0.155; hysteresis tension at window end 0.717; total strain at window end 2.350; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.806; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.719; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R107",
+  "trial": "T124"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.056; activation concentration (HHI) 0.109; hysteresis tension at window end 0.897; total strain at window end 5.660; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.060; activation concentration (HHI) 0.142; hysteresis tension at window end 0.633; total strain at window end 6.015; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.027; activation concentration (HHI) 0.120; hysteresis tension at window end 0.800; total strain at window end 2.000; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.027; activation concentration (HHI) 0.158; hysteresis tension at window end 0.727; total strain at window end 2.000; share of steps in zones 3 and 6 1.000",
+  "record": "R037",
+  "trial": "T125"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.040; activation concentration (HHI) 0.115; hysteresis tension at window end 0.811; total strain at window end 3.488; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.040; activation concentration (HHI) 0.147; hysteresis tension at window end 0.668; total strain at window end 3.488; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.032; activation concentration (HHI) 0.118; hysteresis tension at window end 0.794; total strain at window end 2.558; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.032; activation concentration (HHI) 0.152; hysteresis tension at window end 0.696; total strain at window end 2.558; share of steps in zones 3 and 6 1.000",
+  "record": "R018",
+  "trial": "T126"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.038; activation concentration (HHI) 0.115; hysteresis tension at window end 0.813; total strain at window end 3.368; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.149; hysteresis tension at window end 0.667; total strain at window end 3.368; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.039; activation concentration (HHI) 0.115; hysteresis tension at window end 0.814; total strain at window end 3.357; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.038; activation concentration (HHI) 0.147; hysteresis tension at window end 0.665; total strain at window end 3.357; share of steps in zones 3 and 6 1.000",
+  "record": "R004",
+  "trial": "T127"
+ },
+ {
+  "A": "Window 1 (steps 1-12): mean bias magnitude 0.048; activation concentration (HHI) 0.114; hysteresis tension at window end 0.846; total strain at window end 4.571; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.048; activation concentration (HHI) 0.144; hysteresis tension at window end 0.631; total strain at window end 4.571; share of steps in zones 3 and 6 1.000",
+  "B": "Window 1 (steps 1-12): mean bias magnitude 0.031; activation concentration (HHI) 0.118; hysteresis tension at window end 0.807; total strain at window end 2.428; share of steps in zones 3 and 6 1.000\nWindow 2 (steps 13-24): mean bias magnitude 0.031; activation concentration (HHI) 0.154; hysteresis tension at window end 0.719; total strain at window end 2.428; share of steps in zones 3 and 6 1.000",
+  "record": "R043",
+  "trial": "T128"
+ }
+]

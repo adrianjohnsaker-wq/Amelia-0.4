@@ -1,0 +1,22 @@
+{
+ "cfg": {
+  "DISTRACTOR": 3986000,
+  "N": 64,
+  "ORDER": 3988000,
+  "PERMS": 20000,
+  "PROBE": 3987000,
+  "RECORD": 3980000,
+  "SHUFFLE": 3985000
+ },
+ "files": {
+  "judge_material.json": "6e984c70a1b0c5534a00c1585643dd281a2d004dcbdf84a49e89f2fcc32f50e2",
+  "labels_SEALED.json": "ca27177fbb7d7e922e17c8e2e2df1a71e635f38e1a4cf921e7bf5fc51c2d6cb3",
+  "renderer_pack_1.json": "d8f70d1ed6fd9443354db9e580fbfb06911d567537200a6b21f0c6b7b7c1e050",
+  "renderer_pack_2.json": "549e0c17557e53170068f826134c40fe9a4c20cbb1d0fb8312ca406e8a488de5",
+  "renderer_pack_3.json": "e8a24ab7b5542707307c335bfb36a099bbf3393a168a8657fdca19160bd370e1",
+  "renderer_pack_4.json": "ef3279bcb9f2828a5a4f6a351845dcd3bc2fb0269ff71472ab13dd3bb0042c62"
+ },
+ "n_records": 128,
+ "n_trials": 128,
+ "runner_sha256": "4527b562d82b83a5bdc00540f48729b6ad8e02b2285f591601a38097ed8ac79f"
+}

@@ -1,0 +1,130 @@
+[
+ {
+  "record": "R001",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 37, 4: 0, 5: 0, 6: 27, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 6 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.145, 6: 0.128, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 3"
+ },
+ {
+  "record": "R002",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 36, 4: 0, 5: 0, 6: 28, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 6 3 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.141, 6: 0.130, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R003",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 29, 2: 1, 3: 1, 4: 1, 5: 1, 6: 0, 7: 8, 8: 11, 9: 12\nLast 16 zones visited, oldest first: 1 8 9 1 8 9 1 1 7 1 1 1 1 1 2 3\nAccumulated strain by zone (zone: value): 0: 0.09, 1: 1.00, 2: 0.07, 3: 0.06, 4: 0.24, 5: 0.21, 6: 0.00, 7: 0.80, 8: 1.00, 9: 1.00\nBias towards zones, strongest three (zone: value): 1: 0.143, 9: 0.111, 8: 0.105\nHysteresis tension: 0.685\nCurrent zone: 3"
+ },
+ {
+  "record": "R004",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 39, 4: 0, 5: 0, 6: 25, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 3 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.38, 2: 0.04, 3: 1.00, 4: 0.13, 5: 0.11, 6: 1.00, 7: 0.13, 8: 0.28, 9: 0.29\nBias towards zones, strongest three (zone: value): 3: 0.153, 6: 0.125, 1: 0.030\nHysteresis tension: 0.891\nCurrent zone: 3"
+ },
+ {
+  "record": "R005",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 3, 1: 15, 2: 1, 3: 11, 4: 0, 5: 1, 6: 7, 7: 6, 8: 9, 9: 11\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 3 3 6 3 3 6 3 3 3 6\nAccumulated strain by zone (zone: value): 0: 0.31, 1: 1.00, 2: 0.15, 3: 0.55, 4: 0.17, 5: 0.15, 6: 0.47, 7: 0.86, 8: 1.00, 9: 1.00\nBias towards zones, strongest three (zone: value): 9: 0.107, 1: 0.104, 8: 0.092\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R006",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 39, 4: 0, 5: 0, 6: 25, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 3 6 3 6 3 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.05, 1: 0.73, 2: 0.06, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.32, 8: 0.57, 9: 0.60\nBias towards zones, strongest three (zone: value): 3: 0.153, 6: 0.125, 1: 0.059\nHysteresis tension: 0.931\nCurrent zone: 3"
+ },
+ {
+  "record": "R007",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 37, 4: 0, 5: 0, 6: 27, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.14, 1: 0.28, 2: 0.08, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.32, 8: 0.35, 9: 0.45\nBias towards zones, strongest three (zone: value): 3: 0.150, 6: 0.127, 9: 0.036\nHysteresis tension: 0.918\nCurrent zone: 3"
+ },
+ {
+  "record": "R008",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.147, 6: 0.124, 0: 0.000\nHysteresis tension: 0.909\nCurrent zone: 3"
+ },
+ {
+  "record": "R009",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 41, 4: 0, 5: 0, 6: 23, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 3 6 3 3 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.30, 2: 0.15, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.19, 8: 0.24, 9: 0.34\nBias towards zones, strongest three (zone: value): 3: 0.157, 6: 0.123, 9: 0.027\nHysteresis tension: 0.891\nCurrent zone: 3"
+ },
+ {
+  "record": "R010",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 36, 4: 0, 5: 0, 6: 28, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 6 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.06, 1: 0.38, 2: 0.14, 3: 1.00, 4: 0.07, 5: 0.15, 6: 1.00, 7: 0.07, 8: 0.30, 9: 0.46\nBias towards zones, strongest three (zone: value): 3: 0.141, 6: 0.130, 9: 0.037\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R011",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 39, 4: 0, 5: 0, 6: 25, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 3 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.42, 2: 0.09, 3: 1.00, 4: 0.07, 5: 0.07, 6: 1.00, 7: 0.13, 8: 0.30, 9: 0.33\nBias towards zones, strongest three (zone: value): 3: 0.153, 6: 0.125, 1: 0.034\nHysteresis tension: 0.893\nCurrent zone: 3"
+ },
+ {
+  "record": "R012",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 40, 4: 0, 5: 0, 6: 24, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 6 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.153, 6: 0.118, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 3"
+ },
+ {
+  "record": "R013",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 36, 4: 0, 5: 0, 6: 28, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.45, 2: 0.09, 3: 1.00, 4: 0.00, 5: 0.06, 6: 1.00, 7: 0.14, 8: 0.40, 9: 0.39\nBias towards zones, strongest three (zone: value): 3: 0.142, 6: 0.131, 1: 0.036\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R014",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.38, 2: 0.08, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.14, 8: 0.36, 9: 0.41\nBias towards zones, strongest three (zone: value): 3: 0.147, 6: 0.124, 9: 0.033\nHysteresis tension: 0.944\nCurrent zone: 3"
+ },
+ {
+  "record": "R015",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 40, 4: 0, 5: 0, 6: 24, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 3 3 6 3 6 3 6 3 3 3 3 6 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.08, 1: 0.25, 2: 0.08, 3: 1.00, 4: 0.23, 5: 0.23, 6: 1.00, 7: 0.24, 8: 0.21, 9: 0.26\nBias towards zones, strongest three (zone: value): 3: 0.155, 6: 0.125, 9: 0.021\nHysteresis tension: 0.950\nCurrent zone: 3"
+ },
+ {
+  "record": "R016",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.04, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.11, 6: 1.00, 7: 0.07, 8: 0.05, 9: 0.09\nBias towards zones, strongest three (zone: value): 3: 0.146, 6: 0.129, 5: 0.009\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R017",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 40, 4: 0, 5: 0, 6: 24, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.153, 6: 0.124, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R018",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.13, 2: 0.04, 3: 1.00, 4: 0.00, 5: 0.11, 6: 1.00, 7: 0.14, 8: 0.07, 9: 0.08\nBias towards zones, strongest three (zone: value): 3: 0.149, 6: 0.125, 7: 0.011\nHysteresis tension: 0.913\nCurrent zone: 3"
+ },
+ {
+  "record": "R019",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 37, 4: 0, 5: 0, 6: 27, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.15, 1: 1.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.04, 6: 1.00, 7: 0.18, 8: 0.59, 9: 0.91\nBias towards zones, strongest three (zone: value): 3: 0.146, 6: 0.127, 1: 0.080\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R020",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 12, 2: 1, 3: 20, 4: 0, 5: 1, 6: 16, 7: 1, 8: 7, 9: 6\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 6 3 3 3 3 3 6\nAccumulated strain by zone (zone: value): 0: 0.16, 1: 1.00, 2: 0.18, 3: 0.99, 4: 0.10, 5: 0.12, 6: 1.00, 7: 0.47, 8: 1.00, 9: 1.00\nBias towards zones, strongest three (zone: value): 3: 0.121, 6: 0.111, 1: 0.094\nHysteresis tension: 0.895\nCurrent zone: 6"
+ },
+ {
+  "record": "R021",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 37, 4: 0, 5: 0, 6: 27, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 6 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.13, 1: 0.33, 2: 0.14, 3: 1.00, 4: 0.00, 5: 0.09, 6: 1.00, 7: 0.16, 8: 0.25, 9: 0.51\nBias towards zones, strongest three (zone: value): 3: 0.141, 6: 0.130, 9: 0.041\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R022",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 39, 4: 0, 5: 0, 6: 25, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.18, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.11, 6: 1.00, 7: 0.19, 8: 0.07, 9: 0.05\nBias towards zones, strongest three (zone: value): 3: 0.152, 6: 0.123, 7: 0.015\nHysteresis tension: 0.914\nCurrent zone: 3"
+ },
+ {
+  "record": "R023",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 40, 4: 0, 5: 0, 6: 24, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.150, 6: 0.127, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R024",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 3 6 3 3 6 3 3 6 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.43, 2: 0.08, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.08, 8: 0.32, 9: 0.45\nBias towards zones, strongest three (zone: value): 3: 0.148, 6: 0.124, 9: 0.036\nHysteresis tension: 0.950\nCurrent zone: 3"
+ },
+ {
+  "record": "R025",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 36, 4: 0, 5: 0, 6: 28, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 6 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.04, 2: 0.06, 3: 1.00, 4: 0.00, 5: 0.08, 6: 1.00, 7: 0.12, 8: 0.19, 9: 0.06\nBias towards zones, strongest three (zone: value): 3: 0.145, 6: 0.127, 8: 0.015\nHysteresis tension: 0.950\nCurrent zone: 3"
+ },
+ {
+  "record": "R026",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.24, 2: 0.08, 3: 1.00, 4: 0.00, 5: 0.06, 6: 1.00, 7: 0.10, 8: 0.05, 9: 0.08\nBias towards zones, strongest three (zone: value): 3: 0.149, 6: 0.126, 1: 0.019\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R027",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 3 3 3 3 3 6 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.152, 6: 0.128, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R028",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 2, 1: 25, 2: 1, 3: 3, 4: 0, 5: 0, 6: 1, 7: 6, 8: 14, 9: 12\nLast 16 zones visited, oldest first: 1 8 9 1 8 9 1 8 9 1 7 2 3 3 3 6\nAccumulated strain by zone (zone: value): 0: 0.22, 1: 1.00, 2: 0.15, 3: 0.14, 4: 0.20, 5: 0.14, 6: 0.09, 7: 0.70, 8: 1.00, 9: 1.00\nBias towards zones, strongest three (zone: value): 1: 0.128, 8: 0.107, 9: 0.107\nHysteresis tension: 0.887\nCurrent zone: 6"
+ },
+ {
+  "record": "R029",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 34, 4: 0, 5: 0, 6: 30, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 6 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.38, 2: 0.09, 3: 1.00, 4: 0.11, 5: 0.20, 6: 1.00, 7: 0.22, 8: 0.31, 9: 0.18\nBias towards zones, strongest three (zone: value): 3: 0.138, 6: 0.132, 1: 0.030\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R030",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 40, 4: 0, 5: 0, 6: 24, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 3 3 3 3 3 3 6 3\nAccumulated strain by zone (zone: value): 0: 0.05, 1: 0.41, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.11, 6: 1.00, 7: 0.09, 8: 0.37, 9: 0.40\nBias towards zones, strongest three (zone: value): 3: 0.155, 6: 0.121, 1: 0.033\nHysteresis tension: 0.886\nCurrent zone: 3"
+ },
+ {
+  "record": "R031",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 37, 4: 0, 5: 0, 6: 27, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 3 6 3 6 3 6 3 6 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.00, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.00, 6: 1.00, 7: 0.00, 8: 0.00, 9: 0.00\nBias towards zones, strongest three (zone: value): 3: 0.152, 6: 0.129, 0: 0.000\nHysteresis tension: 0.950\nCurrent zone: 6"
+ },
+ {
+  "record": "R032",
+  "sheet": "Zone visits over the last 64 steps of development (zone: count): 0: 0, 1: 0, 2: 0, 3: 38, 4: 0, 5: 0, 6: 26, 7: 0, 8: 0, 9: 0\nLast 16 zones visited, oldest first: 6 3 6 3 6 3 6 3 3 3 3 3 3 6 3 6\nAccumulated strain by zone (zone: value): 0: 0.00, 1: 0.24, 2: 0.00, 3: 1.00, 4: 0.00, 5: 0.14, 6: 1.00, 7: 0.14, 8: 0.09, 9: 0.05\nBias towards zones, strongest three (zone: value): 3: 0.151, 6: 0.128, 1: 0.019\nHysteresis tension: 0.950\nCurrent zone: 6"
+ }
+]
