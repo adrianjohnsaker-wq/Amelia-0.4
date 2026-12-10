@@ -22,6 +22,8 @@ jobs:
           build="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
           cp "$platform/android.jar" out/android.jar
           cp "$build/lib/d8.jar" out/d8.jar
+          curl -fsSL https://dl.google.com/dl/android/maven2/androidx/webkit/webkit/1.12.1/webkit-1.12.1.aar -o /tmp/webkit.aar
+          unzip -p /tmp/webkit.aar classes.jar > out/webkit.jar
           sha256sum out/* > out/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
