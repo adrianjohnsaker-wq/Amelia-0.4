@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "registration_sha256": "9e8642ceda980017edb5030e99787fb569c1c9e50e1a4bd821e917abfab5af70",
+    "runner_sha256": "959e9ceeb53ae6e8cf77c78ecb6e6d7929c691d6d9d38d9f080b9ea7246e3d31",
+    "smoke": false
+  },
+  "rewires": [
+    {
+      "chance": 0.010416666666666666,
+      "j": 1,
+      "mean_detour": 17.770833333333332,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.020833333333333332,
+      "recovery_rate": 0.020833333333333332,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.041666666666666664
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 3,
+      "mean_detour": 16.166666666666668,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.010416666666666666,
+      "recovery_rate": 0.010416666666666666,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.08333333333333333
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 5,
+      "mean_detour": 11.791666666666666,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.020833333333333332,
+      "recovery_rate": 0.020833333333333332,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.07291666666666667
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 7,
+      "mean_detour": 17.9375,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.020833333333333332,
+      "recovery_rate": 0.020833333333333332,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.125
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 9,
+      "mean_detour": 16.46875,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.020833333333333332,
+      "recovery_rate": 0.020833333333333332,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.041666666666666664
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 11,
+      "mean_detour": 17.552083333333332,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.0,
+      "recovery_rate": 0.0,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.041666666666666664
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 13,
+      "mean_detour": 24.291666666666668,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.0,
+      "recovery_rate": 0.0,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.13541666666666666
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 15,
+      "mean_detour": 17.958333333333332,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.0,
+      "recovery_rate": 0.0,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.0625
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 17,
+      "mean_detour": 11.21875,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.010416666666666666,
+      "recovery_rate": 0.010416666666666666,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.07291666666666667
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 19,
+      "mean_detour": 11.270833333333334,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.010416666666666666,
+      "recovery_rate": 0.010416666666666666,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.09375
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 21,
+      "mean_detour": 17.447916666666668,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.0,
+      "recovery_rate": 0.0,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.21875
+    },
+    {
+      "chance": 0.010416666666666666,
+      "j": 23,
+      "mean_detour": 17.052083333333332,
+      "merged_fraction": 1.0,
+      "n": 96,
+      "n_lesioned": 96,
+      "rate_recovered_by_changed_route": 0.010416666666666666,
+      "recovery_rate": 0.010416666666666666,
+      "route_changed_fraction": 1.0,
+      "unlesioned_cross_probe_rate": 0.09375
+    }
+  ],
+  "shard": 1,
+  "test": "C2null_shard"
+}

@@ -1,0 +1,31 @@
+{
+  "canonical_subset": {
+    "chance": 0.012987012987012988,
+    "mean_detour": 35.79220779220779,
+    "merged_fraction": 0.922077922077922,
+    "n": 96,
+    "n_lesioned": 77,
+    "rate_recovered_by_changed_route": 0.0,
+    "recovery_rate": 0.0,
+    "route_changed_fraction": 1.0,
+    "unlesioned_cross_probe_rate": 0.1038961038961039
+  },
+  "chance": 0.006493506493506494,
+  "mean_detour": 34.422077922077925,
+  "merged_fraction": 0.9155844155844156,
+  "meta": {
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "registration_sha256": "9e8642ceda980017edb5030e99787fb569c1c9e50e1a4bd821e917abfab5af70",
+    "runner_sha256": "959e9ceeb53ae6e8cf77c78ecb6e6d7929c691d6d9d38d9f080b9ea7246e3d31",
+    "smoke": false
+  },
+  "n": 192,
+  "n_lesioned": 154,
+  "rate_recovered_by_changed_route": 0.0,
+  "recovery_perm_p": 1.0,
+  "recovery_rate": 0.0,
+  "route_changed_fraction": 1.0,
+  "test": "C2",
+  "unlesioned_cross_probe_rate": 0.07142857142857142
+}

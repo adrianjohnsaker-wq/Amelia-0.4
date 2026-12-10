@@ -1,0 +1,25 @@
+{
+  "gain_over_markov_surrogate": {
+    "ci_low": 0.14731022972825975,
+    "mean": 0.4125059546847625
+  },
+  "gain_over_state_only": {
+    "ci_low": 0.05296888762439176,
+    "mean": 0.1705661727952015
+  },
+  "mean_error": {
+    "M": 0.766701241320058,
+    "P": 0.3541952866352956,
+    "S": 0.5247614594304971
+  },
+  "meta": {
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "registration_sha256": "9e8642ceda980017edb5030e99787fb569c1c9e50e1a4bd821e917abfab5af70",
+    "runner_sha256": "959e9ceeb53ae6e8cf77c78ecb6e6d7929c691d6d9d38d9f080b9ea7246e3d31",
+    "smoke": false
+  },
+  "n_test_lineages": 96,
+  "test": "C4",
+  "verdict": "PASS"
+}
