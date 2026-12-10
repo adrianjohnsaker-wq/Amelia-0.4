@@ -1,0 +1,109 @@
+name: Block B germinality
+
+on:
+  push:
+    branches: ["block-b-germinality-20261210"]
+    paths:
+      - "experiments/block_b/SEALED_REGISTRATION_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: block-b
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-b-germinality-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          REG_SHA="$(cat experiments/block_b/SEALED_REGISTRATION_SHA.txt)"
+          git cat-file -e "${REG_SHA}^{commit}"
+          git diff --quiet "$REG_SHA" HEAD -- experiments/block_b/REGISTRATION.md experiments/block_b/run.py
+          test ! -e experiments/block_b/results/BLOCKB.json
+          python - <<'PY'
+          import json
+          g=json.load(open("experiments/phase1/results/GATE1.json"))
+          a=json.load(open("experiments/phase1/results_a4b/A4b.json"))
+          assert g["A2"]=="PASS", g
+          assert a["verdict"]=="PASS", a["verdict"]
+          print("gate ok", g, a["verdict"])
+          PY
+          test "$(sha256sum FullNumogram.py | cut -d' ' -f1)" = "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8"
+          test "$(sha256sum experiments/p316/DynamicNumogram.py | cut -d' ' -f1)" = "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6"
+          test "$(sha256sum experiments/p317/run.py | cut -d' ' -f1)" = "1a8fd1961b897ec970c7d6987bd9f3502c82221f13bace683563e4dafdb820c3"
+          test "$(sha256sum experiments/warp_t1/run.py | cut -d' ' -f1)" = "e4d72c8405a021dfac175db377be95957292c7d403364956d87ab4d5f65c3819"
+          test "$(sha256sum experiments/warp_t2/run.py | cut -d' ' -f1)" = "39603c770f1435dbc305a43206596066ad2e15927af507eb2db5af1061b50afd"
+          python -m py_compile experiments/block_b/run.py
+
+  test:
+    needs: preflight
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: b1, args: "b1"}
+          - {name: b2, args: "b2"}
+          - {name: b3i, args: "b3i"}
+          - {name: b3ii-0, args: "b3ii --shard 0 --shards 2"}
+          - {name: b3ii-1, args: "b3ii --shard 1 --shards 2"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-b-germinality-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python experiments/block_b/run.py ${{ matrix.args }} --out experiments/block_b/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blockb-${{ matrix.name }}
+          path: experiments/block_b/results/
+          retention-days: 90
+
+  collect:
+    needs: test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-b-germinality-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: blockb-*
+          merge-multiple: true
+          path: experiments/block_b/results
+      - run: python experiments/block_b/run.py gate --out experiments/block_b/results
+      - run: cat experiments/block_b/results/REPORT.md
+      - name: Commit result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/block_b/results
+          if ! git diff --cached --quiet; then
+            git commit -m "Block B: archive result [skip ci]"
+            git push origin HEAD:block-b-germinality-20261210
+          fi
