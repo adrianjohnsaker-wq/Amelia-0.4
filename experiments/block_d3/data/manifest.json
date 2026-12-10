@@ -16,7 +16,14 @@
   "renderer_pack_3.json": "e8a24ab7b5542707307c335bfb36a099bbf3393a168a8657fdca19160bd370e1",
   "renderer_pack_4.json": "ef3279bcb9f2828a5a4f6a351845dcd3bc2fb0269ff71472ab13dd3bb0042c62"
  },
+ "judge_pack_sha256": "4a794035781a657a3047ceaa9ad8acb63a79f5c4ab0c4d488e9353c555558d15",
  "n_records": 128,
  "n_trials": 128,
+ "readings_sha256": {
+  "readings_1.json": "b3790c44ec4c79044bb069e7a584a2c466d2aa9891450dddc9ec20686054b27f",
+  "readings_2.json": "afc73b99a61646e3b9562aa2fd0d181288b4404d960a32fadfc4996f5feca2b3",
+  "readings_3.json": "427fd02a4c8adfa45af8338a6ad92bc94cce20b6135a864e6953a00045abbae0",
+  "readings_4.json": "e849ba2d8ed369444e276ecb3300b8af4064e03ec980ba73c9bacbdc37716ff9"
+ },
  "runner_sha256": "4527b562d82b83a5bdc00540f48729b6ad8e02b2285f591601a38097ed8ac79f"
 }
