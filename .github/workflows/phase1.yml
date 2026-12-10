@@ -1,0 +1,141 @@
+name: Phase 1 Gate 1 (A1, A2, A4)
+
+on:
+  push:
+    branches: ["phase1-gate1-replications-20261210"]
+    paths:
+      - "experiments/phase1/SEALED_REGISTRATION_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase1-gate1
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-gate1-replications-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preflight sealed registration and frozen code
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(sha256sum FullNumogram.py | cut -d' ' -f1)" = "b6edbe76ab4929e93c01059fb56cef900effa9bca1cec78d0039eafb8fbebdf8"
+          test "$(sha256sum experiments/p316/DynamicNumogram.py | cut -d' ' -f1)" = "ac482882858c1e47f578523452eff0bc20aa82b5978299c9c8808ff6127c5cd6"
+          test "$(sha256sum experiments/p317/run.py | cut -d' ' -f1)" = "1a8fd1961b897ec970c7d6987bd9f3502c82221f13bace683563e4dafdb820c3"
+          test "$(sha256sum experiments/p320/run.py | cut -d' ' -f1)" = "1a9fd4c751dfb0188149a6adf241a993ddad9bb70a0b97a7ebba1965fdf4cb26"
+          test "$(sha256sum experiments/warp_t1/run.py | cut -d' ' -f1)" = "e4d72c8405a021dfac175db377be95957292c7d403364956d87ab4d5f65c3819"
+          test "$(sha256sum experiments/warp_t2/run.py | cut -d' ' -f1)" = "39603c770f1435dbc305a43206596066ad2e15927af507eb2db5af1061b50afd"
+          REG_SHA="$(cat experiments/phase1/SEALED_REGISTRATION_SHA.txt)"
+          git cat-file -e "${REG_SHA}^{commit}"
+          git diff --quiet "$REG_SHA" HEAD -- experiments/phase1/REGISTRATION.md experiments/phase1/run.py
+          python -m py_compile experiments/phase1/run.py
+          test ! -e experiments/phase1/results/GATE1.json
+          echo "registration_commit=$REG_SHA" > preflight.txt
+          echo "workflow_head=$GITHUB_SHA" >> preflight.txt
+          echo "python=$(python --version 2>&1)" >> preflight.txt
+          cat preflight.txt
+
+  a4:
+    needs: preflight
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-gate1-replications-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python experiments/phase1/run.py a4 --out experiments/phase1/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-a4
+          path: experiments/phase1/results/A4.json
+          retention-days: 90
+
+  a1:
+    needs: preflight
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-gate1-replications-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python experiments/phase1/run.py a1 --out experiments/phase1/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-a1
+          path: experiments/phase1/results/
+          retention-days: 90
+
+  a2:
+    needs: preflight
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-gate1-replications-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python experiments/phase1/run.py a2 --out experiments/phase1/results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-a2
+          path: experiments/phase1/results/
+          retention-days: 90
+
+  collect:
+    needs: [a1, a2, a4]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: phase1-gate1-replications-20261210
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase1-*
+          merge-multiple: true
+          path: experiments/phase1/results
+      - run: python experiments/phase1/run.py gate --out experiments/phase1/results
+      - run: cat experiments/phase1/results/REPORT.md
+      - name: Commit compact Gate 1 result
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/phase1/results/A1.json experiments/phase1/results/A2.json experiments/phase1/results/A4.json \
+                  experiments/phase1/results/GATE1.json experiments/phase1/results/REPORT.md \
+                  experiments/phase1/results/a1_raw/summary.json experiments/phase1/results/a2_raw/summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Phase 1: archive Gate 1 result [skip ci]"
+            git push origin HEAD:phase1-gate1-replications-20261210
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-gate1-evidence
+          path: experiments/phase1/results/
+          retention-days: 90
