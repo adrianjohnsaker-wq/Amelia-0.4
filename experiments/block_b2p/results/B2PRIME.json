@@ -1,0 +1,176 @@
+{
+  "alpha": 0.0071428571428571435,
+  "behavioural_late_release_descriptive": {
+    "components": {
+      "activation_hhi": {
+        "holm_p": 0.0004999750012499375,
+        "mean_difference": -8.218714359487737e-06,
+        "p_two_sided": 4.999750012499375e-05
+      },
+      "bias_mag": {
+        "holm_p": 0.0004999750012499375,
+        "mean_difference": 3.1193406846787126e-05,
+        "p_two_sided": 4.999750012499375e-05
+      },
+      "distinct_4grams": {
+        "holm_p": 1.0,
+        "mean_difference": -0.0015190972222222283,
+        "p_two_sided": 0.8456077196140193
+      },
+      "distinct_zones": {
+        "holm_p": 1.0,
+        "mean_difference": 9.25185853854297e-18,
+        "p_two_sided": 1.0
+      },
+      "hysteresis": {
+        "holm_p": 1.0,
+        "mean_difference": 1.2001207139720796e-05,
+        "p_two_sided": 0.3312334383280836
+      },
+      "non_echo_breadth": {
+        "holm_p": 1.0,
+        "mean_difference": -0.001519097222222247,
+        "p_two_sided": 0.8487575621218939
+      },
+      "strain_mass": {
+        "holm_p": 0.0004999750012499375,
+        "mean_difference": 0.004757448931253652,
+        "p_two_sided": 4.999750012499375e-05
+      },
+      "transition_entropy": {
+        "holm_p": 1.0,
+        "mean_difference": -0.00021460936928632823,
+        "p_two_sided": 0.896205189740513
+      },
+      "warp_occupancy": {
+        "holm_p": 1.0,
+        "mean_difference": 3.729926215277768e-05,
+        "p_two_sided": 0.7489125543722814
+      },
+      "zone_entropy": {
+        "holm_p": 1.0,
+        "mean_difference": -0.00010745991118527379,
+        "p_two_sided": 0.7861606919654017
+      }
+    },
+    "p": 4.999750012499375e-05
+  },
+  "dose_response_descriptive": {
+    "bias_mag": {
+      "mean_rho": 0.04893251529671281,
+      "p_two_sided": 1.999960000799984e-05
+    },
+    "hysteresis": {
+      "mean_rho": 0.0842899705044829,
+      "p_two_sided": 1.999960000799984e-05
+    },
+    "strain_hhi": {
+      "mean_rho": -0.027024825081953863,
+      "p_two_sided": 9.99980000399992e-05
+    },
+    "strain_mass": {
+      "mean_rho": 0.08558768868064738,
+      "p_two_sided": 1.999960000799984e-05
+    }
+  },
+  "gate_pairs": {
+    "partial_range": [
+      3,
+      5
+    ],
+    "scrambled_range": [
+      0,
+      2
+    ],
+    "valid": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "meta": {
+    "block_b_runner_sha256": "4b31a4d6d4bfac148b0dd864217f21d5cd2ced905be83f35037144eec428f40d",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "registration_sha256": "93d119c873e5e05f56ca7aeed7f6420977449caa84ddfd24b15326d718ec8312",
+    "runner_sha256": "99d3d387165c1a36867f6005f7311c4ee77a97019e888529944dfdd53eec0f86",
+    "smoke": false
+  },
+  "n_lineages": 192,
+  "null_contrast": {
+    "components": {
+      "bias_mag": {
+        "d_z": -0.19987188748419615,
+        "holm_p": 0.011439771204575908,
+        "mean": -4.852430555555713e-06,
+        "p_two_sided": 0.005719885602287954
+      },
+      "hysteresis": {
+        "d_z": -0.23399331828730774,
+        "holm_p": 0.004799904001919961,
+        "mean": -0.0006989366319444605,
+        "p_two_sided": 0.0015999680006399872
+      },
+      "strain_hhi": {
+        "d_z": 0.0031685152942873517,
+        "holm_p": 0.9666206675866482,
+        "mean": 6.222110905956321e-07,
+        "p_two_sided": 0.9666206675866482
+      },
+      "strain_mass": {
+        "d_z": -0.31734311380740304,
+        "holm_p": 7.999840003199936e-05,
+        "mean": -0.000774921516370638,
+        "p_two_sided": 1.999960000799984e-05
+      }
+    },
+    "p": 3.999920001599968e-05
+  },
+  "null_contrast_ok": false,
+  "primary": {
+    "components": {
+      "bias_mag": {
+        "d_z": 0.585783256515216,
+        "holm_p": 7.999840003199936e-05,
+        "mean": 1.7432725694445523e-05,
+        "p_two_sided": 1.999960000799984e-05
+      },
+      "hysteresis": {
+        "d_z": 0.4899097103049692,
+        "holm_p": 7.999840003199936e-05,
+        "mean": 0.007323817274305328,
+        "p_two_sided": 1.999960000799984e-05
+      },
+      "strain_hhi": {
+        "d_z": 0.21460656050843252,
+        "holm_p": 0.002999940001199976,
+        "mean": 7.990535323983913e-05,
+        "p_two_sided": 0.002999940001199976
+      },
+      "strain_mass": {
+        "d_z": 0.6490367458293073,
+        "holm_p": 7.999840003199936e-05,
+        "mean": 0.004583202007778308,
+        "p_two_sided": 1.999960000799984e-05
+      }
+    },
+    "p": 1.999960000799984e-05
+  },
+  "primary_direction_replicating_components": [
+    "strain_mass",
+    "hysteresis"
+  ],
+  "primary_ok": true,
+  "test": "B2prime",
+  "tried": 243,
+  "verdict": "NOT_VALIDITY_SPECIFIC"
+}
