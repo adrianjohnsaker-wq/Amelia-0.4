@@ -1,0 +1,48 @@
+name: Block D3 generate blinded materials
+
+on:
+  push:
+    branches: ["block-d-communication-20261210"]
+    paths:
+      - "experiments/block_d3/SEALED_REGISTRATION_SHA.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: block-d3
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: block-d-communication-20261210
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - name: Preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          REG_SHA="$(cat experiments/block_d3/SEALED_REGISTRATION_SHA.txt)"
+          git cat-file -e "${REG_SHA}^{commit}"
+          git diff --quiet "$REG_SHA" HEAD -- experiments/block_d3/REGISTRATION.md experiments/block_d3/run.py
+          test ! -e experiments/block_d3/data/labels_SEALED.json
+          test -e experiments/block_d/results/BLOCKD.json
+      - run: python experiments/block_d3/run.py gen --out experiments/block_d3/data
+      - name: Commit materials
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/block_d3/data
+          git commit -m "Block D3: archive blinded materials [skip ci]"
+          git push origin HEAD:block-d-communication-20261210
