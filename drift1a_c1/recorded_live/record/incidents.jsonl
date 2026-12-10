@@ -4,3 +4,4 @@
 {"kind":"report_seal_failure","message":"RFC3161: {'status': 'FAIL', 'reason': 'Field \"time_stamp_token\" is missing from structure\\n    while parsing asn1crypto.tsp.TimeStampResp'}","observed_at":1796744757.054785,"previous":"37e1c5dad1a3dbfe75eb19e7f5ced547d80b63be0fa9a75abf15042e0f112ae0","round":34646940}
 {"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1796781764.989769,"previous":"6580501be7d600699c65a2133d42fd0cbc75a8d8f6e9bd438315ec8dc937c2a5","round":34659300}
 {"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1796829020.585293,"previous":"420513f01fde23c304b097246f1715696f883b7c5e9e215ec1c7d85c1a76fe94","round":34675000}
+{"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1796882430.8433118,"previous":"3ef366f8d7883c2b9728d7152c4cdff370e474ae29131f80e1718933ad676774","round":34692720}
