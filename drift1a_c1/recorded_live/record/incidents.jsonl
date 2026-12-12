@@ -7,3 +7,4 @@
 {"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1796882430.8433118,"previous":"3ef366f8d7883c2b9728d7152c4cdff370e474ae29131f80e1718933ad676774","round":34692720}
 {"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1796944508.304977,"previous":"0839cfa0f4c89e3e41726d4c2eb1fe567d1932e6beef971a11f273f63038f7da","round":34713380}
 {"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1796991262.316706,"previous":"386fa41500fb3b8bd2a284fa4d88dc1c069cfa4505f871cb2a21e3b938c638b2","round":34729120}
+{"kind":"report_seal_failure","message":"HTTP Error 500: Internal Server Error","observed_at":1797055683.392319,"previous":"817ecd543e93489022710226c73efb40cbd5a578e0616bd778f138147dfef76b","round":34750540}
