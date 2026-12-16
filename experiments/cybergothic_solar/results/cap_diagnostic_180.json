@@ -1,0 +1,281 @@
+{
+ "cap": 180,
+ "cells": {
+  "canonical": {
+   "0.8": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "0.9": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "1.0": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "1.1": {
+    "censored": false,
+    "fraction": 0.052083333333333336,
+    "n": 96,
+    "near_cap": 5
+   },
+   "1.2": {
+    "censored": false,
+    "fraction": 0.15625,
+    "n": 96,
+    "near_cap": 15
+   },
+   "1.3": {
+    "censored": true,
+    "fraction": 0.3125,
+    "n": 96,
+    "near_cap": 30
+   },
+   "1.4": {
+    "censored": true,
+    "fraction": 0.375,
+    "n": 96,
+    "near_cap": 36
+   },
+   "1.5": {
+    "censored": true,
+    "fraction": 0.6770833333333334,
+    "n": 96,
+    "near_cap": 65
+   },
+   "1.6": {
+    "censored": true,
+    "fraction": 0.8645833333333334,
+    "n": 96,
+    "near_cap": 83
+   },
+   "1.7": {
+    "censored": true,
+    "fraction": 0.9375,
+    "n": 96,
+    "near_cap": 90
+   },
+   "1.8": {
+    "censored": true,
+    "fraction": 0.9479166666666666,
+    "n": 96,
+    "near_cap": 91
+   },
+   "1.9": {
+    "censored": true,
+    "fraction": 0.9375,
+    "n": 96,
+    "near_cap": 90
+   },
+   "2.0": {
+    "censored": true,
+    "fraction": 0.9583333333333334,
+    "n": 96,
+    "near_cap": 92
+   },
+   "2.5": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "3.0": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   }
+  },
+  "closed": {
+   "0.8": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "0.9": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "1.0": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "1.1": {
+    "censored": false,
+    "fraction": 0.0625,
+    "n": 96,
+    "near_cap": 6
+   },
+   "1.2": {
+    "censored": false,
+    "fraction": 0.1875,
+    "n": 96,
+    "near_cap": 18
+   },
+   "1.3": {
+    "censored": true,
+    "fraction": 0.3541666666666667,
+    "n": 96,
+    "near_cap": 34
+   },
+   "1.4": {
+    "censored": true,
+    "fraction": 0.5104166666666666,
+    "n": 96,
+    "near_cap": 49
+   },
+   "1.5": {
+    "censored": true,
+    "fraction": 0.5520833333333334,
+    "n": 96,
+    "near_cap": 53
+   },
+   "1.6": {
+    "censored": true,
+    "fraction": 0.7083333333333334,
+    "n": 96,
+    "near_cap": 68
+   },
+   "1.7": {
+    "censored": true,
+    "fraction": 0.84375,
+    "n": 96,
+    "near_cap": 81
+   },
+   "1.8": {
+    "censored": true,
+    "fraction": 0.7916666666666666,
+    "n": 96,
+    "near_cap": 76
+   },
+   "1.9": {
+    "censored": true,
+    "fraction": 0.90625,
+    "n": 96,
+    "near_cap": 87
+   },
+   "2.0": {
+    "censored": true,
+    "fraction": 0.9895833333333334,
+    "n": 96,
+    "near_cap": 95
+   },
+   "2.5": {
+    "censored": true,
+    "fraction": 0.9895833333333334,
+    "n": 96,
+    "near_cap": 95
+   },
+   "3.0": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   }
+  },
+  "open": {
+   "0.8": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "0.9": {
+    "censored": false,
+    "fraction": 0.0,
+    "n": 96,
+    "near_cap": 0
+   },
+   "1.0": {
+    "censored": false,
+    "fraction": 0.052083333333333336,
+    "n": 96,
+    "near_cap": 5
+   },
+   "1.1": {
+    "censored": true,
+    "fraction": 0.4583333333333333,
+    "n": 96,
+    "near_cap": 44
+   },
+   "1.2": {
+    "censored": true,
+    "fraction": 0.9479166666666666,
+    "n": 96,
+    "near_cap": 91
+   },
+   "1.3": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "1.4": {
+    "censored": true,
+    "fraction": 0.9895833333333334,
+    "n": 96,
+    "near_cap": 95
+   },
+   "1.5": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "1.6": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "1.7": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "1.8": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "1.9": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "2.0": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "2.5": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   },
+   "3.0": {
+    "censored": true,
+    "fraction": 1.0,
+    "n": 96,
+    "near_cap": 96
+   }
+  }
+ }
+}
