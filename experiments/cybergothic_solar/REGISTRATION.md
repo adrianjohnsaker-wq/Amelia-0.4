@@ -1,7 +1,6 @@
 # SOLAR-1: solar influx and the critical band in the CyberGothic digit-string ecology
 
-**Status: DRAFT, not sealed.** The seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt` after the owner's go-ahead. Like the December
-CyberGothic follow-ups, the record is a public GitHub commit and not an RFC 3161 timestamp.
+**Status: SEALED.** The seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file. As with the December CyberGothic follow-ups, the record is a public GitHub commit and not an RFC 3161 timestamp. The confirmatory cohort had not been run when this was sealed.
 
 ## 1. Question
 
