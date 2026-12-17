@@ -1,0 +1,24 @@
+canonical S0 1.0 LAM 0.01 | matched S 1.124 
+   loop    surv 0.29 births   78 melt/death 0.30 dd(surv) 0.48 
+   exogen  surv 0.38 births  109 melt/death 0.33 dd(surv) 0.67
+canonical S0 1.0 LAM 0.1 | matched S 1.584 
+   loop    surv 0.71 births  253 melt/death 0.65 dd(surv) 0.35 
+   exogen  surv 1.00 births  445 melt/death 0.51 dd(surv) 0.38
+canonical S0 1.2 LAM 0.01 | matched S 1.406 
+   loop    surv 0.75 births  239 melt/death 0.48 dd(surv) 0.33 
+   exogen  surv 0.71 births  267 melt/death 0.55 dd(surv) 0.46
+canonical S0 1.2 LAM 0.1 | matched S 1.83 
+   loop    surv 0.79 births  409 melt/death 0.65 dd(surv) 0.41 
+   exogen  surv 1.00 births  655 melt/death 0.60 dd(surv) 0.21
+open S0 1.0 LAM 0.01 | matched S 1.076 
+   loop    surv 0.92 births  131 melt/death 0.15 dd(surv) 0.43 
+   exogen  surv 1.00 births  250 melt/death 0.12 dd(surv) 0.17
+open S0 1.0 LAM 0.1 | matched S 2.299 
+   loop    surv 1.00 births  859 melt/death 0.31 dd(surv) 0.04 
+   exogen  surv 1.00 births 1018 melt/death 0.31 dd(surv) 0.01
+open S0 1.2 LAM 0.01 | matched S 1.347 
+   loop    surv 1.00 births  335 melt/death 0.30 dd(surv) 0.09 
+   exogen  surv 1.00 births  481 melt/death 0.27 dd(surv) 0.03
+open S0 1.2 LAM 0.1 | matched S 2.464 
+   loop    surv 1.00 births  909 melt/death 0.30 dd(surv) 0.04 
+   exogen  surv 1.00 births 1112 melt/death 0.37 dd(surv) 0.00
