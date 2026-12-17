@@ -76,9 +76,9 @@ Seeds were not matched across pilots, and the pilots were designed in sequence a
    The likely reason is that the native opcode rate has no headroom. At 0.025 per action a world rewrites its 45-entry matrix about 500 times, about 11 per entry, so the matrix is already thoroughly shuffled.
 2. **Mutation is necessary for the ecology's capacity, and the dose-response is sharp at the low end.** With no mutation at all (base 0, K = 0) the canonical world is nearly sterile and cool: 211 births per world against about 900, and zero meltdowns (Table M2).
    Births rise from 211 to 380 at K = 0.1, then to 851 at K = 0.3, and plateau at 900 to 935 from K = 1. Meltdowns appear with the first opcode rewrites, from 0 to 61 at K = 0.1.
-   On the open graph the same ramp is milder (472 to 877 births; meltdowns 0 to 14 to 32).
+   On the open graph the same ramp is milder (472 to 877 births; meltdowns 0 at K = 0 and 32 at K = 0.1).
    So in this model heat deaths, and the capacity they come with, are mutation-born: the opcode matrix at its initial state does not make hot, productive hosts.
-3. **Persisting novelty per birth shows no peak in K.** It is noisy at 8 seeds per cell (0.15 to 0.59 in the canonical arm for K between 0.1 and 100) and shows no pattern beyond the K = 0 floor; the open arm sits at 0.5 to 0.7 for every K including 0.
+3. **Persisting novelty per birth shows no peak in K.** It is noisy at 8 seeds per cell (0.16 to 0.59 in the canonical arm for K between 0.1 and 100) and shows no pattern beyond the K = 0 floor; the open arm sits at 0.5 to 0.7 for every K including 0.
    The canonical K = 0 value is 0.00 but its births are also low, and the open K = 0 value is already 0.60, so the measure does not separate "no mutation" from "mutation" there. This measure counts any new genome string, so it is dominated by the persistence of survivors and not by mutation.
 4. **Not seen:** an error catastrophe, a band of K where novelty or survival peaks, or any effect of the surplus coupling as such. Surplus-coupled and constant mutation of the same volume were not compared (this needs a volume-matched design).
 
