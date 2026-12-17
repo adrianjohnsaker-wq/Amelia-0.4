@@ -14,14 +14,14 @@ The investment cost is paid whether or not capture or wiring is on, so `RHO > 0,
 
 ## Pilot 2: survival by S0 (`pilot_results/pilot_tables.md`; canonical = Warp closed, open = one Warp exit)
 
-* **Expenditure only hurts.** Spending the surplus without returning it moved the canonical survival curve right (survival at S0 = 1.2: 0.33 against 0.67 in the control; 12 seeds) and halved births.
+* **Expenditure only hurts.** Spending the surplus without returning it moved the canonical survival curve right (survival at S0 = 1.2: 0.33 against 0.67 in the control; 12 seeds) and cut births by a third to a half.
 * **Capture lowers the supply a world needs.** Canonical, RHO = 0.05, LAM = 0.1: survival 0.58 at S0 = 0.9 and 0.67 at 1.0, against 0.00 and 0.33 in the control; with one exit, LAM = 0.1 saturates the capture multiplier near its ceiling of 3 in every zone and every world persists, even at S0 = 0.9, with 900 births.
-* **Wiring lowers it too.** Adding gates (WIRE 0.1 or 1) raised canonical survival at S0 = 1.1 from 0.33 to 1.00, and the gates are not aimed: some are Warp exits.
+* **Wiring lowers it too.** Adding gates (WIRE 0.1 or 1) raised canonical survival at S0 = 1.1 from 0.33 to 1.00, and the gates are random, so some will be Warp exits (the pilot did not track which).
 * **Heat.** In the canonical arm with LAM = 0.1, meltdowns were 62% to 71% of deaths at S0 = 1.0 to 1.2 (control 12% to 32%): the loop's capacity arrives with heat. With one exit and LAM = 0.1 the meltdown share stayed at 20% to 33%.
 
 ## Where the capture goes (pilot 3)
 
-In the canonical (Warp-closed) arm, endogenous capture concentrates in the Warp furnace: final mean `Sz` is 3.0 in zones 3 and 6 against 1.2 to 1.8 elsewhere (S0 = 1.2, LAM = 0.1; at LAM = 0.01 it is 2.8 and 2.6 against 1.2). With one exit it spreads to every zone.
+In the canonical (Warp-closed) arm, endogenous capture concentrates in the Warp furnace: final mean `Sz` is 3.0 in zones 3 and 6 against 1.5 to 2.1 elsewhere (S0 = 1.2, LAM = 0.1; at LAM = 0.01 it is 2.8 and 2.6 against 1.2). With one exit it spreads to every zone.
 So on this rule the long loop *builds the furnace* where the surplus accumulates, and closing the exit is what makes it do so.
 
 ## Pilot 3: is the loop more than a higher S?
