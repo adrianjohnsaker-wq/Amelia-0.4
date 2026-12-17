@@ -1,0 +1,200 @@
+{
+ "arm_totals": {
+  "active_execute": {
+   "births": 19,
+   "dangerous_executed": 101,
+   "dangerous_suppressed": 0,
+   "meltdown_deaths": 8,
+   "survived": 24
+  },
+  "active_suppress": {
+   "births": 13,
+   "dangerous_executed": 0,
+   "dangerous_suppressed": 110,
+   "meltdown_deaths": 0,
+   "survived": 31
+  },
+  "intact_execute": {
+   "births": 11,
+   "dangerous_executed": 29,
+   "dangerous_suppressed": 0,
+   "meltdown_deaths": 1,
+   "survived": 33
+  },
+  "intact_suppress": {
+   "births": 12,
+   "dangerous_executed": 0,
+   "dangerous_suppressed": 34,
+   "meltdown_deaths": 0,
+   "survived": 34
+  },
+  "ruptured_execute": {
+   "births": 19,
+   "dangerous_executed": 100,
+   "dangerous_suppressed": 0,
+   "meltdown_deaths": 8,
+   "survived": 24
+  },
+  "ruptured_suppress": {
+   "births": 11,
+   "dangerous_executed": 0,
+   "dangerous_suppressed": 105,
+   "meltdown_deaths": 0,
+   "survived": 32
+  }
+ },
+ "contrasts": {
+  "X_active": {
+   "ci": [
+    2.857142857142857,
+    31.428571428571427
+   ],
+   "ci975": [
+    0.0,
+    34.285714285714285
+   ],
+   "estimate": 17.142857142857142,
+   "p": 0.026498675066246688
+  },
+  "X_ruptured": {
+   "ci": [
+    2.857142857142857,
+    37.142857142857146
+   ],
+   "ci975": [
+    0.0,
+    40.0
+   ],
+   "estimate": 20.0,
+   "p": 0.030698465076746163
+  },
+  "births_ruptured_minus_intact_execute": {
+   "ci": [
+    -0.08571428571428572,
+    0.6285714285714286
+   ],
+   "ci975": [
+    -0.14285714285714285,
+    0.6857142857142857
+   ],
+   "estimate": 0.22857142857142856,
+   "p": 0.20988950552472377
+  },
+  "births_ruptured_minus_intact_suppress": {
+   "ci": [
+    -0.2857142857142857,
+    0.22857142857142856
+   ],
+   "ci975": [
+    -0.34285714285714286,
+    0.2857142857142857
+   ],
+   "estimate": -0.02857142857142857,
+   "p": 0.9054547272636368
+  },
+  "protection_execute_active": {
+   "ci": [
+    11.428571428571429,
+    40.0
+   ],
+   "ci975": [
+    11.428571428571429,
+    42.857142857142854
+   ],
+   "estimate": 25.71428571428571,
+   "p": 0.000199990000499975
+  },
+  "protection_execute_ruptured": {
+   "ci": [
+    8.571428571428571,
+    42.857142857142854
+   ],
+   "ci975": [
+    8.571428571428571,
+    45.714285714285715
+   ],
+   "estimate": 25.71428571428571,
+   "p": 0.0028998550072496373
+  },
+  "protection_suppress_active": {
+   "ci": [
+    0.0,
+    20.0
+   ],
+   "ci975": [
+    0.0,
+    20.0
+   ],
+   "estimate": 8.571428571428571,
+   "p": 0.08819559022048898
+  },
+  "protection_suppress_ruptured": {
+   "ci": [
+    0.0,
+    14.285714285714285
+   ],
+   "ci975": [
+    0.0,
+    17.142857142857142
+   ],
+   "estimate": 5.714285714285714,
+   "p": 0.25288735563221837
+  },
+  "suppression_effect_active": {
+   "ci": [
+    5.714285714285714,
+    37.142857142857146
+   ],
+   "ci975": [
+    2.857142857142857,
+    37.142857142857146
+   ],
+   "estimate": 20.0,
+   "p": 0.011699415029248537
+  },
+  "suppression_effect_intact": {
+   "ci": [
+    0.0,
+    8.571428571428571
+   ],
+   "ci975": [
+    0.0,
+    11.428571428571429
+   ],
+   "estimate": 2.857142857142857,
+   "p": 0.7230638468076597
+  },
+  "suppression_effect_ruptured": {
+   "ci": [
+    8.571428571428571,
+    40.0
+   ],
+   "ci975": [
+    5.714285714285714,
+    42.857142857142854
+   ],
+   "estimate": 22.857142857142858,
+   "p": 0.006299685015749213
+  }
+ },
+ "eligible": 35,
+ "holm": {
+  "X_active": {
+   "p": 0.026498675066246688,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "X_ruptured": {
+   "p": 0.030698465076746163,
+   "supported": false,
+   "threshold": 0.05
+  }
+ },
+ "screened": 40,
+ "seeds": [
+  188099901,
+  188099940
+ ],
+ "share_removed_active": 0.6666666666666666,
+ "share_removed_ruptured": 0.7777777777777778
+}
