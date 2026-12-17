@@ -1,0 +1,6 @@
+1 1.0 M=0 identical to SolarWorld: True | M=10 differs: True | mutations 709 -> 1188
+1 1.6 M=0 identical to SolarWorld: True | M=10 differs: True | mutations 688 -> 1316
+2 1.0 M=0 identical to SolarWorld: True | M=10 differs: True | mutations 602 -> 1438
+2 1.6 M=0 identical to SolarWorld: True | M=10 differs: True | mutations 707 -> 1682
+3 1.0 M=0 identical to SolarWorld: True | M=10 differs: True | mutations 1013 -> 1145
+3 1.6 M=0 identical to SolarWorld: True | M=10 differs: True | mutations 656 -> 1262
