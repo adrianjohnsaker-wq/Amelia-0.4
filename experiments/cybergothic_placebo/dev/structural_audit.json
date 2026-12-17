@@ -1,0 +1,14 @@
+{
+ "outside": {
+  "graphs": 256,
+  "min_candidates": 66,
+  "max_candidates": 82,
+  "mean_candidates": 73.75
+ },
+ "entrance": {
+  "graphs": 256,
+  "min_candidates": 15,
+  "max_candidates": 38,
+  "mean_candidates": 21.37890625
+ }
+}
