@@ -1,0 +1,260 @@
+[
+ {
+  "rule": "G1",
+  "engine": "A",
+  "pass": true,
+  "detail": "29 gates; base 11; self-loops [0, 1, 3, 9]"
+ },
+ {
+  "rule": "G2",
+  "engine": "A",
+  "pass": true,
+  "detail": "successors of 3: (3, 6), of 6: (3,)"
+ },
+ {
+  "rule": "H1+E1",
+  "engine": "A",
+  "pass": true,
+  "detail": "cooling 0.22 / 0.08 and energy balance intake - 0.24 - 0.04 (furnace) - 0.012 heat on 9 zones"
+ },
+ {
+  "rule": "H1-floor",
+  "engine": "A",
+  "pass": true,
+  "detail": "heat stays at 0.0"
+ },
+ {
+  "rule": "H2-overclock",
+  "engine": "A",
+  "pass": true,
+  "detail": "heat after overclock from 0: 1.1 (the engine adds 1.1 after cooling)"
+ },
+ {
+  "rule": "H2-shrapnel",
+  "engine": "A",
+  "pass": true,
+  "detail": "heat 0.45, energy change -0.1500 (rule: +0.45 heat, -0.25 energy, plus intake and metabolism; field foraging counted separately in engine B)"
+ },
+ {
+  "rule": "H3",
+  "engine": "A",
+  "pass": true,
+  "detail": "start heat -> (died, heat after cooling and overclock): {3.9: (False, 4.78), 4.1: (False, 4.98), 4.3: (True, 5.18)}"
+ },
+ {
+  "rule": "H4",
+  "engine": "A",
+  "pass": true,
+  "detail": "rate at heat 0: 0.909, at heat 4: 1.455 (rate multiplier 1.600; the base engine is 1+0.15 heat)"
+ },
+ {
+  "rule": "E2",
+  "engine": "A",
+  "pass": true,
+  "detail": "child energy 2.52, parent 3.48 from 6.0"
+ },
+ {
+  "rule": "E3",
+  "engine": "A",
+  "pass": true,
+  "detail": "starved True; died at age 120 True; alive at age 119 True"
+ },
+ {
+  "rule": "F1",
+  "engine": "A",
+  "pass": true,
+  "detail": "furnace zones [3, 6]"
+ },
+ {
+  "rule": "W1-default",
+  "engine": "A",
+  "pass": false,
+  "detail": "flight_mode default is 'off' (the paper says the survival studies have a line of flight after twelve Warp actions)"
+ },
+ {
+  "rule": "W1-flight-dwell11",
+  "engine": "A",
+  "pass": true,
+  "detail": "flight events 0 (rule: flight at 12 consecutive Warp actions, to the largest pool among 0,1,2,4,7,8,9); target None"
+ },
+ {
+  "rule": "W1-flight-dwell12",
+  "engine": "A",
+  "pass": true,
+  "detail": "flight events 1 (rule: flight at 12 consecutive Warp actions, to the largest pool among 0,1,2,4,7,8,9); target 9"
+ },
+ {
+  "rule": "G3",
+  "engine": "A",
+  "pass": true,
+  "detail": "673 moves in a 4,000-action world, 0 off-gate"
+ },
+ {
+  "rule": "G2-run",
+  "engine": "A",
+  "pass": true,
+  "detail": "0 moves out of the Warp in the same world"
+ },
+ {
+  "rule": "M1-mutation-zone1",
+  "engine": "A",
+  "pass": true,
+  "detail": "observed 0.0360, rule 0.035 (4 SE = 0.0052)"
+ },
+ {
+  "rule": "M1-mutation-zone3",
+  "engine": "A",
+  "pass": true,
+  "detail": "observed 0.1199, rule 0.12 (4 SE = 0.0092)"
+ },
+ {
+  "rule": "M1-infection",
+  "engine": "A",
+  "pass": true,
+  "detail": "infection attempts per action with a peer present: 0.6034, rule 0.6 (4 SE = 0.0139); an attempt succeeds only if the attacker signature matches the target zone gate"
+ },
+ {
+  "rule": "X1",
+  "engine": "A",
+  "pass": false,
+  "detail": "dangerous opcodes missing from the engine: ['catastrophe']"
+ },
+ {
+  "rule": "G1",
+  "engine": "B",
+  "pass": true,
+  "detail": "29 gates; base 11; self-loops [0, 1, 3, 9]"
+ },
+ {
+  "rule": "G2",
+  "engine": "B",
+  "pass": true,
+  "detail": "successors of 3: (3, 6), of 6: (3,)"
+ },
+ {
+  "rule": "H1+E1",
+  "engine": "B",
+  "pass": true,
+  "detail": "cooling 0.22 / 0.08 and energy balance intake - 0.24 - 0.04 (furnace) - 0.012 heat on 9 zones"
+ },
+ {
+  "rule": "H1-floor",
+  "engine": "B",
+  "pass": true,
+  "detail": "heat stays at 0.0"
+ },
+ {
+  "rule": "H2-overclock",
+  "engine": "B",
+  "pass": true,
+  "detail": "heat after overclock from 0: 1.1 (the engine adds 1.1 after cooling)"
+ },
+ {
+  "rule": "H2-shrapnel",
+  "engine": "B",
+  "pass": true,
+  "detail": "heat 0.45, energy change -0.0300 (rule: +0.45 heat, -0.25 energy, plus intake and metabolism; field foraging counted separately in engine B)"
+ },
+ {
+  "rule": "H3",
+  "engine": "B",
+  "pass": true,
+  "detail": "start heat -> (died, heat after cooling and overclock): {3.9: (False, 4.78), 4.1: (False, 4.98), 4.3: (True, 5.18)}"
+ },
+ {
+  "rule": "H4",
+  "engine": "B",
+  "pass": true,
+  "detail": "rate at heat 0: 0.909, at heat 4: 1.455 (rate multiplier 1.600; the base engine is 1+0.15 heat)"
+ },
+ {
+  "rule": "E2",
+  "engine": "B",
+  "pass": true,
+  "detail": "child energy 2.52, parent 3.48 from 6.0"
+ },
+ {
+  "rule": "E3",
+  "engine": "B",
+  "pass": true,
+  "detail": "starved True; died at age 120 True; alive at age 119 True"
+ },
+ {
+  "rule": "F1",
+  "engine": "B",
+  "pass": true,
+  "detail": "furnace zones [7, 8, 9] (hybrid engine: the furnace is not the Warp; the paper says canonical mode only)"
+ },
+ {
+  "rule": "W1-default",
+  "engine": "B",
+  "pass": true,
+  "detail": "flight_mode default is 'transient' (the paper says the survival studies have a line of flight after twelve Warp actions)"
+ },
+ {
+  "rule": "W1-flight-dwell11",
+  "engine": "B",
+  "pass": true,
+  "detail": "flight events 0 (rule: flight at 12 consecutive Warp actions, to the largest pool among 0,1,2,4,7,8,9); target None"
+ },
+ {
+  "rule": "W1-flight-dwell12",
+  "engine": "B",
+  "pass": true,
+  "detail": "flight events 1 (rule: flight at 12 consecutive Warp actions, to the largest pool among 0,1,2,4,7,8,9); target 9"
+ },
+ {
+  "rule": "M1-mutation-zone1",
+  "engine": "B",
+  "pass": true,
+  "detail": "observed 0.0365, rule 0.035 (4 SE = 0.0052)"
+ },
+ {
+  "rule": "M1-mutation-zone8",
+  "engine": "B",
+  "pass": true,
+  "detail": "observed 0.1199, rule 0.12 (4 SE = 0.0092)"
+ },
+ {
+  "rule": "M1-infection",
+  "engine": "B",
+  "pass": true,
+  "detail": "infection attempts per action with a peer present: 0.6000, rule 0.6 (4 SE = 0.0139); an attempt succeeds only if the attacker signature matches the target zone gate"
+ },
+ {
+  "rule": "X1",
+  "engine": "B",
+  "pass": true,
+  "detail": "dangerous opcodes missing from the engine: []"
+ },
+ {
+  "rule": "I1",
+  "engine": "B",
+  "pass": true,
+  "detail": "gene span (('gene', 1, 4, 7, 9, 4),); body runs in zone 4: True; suppressed in zone 2: True"
+ },
+ {
+  "rule": "I2-decode",
+  "engine": "B",
+  "pass": true,
+  "detail": "inside intron/nop=True; before nop=False; after nop=False"
+ },
+ {
+  "rule": "I3-first-stop",
+  "engine": "B",
+  "pass": true,
+  "detail": "intron spans [(1, 8)] (first 09 at 8; the nested 60 is a body digit)"
+ },
+ {
+  "rule": "I3-unclosed",
+  "engine": "B",
+  "pass": true,
+  "detail": "an unclosed start is ordinary code"
+ },
+ {
+  "rule": "I2-silent-action",
+  "engine": "B",
+  "pass": true,
+  "detail": "heat 0.0 after a silent action (overclock suppressed), digit_nop events 1, energy change 0.2200"
+ }
+]
