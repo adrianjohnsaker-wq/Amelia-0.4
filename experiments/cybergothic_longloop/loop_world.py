@@ -17,8 +17,9 @@ S_MAX = 3.0
 
 
 class LoopWorld(SolarWorld):
-    def __init__(self, config, entropy, S=1.0, g=0.15, RHO=0.0, LAM=0.0, WIRE=0.0, **kw):
+    def __init__(self, config, entropy, S=1.0, g=0.15, RHO=0.0, LAM=0.0, WIRE=0.0, schedule=None, **kw):
         self.RHO, self.LAM, self.WIRE = RHO, LAM, WIRE
+        self.schedule = schedule      # replay control: per-zone list of capture multipliers at t = 0, 1, 2, ... (linear interpolation); capture is then exogenous
         self.Sz = [S] * 10
         self.wire_rng = random.Random(('wire', config.seed).__repr__())
         self.gates_added = 0
@@ -26,10 +27,20 @@ class LoopWorld(SolarWorld):
         super().__init__(config, entropy, S=S, g=g, **kw)
         self.graph = {z: tuple(v) for z, v in self.graph.items()}   # private copy: wiring must never leak across worlds
 
+    def sched_at(self, z):
+        v = self.schedule[z]
+        k = int(self.now)
+        if k >= len(v) - 1:
+            return v[-1]
+        f = self.now - k
+        return v[k] + f * (v[k + 1] - v[k])
+
     def act(self, agent):
         # SolarWorld.act with S -> Sz[z] in intake and renewal, plus the investment step after the engine's own mutation draws
         self.actions += 1
         z = agent.zone
+        if self.schedule is not None:
+            self.Sz[z] = self.sched_at(z)
         self.zone_actions[z] += 1
         agent.age += 1
         if z in T.RECYCLE_ZONES and self.waiting_corpses:
@@ -77,7 +88,7 @@ class LoopWorld(SolarWorld):
             inv = self.RHO * (agent.energy - 4.0)
             agent.energy -= inv
             self.invested += inv
-            if self.LAM > 0:
+            if self.LAM > 0 and self.schedule is None:
                 self.Sz[z] += self.LAM * inv * (1.0 - self.Sz[z] / S_MAX)
             if self.WIRE > 0 and self.wire_rng.random() < min(1.0, self.WIRE * inv):
                 cand = [w for w in range(10) if w != z and w not in self.graph[z]]

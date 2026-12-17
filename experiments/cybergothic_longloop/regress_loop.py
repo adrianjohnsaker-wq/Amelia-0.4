@@ -13,4 +13,13 @@ for seed in (1, 2, 3):
         same, differs = sig(w0) == sig(w1), sig(w0) != sig(w2)
         print(seed, S, 'RHO=0 identical' if same else 'RHO=0 DIFFERENT', '| RHO>0 differs:', differs, '| gates added', w2.gates_added, 'max Sz', round(max(w2.Sz), 2))
         ok &= same and differs
+# replay gate: with RHO = 0 and a constant schedule S, the replay world is exactly SolarWorld(S); with RHO > 0 it differs
+for seed in (1, 2, 3):
+    S = 1.3
+    w0 = SolarWorld(Config(seed=seed, actions=4000), Entropy('seeded', seed), S=S, g=0.15, record=False); w0.advance(1e9)
+    w1 = LoopWorld(Config(seed=seed, actions=4000), Entropy('seeded', seed), S=1.0, g=0.15, RHO=0.0, schedule=[[S] * 400 for _ in range(10)], record=False); w1.advance(1e9)
+    w2 = LoopWorld(Config(seed=seed, actions=4000), Entropy('seeded', seed), S=1.0, g=0.15, RHO=0.05, schedule=[[S] * 400 for _ in range(10)], record=False); w2.advance(1e9)
+    same, differs = sig(w0) == sig(w1), sig(w0) != sig(w2)
+    print(seed, 'replay(RHO=0, constant schedule) identical to SolarWorld' if same else 'replay DIFFERENT', '| replay with cost differs:', differs)
+    ok &= same and differs
 print('GATE', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)

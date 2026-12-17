@@ -1,0 +1,1370 @@
+{
+ "S0_grid": [
+  0.6,
+  0.7,
+  0.8,
+  0.9,
+  1.0,
+  1.1,
+  1.2,
+  1.4,
+  1.6
+ ],
+ "cells": {
+  "canonical|expend|0.0|0.6": {
+   "births": 13.583333333333334,
+   "melt_share_of_deaths": 0.046218487394957986,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|0.7": {
+   "births": 15.708333333333334,
+   "melt_share_of_deaths": 0.035455278001611606,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|0.8": {
+   "births": 17.875,
+   "melt_share_of_deaths": 0.09048723897911833,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|0.9": {
+   "births": 25.958333333333332,
+   "melt_share_of_deaths": 0.09549428379287156,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|1.0": {
+   "births": 41.625,
+   "melt_share_of_deaths": 0.18117519042437433,
+   "near_cap": 0.0,
+   "survival": 0.125,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|1.1": {
+   "births": 64.16666666666667,
+   "melt_share_of_deaths": 0.23889154323936931,
+   "near_cap": 0.0,
+   "survival": 0.25,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|1.2": {
+   "births": 98.45833333333333,
+   "melt_share_of_deaths": 0.2995981001096091,
+   "near_cap": 0.0,
+   "survival": 0.4166666666666667,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|1.4": {
+   "births": 192.20833333333334,
+   "melt_share_of_deaths": 0.5709847778813296,
+   "near_cap": 0.0,
+   "survival": 0.7083333333333334,
+   "warp_share": null
+  },
+  "canonical|expend|0.0|1.6": {
+   "births": 282.6666666666667,
+   "melt_share_of_deaths": 0.5727823111345091,
+   "near_cap": 0.0,
+   "survival": 0.8333333333333334,
+   "warp_share": null
+  },
+  "canonical|loop|0.01|0.6": {
+   "births": 15.083333333333334,
+   "melt_share_of_deaths": 0.040783034257748776,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.4057600860227773
+  },
+  "canonical|loop|0.01|0.7": {
+   "births": 15.5,
+   "melt_share_of_deaths": 0.05177993527508091,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.4504290890795426
+  },
+  "canonical|loop|0.01|0.8": {
+   "births": 21.458333333333332,
+   "melt_share_of_deaths": 0.12472806381435823,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.6332665475262179
+  },
+  "canonical|loop|0.01|0.9": {
+   "births": 70.95833333333333,
+   "melt_share_of_deaths": 0.4101545253863135,
+   "near_cap": 0.0,
+   "survival": 0.20833333333333334,
+   "warp_share": 0.7578675043568598
+  },
+  "canonical|loop|0.01|1.0": {
+   "births": 134.91666666666666,
+   "melt_share_of_deaths": 0.5041356492969397,
+   "near_cap": 0.0,
+   "survival": 0.4583333333333333,
+   "warp_share": 0.8285335799924995
+  },
+  "canonical|loop|0.01|1.1": {
+   "births": 176.41666666666666,
+   "melt_share_of_deaths": 0.5306215722120659,
+   "near_cap": 0.0,
+   "survival": 0.4583333333333333,
+   "warp_share": 0.890313296281026
+  },
+  "canonical|loop|0.01|1.2": {
+   "births": 241.375,
+   "melt_share_of_deaths": 0.5746956842493545,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.9050600048997032
+  },
+  "canonical|loop|0.01|1.4": {
+   "births": 239.5,
+   "melt_share_of_deaths": 0.5310911224090731,
+   "near_cap": 0.0,
+   "survival": 0.6666666666666666,
+   "warp_share": 0.8448394811994874
+  },
+  "canonical|loop|0.01|1.6": {
+   "births": 451.875,
+   "melt_share_of_deaths": 0.5959805959805959,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.8145567847182694
+  },
+  "canonical|loop|0.1|0.6": {
+   "births": 187.375,
+   "melt_share_of_deaths": 0.5683133066310636,
+   "near_cap": 0.0,
+   "survival": 0.625,
+   "warp_share": 0.7388980444524456
+  },
+  "canonical|loop|0.1|0.7": {
+   "births": 310.5416666666667,
+   "melt_share_of_deaths": 0.5556149732620321,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": 0.6916251152371587
+  },
+  "canonical|loop|0.1|0.8": {
+   "births": 241.41666666666666,
+   "melt_share_of_deaths": 0.6134521880064829,
+   "near_cap": 0.0,
+   "survival": 0.5416666666666666,
+   "warp_share": 0.6689620972825315
+  },
+  "canonical|loop|0.1|0.9": {
+   "births": 291.25,
+   "melt_share_of_deaths": 0.6296599754199099,
+   "near_cap": 0.0,
+   "survival": 0.625,
+   "warp_share": 0.6251125847523785
+  },
+  "canonical|loop|0.1|1.0": {
+   "births": 296.625,
+   "melt_share_of_deaths": 0.6389877421905892,
+   "near_cap": 0.0,
+   "survival": 0.75,
+   "warp_share": 0.6104515336691296
+  },
+  "canonical|loop|0.1|1.1": {
+   "births": 313.5,
+   "melt_share_of_deaths": 0.6096916299559472,
+   "near_cap": 0.0,
+   "survival": 0.7083333333333334,
+   "warp_share": 0.5785921540311781
+  },
+  "canonical|loop|0.1|1.2": {
+   "births": 373.125,
+   "melt_share_of_deaths": 0.6079651524579963,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.4518960904042488
+  },
+  "canonical|loop|0.1|1.4": {
+   "births": 696.4166666666666,
+   "melt_share_of_deaths": 0.5768044417026527,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.3156642696125857
+  },
+  "canonical|loop|0.1|1.6": {
+   "births": 723.625,
+   "melt_share_of_deaths": 0.6761682242990654,
+   "near_cap": 0.0,
+   "survival": 0.9166666666666666,
+   "warp_share": 0.2681183295508626
+  },
+  "canonical|native|0.0|0.6": {
+   "births": 16.583333333333332,
+   "melt_share_of_deaths": 0.058637083993660855,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|native|0.0|0.7": {
+   "births": 19.958333333333332,
+   "melt_share_of_deaths": 0.04690990320178704,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|native|0.0|0.8": {
+   "births": 23.125,
+   "melt_share_of_deaths": 0.08809020436927413,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|native|0.0|0.9": {
+   "births": 39.708333333333336,
+   "melt_share_of_deaths": 0.1755641166758393,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "canonical|native|0.0|1.0": {
+   "births": 54.791666666666664,
+   "melt_share_of_deaths": 0.23578751164958062,
+   "near_cap": 0.0,
+   "survival": 0.041666666666666664,
+   "warp_share": null
+  },
+  "canonical|native|0.0|1.1": {
+   "births": 83.33333333333333,
+   "melt_share_of_deaths": 0.29802371541501976,
+   "near_cap": 0.0,
+   "survival": 0.2916666666666667,
+   "warp_share": null
+  },
+  "canonical|native|0.0|1.2": {
+   "births": 151.95833333333334,
+   "melt_share_of_deaths": 0.3684499314128944,
+   "near_cap": 0.0,
+   "survival": 0.375,
+   "warp_share": null
+  },
+  "canonical|native|0.0|1.4": {
+   "births": 269.375,
+   "melt_share_of_deaths": 0.4380952380952381,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": null
+  },
+  "canonical|native|0.0|1.6": {
+   "births": 498.9166666666667,
+   "melt_share_of_deaths": 0.4658329611433676,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "canonical|replay|0.01|0.6": {
+   "births": 15.208333333333334,
+   "melt_share_of_deaths": 0.04068348250610252,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.40576249380694457
+  },
+  "canonical|replay|0.01|0.7": {
+   "births": 15.375,
+   "melt_share_of_deaths": 0.05271695052716951,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.45089209483625625
+  },
+  "canonical|replay|0.01|0.8": {
+   "births": 21.291666666666668,
+   "melt_share_of_deaths": 0.12290909090909091,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.6334112549775096
+  },
+  "canonical|replay|0.01|0.9": {
+   "births": 78.29166666666667,
+   "melt_share_of_deaths": 0.46443691786621505,
+   "near_cap": 0.0,
+   "survival": 0.125,
+   "warp_share": 0.7534275194325323
+  },
+  "canonical|replay|0.01|1.0": {
+   "births": 133.20833333333334,
+   "melt_share_of_deaths": 0.4032334759866857,
+   "near_cap": 0.0,
+   "survival": 0.5416666666666666,
+   "warp_share": 0.8289671282620249
+  },
+  "canonical|replay|0.01|1.1": {
+   "births": 190.54166666666666,
+   "melt_share_of_deaths": 0.47927584564078135,
+   "near_cap": 0.0,
+   "survival": 0.5,
+   "warp_share": 0.8916956168174665
+  },
+  "canonical|replay|0.01|1.2": {
+   "births": 228.79166666666666,
+   "melt_share_of_deaths": 0.5469959454478437,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.9054507731711124
+  },
+  "canonical|replay|0.01|1.4": {
+   "births": 238.41666666666666,
+   "melt_share_of_deaths": 0.4739147749900438,
+   "near_cap": 0.0,
+   "survival": 0.6666666666666666,
+   "warp_share": 0.8450403512734835
+  },
+  "canonical|replay|0.01|1.6": {
+   "births": 425.375,
+   "melt_share_of_deaths": 0.6070700203942896,
+   "near_cap": 0.0,
+   "survival": 0.9166666666666666,
+   "warp_share": 0.8189198660523833
+  },
+  "canonical|replay|0.1|0.6": {
+   "births": 183.0,
+   "melt_share_of_deaths": 0.414607358594179,
+   "near_cap": 0.0,
+   "survival": 0.625,
+   "warp_share": 0.7389449835542464
+  },
+  "canonical|replay|0.1|0.7": {
+   "births": 207.70833333333334,
+   "melt_share_of_deaths": 0.5447316103379721,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": 0.6920747226523507
+  },
+  "canonical|replay|0.1|0.8": {
+   "births": 248.29166666666666,
+   "melt_share_of_deaths": 0.6311541565778854,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": 0.6694220617692906
+  },
+  "canonical|replay|0.1|0.9": {
+   "births": 291.25,
+   "melt_share_of_deaths": 0.598451862602806,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": 0.6291586475120513
+  },
+  "canonical|replay|0.1|1.0": {
+   "births": 307.5416666666667,
+   "melt_share_of_deaths": 0.6416938110749185,
+   "near_cap": 0.0,
+   "survival": 0.8333333333333334,
+   "warp_share": 0.6160045364027501
+  },
+  "canonical|replay|0.1|1.1": {
+   "births": 369.0,
+   "melt_share_of_deaths": 0.6694720734506503,
+   "near_cap": 0.0,
+   "survival": 0.75,
+   "warp_share": 0.5837247012485475
+  },
+  "canonical|replay|0.1|1.2": {
+   "births": 320.625,
+   "melt_share_of_deaths": 0.5753471046393498,
+   "near_cap": 0.0,
+   "survival": 0.7083333333333334,
+   "warp_share": 0.4801433141078096
+  },
+  "canonical|replay|0.1|1.4": {
+   "births": 707.6666666666666,
+   "melt_share_of_deaths": 0.5487804878048781,
+   "near_cap": 0.041666666666666664,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.3214149287482488
+  },
+  "canonical|replay|0.1|1.6": {
+   "births": 747.375,
+   "melt_share_of_deaths": 0.5764777574649604,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.26941515182871295
+  },
+  "closed|expend|0.0|0.6": {
+   "births": 13.041666666666666,
+   "melt_share_of_deaths": 0.005097706032285472,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|expend|0.0|0.7": {
+   "births": 15.666666666666666,
+   "melt_share_of_deaths": 0.024193548387096774,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|expend|0.0|0.8": {
+   "births": 20.083333333333332,
+   "melt_share_of_deaths": 0.11069836552748885,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|expend|0.0|0.9": {
+   "births": 25.333333333333332,
+   "melt_share_of_deaths": 0.13858695652173914,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|expend|0.0|1.0": {
+   "births": 37.75,
+   "melt_share_of_deaths": 0.16767922235722965,
+   "near_cap": 0.0,
+   "survival": 0.125,
+   "warp_share": null
+  },
+  "closed|expend|0.0|1.1": {
+   "births": 75.79166666666667,
+   "melt_share_of_deaths": 0.2702702702702703,
+   "near_cap": 0.0,
+   "survival": 0.2916666666666667,
+   "warp_share": null
+  },
+  "closed|expend|0.0|1.2": {
+   "births": 97.20833333333333,
+   "melt_share_of_deaths": 0.3196491228070175,
+   "near_cap": 0.0,
+   "survival": 0.20833333333333334,
+   "warp_share": null
+  },
+  "closed|expend|0.0|1.4": {
+   "births": 157.5,
+   "melt_share_of_deaths": 0.4354066985645933,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": null
+  },
+  "closed|expend|0.0|1.6": {
+   "births": 277.4166666666667,
+   "melt_share_of_deaths": 0.544882790165809,
+   "near_cap": 0.0,
+   "survival": 0.9166666666666666,
+   "warp_share": null
+  },
+  "closed|loop|0.01|0.6": {
+   "births": 13.625,
+   "melt_share_of_deaths": 0.012594458438287154,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.4035122326269292
+  },
+  "closed|loop|0.01|0.7": {
+   "births": 14.916666666666666,
+   "melt_share_of_deaths": 0.044189852700491,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.49617149571827174
+  },
+  "closed|loop|0.01|0.8": {
+   "births": 22.666666666666668,
+   "melt_share_of_deaths": 0.10589907604832978,
+   "near_cap": 0.0,
+   "survival": 0.041666666666666664,
+   "warp_share": 0.5822623188788884
+  },
+  "closed|loop|0.01|0.9": {
+   "births": 77.04166666666667,
+   "melt_share_of_deaths": 0.33925049309664695,
+   "near_cap": 0.0,
+   "survival": 0.2916666666666667,
+   "warp_share": 0.8073507390487151
+  },
+  "closed|loop|0.01|1.0": {
+   "births": 153.0,
+   "melt_share_of_deaths": 0.4807108799306459,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": 0.8758765626827403
+  },
+  "closed|loop|0.01|1.1": {
+   "births": 219.75,
+   "melt_share_of_deaths": 0.5406102277610657,
+   "near_cap": 0.0,
+   "survival": 0.7083333333333334,
+   "warp_share": 0.8972112274870767
+  },
+  "closed|loop|0.01|1.2": {
+   "births": 297.7916666666667,
+   "melt_share_of_deaths": 0.6128907757622539,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.8713068107344067
+  },
+  "closed|loop|0.01|1.4": {
+   "births": 301.4166666666667,
+   "melt_share_of_deaths": 0.6419180201082754,
+   "near_cap": 0.0,
+   "survival": 0.75,
+   "warp_share": 0.860686984859442
+  },
+  "closed|loop|0.01|1.6": {
+   "births": 360.25,
+   "melt_share_of_deaths": 0.6474074074074074,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.8183204363217181
+  },
+  "closed|loop|0.1|0.6": {
+   "births": 239.95833333333334,
+   "melt_share_of_deaths": 0.5653728294177732,
+   "near_cap": 0.0,
+   "survival": 0.7083333333333334,
+   "warp_share": 0.7247974076237238
+  },
+  "closed|loop|0.1|0.7": {
+   "births": 368.0833333333333,
+   "melt_share_of_deaths": 0.6529698942229455,
+   "near_cap": 0.041666666666666664,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.7172296807712466
+  },
+  "closed|loop|0.1|0.8": {
+   "births": 320.1666666666667,
+   "melt_share_of_deaths": 0.664956590370955,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": 0.6702071478897743
+  },
+  "closed|loop|0.1|0.9": {
+   "births": 315.9583333333333,
+   "melt_share_of_deaths": 0.6163636363636363,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.6320013276834504
+  },
+  "closed|loop|0.1|1.0": {
+   "births": 498.125,
+   "melt_share_of_deaths": 0.6977375565610859,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.5297980620555857
+  },
+  "closed|loop|0.1|1.1": {
+   "births": 499.7083333333333,
+   "melt_share_of_deaths": 0.7904674188349068,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.5587064968108649
+  },
+  "closed|loop|0.1|1.2": {
+   "births": 482.8333333333333,
+   "melt_share_of_deaths": 0.588387573964497,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.47895877686076904
+  },
+  "closed|loop|0.1|1.4": {
+   "births": 628.3333333333334,
+   "melt_share_of_deaths": 0.5833333333333334,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.3770498249271234
+  },
+  "closed|loop|0.1|1.6": {
+   "births": 686.7083333333334,
+   "melt_share_of_deaths": 0.4759503491078355,
+   "near_cap": 0.041666666666666664,
+   "survival": 0.9166666666666666,
+   "warp_share": 0.3405316938301883
+  },
+  "closed|native|0.0|0.6": {
+   "births": 17.166666666666668,
+   "melt_share_of_deaths": 0.0109717868338558,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|native|0.0|0.7": {
+   "births": 21.416666666666668,
+   "melt_share_of_deaths": 0.019593613933236574,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|native|0.0|0.8": {
+   "births": 24.875,
+   "melt_share_of_deaths": 0.08076659822039699,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "closed|native|0.0|0.9": {
+   "births": 37.916666666666664,
+   "melt_share_of_deaths": 0.07900677200902935,
+   "near_cap": 0.0,
+   "survival": 0.08333333333333333,
+   "warp_share": null
+  },
+  "closed|native|0.0|1.0": {
+   "births": 82.33333333333333,
+   "melt_share_of_deaths": 0.1580161476355248,
+   "near_cap": 0.0,
+   "survival": 0.20833333333333334,
+   "warp_share": null
+  },
+  "closed|native|0.0|1.1": {
+   "births": 116.625,
+   "melt_share_of_deaths": 0.2716090425531915,
+   "near_cap": 0.0,
+   "survival": 0.2916666666666667,
+   "warp_share": null
+  },
+  "closed|native|0.0|1.2": {
+   "births": 163.25,
+   "melt_share_of_deaths": 0.24708109813821394,
+   "near_cap": 0.0,
+   "survival": 0.75,
+   "warp_share": null
+  },
+  "closed|native|0.0|1.4": {
+   "births": 274.1666666666667,
+   "melt_share_of_deaths": 0.5098180076628352,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": null
+  },
+  "closed|native|0.0|1.6": {
+   "births": 428.875,
+   "melt_share_of_deaths": 0.36314509592002164,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": null
+  },
+  "closed|replay|0.01|0.6": {
+   "births": 13.666666666666666,
+   "melt_share_of_deaths": 0.012583892617449664,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.4035351997210646
+  },
+  "closed|replay|0.01|0.7": {
+   "births": 15.083333333333334,
+   "melt_share_of_deaths": 0.0399673735725938,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.4962863631873678
+  },
+  "closed|replay|0.01|0.8": {
+   "births": 22.125,
+   "melt_share_of_deaths": 0.10473457675753228,
+   "near_cap": 0.0,
+   "survival": 0.041666666666666664,
+   "warp_share": 0.5807236057032281
+  },
+  "closed|replay|0.01|0.9": {
+   "births": 77.66666666666667,
+   "melt_share_of_deaths": 0.31639601885804086,
+   "near_cap": 0.0,
+   "survival": 0.3333333333333333,
+   "warp_share": 0.8026291695884672
+  },
+  "closed|replay|0.01|1.0": {
+   "births": 128.91666666666666,
+   "melt_share_of_deaths": 0.4898488120950324,
+   "near_cap": 0.0,
+   "survival": 0.5,
+   "warp_share": 0.8594516233293582
+  },
+  "closed|replay|0.01|1.1": {
+   "births": 220.625,
+   "melt_share_of_deaths": 0.566100290095317,
+   "near_cap": 0.0,
+   "survival": 0.7083333333333334,
+   "warp_share": 0.897427461005312
+  },
+  "closed|replay|0.01|1.2": {
+   "births": 298.2083333333333,
+   "melt_share_of_deaths": 0.6307749627421758,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.8714622218668407
+  },
+  "closed|replay|0.01|1.4": {
+   "births": 290.4583333333333,
+   "melt_share_of_deaths": 0.6235158942933742,
+   "near_cap": 0.0,
+   "survival": 0.75,
+   "warp_share": 0.8606722135336469
+  },
+  "closed|replay|0.01|1.6": {
+   "births": 357.6666666666667,
+   "melt_share_of_deaths": 0.5948411450141554,
+   "near_cap": 0.0,
+   "survival": 0.8333333333333334,
+   "warp_share": 0.8188986722624453
+  },
+  "closed|replay|0.1|0.6": {
+   "births": 231.58333333333334,
+   "melt_share_of_deaths": 0.6167159138877163,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.7249456014962803
+  },
+  "closed|replay|0.1|0.7": {
+   "births": 382.3333333333333,
+   "melt_share_of_deaths": 0.595575221238938,
+   "near_cap": 0.041666666666666664,
+   "survival": 0.8333333333333334,
+   "warp_share": 0.7184592365539616
+  },
+  "closed|replay|0.1|0.8": {
+   "births": 281.75,
+   "melt_share_of_deaths": 0.6152173913043478,
+   "near_cap": 0.0,
+   "survival": 0.625,
+   "warp_share": 0.6714858297823851
+  },
+  "closed|replay|0.1|0.9": {
+   "births": 286.375,
+   "melt_share_of_deaths": 0.6063515509601182,
+   "near_cap": 0.0,
+   "survival": 0.7916666666666666,
+   "warp_share": 0.6329281037975397
+  },
+  "closed|replay|0.1|1.0": {
+   "births": 455.0416666666667,
+   "melt_share_of_deaths": 0.7113636363636363,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.5359951581745606
+  },
+  "closed|replay|0.1|1.1": {
+   "births": 468.5833333333333,
+   "melt_share_of_deaths": 0.6845348120764018,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.5678949399997659
+  },
+  "closed|replay|0.1|1.2": {
+   "births": 508.4583333333333,
+   "melt_share_of_deaths": 0.6427627230667547,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.4894111975710446
+  },
+  "closed|replay|0.1|1.4": {
+   "births": 552.9583333333334,
+   "melt_share_of_deaths": 0.7110831234256927,
+   "near_cap": 0.0,
+   "survival": 0.9166666666666666,
+   "warp_share": 0.38349449295264376
+  },
+  "closed|replay|0.1|1.6": {
+   "births": 675.2083333333334,
+   "melt_share_of_deaths": 0.5742697327532629,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": 0.3439052270685212
+  },
+  "open|expend|0.0|0.6": {
+   "births": 19.0,
+   "melt_share_of_deaths": 0.005303030303030303,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "open|expend|0.0|0.7": {
+   "births": 21.458333333333332,
+   "melt_share_of_deaths": 0.00870195794053662,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "open|expend|0.0|0.8": {
+   "births": 30.208333333333332,
+   "melt_share_of_deaths": 0.020138451856513532,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "open|expend|0.0|0.9": {
+   "births": 47.041666666666664,
+   "melt_share_of_deaths": 0.06347607052896725,
+   "near_cap": 0.0,
+   "survival": 0.125,
+   "warp_share": null
+  },
+  "open|expend|0.0|1.0": {
+   "births": 85.375,
+   "melt_share_of_deaths": 0.11289705319556066,
+   "near_cap": 0.0,
+   "survival": 0.5833333333333334,
+   "warp_share": null
+  },
+  "open|expend|0.0|1.1": {
+   "births": 160.79166666666666,
+   "melt_share_of_deaths": 0.1670744494931842,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": null
+  },
+  "open|expend|0.0|1.2": {
+   "births": 217.75,
+   "melt_share_of_deaths": 0.14968271743187755,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "open|expend|0.0|1.4": {
+   "births": 368.9166666666667,
+   "melt_share_of_deaths": 0.22046925566343042,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "open|expend|0.0|1.6": {
+   "births": 460.5,
+   "melt_share_of_deaths": 0.2585499316005472,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "open|loop|0.01|0.6": {
+   "births": 20.0,
+   "melt_share_of_deaths": 0.008928571428571428,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.21599217427362186
+  },
+  "open|loop|0.01|0.7": {
+   "births": 24.291666666666668,
+   "melt_share_of_deaths": 0.018659295093296474,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.20516029066049868
+  },
+  "open|loop|0.01|0.8": {
+   "births": 32.166666666666664,
+   "melt_share_of_deaths": 0.020171149144254278,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.21552419941719966
+  },
+  "open|loop|0.01|0.9": {
+   "births": 62.666666666666664,
+   "melt_share_of_deaths": 0.06597379123361952,
+   "near_cap": 0.0,
+   "survival": 0.5416666666666666,
+   "warp_share": 0.20891730260604155
+  },
+  "open|loop|0.01|1.0": {
+   "births": 147.79166666666666,
+   "melt_share_of_deaths": 0.12929222144358796,
+   "near_cap": 0.0,
+   "survival": 0.9166666666666666,
+   "warp_share": 0.21100560148501982
+  },
+  "open|loop|0.01|1.1": {
+   "births": 241.45833333333334,
+   "melt_share_of_deaths": 0.19234894529853414,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2234362638076147
+  },
+  "open|loop|0.01|1.2": {
+   "births": 351.75,
+   "melt_share_of_deaths": 0.1891891891891892,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.22698560120479175
+  },
+  "open|loop|0.01|1.4": {
+   "births": 481.5416666666667,
+   "melt_share_of_deaths": 0.26605101143359716,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2329446840984906
+  },
+  "open|loop|0.01|1.6": {
+   "births": 602.7916666666666,
+   "melt_share_of_deaths": 0.2537182852143482,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.22378477285643786
+  },
+  "open|loop|0.1|0.6": {
+   "births": 375.625,
+   "melt_share_of_deaths": 0.16238317757009346,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.2117151312591974
+  },
+  "open|loop|0.1|0.7": {
+   "births": 583.5,
+   "melt_share_of_deaths": 0.2651356993736952,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.2058161608197043
+  },
+  "open|loop|0.1|0.8": {
+   "births": 708.75,
+   "melt_share_of_deaths": 0.19730586370839936,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20365581488945195
+  },
+  "open|loop|0.1|0.9": {
+   "births": 797.5833333333334,
+   "melt_share_of_deaths": 0.2642825992150022,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20187311050190704
+  },
+  "open|loop|0.1|1.0": {
+   "births": 843.375,
+   "melt_share_of_deaths": 0.26803672933974637,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20180651559531446
+  },
+  "open|loop|0.1|1.1": {
+   "births": 857.875,
+   "melt_share_of_deaths": 0.27555346208195947,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20204548402550926
+  },
+  "open|loop|0.1|1.2": {
+   "births": 893.0,
+   "melt_share_of_deaths": 0.27276707530647987,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20126290199594796
+  },
+  "open|loop|0.1|1.4": {
+   "births": 920.0416666666666,
+   "melt_share_of_deaths": 0.3701188455008489,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.201436749122993
+  },
+  "open|loop|0.1|1.6": {
+   "births": 989.3333333333334,
+   "melt_share_of_deaths": 0.27547537786445636,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2029180066047791
+  },
+  "open|native|0.0|0.6": {
+   "births": 27.041666666666668,
+   "melt_share_of_deaths": 0.007931262392597489,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "open|native|0.0|0.7": {
+   "births": 35.541666666666664,
+   "melt_share_of_deaths": 0.0034944670937682005,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "open|native|0.0|0.8": {
+   "births": 47.125,
+   "melt_share_of_deaths": 0.01804511278195489,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": null
+  },
+  "open|native|0.0|0.9": {
+   "births": 75.04166666666667,
+   "melt_share_of_deaths": 0.055772230889235566,
+   "near_cap": 0.0,
+   "survival": 0.2916666666666667,
+   "warp_share": null
+  },
+  "open|native|0.0|1.0": {
+   "births": 156.70833333333334,
+   "melt_share_of_deaths": 0.10705368289637952,
+   "near_cap": 0.0,
+   "survival": 0.875,
+   "warp_share": null
+  },
+  "open|native|0.0|1.1": {
+   "births": 264.25,
+   "melt_share_of_deaths": 0.15287603814211012,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": null
+  },
+  "open|native|0.0|1.2": {
+   "births": 351.9583333333333,
+   "melt_share_of_deaths": 0.22015725518227305,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "open|native|0.0|1.4": {
+   "births": 484.5833333333333,
+   "melt_share_of_deaths": 0.2736958119030125,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "open|native|0.0|1.6": {
+   "births": 598.5833333333334,
+   "melt_share_of_deaths": 0.3313856427378965,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": null
+  },
+  "open|replay|0.01|0.6": {
+   "births": 20.041666666666668,
+   "melt_share_of_deaths": 0.008921933085501859,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.21599217427362186
+  },
+  "open|replay|0.01|0.7": {
+   "births": 24.25,
+   "melt_share_of_deaths": 0.01867219917012448,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.2051749366841972
+  },
+  "open|replay|0.01|0.8": {
+   "births": 31.666666666666668,
+   "melt_share_of_deaths": 0.01539408866995074,
+   "near_cap": 0.0,
+   "survival": 0.0,
+   "warp_share": 0.2155247393297374
+  },
+  "open|replay|0.01|0.9": {
+   "births": 61.083333333333336,
+   "melt_share_of_deaths": 0.05685465382851903,
+   "near_cap": 0.0,
+   "survival": 0.5,
+   "warp_share": 0.20902395307463797
+  },
+  "open|replay|0.01|1.0": {
+   "births": 150.45833333333334,
+   "melt_share_of_deaths": 0.12911213300318358,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.21102166882199092
+  },
+  "open|replay|0.01|1.1": {
+   "births": 240.0,
+   "melt_share_of_deaths": 0.21165115477421578,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.22341761324223172
+  },
+  "open|replay|0.01|1.2": {
+   "births": 349.4166666666667,
+   "melt_share_of_deaths": 0.22673656618610746,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.22694991566153547
+  },
+  "open|replay|0.01|1.4": {
+   "births": 509.0,
+   "melt_share_of_deaths": 0.3023255813953488,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2330107292665934
+  },
+  "open|replay|0.01|1.6": {
+   "births": 615.9583333333334,
+   "melt_share_of_deaths": 0.25690115761353516,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.22374976167574753
+  },
+  "open|replay|0.1|0.6": {
+   "births": 383.2083333333333,
+   "melt_share_of_deaths": 0.15021799445105033,
+   "near_cap": 0.0,
+   "survival": 0.9583333333333334,
+   "warp_share": 0.21186301961555132
+  },
+  "open|replay|0.1|0.7": {
+   "births": 604.0,
+   "melt_share_of_deaths": 0.25338645418326694,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2058403335090818
+  },
+  "open|replay|0.1|0.8": {
+   "births": 720.7916666666666,
+   "melt_share_of_deaths": 0.17415975556525534,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20364442615369516
+  },
+  "open|replay|0.1|0.9": {
+   "births": 777.25,
+   "melt_share_of_deaths": 0.21227272727272728,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2018507580836082
+  },
+  "open|replay|0.1|1.0": {
+   "births": 814.0833333333334,
+   "melt_share_of_deaths": 0.1997264021887825,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20180917645198002
+  },
+  "open|replay|0.1|1.1": {
+   "births": 873.9583333333334,
+   "melt_share_of_deaths": 0.26545632973503436,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.2020141578689605
+  },
+  "open|replay|0.1|1.2": {
+   "births": 911.4583333333334,
+   "melt_share_of_deaths": 0.31726002703920686,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20125810068120212
+  },
+  "open|replay|0.1|1.4": {
+   "births": 948.5416666666666,
+   "melt_share_of_deaths": 0.2318448353631033,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.20143965610322287
+  },
+  "open|replay|0.1|1.6": {
+   "births": 998.875,
+   "melt_share_of_deaths": 0.2998102466793169,
+   "near_cap": 0.0,
+   "survival": 1.0,
+   "warp_share": 0.202935610930241
+  }
+ },
+ "claims": {
+  "F_canonical_0.01": {
+   "ci95": [
+    -0.13636363636363646,
+    0.0035714285714285587
+   ],
+   "desc": "canonical: S50(cost-matched replay) minus S50(loop, LAM=0.01): the loop beats the same capture schedule applied exogenously",
+   "estimate": -0.12064777327935228,
+   "evaluable": true,
+   "p": 0.22298885055747214,
+   "supported": false,
+   "threshold": 0.016666666666666666
+  },
+  "F_canonical_0.1": {
+   "desc": "canonical: S50(cost-matched replay) minus S50(loop, LAM=0.1): the loop beats the same capture schedule applied exogenously",
+   "evaluable": false,
+   "reason": [
+    "below_grid",
+    "below_grid"
+   ]
+  },
+  "F_open_0.01": {
+   "ci95": [
+    -0.003076923076923088,
+    0.02197802197802201
+   ],
+   "desc": "open: S50(cost-matched replay) minus S50(loop, LAM=0.01): the loop beats the same capture schedule applied exogenously",
+   "estimate": 0.007692307692307665,
+   "evaluable": true,
+   "p": 0.7355632218389081,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "F_open_0.1": {
+   "desc": "open: S50(cost-matched replay) minus S50(loop, LAM=0.1): the loop beats the same capture schedule applied exogenously",
+   "evaluable": false,
+   "reason": [
+    "below_grid",
+    "below_grid"
+   ]
+  },
+  "L_canonical_0.01": {
+   "ci95": [
+    0.04313725490196085,
+    0.32727272727272716
+   ],
+   "desc": "canonical: S50(native) minus S50(loop, LAM=0.01): the loop lowers the supply needed",
+   "estimate": 0.1446153846153846,
+   "evaluable": true,
+   "p": 0.014499275036248187,
+   "supported": false,
+   "threshold": 0.008333333333333333
+  },
+  "L_canonical_0.1": {
+   "desc": "canonical: S50(native) minus S50(loop, LAM=0.1): the loop lowers the supply needed",
+   "evaluable": false,
+   "reason": [
+    "below_grid"
+   ]
+  },
+  "L_open_0.01": {
+   "ci95": [
+    0.003418560606060592,
+    0.07017543859649122
+   ],
+   "desc": "open: S50(native) minus S50(loop, LAM=0.01): the loop lowers the supply needed",
+   "estimate": 0.04340659340659336,
+   "evaluable": true,
+   "p": 0.03929803509824509,
+   "supported": false,
+   "threshold": 0.0125
+  },
+  "L_open_0.1": {
+   "desc": "open: S50(native) minus S50(loop, LAM=0.1): the loop lowers the supply needed",
+   "evaluable": false,
+   "reason": [
+    "below_grid"
+   ]
+  },
+  "W_closed_open": {
+   "ci95": [
+    0.32370567254798194,
+    0.36633979484251655
+   ],
+   "desc": "Warp share of capture, canonical minus open (loop, LAM=0.1)",
+   "estimate": 0.34631003824196815,
+   "evaluable": true,
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0071428571428571435
+  },
+  "W_uniform": {
+   "ci95": [
+    0.3286337652916915,
+    0.3688263110798463
+   ],
+   "desc": "canonical: Warp share of capture (loop, LAM=0.1) minus the uniform 0.2",
+   "estimate": 0.34992446877694644,
+   "evaluable": true,
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.00625
+  },
+  "X_canonical": {
+   "ci95": [
+    -0.1138888888888887,
+    0.12500000000000022
+   ],
+   "desc": "canonical: S50(expenditure only) minus S50(native): spending surplus without reinvesting raises the supply needed",
+   "estimate": -0.0028571428571428914,
+   "evaluable": true,
+   "p": 0.984450777461127,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "X_open": {
+   "ci95": [
+    0.007692307692307665,
+    0.09999999999999998
+   ],
+   "desc": "open: S50(expenditure only) minus S50(native): spending surplus without reinvesting raises the supply needed",
+   "estimate": 0.04610389610389609,
+   "evaluable": true,
+   "p": 0.0175991200439978,
+   "supported": false,
+   "threshold": 0.01
+  }
+ },
+ "n_seeds": 24,
+ "s50": {
+  "canonical|expend|0.0": {
+   "S50": 1.2571428571428571,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "canonical|loop|0.01": {
+   "S50": 1.1153846153846154,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "canonical|loop|0.1": {
+   "S50": 0.6,
+   "cap_censored_cells": [],
+   "censored": "below_grid"
+  },
+  "canonical|native|0.0": {
+   "S50": 1.26,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "canonical|replay|0.01": {
+   "S50": 0.9947368421052631,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "canonical|replay|0.1": {
+   "S50": 0.6,
+   "cap_censored_cells": [],
+   "censored": "below_grid"
+  },
+  "closed|expend|0.0": {
+   "S50": 1.3499999999999999,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "closed|loop|0.01": {
+   "S50": 0.9714285714285714,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "closed|loop|0.1": {
+   "S50": 0.6,
+   "cap_censored_cells": [],
+   "censored": "below_grid"
+  },
+  "closed|native|0.0": {
+   "S50": 1.1454545454545455,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "closed|replay|0.01": {
+   "S50": 1.0,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "closed|replay|0.1": {
+   "S50": 0.6,
+   "cap_censored_cells": [],
+   "censored": "below_grid"
+  },
+  "open|expend|0.0": {
+   "S50": 0.9818181818181818,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "open|loop|0.01": {
+   "S50": 0.8923076923076924,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "open|loop|0.1": {
+   "S50": 0.6,
+   "cap_censored_cells": [],
+   "censored": "below_grid"
+  },
+  "open|native|0.0": {
+   "S50": 0.9357142857142857,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "open|replay|0.01": {
+   "S50": 0.9,
+   "cap_censored_cells": [],
+   "censored": null
+  },
+  "open|replay|0.1": {
+   "S50": 0.6,
+   "cap_censored_cells": [],
+   "censored": "below_grid"
+  }
+ }
+}
