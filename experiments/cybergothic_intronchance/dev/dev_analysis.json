@@ -1,0 +1,91 @@
+{
+ "A_self_created_minus_expected": {
+  "ci": [
+   -1.146484375,
+   2.01171875
+  ],
+  "estimate": 0.224609375,
+  "p": 0.840157992100395
+ },
+ "B_self_minus_literal_fraction_hosts_with_intron": {
+  "ci": [
+   -0.04680329660094007,
+   0.22828746786738588
+  ],
+  "estimate": 0.097259342986802,
+  "p": 0.175991200439978
+ },
+ "S_literal_created_minus_expected": {
+  "ci": [
+   -0.33203125,
+   1.4961914062499915
+  ],
+  "estimate": 0.5859375,
+  "p": 0.21938903054847259
+ },
+ "both_modes_living": 8,
+ "descriptive": {
+  "intron_active": {
+   "created_events": 50,
+   "expected_created_uniform": 37.46875,
+   "extinct": 0,
+   "mean_final_intron_spans": 15.75,
+   "mean_final_living": 28.5,
+   "mean_hosts_with_intron": 11.5,
+   "mutations": 1946,
+   "populations_expected_with_created_intron_approx": 6.899338222231823,
+   "populations_with_created_intron": 8
+  },
+  "literal": {
+   "created_events": 27,
+   "expected_created_uniform": 22.3125,
+   "extinct": 0,
+   "mean_final_intron_spans": 6.125,
+   "mean_final_living": 19.75,
+   "mean_hosts_with_intron": 4.625,
+   "mutations": 1675,
+   "populations_expected_with_created_intron_approx": 6.356647468282647,
+   "populations_with_created_intron": 7
+  },
+  "promoter_open": {
+   "created_events": 30,
+   "expected_created_uniform": 30.578125,
+   "extinct": 0,
+   "mean_final_intron_spans": 14.375,
+   "mean_final_living": 28.0,
+   "mean_hosts_with_intron": 10.125,
+   "mutations": 2042,
+   "populations_expected_with_created_intron_approx": 6.903114190679009,
+   "populations_with_created_intron": 6
+  },
+  "self": {
+   "created_events": 32,
+   "expected_created_uniform": 30.203125,
+   "extinct": 0,
+   "mean_final_intron_spans": 11.625,
+   "mean_final_living": 31.0,
+   "mean_hosts_with_intron": 9.125,
+   "mutations": 1936,
+   "populations_expected_with_created_intron_approx": 6.736647667514623,
+   "populations_with_created_intron": 6
+  }
+ },
+ "holm": {
+  "A": {
+   "p": 0.840157992100395,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "B": {
+   "p": 0.175991200439978,
+   "supported": false,
+   "threshold": 0.025
+  }
+ },
+ "initial_hosts_with_intron_fraction": 0.014018691588785047,
+ "populations": 8,
+ "seeds": [
+  189099901,
+  189099908
+ ]
+}
