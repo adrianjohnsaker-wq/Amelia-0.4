@@ -1,0 +1,4 @@
+1 native reproduced: identical | base=0,K=0 differs: True | actions 4000
+2 native reproduced: identical | base=0,K=0 differs: True | actions 2788
+3 native reproduced: identical | base=0,K=0 differs: True | actions 4000
+GATE PASS

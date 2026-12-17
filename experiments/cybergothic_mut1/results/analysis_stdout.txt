@@ -1,0 +1,178 @@
+{
+ "A_P_c": {
+  "ci95": [
+   3.8969745912110376,
+   5.094638095238095
+  ],
+  "desc": "novelty per birth (25,50]: K=1 minus K=0 (surplus-driven)",
+  "estimate": 4.490185185185186,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.004166666666666667
+ },
+ "A_P_o": {
+  "ci95": [
+   2.570604864215929,
+   3.36115535191311
+  ],
+  "desc": "novelty per birth (25,50]: K=1 minus K=0 (surplus-driven)",
+  "estimate": 2.964691823899371,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.00625
+ },
+ "B_P_c": {
+  "ci95": [
+   0.12690559000954998,
+   0.21690008512218567
+  ],
+  "desc": "meltdowns per birth: K=1 minus K=0 (surplus-driven)",
+  "estimate": 0.16771017746880262,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.004545454545454546
+ },
+ "B_P_o": {
+  "ci95": [
+   0.03245422576851572,
+   0.059330460810594704
+  ],
+  "desc": "meltdowns per birth: K=1 minus K=0 (surplus-driven)",
+  "estimate": 0.04497976237106672,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.0071428571428571435
+ },
+ "C_P_c": {
+  "ci95": [
+   -0.18875231914875895,
+   0.7376031886264582
+  ],
+  "desc": "novelty per birth (25,50]: surplus-driven minus volume-matched constant, mean over matched K=[0.3, 1.0, 3.0]",
+  "estimate": 0.27391439511068977,
+  "evaluable": true,
+  "p": 0.24378781060946952,
+  "supported": false,
+  "threshold": 0.05
+ },
+ "C_P_o": {
+  "ci95": [
+   0.3343954930390061,
+   0.9081961589355965
+  ],
+  "desc": "novelty per birth (25,50]: surplus-driven minus volume-matched constant, mean over matched K=[0.3, 1.0, 3.0]",
+  "estimate": 0.6244699659911926,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.01
+ },
+ "D_P_c": {
+  "ci95": [
+   -0.09653136255224215,
+   -0.0011403506589181005
+  ],
+  "desc": "meltdowns per birth: surplus-driven minus volume-matched constant, mean over matched K=[0.3, 1.0, 3.0]",
+  "estimate": -0.04747298103931288,
+  "evaluable": true,
+  "p": 0.045497725113744315,
+  "supported": false,
+  "threshold": 0.016666666666666666
+ },
+ "D_P_o": {
+  "ci95": [
+   -0.00397268352119645,
+   0.01811954862763516
+  ],
+  "desc": "meltdowns per birth: surplus-driven minus volume-matched constant, mean over matched K=[0.3, 1.0, 3.0]",
+  "estimate": 0.007210498084931109,
+  "evaluable": true,
+  "p": 0.20108994550272485,
+  "supported": false,
+  "threshold": 0.025
+ },
+ "E_P_c": {
+  "ci95": [
+   115.249609375,
+   158.89863281249998
+  ],
+  "desc": "post-founding births per world: K=1 minus K=0 (surplus-driven)",
+  "estimate": 136.8046875,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.005
+ },
+ "E_P_o": {
+  "ci95": [
+   36.6013671875,
+   56.9296875
+  ],
+  "desc": "post-founding births per world: K=1 minus K=0 (surplus-driven)",
+  "estimate": 46.546875,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.008333333333333333
+ },
+ "F_P_c": {
+  "ci95": [
+   44.77845052083334,
+   72.08619791666665
+  ],
+  "desc": "post-founding births per world: surplus-driven minus volume-matched constant, mean over matched K=[0.3, 1.0, 3.0]",
+  "estimate": 58.489583333333336,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.005555555555555556
+ },
+ "F_P_o": {
+  "ci95": [
+   12.0962890625,
+   26.807291666666668
+  ],
+  "desc": "post-founding births per world: surplus-driven minus volume-matched constant, mean over matched K=[0.3, 1.0, 3.0]",
+  "estimate": 19.473958333333332,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.0125
+ }
+}
+{
+ "P_c_K0.3": {
+  "ratio_const_over_surplus": 0.981720686091292,
+  "matched": true,
+  "c": 0.24
+ },
+ "P_c_K1.0": {
+  "ratio_const_over_surplus": 0.922595421909616,
+  "matched": true,
+  "c": 0.49
+ },
+ "P_c_K3.0": {
+  "ratio_const_over_surplus": 0.9376992047626602,
+  "matched": true,
+  "c": 0.85
+ },
+ "P_o_K0.3": {
+  "ratio_const_over_surplus": 1.003711688775645,
+  "matched": true,
+  "c": 0.07
+ },
+ "P_o_K1.0": {
+  "ratio_const_over_surplus": 0.9987880106388478,
+  "matched": true,
+  "c": 0.2
+ },
+ "P_o_K3.0": {
+  "ratio_const_over_surplus": 1.0102588487432544,
+  "matched": true,
+  "c": 0.46
+ }
+}
