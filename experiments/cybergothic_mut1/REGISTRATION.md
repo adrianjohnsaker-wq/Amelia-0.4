@@ -1,7 +1,7 @@
 # MUT-1: surplus-driven mutation, capacity, heat and novelty in the CyberGothic digit-string ecology
 
-**Status: DRAFT, not sealed.** The seal will be the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file. As with SOLAR-1, the record is a public GitHub commit and not an RFC 3161 timestamp.
-The confirmatory cohort has not been run.
+**Status: SEALED.** The seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file. As with SOLAR-1, the record is a public GitHub commit and not an RFC 3161 timestamp.
+The confirmatory cohort had not been run when this was sealed.
 
 ## 0. This is a model extension
 
