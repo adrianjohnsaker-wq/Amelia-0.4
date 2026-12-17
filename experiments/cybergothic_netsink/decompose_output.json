@@ -1,0 +1,176 @@
+{
+ "graphs": {
+  "canonical_closed": {
+   "adjustment": {
+    "adj_fission": {
+     "P2_minus_mean_P48_STABLE_net_sink": -17.145705228582933,
+     "ci": [
+      -25.958575521578563,
+      -8.456808231799947
+     ],
+     "coefficients": [
+      -1.4647997934704893
+     ]
+    },
+    "adj_fission_energy": {
+     "P2_minus_mean_P48_STABLE_net_sink": -17.11364222953762,
+     "ci": [
+      -26.020798880821754,
+      -8.793179459549576
+     ],
+     "coefficients": [
+      -1.193576178585222,
+      20.438933186300744
+     ]
+    },
+    "adj_fission_energy_living": {
+     "P2_minus_mean_P48_STABLE_net_sink": -15.216643541783135,
+     "ci": [
+      -25.748569407485224,
+      -5.931801341068468
+     ],
+     "coefficients": [
+      -1.045061011612791,
+      24.092276504646875,
+      -0.4299912974612103
+     ]
+    },
+    "raw": {
+     "P2_minus_mean_P48_STABLE_net_sink": 1.8165858478280066,
+     "ci": [
+      -13.97680491346801,
+      16.745720090424168
+     ],
+     "coefficients": []
+    }
+   },
+   "corr_with_net_sink": {
+    "fission_births": -0.855,
+    "living_at_horizon": -0.573,
+    "mean_positive_energy": 0.718
+   },
+   "mean_P2_minus_others": {
+    "fission_births": -12.9453125,
+    "living_at_horizon": 1.38671875,
+    "mean_positive_energy": 0.17021492371020275,
+    "net_sink": 1.8165858478280068
+   },
+   "worlds": 512
+  },
+  "random_closed": {
+   "adjustment": {
+    "adj_fission": {
+     "P2_minus_mean_P48_STABLE_net_sink": -17.75914840101835,
+     "ci": [
+      -30.410527626863498,
+      -4.957301101732562
+     ],
+     "coefficients": [
+      -1.7719785246714395
+     ]
+    },
+    "adj_fission_energy": {
+     "P2_minus_mean_P48_STABLE_net_sink": -21.53596169129062,
+     "ci": [
+      -32.9529843344692,
+      -10.313288408498673
+     ],
+     "coefficients": [
+      -1.3482895702456585,
+      38.83231221434359
+     ]
+    },
+    "adj_fission_energy_living": {
+     "P2_minus_mean_P48_STABLE_net_sink": -17.832587222539303,
+     "ci": [
+      -28.266235508508508,
+      -6.7463633156295355
+     ],
+     "coefficients": [
+      -1.1141217286396152,
+      41.5905863112643,
+      -0.8898125849579366
+     ]
+    },
+    "raw": {
+     "P2_minus_mean_P48_STABLE_net_sink": 12.350642936172106,
+     "ci": [
+      -4.531265713911472,
+      30.02231258621317
+     ],
+     "coefficients": []
+    }
+   },
+   "corr_with_net_sink": {
+    "fission_births": -0.808,
+    "living_at_horizon": -0.438,
+    "mean_positive_energy": 0.748
+   },
+   "mean_P2_minus_others": {
+    "fission_births": -16.9921875,
+    "living_at_horizon": 0.56640625,
+    "mean_positive_energy": 0.28265675721209693,
+    "net_sink": 12.350642936172115
+   },
+   "worlds": 512
+  },
+  "random_open": {
+   "adjustment": {
+    "adj_fission": {
+     "P2_minus_mean_P48_STABLE_net_sink": -18.193584803256744,
+     "ci": [
+      -25.103608286644533,
+      -10.348522788654172
+     ],
+     "coefficients": [
+      -1.0501511930321572
+     ]
+    },
+    "adj_fission_energy": {
+     "P2_minus_mean_P48_STABLE_net_sink": -13.255152067350451,
+     "ci": [
+      -19.527621082282838,
+      -5.875593318332749
+     ],
+     "coefficients": [
+      -0.7483360389252637,
+      39.83315789442397
+     ]
+    },
+    "adj_fission_energy_living": {
+     "P2_minus_mean_P48_STABLE_net_sink": -11.31752182779005,
+     "ci": [
+      -18.731473126420582,
+      -2.015018195882001
+     ],
+     "coefficients": [
+      -0.6330554918397701,
+      42.84829528351906,
+      -0.26857669675189383
+     ]
+    },
+    "raw": {
+     "P2_minus_mean_P48_STABLE_net_sink": 13.84012873732183,
+     "ci": [
+      -1.812848287762798,
+      29.51205873969821
+     ],
+     "coefficients": []
+    }
+   },
+   "corr_with_net_sink": {
+    "fission_births": -0.867,
+    "living_at_horizon": -0.693,
+    "mean_positive_energy": 0.738
+   },
+   "mean_P2_minus_others": {
+    "fission_births": -30.50390625,
+    "living_at_horizon": -4.67578125,
+    "mean_positive_energy": 0.10714963752339501,
+    "net_sink": 13.840128737321837
+   },
+   "worlds": 512
+  }
+ },
+ "seeds": 64
+}
