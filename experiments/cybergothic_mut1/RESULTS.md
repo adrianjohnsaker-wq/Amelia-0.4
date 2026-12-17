@@ -29,7 +29,7 @@ C, D and F average the contrast over K in {0.3, 1, 3}. Inconclusive is not equiv
 
 ## Reading
 
-* **Dose (A, B, E): supported at both points.** With no mutation at all the worlds are sterile and cool (zero meltdowns); surplus-driven mutation raises novelty, births and meltdown deaths per birth together. In the extended model, capacity, heat deaths and new opcode trigrams are mutation-born.
+* **Dose (A, B, E): supported at both points.** With no mutation at all the worlds are sterile and almost free of heat deaths (one meltdown in 2,176 worlds); surplus-driven mutation raises novelty, births and meltdown deaths per birth together. In the extended model, capacity, heat deaths and new opcode trigrams are mutation-born.
 * **Allocation (C, D, F): partly.** At equal mutation volume, applying mutation to hosts in proportion to their surplus gave more births at both points (F) and more novelty at the open point (C_Po); the novelty difference at the canonical point is inconclusive. It did **not** reduce or raise meltdowns per birth measurably (D inconclusive; D_Pc is nominally below zero at p = 0.0455, which does not meet the Holm threshold of 0.0167).
   So the heat cost tracks the volume of mutation, and the capacity benefit depends on where the mutation falls.
 
