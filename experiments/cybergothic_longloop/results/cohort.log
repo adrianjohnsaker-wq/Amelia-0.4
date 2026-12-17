@@ -1,0 +1,12 @@
+1 1.0 RHO=0 identical | RHO>0 differs: True | gates added 65 max Sz 3.0
+1 1.5 RHO=0 identical | RHO>0 differs: True | gates added 65 max Sz 3.0
+2 1.0 RHO=0 identical | RHO>0 differs: True | gates added 65 max Sz 3.0
+2 1.5 RHO=0 identical | RHO>0 differs: True | gates added 65 max Sz 3.0
+3 1.0 RHO=0 identical | RHO>0 differs: True | gates added 65 max Sz 3.0
+3 1.5 RHO=0 identical | RHO>0 differs: True | gates added 65 max Sz 3.0
+1 replay(RHO=0, constant schedule) identical to SolarWorld | replay with cost differs: True
+2 replay(RHO=0, constant schedule) identical to SolarWorld | replay with cost differs: True
+3 replay(RHO=0, constant schedule) identical to SolarWorld | replay with cost differs: True
+GATE PASS
+rows 13824
+replayed 48 rows, 0 mismatches

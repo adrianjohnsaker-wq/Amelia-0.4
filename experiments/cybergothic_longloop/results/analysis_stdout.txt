@@ -1,0 +1,208 @@
+{
+ "F_canonical_0.01": {
+  "ci95": [
+   -0.1074074074074074,
+   0.006249999999999978
+  ],
+  "desc": "canonical: S50(cost-matched replay) minus S50(loop, LAM=0.01): the loop beats the same capture schedule applied exogenously",
+  "estimate": -0.026666666666666616,
+  "evaluable": true,
+  "p": 0.3031848407579621,
+  "supported": false,
+  "threshold": 0.0125
+ },
+ "F_canonical_0.1": {
+  "ci95": [
+   -0.040000000000000036,
+   0.10967779156327535
+  ],
+  "desc": "canonical: S50(cost-matched replay) minus S50(loop, LAM=0.1): the loop beats the same capture schedule applied exogenously",
+  "estimate": 0.024285714285714244,
+  "evaluable": true,
+  "p": 0.49557522123893805,
+  "supported": false,
+  "threshold": 0.016666666666666666
+ },
+ "F_open_0.01": {
+  "ci95": [
+   -0.023076923076923106,
+   0.002923692570869969
+  ],
+  "desc": "open: S50(cost-matched replay) minus S50(loop, LAM=0.01): the loop beats the same capture schedule applied exogenously",
+  "estimate": -0.01041666666666674,
+  "evaluable": true,
+  "p": 0.20178991050447478,
+  "supported": false,
+  "threshold": 0.01
+ },
+ "F_open_0.1": {
+  "ci95": [
+   -0.014661839078913717,
+   0.010000000000000009
+  ],
+  "desc": "open: S50(cost-matched replay) minus S50(loop, LAM=0.1): the loop beats the same capture schedule applied exogenously",
+  "estimate": -0.002857142857142836,
+  "evaluable": true,
+  "p": 0.7317634118294085,
+  "supported": false,
+  "threshold": 0.05
+ },
+ "L_canonical_0.01": {
+  "ci95": [
+   0.03714105916966329,
+   0.23999999999999988
+  ],
+  "desc": "canonical: S50(native) minus S50(loop, LAM=0.01): the loop lowers the supply needed",
+  "estimate": 0.12571428571428567,
+  "evaluable": true,
+  "p": 0.00439978001099945,
+  "supported": true,
+  "threshold": 0.0071428571428571435
+ },
+ "L_canonical_0.1": {
+  "ci95": [
+   0.5166666666666666,
+   0.7042430709534366
+  ],
+  "desc": "canonical: S50(native) minus S50(loop, LAM=0.1): the loop lowers the supply needed",
+  "estimate": 0.6,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.004166666666666667
+ },
+ "L_open_0.01": {
+  "ci95": [
+   -0.030523439724727045,
+   0.021970454545454484
+  ],
+  "desc": "open: S50(native) minus S50(loop, LAM=0.01): the loop lowers the supply needed",
+  "estimate": -0.005038759689922512,
+  "evaluable": true,
+  "p": 0.7135643217839108,
+  "supported": false,
+  "threshold": 0.025
+ },
+ "L_open_0.1": {
+  "ci95": [
+   0.38191434756602943,
+   0.4396415458937198
+  ],
+  "desc": "open: S50(native) minus S50(loop, LAM=0.1): the loop lowers the supply needed",
+  "estimate": 0.41162790697674423,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.005
+ },
+ "W_closed_open": {
+  "ci95": [
+   0.32488855583925463,
+   0.35083621298782647
+  ],
+  "desc": "Warp share of capture, canonical minus open (loop, LAM=0.1)",
+  "estimate": 0.3380166495146182,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.00625
+ },
+ "W_uniform": {
+  "ci95": [
+   0.3303858817893716,
+   0.3548753404710999
+  ],
+  "desc": "canonical: Warp share of capture (loop, LAM=0.1) minus the uniform 0.2",
+  "estimate": 0.34283108155075676,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.005555555555555556
+ },
+ "X_canonical": {
+  "ci95": [
+   0.03170426870538114,
+   0.1747693284936477
+  ],
+  "desc": "canonical: S50(expenditure only) minus S50(native): spending surplus without reinvesting raises the supply needed",
+  "estimate": 0.1076190476190475,
+  "evaluable": true,
+  "p": 0.006899655017249137,
+  "supported": true,
+  "threshold": 0.008333333333333333
+ },
+ "X_open": {
+  "ci95": [
+   0.05599033816425114,
+   0.10605794724937882
+  ],
+  "desc": "open: S50(expenditure only) minus S50(native): spending surplus without reinvesting raises the supply needed",
+  "estimate": 0.07837209302325576,
+  "evaluable": true,
+  "p": 9.99950002499875e-05,
+  "supported": true,
+  "threshold": 0.004545454545454546
+ }
+}
+{
+ "canonical|expend|0.0": {
+  "S50": 1.2933333333333332,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "canonical|loop|0.01": {
+  "S50": 1.06,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "canonical|loop|0.1": {
+  "S50": 0.5857142857142857,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "canonical|native|0.0": {
+  "S50": 1.1857142857142857,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "canonical|replay|0.01": {
+  "S50": 1.0333333333333334,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "canonical|replay|0.1": {
+  "S50": 0.61,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "open|expend|0.0": {
+  "S50": 0.99,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "open|loop|0.01": {
+  "S50": 0.9166666666666667,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "open|loop|0.1": {
+  "S50": 0.5,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "open|native|0.0": {
+  "S50": 0.9116279069767442,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "open|replay|0.01": {
+  "S50": 0.90625,
+  "censored": null,
+  "cap_censored_cells": []
+ },
+ "open|replay|0.1": {
+  "S50": 0.49714285714285716,
+  "censored": null,
+  "cap_censored_cells": []
+ }
+}
