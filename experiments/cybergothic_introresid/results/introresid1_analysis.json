@@ -1,0 +1,510 @@
+{
+ "arm_totals": {
+  "intact_ALL": {
+   "births": 86,
+   "executed": {},
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 212,
+    "corrupt": 323,
+    "decoy": 195,
+    "delay": 221,
+    "fission": 175,
+    "freeze": 212,
+    "infect": 234,
+    "invert": 280,
+    "overclock": 323,
+    "prophecy": 313,
+    "recall": 211,
+    "replay": 257,
+    "scavenge": 211,
+    "shrapnel": 244,
+    "timesplice": 508
+   },
+   "survived": 730
+  },
+  "intact_D": {
+   "births": 146,
+   "executed": {
+    "corrupt": 352,
+    "decoy": 202,
+    "delay": 237,
+    "fission": 173,
+    "freeze": 213,
+    "infect": 231,
+    "invert": 268,
+    "prophecy": 273,
+    "recall": 193,
+    "replay": 285,
+    "scavenge": 205,
+    "timesplice": 484
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 217,
+    "overclock": 295,
+    "shrapnel": 233
+   },
+   "survived": 713
+  },
+  "intact_DA": {
+   "births": 148,
+   "executed": {
+    "decoy": 208,
+    "delay": 228,
+    "fission": 182,
+    "freeze": 219,
+    "infect": 234,
+    "prophecy": 276,
+    "recall": 196,
+    "replay": 284,
+    "scavenge": 211,
+    "timesplice": 499
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 203,
+    "corrupt": 338,
+    "invert": 267,
+    "overclock": 284,
+    "shrapnel": 258
+   },
+   "survived": 713
+  },
+  "intact_DC": {
+   "births": 128,
+   "executed": {
+    "corrupt": 321,
+    "decoy": 204,
+    "fission": 185,
+    "infect": 218,
+    "invert": 262,
+    "scavenge": 212,
+    "timesplice": 474
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 215,
+    "delay": 262,
+    "freeze": 223,
+    "overclock": 297,
+    "prophecy": 290,
+    "recall": 190,
+    "replay": 284,
+    "shrapnel": 239
+   },
+   "survived": 731
+  },
+  "intact_DF": {
+   "births": 94,
+   "executed": {
+    "corrupt": 353,
+    "decoy": 205,
+    "delay": 236,
+    "freeze": 218,
+    "infect": 229,
+    "invert": 271,
+    "prophecy": 277,
+    "recall": 187,
+    "replay": 285,
+    "scavenge": 198,
+    "timesplice": 478
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 219,
+    "fission": 176,
+    "overclock": 287,
+    "shrapnel": 230
+   },
+   "survived": 713
+  },
+  "intact_DZ": {
+   "births": 93,
+   "executed": {
+    "corrupt": 359,
+    "delay": 225,
+    "freeze": 204,
+    "invert": 265,
+    "prophecy": 277,
+    "recall": 194,
+    "replay": 271
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 226,
+    "decoy": 181,
+    "fission": 180,
+    "infect": 232,
+    "overclock": 293,
+    "scavenge": 210,
+    "shrapnel": 248,
+    "timesplice": 483
+   },
+   "survived": 714
+  },
+  "intact_N": {
+   "births": 145,
+   "executed": {
+    "catastrophe": 212,
+    "corrupt": 326,
+    "decoy": 212,
+    "delay": 232,
+    "fission": 180,
+    "freeze": 206,
+    "infect": 241,
+    "invert": 264,
+    "overclock": 300,
+    "prophecy": 312,
+    "recall": 204,
+    "replay": 276,
+    "scavenge": 211,
+    "shrapnel": 240,
+    "timesplice": 532
+   },
+   "meltdown_deaths": 37,
+   "suppressed": {},
+   "survived": 673
+  },
+  "ruptured_ALL": {
+   "births": 84,
+   "executed": {},
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 502,
+    "corrupt": 682,
+    "decoy": 415,
+    "delay": 524,
+    "fission": 453,
+    "freeze": 525,
+    "infect": 555,
+    "invert": 626,
+    "overclock": 637,
+    "prophecy": 692,
+    "recall": 494,
+    "replay": 629,
+    "scavenge": 481,
+    "shrapnel": 522,
+    "timesplice": 1168
+   },
+   "survived": 730
+  },
+  "ruptured_D": {
+   "births": 227,
+   "executed": {
+    "corrupt": 611,
+    "decoy": 452,
+    "delay": 537,
+    "fission": 377,
+    "freeze": 460,
+    "infect": 534,
+    "invert": 526,
+    "prophecy": 597,
+    "recall": 406,
+    "replay": 562,
+    "scavenge": 447,
+    "timesplice": 1091
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 473,
+    "overclock": 517,
+    "shrapnel": 516
+   },
+   "survived": 698
+  },
+  "ruptured_DA": {
+   "births": 230,
+   "executed": {
+    "decoy": 436,
+    "delay": 537,
+    "fission": 400,
+    "freeze": 459,
+    "infect": 518,
+    "prophecy": 601,
+    "recall": 429,
+    "replay": 548,
+    "scavenge": 450,
+    "timesplice": 1091
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 473,
+    "corrupt": 603,
+    "invert": 538,
+    "overclock": 536,
+    "shrapnel": 513
+   },
+   "survived": 703
+  },
+  "ruptured_DC": {
+   "births": 197,
+   "executed": {
+    "corrupt": 661,
+    "decoy": 449,
+    "fission": 447,
+    "infect": 535,
+    "invert": 614,
+    "scavenge": 513,
+    "timesplice": 1150
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 473,
+    "delay": 572,
+    "freeze": 475,
+    "overclock": 618,
+    "prophecy": 688,
+    "recall": 463,
+    "replay": 597,
+    "shrapnel": 472
+   },
+   "survived": 732
+  },
+  "ruptured_DF": {
+   "births": 105,
+   "executed": {
+    "corrupt": 606,
+    "decoy": 453,
+    "delay": 533,
+    "freeze": 463,
+    "infect": 522,
+    "invert": 515,
+    "prophecy": 581,
+    "recall": 397,
+    "replay": 579,
+    "scavenge": 472,
+    "timesplice": 1093
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 465,
+    "fission": 382,
+    "overclock": 528,
+    "shrapnel": 506
+   },
+   "survived": 698
+  },
+  "ruptured_DZ": {
+   "births": 108,
+   "executed": {
+    "corrupt": 632,
+    "delay": 503,
+    "freeze": 467,
+    "invert": 523,
+    "prophecy": 597,
+    "recall": 417,
+    "replay": 601
+   },
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 473,
+    "decoy": 442,
+    "fission": 387,
+    "infect": 556,
+    "overclock": 542,
+    "scavenge": 466,
+    "shrapnel": 505,
+    "timesplice": 1101
+   },
+   "survived": 699
+  },
+  "ruptured_N": {
+   "births": 203,
+   "executed": {
+    "catastrophe": 427,
+    "corrupt": 554,
+    "decoy": 415,
+    "delay": 502,
+    "fission": 349,
+    "freeze": 484,
+    "infect": 523,
+    "invert": 547,
+    "overclock": 530,
+    "prophecy": 598,
+    "recall": 403,
+    "replay": 576,
+    "scavenge": 445,
+    "shrapnel": 450,
+    "timesplice": 1106
+   },
+   "meltdown_deaths": 82,
+   "suppressed": {},
+   "survived": 606
+  }
+ },
+ "births": {
+  "births_ruptured_minus_intact_ALL": {
+   "ci": [
+    -0.017615176151761516,
+    0.012195121951219513
+   ],
+   "estimate": -0.0027100271002710027,
+   "p": 0.783660816959152
+  },
+  "births_ruptured_minus_intact_D": {
+   "ci": [
+    0.06639566395663957,
+    0.15582655826558264
+   ],
+   "estimate": 0.10975609756097561,
+   "p": 9.99950002499875e-05
+  },
+  "births_ruptured_minus_intact_DA": {
+   "ci": [
+    0.06504065040650407,
+    0.15853658536585366
+   ],
+   "estimate": 0.1111111111111111,
+   "p": 9.99950002499875e-05
+  },
+  "births_ruptured_minus_intact_DC": {
+   "ci": [
+    0.05555555555555555,
+    0.13279132791327913
+   ],
+   "estimate": 0.09349593495934959,
+   "p": 9.99950002499875e-05
+  },
+  "births_ruptured_minus_intact_DF": {
+   "ci": [
+    -0.014905149051490514,
+    0.04607046070460705
+   ],
+   "estimate": 0.014905149051490514,
+   "p": 0.3575821208939553
+  },
+  "births_ruptured_minus_intact_DZ": {
+   "ci": [
+    -0.008130081300813009,
+    0.05013550135501355
+   ],
+   "estimate": 0.02032520325203252,
+   "p": 0.1817909104544773
+  },
+  "births_ruptured_minus_intact_N": {
+   "ci": [
+    0.03248644986449868,
+    0.12601626016260162
+   ],
+   "estimate": 0.07859078590785908,
+   "p": 0.0010999450027498626
+  }
+ },
+ "contrasts": {
+  "D_minus_DA": {
+   "ci": [
+    -0.40650406504065045,
+    1.7615176151761516
+   ],
+   "estimate": 0.6775067750677507,
+   "p": 0.26548672566371684
+  },
+  "D_minus_DF": {
+   "ci": [
+    -0.6775067750677507,
+    0.6775067750677507
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "D_minus_DZ": {
+   "ci": [
+    -1.3550135501355014,
+    1.2195121951219512
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "P_ALL": {
+   "ci": [
+    -0.5420054200542005,
+    0.5420054200542005
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "P_DA": {
+   "ci": [
+    -0.13550135501355012,
+    2.8455284552845526
+   ],
+   "estimate": 1.3550135501355014,
+   "p": 0.08759562021898905
+  },
+  "P_DC": {
+   "ci": [
+    -0.6775067750677507,
+    0.27100271002710025
+   ],
+   "estimate": -0.13550135501355012,
+   "p": 0.7844607769611519
+  },
+  "P_DF": {
+   "ci": [
+    0.40650406504065045,
+    3.6585365853658534
+   ],
+   "estimate": 2.0325203252032518,
+   "p": 0.013899305034748262
+  },
+  "P_DZ": {
+   "ci": [
+    0.8130081300813009,
+    3.387533875338753
+   ],
+   "estimate": 2.0325203252032518,
+   "p": 0.002599870006499675
+  },
+  "P_N": {
+   "ci": [
+    6.097560975609756,
+    12.059620596205962
+   ],
+   "estimate": 9.078590785907858,
+   "p": 9.99950002499875e-05
+  },
+  "R1_P_D": {
+   "ci": [
+    0.40650406504065045,
+    3.6585365853658534
+   ],
+   "estimate": 2.0325203252032518,
+   "p": 0.013499325033748313
+  },
+  "R2_P_D_minus_P_ALL": {
+   "ci": [
+    0.40650406504065045,
+    3.7940379403794036
+   ],
+   "estimate": 2.0325203252032518,
+   "p": 0.019699015049247537
+  },
+  "R3_P_D_minus_P_DC": {
+   "ci": [
+    0.5420054200542005,
+    3.7940379403794036
+   ],
+   "estimate": 2.168021680216802,
+   "p": 0.009399530023498826
+  }
+ },
+ "eligible": 738,
+ "holm": {
+  "R1": {
+   "p": 0.013499325033748313,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "R2": {
+   "p": 0.019699015049247537,
+   "supported": true,
+   "threshold": 0.05
+  },
+  "R3": {
+   "p": 0.009399530023498826,
+   "supported": true,
+   "threshold": 0.016666666666666666
+  }
+ }
+}
