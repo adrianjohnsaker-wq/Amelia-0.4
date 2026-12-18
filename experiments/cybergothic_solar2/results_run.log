@@ -1,0 +1,92 @@
+1 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 449 | actions 4036
+2 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 301 | actions 2489
+3 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 245 | actions 2856
+4 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 337 | actions 4175
+GATE PASS
+100/5280
+200/5280
+300/5280
+400/5280
+500/5280
+600/5280
+700/5280
+800/5280
+900/5280
+1000/5280
+1100/5280
+1200/5280
+1300/5280
+1400/5280
+1500/5280
+1600/5280
+1700/5280
+1800/5280
+1900/5280
+2000/5280
+2100/5280
+2200/5280
+2300/5280
+2400/5280
+2500/5280
+2600/5280
+2700/5280
+2800/5280
+2900/5280
+3000/5280
+3100/5280
+3200/5280
+3300/5280
+3400/5280
+3500/5280
+3600/5280
+3700/5280
+3800/5280
+3900/5280
+4000/5280
+4100/5280
+4200/5280
+4300/5280
+4400/5280
+4500/5280
+4600/5280
+4700/5280
+4800/5280
+4900/5280
+5000/5280
+5100/5280
+5200/5280
+sha256 278d0a20b6df2e931055857b97bf29bbbe18c8a2743f74e83c5932b94c278497
+replayed 48 cells, 0 mismatches
+100/384
+200/384
+300/384
+sha256 da3889fb14bb81ba43717d5ee61fa41f8f7ca38468e8fdb018b38114b2b9e6c2
+100/384
+200/384
+300/384
+sha256 9fc908846b946df5aa3883b50edf216087ad54131a3a71d1f34a349b63007634
+100/384
+200/384
+300/384
+sha256 8feaa456d3d8a50b35a9f68486dd461223a6b8acb262645daf03e3ba01e78909
+100/384
+200/384
+300/384
+sha256 472ab37abd66fcb92a9bc88fe3d2a4fd0697edc40837c095e5abc17fbcce6876
+100/384
+200/384
+300/384
+sha256 1d1e48490740c40814fd4026ddf6dbbed7ceb218441c7572de123adabb230ae3
+100/384
+200/384
+300/384
+sha256 04b86c46caf0ae5765ebe0265463d3eddc590cb53d195bb1fc3dfc1268f19a57
+100/384
+200/384
+300/384
+sha256 5dd1532a2ccf4bf26ced12ec8b3b2ba67811090cebcb35c57acfcb508393a575
+1 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 449 | actions 4036
+2 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 301 | actions 2489
+3 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 245 | actions 2856
+4 identical | S=2 and g=0 differ: True | flight+catastrophe events in reference: 337 | actions 4175
+GATE PASS
