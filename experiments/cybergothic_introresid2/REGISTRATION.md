@@ -22,7 +22,7 @@ This replaces the ceiling arm with arms in which something runs, so the contrast
   * **ZONLY**: every operation except the five Zino operations (infect, fission, scavenge, timesplice, decoy); only Zino runs;
   * **AONLY**: every operation except invert and corrupt; only those two run;
   * **ALL**: every operation (anchor; the ceiling arm, reported but not tested).
-  In every arm except none the dangerous opcodes are suppressed.
+  The dangerous opcodes are suppressed in every arm.
 * **Seeds:** 1,800 new seeds 198000001 to 198001800 (about 1,500 eligible expected at INTRON-RESID-1's rate of 738 of 900, giving about twice that study's precision). Excluded: development seeds 198099901 to 198100020 and every earlier R6, BIRTH-1, MECH-1, RESID-1 and REP seed.
 * **Outcome:** survival of the original recipient at 24 time units. P_k = survival(intact, k) minus survival(ruptured, k), in percentage points.
 
