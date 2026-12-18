@@ -1,0 +1,466 @@
+{
+ "arm_totals": {
+  "intact_CONLY": {
+   "births": 248,
+   "executed": {
+    "delay": 624,
+    "freeze": 543,
+    "prophecy": 755,
+    "recall": 561,
+    "replay": 712
+   },
+   "meltdown_deaths": 0,
+   "survived": 1927
+  },
+  "intact_DELAY": {
+   "births": 223,
+   "executed": {
+    "delay": 695
+   },
+   "meltdown_deaths": 0,
+   "survived": 1975
+  },
+  "intact_FREEZE": {
+   "births": 228,
+   "executed": {
+    "freeze": 564
+   },
+   "meltdown_deaths": 0,
+   "survived": 1974
+  },
+  "intact_NODELAY": {
+   "births": 242,
+   "executed": {
+    "freeze": 572,
+    "prophecy": 775,
+    "recall": 560,
+    "replay": 693
+   },
+   "meltdown_deaths": 0,
+   "survived": 1924
+  },
+  "intact_NOFREEZE": {
+   "births": 240,
+   "executed": {
+    "delay": 630,
+    "prophecy": 727,
+    "recall": 549,
+    "replay": 698
+   },
+   "meltdown_deaths": 0,
+   "survived": 1930
+  },
+  "intact_NOPROPH": {
+   "births": 217,
+   "executed": {
+    "delay": 673,
+    "freeze": 564,
+    "recall": 588,
+    "replay": 705
+   },
+   "meltdown_deaths": 0,
+   "survived": 1975
+  },
+  "intact_NORECALL": {
+   "births": 246,
+   "executed": {
+    "delay": 635,
+    "freeze": 559,
+    "prophecy": 742,
+    "replay": 689
+   },
+   "meltdown_deaths": 0,
+   "survived": 1927
+  },
+  "intact_NOREPLAY": {
+   "births": 243,
+   "executed": {
+    "delay": 657,
+    "freeze": 574,
+    "prophecy": 766,
+    "recall": 577
+   },
+   "meltdown_deaths": 0,
+   "survived": 1924
+  },
+  "intact_PROPH": {
+   "births": 238,
+   "executed": {
+    "prophecy": 762
+   },
+   "meltdown_deaths": 0,
+   "survived": 1925
+  },
+  "intact_RECALL": {
+   "births": 222,
+   "executed": {
+    "recall": 565
+   },
+   "meltdown_deaths": 0,
+   "survived": 1974
+  },
+  "intact_REPLAY": {
+   "births": 224,
+   "executed": {
+    "replay": 717
+   },
+   "meltdown_deaths": 0,
+   "survived": 1974
+  },
+  "ruptured_CONLY": {
+   "births": 272,
+   "executed": {
+    "delay": 1398,
+    "freeze": 1265,
+    "prophecy": 1692,
+    "recall": 1304,
+    "replay": 1631
+   },
+   "meltdown_deaths": 0,
+   "survived": 1864
+  },
+  "ruptured_DELAY": {
+   "births": 238,
+   "executed": {
+    "delay": 1583
+   },
+   "meltdown_deaths": 0,
+   "survived": 1974
+  },
+  "ruptured_FREEZE": {
+   "births": 224,
+   "executed": {
+    "freeze": 1287
+   },
+   "meltdown_deaths": 0,
+   "survived": 1973
+  },
+  "ruptured_NODELAY": {
+   "births": 270,
+   "executed": {
+    "freeze": 1241,
+    "prophecy": 1668,
+    "recall": 1315,
+    "replay": 1654
+   },
+   "meltdown_deaths": 0,
+   "survived": 1874
+  },
+  "ruptured_NOFREEZE": {
+   "births": 265,
+   "executed": {
+    "delay": 1399,
+    "prophecy": 1589,
+    "recall": 1255,
+    "replay": 1587
+   },
+   "meltdown_deaths": 0,
+   "survived": 1865
+  },
+  "ruptured_NOPROPH": {
+   "births": 233,
+   "executed": {
+    "delay": 1461,
+    "freeze": 1274,
+    "recall": 1337,
+    "replay": 1687
+   },
+   "meltdown_deaths": 0,
+   "survived": 1974
+  },
+  "ruptured_NORECALL": {
+   "births": 291,
+   "executed": {
+    "delay": 1368,
+    "freeze": 1273,
+    "prophecy": 1696,
+    "replay": 1589
+   },
+   "meltdown_deaths": 0,
+   "survived": 1871
+  },
+  "ruptured_NOREPLAY": {
+   "births": 276,
+   "executed": {
+    "delay": 1527,
+    "freeze": 1311,
+    "prophecy": 1812,
+    "recall": 1380
+   },
+   "meltdown_deaths": 0,
+   "survived": 1862
+  },
+  "ruptured_PROPH": {
+   "births": 241,
+   "executed": {
+    "prophecy": 1683
+   },
+   "meltdown_deaths": 0,
+   "survived": 1878
+  },
+  "ruptured_RECALL": {
+   "births": 216,
+   "executed": {
+    "recall": 1377
+   },
+   "meltdown_deaths": 0,
+   "survived": 1973
+  },
+  "ruptured_REPLAY": {
+   "births": 226,
+   "executed": {
+    "replay": 1633
+   },
+   "meltdown_deaths": 0,
+   "survived": 1972
+  }
+ },
+ "births": {
+  "births_ruptured_minus_intact_CONLY": {
+   "ci": [
+    -0.006033182503770739,
+    0.030165912518853696
+   ],
+   "estimate": 0.012066365007541479,
+   "p": 0.19189040547972602
+  },
+  "births_ruptured_minus_intact_DELAY": {
+   "ci": [
+    -0.003519356460532931,
+    0.019105077928607342
+   ],
+   "estimate": 0.007541478129713424,
+   "p": 0.20018999050047498
+  },
+  "births_ruptured_minus_intact_FREEZE": {
+   "ci": [
+    -0.013574660633484163,
+    0.009552538964303671
+   ],
+   "estimate": -0.002011060834590246,
+   "p": 0.7762611869406529
+  },
+  "births_ruptured_minus_intact_NODELAY": {
+   "ci": [
+    -0.002513826043237808,
+    0.030668677727501256
+   ],
+   "estimate": 0.014077425842131725,
+   "p": 0.09909504524773761
+  },
+  "births_ruptured_minus_intact_NOFREEZE": {
+   "ci": [
+    -0.004022121669180492,
+    0.02865761689291101
+   ],
+   "estimate": 0.01256913021618904,
+   "p": 0.13719314034298286
+  },
+  "births_ruptured_minus_intact_NOPROPH": {
+   "ci": [
+    -0.007541478129713424,
+    0.023127199597787834
+   ],
+   "estimate": 0.008044243338360985,
+   "p": 0.32018399080045995
+  },
+  "births_ruptured_minus_intact_NORECALL": {
+   "ci": [
+    0.004524886877828055,
+    0.04172951231774761
+   ],
+   "estimate": 0.02262443438914027,
+   "p": 0.015799210039498024
+  },
+  "births_ruptured_minus_intact_NOREPLAY": {
+   "ci": [
+    -0.001005530417295123,
+    0.03418803418803419
+   ],
+   "estimate": 0.016591251885369532,
+   "p": 0.0647967601619919
+  },
+  "births_ruptured_minus_intact_PROPH": {
+   "ci": [
+    -0.011563599798893917,
+    0.015082956259426848
+   ],
+   "estimate": 0.0015082956259426848,
+   "p": 0.8405579721013949
+  },
+  "births_ruptured_minus_intact_RECALL": {
+   "ci": [
+    -0.013574660633484163,
+    0.007038712921065862
+   ],
+   "estimate": -0.0030165912518853697,
+   "p": 0.6017699115044248
+  },
+  "births_ruptured_minus_intact_REPLAY": {
+   "ci": [
+    -0.00904977375565611,
+    0.011060834590246356
+   ],
+   "estimate": 0.001005530417295123,
+   "p": 0.8846557672116394
+  }
+ },
+ "contrasts": {
+  "L_DELAY": {
+   "ci": [
+    -0.050276520864756154,
+    1.4077425842131726
+   ],
+   "estimate": 0.6535947712418301,
+   "p": 0.0911954402279886
+  },
+  "L_FREEZE": {
+   "ci": [
+    -0.8044243338360985,
+    0.5530417295123178
+   ],
+   "estimate": -0.10055304172951231,
+   "p": 0.8192590370481476
+  },
+  "L_PROPH": {
+   "ci": [
+    2.0613373554550023,
+    4.172951231774761
+   ],
+   "estimate": 3.117144293614882,
+   "p": 9.99950002499875e-05
+  },
+  "L_RECALL": {
+   "ci": [
+    -0.301659125188537,
+    1.0055304172951232
+   ],
+   "estimate": 0.35193564605329314,
+   "p": 0.30808459577021147
+  },
+  "L_REPLAY": {
+   "ci": [
+    -0.603318250377074,
+    0.7038712921065863
+   ],
+   "estimate": 0.050276520864756154,
+   "p": 0.9448527573621319
+  },
+  "P_CONLY": {
+   "ci": [
+    2.1116138763197587,
+    4.273504273504273
+   ],
+   "estimate": 3.167420814479638,
+   "p": 9.99950002499875e-05
+  },
+  "P_DELAY": {
+   "ci": [
+    -0.10055304172951231,
+    0.20110608345902461
+   ],
+   "estimate": 0.050276520864756154,
+   "p": 0.7961601919904004
+  },
+  "P_FREEZE": {
+   "ci": [
+    0.0,
+    0.1508295625942685
+   ],
+   "estimate": 0.050276520864756154,
+   "p": 0.727963601819909
+  },
+  "P_NODELAY": {
+   "ci": [
+    1.5082956259426847,
+    3.569632981397687
+   ],
+   "estimate": 2.513826043237808,
+   "p": 9.99950002499875e-05
+  },
+  "P_NOFREEZE": {
+   "ci": [
+    2.262443438914027,
+    4.273504273504273
+   ],
+   "estimate": 3.2679738562091507,
+   "p": 9.99950002499875e-05
+  },
+  "P_NOPROPH": {
+   "ci": [
+    -0.1508295625942685,
+    0.2513826043237808
+   ],
+   "estimate": 0.050276520864756154,
+   "p": 0.8297585120743963
+  },
+  "P_NORECALL": {
+   "ci": [
+    1.809954751131222,
+    3.8210155857214683
+   ],
+   "estimate": 2.815485168426345,
+   "p": 9.99950002499875e-05
+  },
+  "P_NOREPLAY": {
+   "ci": [
+    2.0613373554550023,
+    4.223227752639517
+   ],
+   "estimate": 3.117144293614882,
+   "p": 9.99950002499875e-05
+  },
+  "P_PROPH": {
+   "ci": [
+    1.5082956259426847,
+    3.217697335344394
+   ],
+   "estimate": 2.3629964806435395,
+   "p": 9.99950002499875e-05
+  },
+  "P_RECALL": {
+   "ci": [
+    -0.10055304172951231,
+    0.2513826043237808
+   ],
+   "estimate": 0.050276520864756154,
+   "p": 0.79946002699865
+  },
+  "P_REPLAY": {
+   "ci": [
+    0.0,
+    0.2513826043237808
+   ],
+   "estimate": 0.10055304172951231,
+   "p": 0.2776861156942153
+  }
+ },
+ "eligible": 1989,
+ "holm": {
+  "DELAY": {
+   "p": 0.0911954402279886,
+   "supported": false,
+   "threshold": 0.0125
+  },
+  "FREEZE": {
+   "p": 0.8192590370481476,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "PROPH": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.01
+  },
+  "RECALL": {
+   "p": 0.30808459577021147,
+   "supported": false,
+   "threshold": 0.016666666666666666
+  },
+  "REPLAY": {
+   "p": 0.9448527573621319,
+   "supported": false,
+   "threshold": 0.05
+  }
+ }
+}
