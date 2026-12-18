@@ -1,6 +1,6 @@
 # INTRON-RESID-2: does the Chrono family alone carry the residual protection? (a sufficiency test)
 
-**Status: DRAFT, not sealed. No confirmatory seed has been run.** It becomes a sealed registration only when a commit adds `SEALED_REGISTRATION_SHA.txt` (SHA-256 of every frozen file, imported ones included); that commit is a public GitHub commit, not an RFC 3161 timestamp. Sealing and running wait for the author's explicit go-ahead.
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file pins the SHA-256 of every frozen file, imported ones included.** The record is a public GitHub commit, not an RFC 3161 timestamp. The author authorised sealing and running on 18 December 2026, after the development pilot in DEV_DISCLOSURE.md; the cohort runs after the WIRE-1 cohort finishes.
 
 ## 1. Question
 
