@@ -1,0 +1,67 @@
+195000001 D/ALL = RESID-1 True | executed sets within family True
+195000002 D/ALL = RESID-1 True | executed sets within family True
+195000003 D/ALL = RESID-1 True | executed sets within family True
+195000004 D/ALL = RESID-1 True | executed sets within family True
+195000005 D/ALL = RESID-1 True | executed sets within family True
+195000006 D/ALL = RESID-1 True | executed sets within family True
+195000007 D/ALL = RESID-1 True | executed sets within family True
+195000009 D/ALL = RESID-1 True | executed sets within family True
+195000010 D/ALL = RESID-1 True | executed sets within family True
+195000011 D/ALL = RESID-1 True | executed sets within family True
+195000012 D/ALL = RESID-1 True | executed sets within family True
+195000013 D/ALL = RESID-1 True | executed sets within family True
+CONLY differs from D in 8 of 12
+GATE PASS
+50 / 1800
+100 / 1800
+150 / 1800
+200 / 1800
+250 / 1800
+300 / 1800
+350 / 1800
+400 / 1800
+450 / 1800
+500 / 1800
+550 / 1800
+600 / 1800
+650 / 1800
+700 / 1800
+750 / 1800
+800 / 1800
+850 / 1800
+900 / 1800
+950 / 1800
+1000 / 1800
+1050 / 1800
+1100 / 1800
+1150 / 1800
+1200 / 1800
+1250 / 1800
+1300 / 1800
+1350 / 1800
+1400 / 1800
+1450 / 1800
+1500 / 1800
+1550 / 1800
+1600 / 1800
+1650 / 1800
+1700 / 1800
+1750 / 1800
+1800 / 1800
+eligible 1519 of 1800
+sha256 febf041bb8864a538360dd07d80d844d79bf39fc2f4c3a8a3e654674594cbbf6
+195000001 D/ALL = RESID-1 True | executed sets within family True
+195000002 D/ALL = RESID-1 True | executed sets within family True
+195000003 D/ALL = RESID-1 True | executed sets within family True
+195000004 D/ALL = RESID-1 True | executed sets within family True
+195000005 D/ALL = RESID-1 True | executed sets within family True
+195000006 D/ALL = RESID-1 True | executed sets within family True
+195000007 D/ALL = RESID-1 True | executed sets within family True
+195000009 D/ALL = RESID-1 True | executed sets within family True
+195000010 D/ALL = RESID-1 True | executed sets within family True
+195000011 D/ALL = RESID-1 True | executed sets within family True
+195000012 D/ALL = RESID-1 True | executed sets within family True
+195000013 D/ALL = RESID-1 True | executed sets within family True
+CONLY differs from D in 8 of 12
+GATE PASS
+replayed 48 seeds, 0 mismatches
