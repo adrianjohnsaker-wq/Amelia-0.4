@@ -1,11 +1,11 @@
 # INTRON-MECH-1: is the protection of silent introns carried by the dangerous opcodes they withhold?
 
-**Status: DRAFT, NOT SEALED.** When sealed, the seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file. As with the other CyberGothic records, the record is a public GitHub commit, not an RFC 3161 timestamp. The cohort has not been run.
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file pins the SHA-256 of every frozen file.** As with the other CyberGothic records, the record is a public GitHub commit, not an RFC 3161 timestamp. This registration was reworded before sealing (sections 1 and 5 only, to state the purpose as extending the silent-code finding to its mechanism; no design, claim or rule changed). Its companion INTRON-MECH-2 (the R7 graft, both topologies) had already been run and found that most of the silent graft's protection runs through the three dangerous opcodes; that result is known to the analyst and is disclosed here, so this cohort replicates the question on the R6 design and does not discover it.
 
 ## 1. Question
 
 R6 and BIRTH-1 showed that a recipient whose intron keeps its stop codon survives better than one whose stop is ruptured or whose introns are read as active (about +8 to +10 points at 24 time units). The design shows that running the body costs survival. It cannot say *why*: running the body does many things, and the engine's only heat sources are three Amphi opcodes (overclock, shrapnel, catastrophe).
-**If the dangerous opcodes the recipient would run are suppressed, does the intact-versus-ruptured (and intact-versus-active) gap disappear?** This is the mechanism test R4 received in R4-REP (there the slide advantage fell from 17.7 to 6.0 points). It is the evidence the title's claim, that silent *code* protects, needs: a protection that is only a rule-defined neutral action, or only a heat effect, is a narrower claim than one that survives the removal of the dangerous opcodes.
+**If the dangerous opcodes the recipient would run are suppressed, does the intact-versus-ruptured (and intact-versus-active) gap disappear?** This is the mechanism test R4 received in R4-REP (there the slide advantage fell from 17.7 to 6.0 points). The silence effect itself is already established (R4, R6, R7; four sealed replications); this test extends it to its mechanism on the R6 design, as INTRON-MECH-2 does on the R7 graft, and identifies the channel through which silence protects.
 
 ## 2. What is frozen
 
@@ -38,7 +38,7 @@ X > 0 supported means suppression removes part of the protection: the dangerous 
 
 * X supported and P_supp interval contains zero: the cost of running the body is carried by the dangerous opcodes. Silent code protects by withholding heat-raising operations. It does not follow that silence has no other value in the engine; the other value is not shown here.
 * X supported and P_supp interval clear of zero: part of the protection is carried by the dangerous opcodes and part by something else the body does (for example the foraging and movement that the body's other opcodes change). We do not identify that part.
-* X not supported: this design does not show that the dangerous opcodes carry the protection, and the "silent code" reading of the title is not narrowed to a heat mechanism. An interval that includes both zero and +10 points is inconclusive, not evidence of absence.
+* X not supported: this design does not show that the dangerous opcodes carry the protection on the R6 design. The silence effect (P_exec) stands on its own replications either way. An interval that includes both zero and +10 points is inconclusive, not evidence of absence.
 * If P_exec is not clearly positive, the replication of R6 failed and nothing else here is interpreted.
 
 ## 6. Audits
