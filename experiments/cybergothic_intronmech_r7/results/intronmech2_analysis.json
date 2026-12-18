@@ -1,0 +1,168 @@
+{
+ "canonical": {
+  "arm_totals": {
+   "active_execute": {
+    "dangerous_executed": 1688,
+    "dangerous_suppressed": 0,
+    "meltdown_deaths": 121,
+    "survived": 247
+   },
+   "active_suppress": {
+    "dangerous_executed": 0,
+    "dangerous_suppressed": 2151,
+    "meltdown_deaths": 0,
+    "survived": 371
+   },
+   "natural_execute": {
+    "dangerous_executed": 1373,
+    "dangerous_suppressed": 0,
+    "meltdown_deaths": 96,
+    "survived": 287
+   },
+   "natural_suppress": {
+    "dangerous_executed": 0,
+    "dangerous_suppressed": 1615,
+    "meltdown_deaths": 0,
+    "survived": 379
+   }
+  },
+  "contrasts": {
+   "X": {
+    "ci": [
+     2.127659574468085,
+     12.76595744680851
+    ],
+    "estimate": 7.5650118203309695,
+    "p": 0.006299685015749213
+   },
+   "protection_execute": {
+    "ci": [
+     4.491725768321513,
+     14.420803782505912
+    ],
+    "estimate": 9.456264775413711,
+    "p": 0.0002999850007499625
+   },
+   "protection_suppress": {
+    "ci": [
+     -1.1820330969267139,
+     4.964539007092199
+    ],
+    "estimate": 1.8912529550827424,
+    "p": 0.2537873106344683
+   },
+   "suppression_effect_active": {
+    "ci": [
+     24.349881796690305,
+     34.2789598108747
+    ],
+    "estimate": 29.314420803782504,
+    "p": 9.99950002499875e-05
+   },
+   "suppression_effect_natural": {
+    "ci": [
+     17.257683215130022,
+     26.24113475177305
+    ],
+    "estimate": 21.749408983451538,
+    "p": 9.99950002499875e-05
+   }
+  },
+  "eligible": 423,
+  "share_removed": 0.8
+ },
+ "holm": {
+  "P_canonical": {
+   "p": 0.0002999850007499625,
+   "supported": true,
+   "threshold": 0.016666666666666666
+  },
+  "P_hybrid": {
+   "p": 0.0002999850007499625,
+   "supported": true,
+   "threshold": 0.0125
+  },
+  "X_canonical": {
+   "p": 0.006299685015749213,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "X_hybrid": {
+   "p": 0.03699815009249537,
+   "supported": true,
+   "threshold": 0.05
+  }
+ },
+ "hybrid": {
+  "arm_totals": {
+   "active_execute": {
+    "dangerous_executed": 1472,
+    "dangerous_suppressed": 0,
+    "meltdown_deaths": 102,
+    "survived": 250
+   },
+   "active_suppress": {
+    "dangerous_executed": 0,
+    "dangerous_suppressed": 1849,
+    "meltdown_deaths": 0,
+    "survived": 353
+   },
+   "natural_execute": {
+    "dangerous_executed": 1211,
+    "dangerous_suppressed": 0,
+    "meltdown_deaths": 73,
+    "survived": 291
+   },
+   "natural_suppress": {
+    "dangerous_executed": 0,
+    "dangerous_suppressed": 1288,
+    "meltdown_deaths": 0,
+    "survived": 368
+   }
+  },
+  "contrasts": {
+   "X": {
+    "ci": [
+     0.4878048780487805,
+     11.951219512195122
+    ],
+    "estimate": 6.341463414634147,
+    "p": 0.03699815009249537
+   },
+   "protection_execute": {
+    "ci": [
+     4.634146341463414,
+     15.365853658536585
+    ],
+    "estimate": 10.0,
+    "p": 0.0002999850007499625
+   },
+   "protection_suppress": {
+    "ci": [
+     0.0,
+     7.317073170731707
+    ],
+    "estimate": 3.6585365853658534,
+    "p": 0.051897405129743515
+   },
+   "suppression_effect_active": {
+    "ci": [
+     20.0,
+     30.48780487804878
+    ],
+    "estimate": 25.121951219512194,
+    "p": 9.99950002499875e-05
+   },
+   "suppression_effect_natural": {
+    "ci": [
+     14.390243902439023,
+     23.414634146341466
+    ],
+    "estimate": 18.78048780487805,
+    "p": 9.99950002499875e-05
+   }
+  },
+  "eligible": 410,
+  "share_removed": 0.6341463414634146
+ }
+}

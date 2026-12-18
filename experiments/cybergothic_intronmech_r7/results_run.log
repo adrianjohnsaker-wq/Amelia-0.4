@@ -1,0 +1,78 @@
+50002 natural reproduces: True | suppression complete: True | active differs: True
+50005 natural reproduces: True | suppression complete: True | active differs: True
+50006 natural reproduces: True | suppression complete: True | active differs: False
+50007 natural reproduces: True | suppression complete: True | active differs: True
+50008 natural reproduces: True | suppression complete: True | active differs: True
+50009 natural reproduces: True | suppression complete: True | active differs: True
+50012 natural reproduces: True | suppression complete: True | active differs: True
+50013 natural reproduces: True | suppression complete: True | active differs: True
+50015 natural reproduces: True | suppression complete: True | active differs: True
+50016 natural reproduces: True | suppression complete: True | active differs: True
+active branch differs in 9 of 10
+topology hybrid GATE PASS
+25 / 600
+50 / 600
+75 / 600
+100 / 600
+125 / 600
+150 / 600
+175 / 600
+200 / 600
+225 / 600
+250 / 600
+275 / 600
+300 / 600
+325 / 600
+350 / 600
+375 / 600
+400 / 600
+425 / 600
+450 / 600
+475 / 600
+500 / 600
+525 / 600
+550 / 600
+575 / 600
+600 / 600
+topology hybrid eligible 410 of 600
+sha256 29d4eabf034ac58b56530f6ce55f417a4fce5c2a15f8f087d916346b49e06791
+topology hybrid: replayed 24 seeds, 0 mismatches
+50002 natural reproduces: True | suppression complete: True | active differs: True
+50003 natural reproduces: True | suppression complete: True | active differs: True
+50004 natural reproduces: True | suppression complete: True | active differs: True
+50006 natural reproduces: True | suppression complete: True | active differs: True
+50007 natural reproduces: True | suppression complete: True | active differs: True
+50008 natural reproduces: True | suppression complete: True | active differs: True
+50009 natural reproduces: True | suppression complete: True | active differs: True
+50010 natural reproduces: True | suppression complete: True | active differs: True
+50011 natural reproduces: True | suppression complete: True | active differs: True
+50012 natural reproduces: True | suppression complete: True | active differs: False
+active branch differs in 9 of 10
+topology canonical GATE PASS
+25 / 600
+50 / 600
+75 / 600
+100 / 600
+125 / 600
+150 / 600
+175 / 600
+200 / 600
+225 / 600
+250 / 600
+275 / 600
+300 / 600
+325 / 600
+350 / 600
+375 / 600
+400 / 600
+425 / 600
+450 / 600
+475 / 600
+500 / 600
+525 / 600
+550 / 600
+575 / 600
+600 / 600
+topology canonical eligible 423 of 600
+sha256 b689f9253d9501083a55a2fcef2524a3f71106da16e393c2977b17ab0d8fb0ea
+topology canonical: replayed 24 seeds, 0 mismatches
