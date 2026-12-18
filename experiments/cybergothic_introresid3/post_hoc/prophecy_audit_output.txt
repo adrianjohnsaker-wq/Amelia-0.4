@@ -1,0 +1,11 @@
+re-run event hashes equal stored: 1200 of 1200
+intact_PROPH {'n': 300, 'survived': 288, 'forecasts': 33, 'success': 21, 'failure': 10, 'cancelled': 0, 'deaths_failed_prophecy': 10, 'deaths_other': 2, 'recipients_with_forecast': 32, 'energy_spent': 0.0}
+ruptured_PROPH {'n': 300, 'survived': 280, 'forecasts': 65, 'success': 46, 'failure': 17, 'cancelled': 0, 'deaths_failed_prophecy': 17, 'deaths_other': 3, 'recipients_with_forecast': 57, 'energy_spent': 0.0}
+intact_NOPROPH {'n': 300, 'survived': 298, 'forecasts': 0, 'success': 0, 'failure': 0, 'cancelled': 0, 'deaths_failed_prophecy': 0, 'deaths_other': 2, 'recipients_with_forecast': 0, 'energy_spent': 0.0}
+ruptured_NOPROPH {'n': 300, 'survived': 298, 'forecasts': 0, 'success': 0, 'failure': 0, 'cancelled': 0, 'deaths_failed_prophecy': 0, 'deaths_other': 2, 'recipients_with_forecast': 0, 'energy_spent': 0.0}
+
+real	4m9.484s
+user	4m8.904s
+sys	0m0.151s
+
+[exited with code 0]
