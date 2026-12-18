@@ -24,3 +24,7 @@ Create and push from a machine that can: `git tag <name> <commit> && git push or
 | wire-1-results-v1 | 22d4ba09bd963e753641b1ba8d4939d885e90825 |
 | intron-resid-2-sealed-v1 | 9855d42c649992bc6ad4872327bb2a02f0ed35c5 |
 | intron-resid-2-results-v1 | c0f78f196586464a6227df996fed37053a341bbb |
+| intron-resid-3-sealed-v1 | 53db2d1e91a11edd3f418aea237b4f33988ad62d |
+| intron-resid-3-results-v1 | b45ab35d685e910579c5068d18efddcb905b0aa3 |
+| intron-resid-4-sealed-v1 | 53db2d1e91a11edd3f418aea237b4f33988ad62d |
+| intron-resid-4-results-v1 | 6bf8279da4e6d9c47f3cb8edbaff64825554a674 |
