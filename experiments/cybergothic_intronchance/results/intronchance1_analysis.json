@@ -1,0 +1,91 @@
+{
+ "A_self_created_minus_expected": {
+  "ci": [
+   -0.1848974609375,
+   0.2681022135416664
+  ],
+  "estimate": 0.041731770833333334,
+  "p": 0.72056397180141
+ },
+ "B_self_minus_literal_fraction_hosts_with_intron": {
+  "ci": [
+   -0.012878322326815336,
+   0.04832406402063059
+  ],
+  "estimate": 0.01769140773250993,
+  "p": 0.24948752562371881
+ },
+ "S_literal_created_minus_expected": {
+  "ci": [
+   -0.201826171875,
+   0.3341813151041665
+  ],
+  "estimate": 0.06341145833333334,
+  "p": 0.6420678966051697
+ },
+ "both_modes_living": 240,
+ "descriptive": {
+  "intron_active": {
+   "created_events": 888,
+   "expected_created_uniform": 929.65625,
+   "extinct": 0,
+   "mean_final_intron_spans": 11.333333333333334,
+   "mean_final_living": 28.641666666666666,
+   "mean_hosts_with_intron": 8.195833333333333,
+   "mutations": 56764,
+   "populations_expected_with_created_intron_approx": 195.1579314344826,
+   "populations_with_created_intron": 189
+  },
+  "literal": {
+   "created_events": 1019,
+   "expected_created_uniform": 1003.78125,
+   "extinct": 0,
+   "mean_final_intron_spans": 10.6,
+   "mean_final_living": 26.329166666666666,
+   "mean_hosts_with_intron": 7.433333333333334,
+   "mutations": 57191,
+   "populations_expected_with_created_intron_approx": 193.58184071042388,
+   "populations_with_created_intron": 197
+  },
+  "promoter_open": {
+   "created_events": 806,
+   "expected_created_uniform": 811.578125,
+   "extinct": 0,
+   "mean_final_intron_spans": 9.495833333333334,
+   "mean_final_living": 27.5875,
+   "mean_hosts_with_intron": 7.179166666666666,
+   "mutations": 55200,
+   "populations_expected_with_created_intron_approx": 193.9476686092737,
+   "populations_with_created_intron": 196
+  },
+  "self": {
+   "created_events": 807,
+   "expected_created_uniform": 796.984375,
+   "extinct": 0,
+   "mean_final_intron_spans": 10.833333333333334,
+   "mean_final_living": 28.120833333333334,
+   "mean_hosts_with_intron": 7.979166666666667,
+   "mutations": 55857,
+   "populations_expected_with_created_intron_approx": 196.8940438027525,
+   "populations_with_created_intron": 203
+  }
+ },
+ "holm": {
+  "A": {
+   "p": 0.72056397180141,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "B": {
+   "p": 0.24948752562371881,
+   "supported": false,
+   "threshold": 0.025
+  }
+ },
+ "initial_hosts_with_intron_fraction": 0.029029671210906174,
+ "populations": 240,
+ "seeds": [
+  189000001,
+  189000240
+ ]
+}
