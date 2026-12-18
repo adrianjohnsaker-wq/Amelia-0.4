@@ -1,6 +1,6 @@
 # INTRON-CHANCE-1: how often do introns form by chance, and does silence retain them beyond chance?
 
-**Status: DRAFT, NOT SEALED.** When sealed, the seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file. As with the other CyberGothic records, the record is a public GitHub commit, not an RFC 3161 timestamp. The cohort has not been run.
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file pins the SHA-256 of every frozen file.** As with the other CyberGothic records, the record is a public GitHub commit, not an RFC 3161 timestamp. The wording was not changed from the draft except this status line. A disclosed development run (8 seeds) had shown both created-intron counts close to the uniform expectation; the cohort tests that on fresh seeds.
 
 ## 1. Question
 
