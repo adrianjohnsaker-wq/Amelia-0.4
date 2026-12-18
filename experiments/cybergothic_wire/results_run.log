@@ -1,0 +1,102 @@
+graphs valid, syzygy conditions True
+seed 194000001 explicit canonical == SOLAR-2 canonical: True
+   syz_broken differs from canonical: True
+seed 194000002 explicit canonical == SOLAR-2 canonical: True
+   syz_broken differs from canonical: True
+seed 194000003 explicit canonical == SOLAR-2 canonical: True
+   syz_broken differs from canonical: True
+GATE PASS
+100/8448
+200/8448
+300/8448
+400/8448
+500/8448
+600/8448
+700/8448
+800/8448
+900/8448
+1000/8448
+1100/8448
+1200/8448
+1300/8448
+1400/8448
+1500/8448
+1600/8448
+1700/8448
+1800/8448
+1900/8448
+2000/8448
+2100/8448
+2200/8448
+2300/8448
+2400/8448
+2500/8448
+2600/8448
+2700/8448
+2800/8448
+2900/8448
+3000/8448
+3100/8448
+3200/8448
+3300/8448
+3400/8448
+3500/8448
+3600/8448
+3700/8448
+3800/8448
+3900/8448
+4000/8448
+4100/8448
+4200/8448
+4300/8448
+4400/8448
+4500/8448
+4600/8448
+4700/8448
+4800/8448
+4900/8448
+5000/8448
+5100/8448
+5200/8448
+5300/8448
+5400/8448
+5500/8448
+5600/8448
+5700/8448
+5800/8448
+5900/8448
+6000/8448
+6100/8448
+6200/8448
+6300/8448
+6400/8448
+6500/8448
+6600/8448
+6700/8448
+6800/8448
+6900/8448
+7000/8448
+7100/8448
+7200/8448
+7300/8448
+7400/8448
+7500/8448
+7600/8448
+7700/8448
+7800/8448
+7900/8448
+8000/8448
+8100/8448
+8200/8448
+8300/8448
+8400/8448
+sha256 97a42cfbcf47358d548187b0086c2c0b980e598b4f5da05d9a70c11881d6d215
+replayed 48 cells, 0 mismatches
+graphs valid, syzygy conditions True
+seed 194000001 explicit canonical == SOLAR-2 canonical: True
+   syz_broken differs from canonical: True
+seed 194000002 explicit canonical == SOLAR-2 canonical: True
+   syz_broken differs from canonical: True
+seed 194000003 explicit canonical == SOLAR-2 canonical: True
+   syz_broken differs from canonical: True
+GATE PASS
