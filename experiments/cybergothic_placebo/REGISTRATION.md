@@ -1,6 +1,6 @@
 # PLACEBO-1: is the SOLAR-1 Warp-exit effect the exit, or the swap?
 
-**Status: DRAFT, NOT SEALED.** When sealed, the seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file.
+**Status: DRAFT, NOT SEALED; superseded by SOLAR-2 (see SUPERSEDED.md).** When sealed, the seal is the git commit that adds `SEALED_REGISTRATION_SHA.txt`, which pins the SHA-256 of every frozen file.
 As with the other CyberGothic records the record is a public GitHub commit, not an RFC 3161 timestamp. The cohort has not been run.
 
 ## 1. Question
