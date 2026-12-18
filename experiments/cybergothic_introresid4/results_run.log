@@ -1,0 +1,67 @@
+198000001 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000002 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000003 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000005 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000006 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000007 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000008 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000009 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000010 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000011 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000012 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000013 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+registered cap binds in 9 of 12
+GATE PASS
+50 / 1800
+100 / 1800
+150 / 1800
+200 / 1800
+250 / 1800
+300 / 1800
+350 / 1800
+400 / 1800
+450 / 1800
+500 / 1800
+550 / 1800
+600 / 1800
+650 / 1800
+700 / 1800
+750 / 1800
+800 / 1800
+850 / 1800
+900 / 1800
+950 / 1800
+1000 / 1800
+1050 / 1800
+1100 / 1800
+1150 / 1800
+1200 / 1800
+1250 / 1800
+1300 / 1800
+1350 / 1800
+1400 / 1800
+1450 / 1800
+1500 / 1800
+1550 / 1800
+1600 / 1800
+1650 / 1800
+1700 / 1800
+1750 / 1800
+1800 / 1800
+eligible 1488 of 1800
+sha256 12a8d589e664767d89068c433211f327ad1a1cfd3cf3b109f2eda63b0528583d
+198000001 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000002 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000003 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000005 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000006 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000007 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000008 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000009 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000010 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000011 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000012 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+198000013 anchors = RESID-2 True | huge cap = uncapped True | capped <= n True | cap 0 runs none True
+registered cap binds in 9 of 12
+GATE PASS
+replayed 48 seeds, 0 mismatches

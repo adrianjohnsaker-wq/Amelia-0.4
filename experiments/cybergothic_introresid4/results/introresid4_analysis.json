@@ -1,0 +1,102 @@
+{
+ "arm_totals": {
+  "intact_ALL": {
+   "births": 176,
+   "meltdown_deaths": 0,
+   "survived": 1476
+  },
+  "intact_CONLY": {
+   "births": 184,
+   "meltdown_deaths": 0,
+   "survived": 1448
+  },
+  "ruptured_ALL": {
+   "births": 177,
+   "meltdown_deaths": 0,
+   "survived": 1477
+  },
+  "ruptured_CAP": {
+   "births": 195,
+   "meltdown_deaths": 0,
+   "survived": 1443
+  },
+  "ruptured_CONLY": {
+   "births": 205,
+   "meltdown_deaths": 0,
+   "survived": 1397
+  }
+ },
+ "births": {
+  "births_ruptured_capped_minus_intact": {
+   "ci": [
+    -0.009408602150537635,
+    0.024193548387096774
+   ],
+   "estimate": 0.00739247311827957,
+   "p": 0.40667966601669914
+  },
+  "births_ruptured_uncapped_minus_intact": {
+   "ci": [
+    -0.006048387096774193,
+    0.03494623655913978
+   ],
+   "estimate": 0.014112903225806451,
+   "p": 0.19329033548322583
+  }
+ },
+ "cap_bound_populations": 934,
+ "chrono_executed": {
+  "intact_CONLY": 2349,
+  "ruptured_CAP": 2110,
+  "ruptured_CONLY": 5301
+ },
+ "contrasts": {
+  "C1_ruptured_capped_minus_uncapped": {
+   "ci": [
+    2.217741935483871,
+    4.032258064516129
+   ],
+   "estimate": 3.0913978494623655,
+   "p": 9.99950002499875e-05
+  },
+  "C2_intact_minus_ruptured_capped": {
+   "ci": [
+    -0.5376344086021506,
+    1.2096774193548387
+   ],
+   "estimate": 0.33602150537634407,
+   "p": 0.504174791260437
+  },
+  "P_ALL": {
+   "ci": [
+    -0.2688172043010753,
+    0.13440860215053765
+   ],
+   "estimate": -0.06720430107526883,
+   "p": 0.7884605769711515
+  },
+  "P_CONLY": {
+   "ci": [
+    2.217741935483871,
+    4.637096774193548
+   ],
+   "estimate": 3.4274193548387095,
+   "p": 9.99950002499875e-05
+  }
+ },
+ "eligible": 1488,
+ "holm": {
+  "C1": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "C2": {
+   "p": 0.504174791260437,
+   "supported": false,
+   "threshold": 0.05
+  }
+ },
+ "intact_zero_chrono_populations": 612,
+ "share_of_P_CONLY_removed_by_cap": 0.9019607843137255
+}
