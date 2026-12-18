@@ -44,7 +44,7 @@ Secondary, with intervals, untested: S50 for every pair of arms; meltdowns, flig
 
 ## 7. Development run (disclosed)
 
-24 seeds 196099901 to 196099924, four arms, S 0.8 to 1.6 (864 worlds, about 12 minutes; `dev/dev_196099901.json.xz`). S50 by arm: canonical 1.033, closed 1.056, syz_kept 1.078, syz_broken 1.100. Those numbers are not monotone in syzygy-edge count (syz_kept has ten and sits above closed), and at n = 24 the arms cannot be separated; the pilot does not tell us which of the readings in section 5 to expect. Meltdowns at S = 1.2: 107, 109, 106 and 87 per world-set average; flights 220, 203, 273, 218. The cohort size (192) was set to be twice SOLAR-2's because the contrasts of interest are expected to be smaller than SC2.
+24 seeds 196099901 to 196099924, four arms, S 0.8 to 1.6 (864 worlds, about 12 minutes; `dev/dev_196099901.json.xz`). S50 by arm: canonical 1.033, closed 1.056, syz_kept 1.078, syz_broken 1.100. Those numbers are not monotone in syzygy-edge count (syz_kept has ten and sits above closed), and at n = 24 the arms cannot be separated; the pilot does not tell us which of the readings in section 5 to expect. Meltdowns at S = 1.2: 107, 109, 106 and 87 mean per world; flights 220, 203, 273, 218. The cohort size (192) was set to be twice SOLAR-2's because the contrasts of interest are expected to be smaller than SC2.
 
 ## 8. Limits, stated now
 

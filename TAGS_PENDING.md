@@ -1,6 +1,6 @@
-# Release tags pending (the proxy refused tag pushes with HTTP 403 in the working session)
+# Release tags pending (the proxy refused tag pushes in the working session; last tried 18 December 2026, `git push origin <tag>` hung up for all thirteen)
 
-Create and push from a machine that can: `git tag <name> <commit> && git push origin <name>`.
+Create and push from a machine that can: `git tag <name> <commit> && git push origin <name>` (the commit column is the full hash; the local tags exist in the working session's clone only and are lost when it ends).
 
 | Tag | Commit |
 |---|---|
@@ -10,3 +10,11 @@ Create and push from a machine that can: `git tag <name> <commit> && git push or
 | mutation-wing-pilot-v1 | ed1e1a500f6ff8d3b756aec38d5d16566ca0ff03 |
 | mut1-sealed-v1 | e30e1b95700ced642c5062778b42900ccf026ccf |
 | loop1-sealed-v1 | 755dca0f04a0b199f2fc585752d0c217bb7523ed |
+| solar-2-sealed-v1 | c681bb54423eb1a506f2b2a567bbfe9c3f5de6b7 |
+| intron-mech-2-sealed-v1 | c681bb54423eb1a506f2b2a567bbfe9c3f5de6b7 |
+| solar-2-results-v1 | e33b16958e902e49f5d880de127ac1a93fd5a68d |
+| intron-mech-2-results-v1 | c0e0ed8b7f98d3518ffe8ab0aed8e0432a2e51f1 |
+| intron-mech-1-sealed-v1 | ce7ae7c6d06695b714dd8ae2584b57ee16fd9c7b |
+| intron-mech-1-results-v1 | 7be451d81dbeea7a19723b251552dde982a53df4 |
+| intron-chance-1-sealed-v1 | d26f207b4ef8700674af2444d30af6569708e38b |
+| intron-chance-1-results-v1 | dfc2f8fc60d7abb59d85eaf5e021549b226cdb7c |
