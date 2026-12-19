@@ -1,0 +1,5 @@
+re-run event hashes equal stored: 1200 of 1200
+intact_PROPH {'recipients': 300, 'forecasts': 33, 'actions': 3984, 'silent': 2384, 'nonsilent': 1600, 'cf_known': 1324, 'would_expose': 800, 'would_be_prophecy': 292, 'prophecy_silent': 181, 'prophecy_run': 111, 'would_expose_prophecy': 75}
+ruptured_PROPH {'recipients': 300, 'forecasts': 65, 'actions': 3891, 'silent': 359, 'nonsilent': 3532, 'cf_known': 1337, 'exposed_by_rupture': 820, 'would_be_prophecy': 276, 'prophecy_run': 256, 'exposed_prophecy': 72, 'prophecy_silent': 20}
+intact_CONLY {'recipients': 300, 'forecasts': 27, 'actions': 3968, 'silent': 2374, 'nonsilent': 1594, 'cf_known': 1362, 'would_expose': 820, 'would_be_prophecy': 296, 'prophecy_silent': 181, 'prophecy_run': 115, 'would_expose_prophecy': 82}
+ruptured_CONLY {'recipients': 300, 'forecasts': 62, 'actions': 3876, 'silent': 524, 'nonsilent': 3352, 'cf_known': 1431, 'exposed_by_rupture': 867, 'would_be_prophecy': 288, 'prophecy_run': 249, 'exposed_prophecy': 77, 'prophecy_silent': 39}
