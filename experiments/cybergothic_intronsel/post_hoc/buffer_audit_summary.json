@@ -1,0 +1,53 @@
+{
+ "active": {
+  "actions": 1504677,
+  "dangerous_run": 220011,
+  "direct_insertions": 98647,
+  "inserted_digits": 494706,
+  "inserted_digits_silent": 96205,
+  "insertions": 148368,
+  "insertions_all_silent": 25538,
+  "into_intron_body": 16649,
+  "silent_actions": 259066,
+  "silent_genome_fraction": {
+   "60": 0.10984909033192022,
+   "120": 0.1669222261324217,
+   "240": 0.21906429943664726
+  },
+  "vector_insertions": 49721
+ },
+ "bare": {
+  "actions": 1416913,
+  "dangerous_run": 236705,
+  "direct_insertions": 93156,
+  "inserted_digits": 466693,
+  "inserted_digits_silent": 50607,
+  "insertions": 139981,
+  "insertions_all_silent": 13403,
+  "into_intron_body": 6422,
+  "silent_actions": 137027,
+  "silent_genome_fraction": {
+   "60": 0.03896844928768928,
+   "120": 0.06551590741980444,
+   "240": 0.10243283500884379
+  },
+  "vector_insertions": 46825
+ },
+ "silent": {
+  "actions": 1709465,
+  "dangerous_run": 225531,
+  "direct_insertions": 113100,
+  "inserted_digits": 566441,
+  "inserted_digits_silent": 187594,
+  "insertions": 169920,
+  "insertions_all_silent": 49800,
+  "into_intron_body": 36279,
+  "silent_actions": 542598,
+  "silent_genome_fraction": {
+   "60": 0.29572529139481674,
+   "120": 0.26856082364897704,
+   "240": 0.25539735467547325
+  },
+  "vector_insertions": 56820
+ }
+}

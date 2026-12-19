@@ -1,0 +1,4 @@
+re-run event hashes equal stored: 600 of 600
+silent actions 1709465 | silent actions 31.7% | dangerous operations run per 1,000 actions 131.9 | insertions 169920 | inserted digits silent 33.1% | insertions wholly silent 29.3% | into an intron body 21.4% | silent share of living genomes at 60/120/240: 29.6%/26.9%/25.5%
+active actions 1504677 | silent actions 17.2% | dangerous operations run per 1,000 actions 146.2 | insertions 148368 | inserted digits silent 19.4% | insertions wholly silent 17.2% | into an intron body 11.2% | silent share of living genomes at 60/120/240: 11.0%/16.7%/21.9%
+bare actions 1416913 | silent actions 9.7% | dangerous operations run per 1,000 actions 167.1 | insertions 139981 | inserted digits silent 10.8% | insertions wholly silent 9.6% | into an intron body 4.6% | silent share of living genomes at 60/120/240: 3.9%/6.6%/10.2%
