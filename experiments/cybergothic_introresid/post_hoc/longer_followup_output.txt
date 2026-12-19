@@ -1,0 +1,4 @@
+24-unit event hashes equal stored: 800 of 800
+24 units: intact 360/400, ruptured 318/400; gap +10.5 [+6.2, +15.0]
+48 units: intact 312/400, ruptured 254/400; gap +14.5 [+9.0, +20.2]
+96 units: intact 229/400, ruptured 176/400; gap +13.2 [+7.2, +19.2]
