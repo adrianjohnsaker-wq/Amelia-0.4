@@ -1,0 +1,37 @@
+207090001 unbarred = SEL-1 True | four arms distinct True | cap True
+207090002 unbarred = SEL-1 True | four arms distinct True | cap True
+207090003 unbarred = SEL-1 True | four arms distinct True | cap True
+207090004 unbarred = SEL-1 True | four arms distinct True | cap True
+207090005 unbarred = SEL-1 True | four arms distinct True | cap True
+207090006 unbarred = SEL-1 True | four arms distinct True | cap True
+207090007 unbarred = SEL-1 True | four arms distinct True | cap True
+207090008 unbarred = SEL-1 True | four arms distinct True | cap True
+insertions relocated across the eight seeds (barred arms): 274357 | logged insertions inside a closed intron in barred arms: 0
+bar changes the silent arm: True | bar changes the active arm: True
+GATE PASS
+100 / 1200
+200 / 1200
+300 / 1200
+400 / 1200
+500 / 1200
+600 / 1200
+700 / 1200
+800 / 1200
+900 / 1200
+1000 / 1200
+1100 / 1200
+1200 / 1200
+seeds 1200
+sha256 79b22e1cb0ce6b78ee955f9e4efce2ecce03c684b6447a9de188ad75c3948390
+207090001 unbarred = SEL-1 True | four arms distinct True | cap True
+207090002 unbarred = SEL-1 True | four arms distinct True | cap True
+207090003 unbarred = SEL-1 True | four arms distinct True | cap True
+207090004 unbarred = SEL-1 True | four arms distinct True | cap True
+207090005 unbarred = SEL-1 True | four arms distinct True | cap True
+207090006 unbarred = SEL-1 True | four arms distinct True | cap True
+207090007 unbarred = SEL-1 True | four arms distinct True | cap True
+207090008 unbarred = SEL-1 True | four arms distinct True | cap True
+insertions relocated across the eight seeds (barred arms): 274357 | logged insertions inside a closed intron in barred arms: 0
+bar changes the silent arm: True | bar changes the active arm: True
+GATE PASS
+replayed 48 seeds, 0 mismatches
