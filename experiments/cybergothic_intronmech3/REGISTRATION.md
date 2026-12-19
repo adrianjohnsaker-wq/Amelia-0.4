@@ -1,6 +1,6 @@
-# INTRON-MECH-3: does the prophecy mechanism hold on the R7 graft, in both topologies? (DRAFT, not sealed)
+# INTRON-MECH-3: does the prophecy mechanism hold on the R7 graft, in both topologies?
 
-**Status: DRAFT. Sealed only when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file will pin the SHA-256 of every frozen file, imported ones included. Not sealed and not run: the author's go-ahead is awaited.** The record will be a public GitHub commit, not an RFC 3161 timestamp.
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file pins the SHA-256 of every frozen file, imported ones included.** The record is a public GitHub commit, not an RFC 3161 timestamp. The author authorised sealing and running on 19 December 2026, after the development pilot in DEV_DISCLOSURE.md.
 
 ## 1. Question
 
