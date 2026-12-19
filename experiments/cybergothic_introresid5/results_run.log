@@ -1,0 +1,127 @@
+200000001 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000002 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 1 ALT ALT
+200000003 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000004 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 1 ALT ALT
+200000005 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000006 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000007 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000009 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000011 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000012 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000014 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000015 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000016 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000017 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000018 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000019 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000020 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 1 ALT ALT
+200000021 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 2 ALT ALT
+200000022 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000023 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000024 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000026 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 3 ALT -
+200000027 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000028 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+NOKILL binds (intact, ruptured): {'intact': 2, 'ruptured': 3} | PCAP binds 4 | ALT arms run 18
+GATE PASS
+50 / 3600
+100 / 3600
+150 / 3600
+200 / 3600
+250 / 3600
+300 / 3600
+350 / 3600
+400 / 3600
+450 / 3600
+500 / 3600
+550 / 3600
+600 / 3600
+650 / 3600
+700 / 3600
+750 / 3600
+800 / 3600
+850 / 3600
+900 / 3600
+950 / 3600
+1000 / 3600
+1050 / 3600
+1100 / 3600
+1150 / 3600
+1200 / 3600
+1250 / 3600
+1300 / 3600
+1350 / 3600
+1400 / 3600
+1450 / 3600
+1500 / 3600
+1550 / 3600
+1600 / 3600
+1650 / 3600
+1700 / 3600
+1750 / 3600
+1800 / 3600
+1850 / 3600
+1900 / 3600
+1950 / 3600
+2000 / 3600
+2050 / 3600
+2100 / 3600
+2150 / 3600
+2200 / 3600
+2250 / 3600
+2300 / 3600
+2350 / 3600
+2400 / 3600
+2450 / 3600
+2500 / 3600
+2550 / 3600
+2600 / 3600
+2650 / 3600
+2700 / 3600
+2750 / 3600
+2800 / 3600
+2850 / 3600
+2900 / 3600
+2950 / 3600
+3000 / 3600
+3050 / 3600
+3100 / 3600
+3150 / 3600
+3200 / 3600
+3250 / 3600
+3300 / 3600
+3350 / 3600
+3400 / 3600
+3450 / 3600
+3500 / 3600
+3550 / 3600
+3600 / 3600
+eligible 3040 of 3600
+sha256 54f8142f60ef5b06f8fd514084e56baf425d52822a55e4543004cc925ec0ba23
+200000001 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000002 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 1 ALT ALT
+200000003 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000004 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 1 ALT ALT
+200000005 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000006 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000007 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000009 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000011 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000012 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000014 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000015 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000016 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000017 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000018 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000019 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000020 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 1 ALT ALT
+200000021 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 2 ALT ALT
+200000022 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000023 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT -
+200000024 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000026 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 3 ALT -
+200000027 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+200000028 anchors True | no failed-prophecy death under NOKILL True | NOKILL inert if not reached True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits as registered True | ALT present iff opens True | n 0 ALT ALT
+NOKILL binds (intact, ruptured): {'intact': 2, 'ruptured': 3} | PCAP binds 4 | ALT arms run 18
+GATE PASS
+replayed 48 seeds, 0 mismatches
