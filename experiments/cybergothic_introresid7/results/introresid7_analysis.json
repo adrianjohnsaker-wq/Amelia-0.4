@@ -1,0 +1,184 @@
+{
+ "alt_populations": 2610,
+ "arm_totals": {
+  "intact_CONLY": {
+   "births": 241,
+   "failed_prophecy_deaths": 65,
+   "forecast_failures": 60,
+   "forecasts": 237,
+   "meltdown_deaths": 0,
+   "populations": 3090,
+   "prophecy_executed": 943,
+   "survived": 3010
+  },
+  "intact_NOKILL": {
+   "births": 244,
+   "failed_prophecy_deaths": 0,
+   "forecast_failures": 60,
+   "forecasts": 243,
+   "meltdown_deaths": 0,
+   "populations": 3090,
+   "prophecy_executed": 967,
+   "survived": 3075
+  },
+  "ruptured_ALT": {
+   "births": 216,
+   "failed_prophecy_deaths": 102,
+   "forecast_failures": 98,
+   "forecasts": 413,
+   "meltdown_deaths": 0,
+   "populations": 2610,
+   "prophecy_executed": 1700,
+   "survived": 2496
+  },
+  "ruptured_CONLY": {
+   "births": 281,
+   "failed_prophecy_deaths": 117,
+   "forecast_failures": 112,
+   "forecasts": 509,
+   "meltdown_deaths": 0,
+   "populations": 3090,
+   "prophecy_executed": 2042,
+   "survived": 2960
+  },
+  "ruptured_NOKILL": {
+   "births": 287,
+   "failed_prophecy_deaths": 0,
+   "forecast_failures": 119,
+   "forecasts": 526,
+   "meltdown_deaths": 0,
+   "populations": 3090,
+   "prophecy_executed": 2111,
+   "survived": 3077
+  },
+  "ruptured_PCAP": {
+   "births": 237,
+   "failed_prophecy_deaths": 44,
+   "forecast_failures": 39,
+   "forecasts": 176,
+   "meltdown_deaths": 0,
+   "populations": 3090,
+   "prophecy_executed": 685,
+   "survived": 3032
+  }
+ },
+ "births": {
+  "births_ruptured_minus_intact": {
+   "ci": [
+    0.0025889967637540453,
+    0.02330097087378641
+   ],
+   "estimate": 0.012944983818770227,
+   "p": 0.015499225038748062
+  },
+  "births_ruptured_nokill_minus_intact_nokill": {
+   "ci": [
+    0.0035598705501618125,
+    0.024271844660194174
+   ],
+   "estimate": 0.013915857605177993,
+   "p": 0.00999950002499875
+  },
+  "births_ruptured_pcap_minus_intact": {
+   "ci": [
+    -0.010679611650485437,
+    0.008090614886731391
+   ],
+   "estimate": -0.0012944983818770227,
+   "p": 0.8055597220138994
+  }
+ },
+ "cap_bound_populations": 824,
+ "contrasts": {
+  "G_NOKILL": {
+   "ci": [
+    -0.1941747572815534,
+    0.06472491909385113
+   ],
+   "estimate": -0.06472491909385113,
+   "p": 0.43397830108494573
+  },
+  "K1_gap_standard_minus_gap_nonlethal": {
+   "ci": [
+    1.0032362459546926,
+    2.3624595469255665
+   ],
+   "estimate": 1.6828478964401297,
+   "p": 9.99950002499875e-05
+  },
+  "K2_ruptured_pcap_minus_uncapped": {
+   "ci": [
+    1.8122977346278317,
+    2.8802588996763756
+   ],
+   "estimate": 2.3300970873786406,
+   "p": 9.99950002499875e-05
+  },
+  "K3_intact_minus_ruptured_pcap": {
+   "ci": [
+    -1.197411003236246,
+    -0.2588996763754045
+   ],
+   "estimate": -0.7119741100323626,
+   "met_within_margin": true,
+   "p": 0.0032998350082495873
+  },
+  "K4_ruptured_alt_minus_standard_on_alt_populations": {
+   "ci": [
+    -0.4990403071017274,
+    0.03786480385069931
+   ],
+   "estimate": -0.22988505747126436,
+   "met_within_margin": true,
+   "p": null
+  },
+  "P_CONLY": {
+   "ci": [
+    0.9061488673139159,
+    2.3300970873786406
+   ],
+   "estimate": 1.6181229773462782,
+   "p": 9.99950002499875e-05
+  },
+  "intact_minus_ruptured_alt_on_alt_populations": {
+   "ci": [
+    1.0317157050057317,
+    2.572985746030969
+   ],
+   "estimate": 1.8007662835249043,
+   "p": null
+  },
+  "intact_nokill_minus_intact": {
+   "ci": [
+    1.6181229773462782,
+    2.621359223300971
+   ],
+   "estimate": 2.103559870550162,
+   "p": 9.99950002499875e-05
+  },
+  "ruptured_nokill_minus_ruptured": {
+   "ci": [
+    3.1067961165048543,
+    4.466019417475728
+   ],
+   "estimate": 3.7864077669902914,
+   "p": 9.99950002499875e-05
+  }
+ },
+ "eligible": 3090,
+ "holm": {
+  "K1": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "K2": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.05
+  }
+ },
+ "intact_zero_prophecy_populations": 2444,
+ "share_of_P_CONLY_removed_by_nokill": 1.0400000000000003,
+ "share_of_P_CONLY_removed_by_pcap": 1.44
+}
