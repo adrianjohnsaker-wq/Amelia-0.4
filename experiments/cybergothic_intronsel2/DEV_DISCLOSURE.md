@@ -1,0 +1,10 @@
+# INTRON-SEL-2 development run (disclosed, not confirmatory)
+
+Written 19 December 2026, before sealing.
+
+* Seeds 207099901 to 207099940 (40), all four arms; output `dev/dev_207099901.json.xz`. Excluded from the cohort.
+* **The direction and size of the answer were seen.** Living hosts at 240 units, means over 40 seeds: silent 95.5, silent_barred 104.8, active 66.9, active_barred 64.2. Barred gap +40.6 [24.3, 57.0]; unbarred gap +28.6 [11.9, 45.8]; insertion route (silent minus silent_barred) −9.3 [−23.8, +4.7]; bar in the active arm −2.7 [−19.4, +14.2]. At this size only the barred gap is clear. Per-seed standard deviations of living hosts at 240 are about 42 to 48, so 1,200 seeds is large relative to what was seen.
+* **One implementation, no earlier version.** The bar works by moving the target's instruction pointer to the opening `60` for the duration of an insertion call and restoring it afterwards (for recycling and vector delivery, for every agent, since the target is chosen inside the call). The counters in each arm's `relocated` field count pointer moves, not insertions (recycling and vector calls move the pointer of every agent in a closed intron before choosing a target), so they are large and are not reported as a number of insertions. The gate checks the effect directly on the event log: no logged insertion in a barred arm lands inside a closed intron.
+* The bar leaves the target's pointer where it was after the payload goes in front of the intron, so the pointer then reads a digit three places earlier in the content than it did. That is a feature of this intervention and is stated in the paper.
+* Choices not tuned on the data: the bar's definition (inside the intron, including between the stop's two digits), the tails (SEL-1's), the horizons and the seed count. The first run of the gate on the final harness passed (eight seeds; unbarred arms equal SEL-1's hashes; zero logged insertions inside a closed intron in barred arms).
+* Running time: 40 seeds, four arms, in 48 seconds on four workers; 1,200 seeds should take about 25 minutes.
