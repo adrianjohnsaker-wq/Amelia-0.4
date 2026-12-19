@@ -1,0 +1,10 @@
+# INTRON-RESID-7 development run (disclosed, not confirmatory)
+
+Written 19 December 2026, before sealing.
+
+* Seeds 211099901 to 211099940 (40; 31 eligible), canonical topology, all arms; output `dev/dev_211099901.json.xz`. Excluded from the cohort.
+* **The direction and size of the answer were seen** (31 populations, intervals wide). Survivors, intact against ruptured: standard 30 against 28 of 31 (P_CONLY +6.5 points [0.0, +16.1]); non-fatal 30 against 30 (G_NOKILL 0); ruptured capped 29 of 31; the ALT arm ran in 22 populations (20 of 22 survived). Failed-prophecy deaths: ruptured standard 2, capped 1, non-fatal 0. The direction matches the hybrid account; nothing can be judged at this size.
+* **Gate revision before sealing.** The first gate run on the first 24 eligible seeds passed every anchor (every arm reproduces INTRON-RESID-5's sealed hashes in hybrid) and every per-seed check, but failed the binding requirement: NOKILL did not differ from the standard arm in any of the 24 intact recipients (an intact recipient seldom holds a forecast that expires unmet). I changed the gate to extend the sample from 24 up to 72 eligible seeds until NOKILL binds in at least one intact and one ruptured recipient and the cap in at least 3. The extended gate passed in both topologies (hybrid: NOKILL bound in 1 intact and 6 ruptured, the cap in 22, ALT arms in 54 seeds; canonical: 1 intact, 3 ruptured, cap 12, ALT 51). The change touches the gate only, not the harness, and was made before sealing. That intact recipients seldom use NOKILL is itself a finding about where the wager costs fall, and is why K1 is expected to be small.
+* Engine compatibility: the R7 engine in hybrid mode reproduces INTRON-RESID-5's sealed hashes for every arm (gate). No engine file changed.
+* Choices not tuned on the data: the arms, the deadline (24), the cap definition, the 1.5-point margin and the claims are those of INTRON-RESID-5. The seed count is set for about 2,800 eligible populations.
+* Running time: 40 seeds in about 25 seconds on two workers; 3,600 seeds should take about 1.5 hours on four.
