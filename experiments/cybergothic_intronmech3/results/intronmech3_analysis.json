@@ -1,0 +1,208 @@
+{
+ "canonical": {
+  "arm_totals": {
+   "active_D": {
+    "failed_prophecy_deaths": 119,
+    "forecast_failures": 112,
+    "forecasts": 454,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1694,
+    "survived": 1124
+   },
+   "active_DC": {
+    "failed_prophecy_deaths": 6,
+    "forecast_failures": 0,
+    "forecasts": 0,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 0,
+    "survived": 1232
+   },
+   "active_PROPH": {
+    "failed_prophecy_deaths": 129,
+    "forecast_failures": 122,
+    "forecasts": 488,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1779,
+    "survived": 1116
+   },
+   "natural_D": {
+    "failed_prophecy_deaths": 79,
+    "forecast_failures": 73,
+    "forecasts": 322,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1283,
+    "survived": 1161
+   },
+   "natural_DC": {
+    "failed_prophecy_deaths": 6,
+    "forecast_failures": 0,
+    "forecasts": 0,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 0,
+    "survived": 1231
+   },
+   "natural_PROPH": {
+    "failed_prophecy_deaths": 108,
+    "forecast_failures": 101,
+    "forecasts": 383,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1346,
+    "survived": 1133
+   }
+  },
+  "contrasts": {
+   "M1_P_D": {
+    "ci": [
+     1.1838989739542225,
+     4.656669297553275
+    ],
+    "estimate": 2.920284135753749,
+    "p": 0.001399930003499825
+   },
+   "M2_P_D_minus_P_DC": {
+    "ci": [
+     1.2628255722178374,
+     4.73559589581689
+    ],
+    "estimate": 2.999210734017364,
+    "p": 0.000999950002499875
+   },
+   "M3_P_PROPH": {
+    "ci": [
+     0.23677979479084454,
+     2.44672454617206
+    ],
+    "estimate": 1.3417521704814523,
+    "p": 0.0215989200539973
+   },
+   "P_DC": {
+    "ci": [
+     -0.6314127861089187,
+     0.4735595895816891
+    ],
+    "estimate": -0.07892659826361484,
+    "p": 0.896255187240638
+   }
+  },
+  "eligible": 1267
+ },
+ "holm": {
+  "M1_P_D_canonical": {
+   "p": 0.001399930003499825,
+   "supported": true,
+   "threshold": 0.01
+  },
+  "M1_P_D_hybrid": {
+   "p": 0.06809659517024148,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "M2_P_D_minus_P_DC_canonical": {
+   "p": 0.000999950002499875,
+   "supported": true,
+   "threshold": 0.008333333333333333
+  },
+  "M2_P_D_minus_P_DC_hybrid": {
+   "p": 0.12779361031948402,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "M3_P_PROPH_canonical": {
+   "p": 0.0215989200539973,
+   "supported": false,
+   "threshold": 0.0125
+  },
+  "M3_P_PROPH_hybrid": {
+   "p": 0.02909854507274636,
+   "supported": false,
+   "threshold": 0.016666666666666666
+  }
+ },
+ "hybrid": {
+  "arm_totals": {
+   "active_D": {
+    "failed_prophecy_deaths": 107,
+    "forecast_failures": 98,
+    "forecasts": 404,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1665,
+    "survived": 886
+   },
+   "active_DC": {
+    "failed_prophecy_deaths": 9,
+    "forecast_failures": 0,
+    "forecasts": 0,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 0,
+    "survived": 985
+   },
+   "active_PROPH": {
+    "failed_prophecy_deaths": 105,
+    "forecast_failures": 99,
+    "forecasts": 408,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1663,
+    "survived": 896
+   },
+   "natural_D": {
+    "failed_prophecy_deaths": 87,
+    "forecast_failures": 80,
+    "forecasts": 310,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1230,
+    "survived": 907
+   },
+   "natural_DC": {
+    "failed_prophecy_deaths": 7,
+    "forecast_failures": 0,
+    "forecasts": 0,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 0,
+    "survived": 988
+   },
+   "natural_PROPH": {
+    "failed_prophecy_deaths": 85,
+    "forecast_failures": 78,
+    "forecasts": 291,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1184,
+    "survived": 913
+   }
+  },
+  "contrasts": {
+   "M1_P_D": {
+    "ci": [
+     -0.09765625,
+     4.19921875
+    ],
+    "estimate": 2.05078125,
+    "p": 0.06809659517024148
+   },
+   "M2_P_D_minus_P_DC": {
+    "ci": [
+     -0.390625,
+     3.90625
+    ],
+    "estimate": 1.7578125,
+    "p": 0.12779361031948402
+   },
+   "M3_P_PROPH": {
+    "ci": [
+     0.1953125,
+     3.125
+    ],
+    "estimate": 1.66015625,
+    "p": 0.02909854507274636
+   },
+   "P_DC": {
+    "ci": [
+     -0.48828125,
+     1.07421875
+    ],
+    "estimate": 0.29296875,
+    "p": 0.5234738263086846
+   }
+  },
+  "eligible": 1024
+ }
+}
