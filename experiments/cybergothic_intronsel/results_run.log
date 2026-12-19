@@ -1,0 +1,35 @@
+203090001 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090002 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090003 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090004 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090005 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090006 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090007 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090008 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+silent arm: 99.0% of segment digits silent at t0; active arm: 100.0% run
+GATE PASS
+100 / 1200
+200 / 1200
+300 / 1200
+400 / 1200
+500 / 1200
+600 / 1200
+700 / 1200
+800 / 1200
+900 / 1200
+1000 / 1200
+1100 / 1200
+1200 / 1200
+seeds 1200
+sha256 8a0ab744d956ea1d75c31ce7222af768fd9f53271f4feca8740b3290e56e11bb
+203090001 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090002 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090003 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090004 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090005 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090006 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090007 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+203090008 bare = unmodified True | signatures kept True | five arms distinct True | cap respected True
+silent arm: 99.0% of segment digits silent at t0; active arm: 100.0% run
+GATE PASS
+replayed 48 seeds, 0 mismatches

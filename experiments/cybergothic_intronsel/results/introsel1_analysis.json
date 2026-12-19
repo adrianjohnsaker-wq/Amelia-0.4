@@ -1,0 +1,328 @@
+{
+ "arm_means": {
+  "active": {
+   "120": {
+    "births": 121.22416666666666,
+    "carriers": 24.928333333333335,
+    "failed_prophecy": 16.923333333333332,
+    "founder_descendants_alive": 69.8475,
+    "lineages": 22.229166666666668,
+    "living": 69.88416666666667,
+    "meltdowns": 28.859166666666667
+   },
+   "180": {
+    "births": 149.46083333333334,
+    "carriers": 31.131666666666668,
+    "failed_prophecy": 21.72833333333333,
+    "founder_descendants_alive": 71.7525,
+    "lineages": 18.903333333333332,
+    "living": 71.88083333333333,
+    "meltdowns": 44.56
+   },
+   "240": {
+    "births": 173.82666666666665,
+    "carriers": 32.123333333333335,
+    "failed_prophecy": 25.988333333333333,
+    "founder_descendants_alive": 66.88333333333334,
+    "lineages": 15.300833333333333,
+    "living": 67.21,
+    "meltdowns": 58.50416666666667
+   },
+   "60": {
+    "births": 86.60833333333333,
+    "carriers": 12.920833333333333,
+    "failed_prophecy": 10.495,
+    "founder_descendants_alive": 61.465,
+    "lineages": 26.8025,
+    "living": 61.465,
+    "meltdowns": 13.265
+   },
+   "extinct_by_240": 0
+  },
+  "active2": {
+   "120": {
+    "births": 119.88416666666667,
+    "carriers": 26.085,
+    "failed_prophecy": 16.4625,
+    "founder_descendants_alive": 67.94833333333334,
+    "lineages": 22.456666666666667,
+    "living": 67.9875,
+    "meltdowns": 31.488333333333333
+   },
+   "180": {
+    "births": 145.79166666666666,
+    "carriers": 32.14666666666667,
+    "failed_prophecy": 21.110833333333332,
+    "founder_descendants_alive": 68.29833333333333,
+    "lineages": 19.216666666666665,
+    "living": 68.42333333333333,
+    "meltdowns": 47.1275
+   },
+   "240": {
+    "births": 169.2475,
+    "carriers": 32.854166666666664,
+    "failed_prophecy": 25.28,
+    "founder_descendants_alive": 63.81166666666667,
+    "lineages": 15.638333333333334,
+    "living": 64.1575,
+    "meltdowns": 60.244166666666665
+   },
+   "60": {
+    "births": 87.12333333333333,
+    "carriers": 13.913333333333334,
+    "failed_prophecy": 10.296666666666667,
+    "founder_descendants_alive": 61.155,
+    "lineages": 27.180833333333332,
+    "living": 61.155,
+    "meltdowns": 14.846666666666666
+   },
+   "extinct_by_240": 0
+  },
+  "bare": {
+   "120": {
+    "births": 117.95083333333334,
+    "carriers": 11.570833333333333,
+    "failed_prophecy": 15.6475,
+    "founder_descendants_alive": 61.11416666666667,
+    "lineages": 20.445,
+    "living": 61.156666666666666,
+    "meltdowns": 36.755
+   },
+   "180": {
+    "births": 143.93583333333333,
+    "carriers": 15.379166666666666,
+    "failed_prophecy": 20.600833333333334,
+    "founder_descendants_alive": 60.21333333333333,
+    "lineages": 16.63,
+    "living": 60.47416666666667,
+    "meltdowns": 53.26833333333333
+   },
+   "240": {
+    "births": 166.16083333333333,
+    "carriers": 15.876666666666667,
+    "failed_prophecy": 25.174166666666668,
+    "founder_descendants_alive": 53.69083333333333,
+    "lineages": 13.084166666666667,
+    "living": 54.343333333333334,
+    "meltdowns": 67.125
+   },
+   "60": {
+    "births": 86.14916666666667,
+    "carriers": 4.949166666666667,
+    "failed_prophecy": 9.265833333333333,
+    "founder_descendants_alive": 56.8525,
+    "lineages": 25.73,
+    "living": 56.8525,
+    "meltdowns": 19.11916666666667
+   },
+   "extinct_by_240": 1
+  },
+  "silent": {
+   "120": {
+    "births": 125.52833333333334,
+    "carriers": 47.490833333333335,
+    "failed_prophecy": 12.110833333333334,
+    "founder_descendants_alive": 87.6475,
+    "lineages": 27.756666666666668,
+    "living": 87.6475,
+    "meltdowns": 22.6
+   },
+   "180": {
+    "births": 159.9875,
+    "carriers": 53.505833333333335,
+    "failed_prophecy": 16.315,
+    "founder_descendants_alive": 97.06416666666667,
+    "lineages": 25.21,
+    "living": 97.065,
+    "meltdowns": 37.75666666666667
+   },
+   "240": {
+    "births": 191.01583333333335,
+    "carriers": 54.325833333333335,
+    "failed_prophecy": 20.170833333333334,
+    "founder_descendants_alive": 97.59416666666667,
+    "lineages": 21.784166666666668,
+    "living": 97.62583333333333,
+    "meltdowns": 52.73416666666667
+   },
+   "60": {
+    "births": 86.1275,
+    "carriers": 39.99166666666667,
+    "failed_prophecy": 7.073333333333333,
+    "founder_descendants_alive": 69.16916666666667,
+    "lineages": 30.593333333333334,
+    "living": 69.16916666666667,
+    "meltdowns": 9.5425
+   },
+   "extinct_by_240": 0
+  },
+  "silent2": {
+   "120": {
+    "births": 124.31,
+    "carriers": 51.12,
+    "failed_prophecy": 11.811666666666667,
+    "founder_descendants_alive": 87.25833333333334,
+    "lineages": 28.050833333333333,
+    "living": 87.25833333333334,
+    "meltdowns": 23.06833333333333
+   },
+   "180": {
+    "births": 158.7,
+    "carriers": 58.2825,
+    "failed_prophecy": 15.828333333333333,
+    "founder_descendants_alive": 98.66166666666666,
+    "lineages": 25.87,
+    "living": 98.66666666666667,
+    "meltdowns": 37.2575
+   },
+   "240": {
+    "births": 190.45166666666665,
+    "carriers": 59.74666666666667,
+    "failed_prophecy": 19.50583333333333,
+    "founder_descendants_alive": 101.3125,
+    "lineages": 22.805833333333332,
+    "living": 101.33666666666667,
+    "meltdowns": 51.26166666666666
+   },
+   "60": {
+    "births": 86.135,
+    "carriers": 41.685833333333335,
+    "failed_prophecy": 6.845,
+    "founder_descendants_alive": 68.9625,
+    "lineages": 30.641666666666666,
+    "living": 68.9625,
+    "meltdowns": 10.13
+   },
+   "extinct_by_240": 0
+  }
+ },
+ "contrasts": {
+  "S1_living_240_silent_minus_active": {
+   "ci": [
+    27.401645833333333,
+    33.44752083333333
+   ],
+   "estimate": 30.41583333333333,
+   "p": 9.99950002499875e-05
+  },
+  "S2_living_120_silent_minus_active": {
+   "ci": [
+    15.885,
+    19.631687499999998
+   ],
+   "estimate": 17.763333333333332,
+   "p": 9.99950002499875e-05
+  },
+  "S3_births_240_silent_minus_active": {
+   "ci": [
+    14.826666666666666,
+    19.50002083333333
+   ],
+   "estimate": 17.189166666666665,
+   "p": 9.99950002499875e-05
+  },
+  "S4_living_240_silent_minus_bare": {
+   "ci": [
+    40.372416666666666,
+    46.20254166666666
+   ],
+   "estimate": 43.2825,
+   "p": 9.99950002499875e-05
+  },
+  "carriers_240_silent_minus_active": {
+   "ci": [
+    20.434166666666666,
+    23.971666666666668
+   ],
+   "estimate": 22.2025,
+   "p": 9.99950002499875e-05
+  },
+  "failed_prophecy_240_silent_minus_active": {
+   "ci": [
+    -6.4725,
+    -5.1675
+   ],
+   "estimate": -5.8175,
+   "p": 9.99950002499875e-05
+  },
+  "founder_descendants_240_silent_minus_active": {
+   "ci": [
+    27.67995833333333,
+    33.7625
+   ],
+   "estimate": 30.710833333333333,
+   "p": 9.99950002499875e-05
+  },
+  "living_120_silent2_minus_active2": {
+   "ci": [
+    17.425,
+    21.0725
+   ],
+   "estimate": 19.270833333333332,
+   "p": 9.99950002499875e-05
+  },
+  "living_180_silent_minus_active": {
+   "ci": [
+    22.69333333333333,
+    27.6675
+   ],
+   "estimate": 25.184166666666666,
+   "p": 9.99950002499875e-05
+  },
+  "living_240_active_minus_bare": {
+   "ci": [
+    9.913208333333333,
+    15.8566875
+   ],
+   "estimate": 12.866666666666667,
+   "p": 9.99950002499875e-05
+  },
+  "living_240_silent2_minus_active2": {
+   "ci": [
+    34.09247916666667,
+    40.23089583333333
+   ],
+   "estimate": 37.17916666666667,
+   "p": 9.99950002499875e-05
+  },
+  "living_60_silent_minus_active": {
+   "ci": [
+    6.689145833333334,
+    8.713354166666665
+   ],
+   "estimate": 7.704166666666667,
+   "p": 9.99950002499875e-05
+  },
+  "meltdowns_240_silent_minus_active": {
+   "ci": [
+    -7.571666666666666,
+    -3.9366666666666665
+   ],
+   "estimate": -5.77,
+   "p": 9.99950002499875e-05
+  }
+ },
+ "holm": {
+  "S1": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0125
+  },
+  "S2": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.016666666666666666
+  },
+  "S3": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "S4": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.05
+  }
+ },
+ "seeds": 1200
+}
