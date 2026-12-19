@@ -1,0 +1,9 @@
+# INTRON-MECH-3 development run (disclosed, not confirmatory)
+
+Written 19 December 2026, before sealing.
+
+* Seeds 194099901 to 194100020 (120) per topology, all six arms. Hybrid: 90 eligible (`dev/dev_hybrid.json.xz`, SHA-256 `2e45c1230993223df755ea56f250a5891d61238a18476e7c828c3bf3f25a2df2`). Canonical: 91 eligible (`dev/dev_canonical.json.xz`, SHA-256 `9768d8c7b15a06379a3bd7bc07a8aefdfa6c73b7b8828b3bbea5f61701e7da80`). Excluded from the cohort.
+* **The direction of the answer was seen.** Hybrid (90): founder survivors natural/active under D 82/75, under DC 88/87, under PROPH 77/77; P_D +7.8 [-1.1, 16.7], P_D minus P_DC +6.7 [-2.2, 15.6], P_PROPH 0.0 [-5.6, 5.6]. Canonical (91): D 85/80, DC 91/91, PROPH 88/87; P_D +5.5 [-1.1, 12.1], P_D minus P_DC +5.5, P_PROPH +1.1 [-2.2, 4.4]. The DC arms sit at the ceiling in both topologies. Under D the natural founder executed fewer prophecy operations than the active one (hybrid 103 against 143, canonical 90 against 124), as in the R6 audit. At this size no registered contrast is separable from zero.
+* An earlier harness, run once on the first 12 gate seeds (hybrid gate passed; canonical gate passed), had eight arms, with a fourth operation set (PNK: prophecy only, failed forecast nonlethal). A first hybrid pilot of 120 seeds ran with it (P_PROPH 0.0, P_PROPH minus P_PNK 0.0 on 90 populations: the PNK arms were at 88 of 90 in both graft states). The set was dropped for running time before the cohort was designed; the pilots were then re-run on the final six-arm harness, which is what is disclosed above and saved here. The earlier pilot output was not kept.
+* Both gates (`regress_mech3.py`, hybrid and canonical) passed on the final harness (`dev/gate_*.log`).
+* Running time: 120 seeds in about 5 minutes (hybrid) and 9 minutes (canonical) on four workers, so the cohort should take about 1 hour (hybrid) and 2 hours (canonical).
