@@ -1,0 +1,309 @@
+{
+ "arm_totals": {
+  "intact_D": {
+   "births": 490,
+   "executed": {
+    "corrupt": 1231,
+    "decoy": 840,
+    "delay": 722,
+    "fission": 973,
+    "freeze": 801,
+    "infect": 1040,
+    "invert": 905,
+    "prophecy": 777,
+    "recall": 757,
+    "replay": 929,
+    "scavenge": 735,
+    "timesplice": 1979
+   },
+   "forecast_failures": 50,
+   "forecasts": 227,
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 1119,
+    "overclock": 970,
+    "shrapnel": 1389
+   },
+   "survived": 2540
+  },
+  "intact_DC": {
+   "births": 440,
+   "executed": {
+    "corrupt": 1281,
+    "decoy": 829,
+    "fission": 994,
+    "infect": 1017,
+    "invert": 938,
+    "scavenge": 720,
+    "timesplice": 2010
+   },
+   "forecast_failures": 0,
+   "forecasts": 0,
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 1191,
+    "delay": 741,
+    "freeze": 841,
+    "overclock": 1051,
+    "prophecy": 871,
+    "recall": 841,
+    "replay": 897,
+    "shrapnel": 1370
+   },
+   "survived": 2589
+  },
+  "intact_N": {
+   "births": 446,
+   "executed": {
+    "catastrophe": 1102,
+    "corrupt": 1280,
+    "decoy": 810,
+    "delay": 686,
+    "fission": 998,
+    "freeze": 829,
+    "infect": 949,
+    "invert": 948,
+    "overclock": 954,
+    "prophecy": 793,
+    "recall": 784,
+    "replay": 865,
+    "scavenge": 706,
+    "shrapnel": 1371,
+    "timesplice": 1882
+   },
+   "forecast_failures": 48,
+   "forecasts": 221,
+   "meltdown_deaths": 155,
+   "suppressed": {},
+   "survived": 2371
+  },
+  "intact_PROPH": {
+   "births": 183,
+   "executed": {
+    "prophecy": 849
+   },
+   "forecast_failures": 44,
+   "forecasts": 220,
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 1163,
+    "corrupt": 1276,
+    "decoy": 791,
+    "delay": 710,
+    "fission": 942,
+    "freeze": 833,
+    "infect": 1021,
+    "invert": 970,
+    "overclock": 985,
+    "recall": 791,
+    "replay": 889,
+    "scavenge": 713,
+    "shrapnel": 1345,
+    "timesplice": 1972
+   },
+   "survived": 2547
+  },
+  "ruptured_D": {
+   "births": 772,
+   "executed": {
+    "corrupt": 2279,
+    "decoy": 1665,
+    "delay": 1572,
+    "fission": 2050,
+    "freeze": 1634,
+    "infect": 2383,
+    "invert": 1988,
+    "prophecy": 1663,
+    "recall": 1638,
+    "replay": 1969,
+    "scavenge": 1540,
+    "timesplice": 3832
+   },
+   "forecast_failures": 106,
+   "forecasts": 425,
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 2465,
+    "overclock": 2020,
+    "shrapnel": 2798
+   },
+   "survived": 2481
+  },
+  "ruptured_DC": {
+   "births": 697,
+   "executed": {
+    "corrupt": 2444,
+    "decoy": 1720,
+    "fission": 2178,
+    "infect": 2425,
+    "invert": 2093,
+    "scavenge": 1684,
+    "timesplice": 3951
+   },
+   "forecast_failures": 0,
+   "forecasts": 0,
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 2602,
+    "delay": 1650,
+    "freeze": 1809,
+    "overclock": 2144,
+    "prophecy": 1834,
+    "recall": 1750,
+    "replay": 1880,
+    "shrapnel": 2914
+   },
+   "survived": 2586
+  },
+  "ruptured_N": {
+   "births": 656,
+   "executed": {
+    "catastrophe": 2128,
+    "corrupt": 2214,
+    "decoy": 1508,
+    "delay": 1436,
+    "fission": 1940,
+    "freeze": 1675,
+    "infect": 2176,
+    "invert": 1976,
+    "overclock": 1887,
+    "prophecy": 1668,
+    "recall": 1527,
+    "replay": 1753,
+    "scavenge": 1579,
+    "shrapnel": 2633,
+    "timesplice": 3554
+   },
+   "forecast_failures": 106,
+   "forecasts": 445,
+   "meltdown_deaths": 440,
+   "suppressed": {},
+   "survived": 2011
+  },
+  "ruptured_PROPH": {
+   "births": 219,
+   "executed": {
+    "prophecy": 1870
+   },
+   "forecast_failures": 96,
+   "forecasts": 456,
+   "meltdown_deaths": 0,
+   "suppressed": {
+    "catastrophe": 2565,
+    "corrupt": 2518,
+    "decoy": 1831,
+    "delay": 1687,
+    "fission": 2237,
+    "freeze": 1837,
+    "infect": 2429,
+    "invert": 2113,
+    "overclock": 2259,
+    "recall": 1709,
+    "replay": 1956,
+    "scavenge": 1682,
+    "shrapnel": 2862,
+    "timesplice": 3993
+   },
+   "survived": 2495
+  }
+ },
+ "births": {
+  "births_ruptured_minus_intact_D": {
+   "ci": [
+    0.08451786400307337,
+    0.13253937764118326
+   ],
+   "estimate": 0.10833653476757588,
+   "p": 9.99950002499875e-05
+  },
+  "births_ruptured_minus_intact_DC": {
+   "ci": [
+    0.07913945447560507,
+    0.11870918171340761
+   ],
+   "estimate": 0.0987322320399539,
+   "p": 9.99950002499875e-05
+  },
+  "births_ruptured_minus_intact_N": {
+   "ci": [
+    0.05724164425662697,
+    0.10372646945831733
+   ],
+   "estimate": 0.08067614291202459,
+   "p": 9.99950002499875e-05
+  },
+  "births_ruptured_minus_intact_PROPH": {
+   "ci": [
+    0.004610065309258548,
+    0.02343449865539762
+   ],
+   "estimate": 0.013830195927775643,
+   "p": 0.0031998400079996
+  }
+ },
+ "contrasts": {
+  "C1_P_N": {
+   "ci": [
+    12.139838647714175,
+    15.520553207837112
+   ],
+   "estimate": 13.830195927775643,
+   "p": 9.99950002499875e-05
+  },
+  "C2_P_D": {
+   "ci": [
+    1.4214368036880523,
+    3.11179408374952
+   ],
+   "estimate": 2.266615443718786,
+   "p": 9.99950002499875e-05
+  },
+  "C3_P_D_minus_P_DC": {
+   "ci": [
+    1.3061851709565886,
+    2.996542451018056
+   ],
+   "estimate": 2.1513638109873225,
+   "p": 9.99950002499875e-05
+  },
+  "C4_P_PROPH": {
+   "ci": [
+    1.3061851709565886,
+    2.727621974644641
+   ],
+   "estimate": 1.9976949673453708,
+   "p": 9.99950002499875e-05
+  },
+  "P_DC": {
+   "ci": [
+    -0.0384172109104879,
+    0.3073376872839032
+   ],
+   "estimate": 0.11525163273146369,
+   "p": 0.24288785560721965
+  }
+ },
+ "eligible": 2603,
+ "holm": {
+  "C1": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0125
+  },
+  "C2": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.016666666666666666
+  },
+  "C3": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "C4": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.05
+  }
+ }
+}

@@ -1,0 +1,89 @@
+195000001 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000002 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000003 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000004 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000005 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000006 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000007 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000009 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000010 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000011 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000012 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000013 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+stop changes the trajectory in 12 of 12; PROPH differs from D in 12 of 12
+GATE PASS
+208090001 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090003 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090004 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090005 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090006 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090007 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090008 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090009 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090010 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090011 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090012 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090014 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+stop changes the trajectory in 12 of 12; PROPH differs from D in 12 of 12
+GATE PASS
+100 / 3000
+200 / 3000
+300 / 3000
+400 / 3000
+500 / 3000
+600 / 3000
+700 / 3000
+800 / 3000
+900 / 3000
+1000 / 3000
+1100 / 3000
+1200 / 3000
+1300 / 3000
+1400 / 3000
+1500 / 3000
+1600 / 3000
+1700 / 3000
+1800 / 3000
+1900 / 3000
+2000 / 3000
+2100 / 3000
+2200 / 3000
+2300 / 3000
+2400 / 3000
+2500 / 3000
+2600 / 3000
+2700 / 3000
+2800 / 3000
+2900 / 3000
+3000 / 3000
+topology canonical eligible 2603 of 3000
+sha256 3e88f5a0b7becf4ec9260fa91d11d4abe9cec7689bd12469ddfb3a8b2376acb8
+195000001 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000002 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000003 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000004 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000005 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000006 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000007 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000009 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000010 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000011 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000012 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+195000013 hybrid | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+stop changes the trajectory in 12 of 12; PROPH differs from D in 12 of 12
+GATE PASS
+208090001 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090003 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090004 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090005 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090006 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090007 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090008 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090009 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090010 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090011 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090012 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+208090014 canonical | topology reported True | DC/PROPH run only allowed ops True | D within dangerous True | matches INTRON-RESID-1 (hybrid) True
+stop changes the trajectory in 12 of 12; PROPH differs from D in 12 of 12
+GATE PASS
+replayed 24 seeds, 0 mismatches
