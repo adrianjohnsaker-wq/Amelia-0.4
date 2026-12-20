@@ -1,0 +1,254 @@
+194000001 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 0, 'recall': 0}
+194000003 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 3, 'recall': 2}
+194000005 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 4, 'delay': 1, 'recall': 2}
+194000006 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 4, 'delay': 5, 'recall': 5}
+194000008 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 0, 'recall': 0}
+194000010 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 3, 'delay': 1, 'recall': 4}
+194000011 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 2, 'delay': 2, 'recall': 0}
+194000012 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 4, 'recall': 0}
+194000013 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 6, 'delay': 0, 'recall': 1}
+194000014 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 1, 'replay': 2, 'delay': 4, 'recall': 0}
+194000015 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 3, 'replay': 1, 'delay': 7, 'recall': 1}
+194000019 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 3, 'replay': 3, 'delay': 0, 'recall': 1}
+194000020 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 1, 'recall': 1}
+194000022 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 3, 'replay': 0, 'delay': 1, 'recall': 0}
+194000025 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 2, 'recall': 1}
+194000026 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 4, 'replay': 1, 'delay': 0, 'recall': 0}
+194000027 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 1, 'recall': 1}
+194000028 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 6, 'replay': 0, 'delay': 1, 'recall': 0}
+194000029 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 2, 'recall': 8}
+194000031 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 2, 'recall': 1}
+194000034 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 3, 'delay': 0, 'recall': 1}
+194000035 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 2 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 0, 'recall': 0}
+194000036 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 5 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 0, 'recall': 1}
+194000037 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 0, 'recall': 0}
+topology hybrid | cap binds in 12 of 24
+GATE PASS
+25 / 1800
+50 / 1800
+75 / 1800
+100 / 1800
+125 / 1800
+150 / 1800
+175 / 1800
+200 / 1800
+225 / 1800
+250 / 1800
+275 / 1800
+300 / 1800
+325 / 1800
+350 / 1800
+375 / 1800
+400 / 1800
+425 / 1800
+450 / 1800
+475 / 1800
+500 / 1800
+525 / 1800
+550 / 1800
+575 / 1800
+600 / 1800
+625 / 1800
+650 / 1800
+675 / 1800
+700 / 1800
+725 / 1800
+750 / 1800
+775 / 1800
+800 / 1800
+825 / 1800
+850 / 1800
+875 / 1800
+900 / 1800
+925 / 1800
+950 / 1800
+975 / 1800
+1000 / 1800
+1025 / 1800
+1050 / 1800
+1075 / 1800
+1100 / 1800
+1125 / 1800
+1150 / 1800
+1175 / 1800
+1200 / 1800
+1225 / 1800
+1250 / 1800
+1275 / 1800
+1300 / 1800
+1325 / 1800
+1350 / 1800
+1375 / 1800
+1400 / 1800
+1425 / 1800
+1450 / 1800
+1475 / 1800
+1500 / 1800
+1525 / 1800
+1550 / 1800
+1575 / 1800
+1600 / 1800
+1625 / 1800
+1650 / 1800
+1675 / 1800
+1700 / 1800
+1725 / 1800
+1750 / 1800
+1775 / 1800
+1800 / 1800
+topology hybrid eligible 1245 of 1800
+sha256 f4845e2686799e9b5deefdf0dd2f784a09aad3ebb70e8a2de83583ce296792df
+194000001 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 0, 'recall': 0}
+194000003 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 3, 'recall': 2}
+194000005 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 4, 'delay': 1, 'recall': 2}
+194000006 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 4, 'delay': 5, 'recall': 5}
+194000008 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 0, 'recall': 0}
+194000010 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 3, 'delay': 1, 'recall': 4}
+194000011 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 2, 'delay': 2, 'recall': 0}
+194000012 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 4, 'recall': 0}
+194000013 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 6, 'delay': 0, 'recall': 1}
+194000014 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 1, 'replay': 2, 'delay': 4, 'recall': 0}
+194000015 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 3, 'replay': 1, 'delay': 7, 'recall': 1}
+194000019 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 3, 'replay': 3, 'delay': 0, 'recall': 1}
+194000020 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 1, 'recall': 1}
+194000022 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 3, 'replay': 0, 'delay': 1, 'recall': 0}
+194000025 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 2, 'recall': 1}
+194000026 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 4, 'replay': 1, 'delay': 0, 'recall': 0}
+194000027 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 1, 'recall': 1}
+194000028 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 6, 'replay': 0, 'delay': 1, 'recall': 0}
+194000029 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 2, 'recall': 8}
+194000031 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 2, 'recall': 1}
+194000034 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 3, 'delay': 0, 'recall': 1}
+194000035 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 2 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 0, 'recall': 0}
+194000036 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 5 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 0, 'recall': 1}
+194000037 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 0, 'recall': 0}
+topology hybrid | cap binds in 12 of 24
+GATE PASS
+topology hybrid: replayed 24 seeds, 0 mismatches
+194000004 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 2 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 1, 'recall': 3}
+194000005 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 5 | other Chrono executed {'freeze': 0, 'replay': 3, 'delay': 5, 'recall': 0}
+194000006 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 5, 'delay': 1, 'recall': 0}
+194000008 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 3, 'delay': 1, 'recall': 0}
+194000011 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 4, 'replay': 0, 'delay': 6, 'recall': 1}
+194000012 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 2 | other Chrono executed {'freeze': 2, 'replay': 0, 'delay': 0, 'recall': 0}
+194000013 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 0, 'delay': 0, 'recall': 0}
+194000014 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 0, 'recall': 1}
+194000016 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 1, 'recall': 0}
+194000018 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 6, 'replay': 0, 'delay': 0, 'recall': 2}
+194000020 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 9, 'delay': 1, 'recall': 0}
+194000023 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 3, 'delay': 3, 'recall': 1}
+194000025 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 0, 'recall': 0}
+194000026 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 3, 'delay': 6, 'recall': 3}
+194000027 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 2, 'delay': 2, 'recall': 10}
+194000028 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 3, 'replay': 0, 'delay': 2, 'recall': 1}
+194000029 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 3, 'delay': 2, 'recall': 1}
+194000031 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 6, 'delay': 6, 'recall': 1}
+194000032 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 2, 'delay': 3, 'recall': 4}
+194000033 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 3 | other Chrono executed {'freeze': 3, 'replay': 0, 'delay': 1, 'recall': 3}
+194000034 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 3 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 1, 'recall': 2}
+194000036 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 1, 'delay': 0, 'recall': 4}
+194000037 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 0, 'recall': 0}
+194000038 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 3 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 1, 'recall': 0}
+topology canonical | cap binds in 5 of 24
+GATE PASS
+25 / 1800
+50 / 1800
+75 / 1800
+100 / 1800
+125 / 1800
+150 / 1800
+175 / 1800
+200 / 1800
+225 / 1800
+250 / 1800
+275 / 1800
+300 / 1800
+325 / 1800
+350 / 1800
+375 / 1800
+400 / 1800
+425 / 1800
+450 / 1800
+475 / 1800
+500 / 1800
+525 / 1800
+550 / 1800
+575 / 1800
+600 / 1800
+625 / 1800
+650 / 1800
+675 / 1800
+700 / 1800
+725 / 1800
+750 / 1800
+775 / 1800
+800 / 1800
+825 / 1800
+850 / 1800
+875 / 1800
+900 / 1800
+925 / 1800
+950 / 1800
+975 / 1800
+1000 / 1800
+1025 / 1800
+1050 / 1800
+1075 / 1800
+1100 / 1800
+1125 / 1800
+1150 / 1800
+1175 / 1800
+1200 / 1800
+1225 / 1800
+1250 / 1800
+1275 / 1800
+1300 / 1800
+1325 / 1800
+1350 / 1800
+1375 / 1800
+1400 / 1800
+1425 / 1800
+1450 / 1800
+1475 / 1800
+1500 / 1800
+1525 / 1800
+1550 / 1800
+1575 / 1800
+1600 / 1800
+1625 / 1800
+1650 / 1800
+1675 / 1800
+1700 / 1800
+1725 / 1800
+1750 / 1800
+1775 / 1800
+1800 / 1800
+topology canonical eligible 1267 of 1800
+sha256 ad9ea4d1251c5df8b262cef39e27edd7979f81c0d8ae45df19f6104dce116f75
+194000004 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 2 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 1, 'recall': 3}
+194000005 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 5 | other Chrono executed {'freeze': 0, 'replay': 3, 'delay': 5, 'recall': 0}
+194000006 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 5, 'delay': 1, 'recall': 0}
+194000008 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 3, 'delay': 1, 'recall': 0}
+194000011 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 4, 'replay': 0, 'delay': 6, 'recall': 1}
+194000012 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 2 | other Chrono executed {'freeze': 2, 'replay': 0, 'delay': 0, 'recall': 0}
+194000013 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 0, 'delay': 0, 'recall': 0}
+194000014 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 0, 'recall': 1}
+194000016 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 1, 'delay': 1, 'recall': 0}
+194000018 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 6, 'replay': 0, 'delay': 0, 'recall': 2}
+194000020 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 9, 'delay': 1, 'recall': 0}
+194000023 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 3, 'delay': 3, 'recall': 1}
+194000025 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 4 | other Chrono executed {'freeze': 0, 'replay': 0, 'delay': 0, 'recall': 0}
+194000026 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 1 | other Chrono executed {'freeze': 0, 'replay': 3, 'delay': 6, 'recall': 3}
+194000027 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 2, 'delay': 2, 'recall': 10}
+194000028 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 3, 'replay': 0, 'delay': 2, 'recall': 1}
+194000029 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 3, 'delay': 2, 'recall': 1}
+194000031 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 6, 'delay': 6, 'recall': 1}
+194000032 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 1, 'replay': 2, 'delay': 3, 'recall': 4}
+194000033 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 3 | other Chrono executed {'freeze': 3, 'replay': 0, 'delay': 1, 'recall': 3}
+194000034 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 3 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 1, 'recall': 2}
+194000036 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 2, 'replay': 1, 'delay': 0, 'recall': 4}
+194000037 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 0 | other Chrono executed {'freeze': 0, 'replay': 1, 'delay': 0, 'recall': 0}
+194000038 D arms = MECH-3 True | huge cap = uncapped True | cap 0 none True | capped <= n True | n 3 | other Chrono executed {'freeze': 0, 'replay': 2, 'delay': 1, 'recall': 0}
+topology canonical | cap binds in 5 of 24
+GATE PASS
+topology canonical: replayed 24 seeds, 0 mismatches

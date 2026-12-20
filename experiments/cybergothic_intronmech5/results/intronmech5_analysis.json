@@ -1,0 +1,134 @@
+{
+ "canonical": {
+  "arm_totals": {
+   "active_D": {
+    "failed_prophecy_deaths": 114,
+    "forecast_failures": 111,
+    "forecasts": 443,
+    "prophecy_executed": 1731,
+    "survived": 1122
+   },
+   "active_PCAP": {
+    "failed_prophecy_deaths": 64,
+    "forecast_failures": 61,
+    "forecasts": 199,
+    "prophecy_executed": 822,
+    "survived": 1169
+   },
+   "natural_D": {
+    "failed_prophecy_deaths": 92,
+    "forecast_failures": 89,
+    "forecasts": 314,
+    "prophecy_executed": 1236,
+    "survived": 1147
+   }
+  },
+  "cap_bound_populations": 437,
+  "contrasts": {
+   "Q1_active_capped_minus_uncapped": {
+    "ci": [
+     2.6045777426992895,
+     4.89344909234412
+    ],
+    "estimate": 3.7095501183898976,
+    "p": 9.99950002499875e-05
+   },
+   "Q2_P_D": {
+    "ci": [
+     0.23677979479084454,
+     3.7095501183898976
+    ],
+    "estimate": 1.973164956590371,
+    "p": 0.026598670066496674
+   },
+   "Q3_natural_minus_active_capped": {
+    "ci": [
+     -3.1570639305445938,
+     -0.31570639305445936
+    ],
+    "estimate": -1.7363851617995265,
+    "met_within_margin": false,
+    "p": 0.017799110044497773
+   }
+  },
+  "eligible": 1267,
+  "natural_zero_prophecy_populations": 660
+ },
+ "holm": {
+  "Q1_active_capped_minus_uncapped_canonical": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.016666666666666666
+  },
+  "Q1_active_capped_minus_uncapped_hybrid": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0125
+  },
+  "Q2_P_D_canonical": {
+   "p": 0.026598670066496674,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "Q2_P_D_hybrid": {
+   "p": 0.17899105044747762,
+   "supported": false,
+   "threshold": 0.05
+  }
+ },
+ "hybrid": {
+  "arm_totals": {
+   "active_D": {
+    "failed_prophecy_deaths": 125,
+    "forecast_failures": 115,
+    "forecasts": 518,
+    "prophecy_executed": 2121,
+    "survived": 1089
+   },
+   "active_PCAP": {
+    "failed_prophecy_deaths": 71,
+    "forecast_failures": 62,
+    "forecasts": 268,
+    "prophecy_executed": 1100,
+    "survived": 1141
+   },
+   "natural_D": {
+    "failed_prophecy_deaths": 99,
+    "forecast_failures": 89,
+    "forecasts": 370,
+    "prophecy_executed": 1544,
+    "survived": 1106
+   }
+  },
+  "cap_bound_populations": 485,
+  "contrasts": {
+   "Q1_active_capped_minus_uncapped": {
+    "ci": [
+     2.9718875502008033,
+     5.381526104417671
+    ],
+    "estimate": 4.176706827309237,
+    "p": 9.99950002499875e-05
+   },
+   "Q2_P_D": {
+    "ci": [
+     -0.5622489959839357,
+     3.2931726907630523
+    ],
+    "estimate": 1.3654618473895583,
+    "p": 0.17899105044747762
+   },
+   "Q3_natural_minus_active_capped": {
+    "ci": [
+     -4.417670682730924,
+     -1.2048192771084338
+    ],
+    "estimate": -2.8112449799196786,
+    "met_within_margin": false,
+    "p": 0.0002999850007499625
+   }
+  },
+  "eligible": 1245,
+  "natural_zero_prophecy_populations": 542
+ }
+}
