@@ -1,0 +1,2 @@
+capA3 A3(s3) - A3(capA3): 1.98 [1.48, 2.51] | mean active-lineage per active founder 0.55
+capS3 A3(s3) - A3(capS3): -3.33 [-4.49, -2.23] | mean active-lineage per active founder 5.87

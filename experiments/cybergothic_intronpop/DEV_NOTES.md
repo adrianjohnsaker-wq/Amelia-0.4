@@ -23,5 +23,5 @@ Every founder carries the tail; a fixed number per zone (0 to 4 of 4) has it clo
 ## Reading
 At population scale the tail's advantage is, on these pilots, a shared one: lineages that do not hold it gain from neighbours that do, in a dose-dependent way, without taking up the silence themselves. The per-action hazard of plain agents is unchanged, so the benefit reaches them through numbers (births, density) and not through a lower hazard per action. Density-dependent hazard (deaths per action fall by half or more from sparse to crowded zones) is the candidate pathway; the pilot does not separate it from other shared-environment effects.
 
-## Proposed registered study (not drafted as a registration; needs a go-ahead before drafting is sealed)
+## Registered study (drafted 21 December 2026; see REGISTRATION.md; not sealed)
 INTRON-POP-1: the mosaic design on fresh seeds, canonical and hybrid topology as in the other studies, with claims on (S1) spillover onto active lineages, (S2) free-riding, (S3) linearity of the population in the silent share; then an intervention arm set at 27/36 silent to locate the channel: (D) matched density (congestion term removed), (F) births of active-lineage agents from active parents only, (X) no infection from silent-lineage to active-lineage agents.
