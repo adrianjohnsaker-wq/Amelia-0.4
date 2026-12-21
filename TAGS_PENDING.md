@@ -47,3 +47,4 @@ Create and push from a machine that can: `git tag <name> <commit> && git push or
 | intron-resid-7-results-v1 | d9b4a086fd631cefb3af84e1a19c91c2ea292d67 |
 | intron-mech-5-results-v1 | 4868a258692908b74c30a863f1a4ec29bd0c1137 |
 | intron-close-1-sealed-v1 | d1bf6dfca07c2daa47c21ccebdc10517488f2eb8 |
+| intron-close-1-results-v1 | d9bdb4ca5d6d7218f9bd618d1bf708817df44a16 |
