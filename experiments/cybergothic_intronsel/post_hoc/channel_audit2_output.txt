@@ -1,0 +1,27 @@
+re-run event hashes equal stored: 400 of 400
+
+== silent | mean living at 240 by class: C 20.8, I 30.1, P 40.6
+  class C: actions   583523 | deaths/1000 9.15 | births/1000 15.81 | by cause/1000: failed_prophecy 2.35, meltdown 4.91, starvation 1.13, senescence 0.76
+  class I: actions   442074 | deaths/1000 8.24 | births/1000 6.63 | by cause/1000: failed_prophecy 1.47, meltdown 3.96, starvation 1.51, senescence 1.30
+  class P: actions   683868 | deaths/1000 15.42 | births/1000 26.96 | by cause/1000: failed_prophecy 3.02, meltdown 9.65, starvation 2.46, senescence 0.29
+  exposure-response (deaths per 1,000 actions by share of zone neighbours that are C: none / <=25% / <=50% / >50%; actions in brackets)
+   C: 13.1 [129010] | 8.0 [93175] | 8.2 [185942] | 8.0 [175396]
+   I: 11.5 [122437] | 6.7 [114223] | 6.7 [146409] | 7.8 [59005]
+   P: 21.0 [186502] | 11.9 [201966] | 13.4 [211453] | 16.6 [83947]
+  density-response (deaths per 1,000 actions by zone occupancy: <=5 / 6-10 / 11-20 / >20)
+   C: 12.3 [252157] | 9.0 [99028] | 7.3 [103923] | 4.7 [128415]
+   I: 11.0 [183898] | 8.4 [68472] | 6.8 [77723] | 4.5 [111981]
+   P: 20.9 [269340] | 14.9 [107233] | 13.8 [118114] | 8.9 [189181]
+
+== active | mean living at 240 by class: C 28.1, I 12.6, P 25.2
+  class C: actions   723282 | deaths/1000 13.34 | births/1000 14.93 | by cause/1000: failed_prophecy 3.56, meltdown 6.83, starvation 1.71, senescence 1.24
+  class I: actions   191324 | deaths/1000 11.01 | births/1000 5.98 | by cause/1000: failed_prophecy 2.20, meltdown 5.38, starvation 1.68, senescence 1.75
+  class P: actions   590071 | deaths/1000 15.77 | births/1000 25.23 | by cause/1000: failed_prophecy 3.62, meltdown 9.37, starvation 2.51, senescence 0.28
+  exposure-response (deaths per 1,000 actions by share of zone neighbours that are C: none / <=25% / <=50% / >50%; actions in brackets)
+   C: 20.1 [136420] | 12.1 [47696] | 11.6 [202645] | 11.9 [336521]
+   I: 15.8 [47627] | 8.5 [22503] | 9.3 [67480] | 9.8 [53714]
+   P: 22.9 [139720] | 12.6 [87852] | 12.8 [207607] | 14.9 [154892]
+  density-response (deaths per 1,000 actions by zone occupancy: <=5 / 6-10 / 11-20 / >20)
+   C: 17.3 [330502] | 13.4 [128466] | 9.7 [137370] | 7.0 [126944]
+   I: 14.1 [90080] | 11.0 [31804] | 8.6 [35417] | 5.0 [34023]
+   P: 21.4 [251751] | 15.6 [101907] | 11.3 [109562] | 8.4 [126851]

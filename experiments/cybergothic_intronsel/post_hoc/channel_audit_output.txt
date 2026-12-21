@@ -1,0 +1,23 @@
+re-run event hashes equal stored: 400 of 400
+
+== silent (200 populations)
+ mean living loose carriers / non-carriers (exact carriers) at 60,120,180,240: 26.6 / 42.3 (12.8) | 24.0 / 61.3 (6.8) | 23.1 / 70.3 (4.4) | 20.8 / 70.7 (3.2)
+ actor C: actions 583523 | mean zone occupancy 12.35 | mean heat 0.467 | mean energy 4.192
+ actor N: actions 1125942 | mean zone occupancy 14.17 | mean heat 0.582 | mean energy 3.616
+ infections by attacker->target status (target status before): {'inf_C_to_C': 16688, 'inf_C_to_N': 21532, 'inf_N_to_C': 21697, 'inf_N_to_N': 53183, 'inf_breaks_tail': 2743, 'inf_payload_from_tail_to_C': 4691, 'inf_payload_from_tail_to_N': 4774}
+ prophecy successes by owner status: {'ps_C': 5075, 'ps_N': 11676, 'ps_donors_C': 78670, 'ps_donors_N': 152131, 'ps_energy_C': 42724.250706999985, 'ps_energy_N': 101367.670437}
+ shrapnel (attacker->victim): {'shr_C_at_C': 107676, 'shr_C_at_N': 159741, 'shr_N_at_C': 210067, 'shr_N_at_N': 556930}
+ births parent->child: {'birth_C_child_C': 9224, 'birth_C_child_N': 2049, 'birth_N_child_N': 19323}
+ deaths of C by cause: {'failed_prophecy': 1373, 'meltdown': 2864, 'senescence': 441, 'starvation': 659}
+ deaths of N by cause: {'failed_prophecy': 2713, 'meltdown': 8351, 'senescence': 776, 'starvation': 2350}
+
+== active (200 populations)
+ mean living loose carriers / non-carriers (exact carriers) at 60,120,180,240: 27.5 / 32.3 (11.4) | 29.4 / 39.7 (6.5) | 30.0 / 39.2 (4.5) | 28.1 / 37.8 (3.2)
+ actor C: actions 723282 | mean zone occupancy 10.99 | mean heat 0.572 | mean energy 3.954
+ actor N: actions 781395 | mean zone occupancy 11.96 | mean heat 0.650 | mean energy 3.452
+ infections by attacker->target status (target status before): {'inf_C_to_C': 26289, 'inf_C_to_N': 20957, 'inf_N_to_C': 21085, 'inf_N_to_N': 30316, 'inf_breaks_tail': 2225, 'inf_payload_from_tail_to_C': 6115, 'inf_payload_from_tail_to_N': 4412}
+ prophecy successes by owner status: {'ps_C': 9381, 'ps_N': 9510, 'ps_donors_C': 107342, 'ps_donors_N': 107414, 'ps_energy_C': 66767.13145100001, 'ps_energy_N': 66668.01000299997}
+ shrapnel (attacker->victim): {'shr_C_at_C': 196004, 'shr_C_at_N': 181884, 'shr_N_at_C': 200478, 'shr_N_at_N': 316371}
+ births parent->child: {'birth_C_child_C': 10802, 'birth_C_child_N': 3016, 'birth_N_child_N': 13014}
+ deaths of C by cause: {'failed_prophecy': 2573, 'meltdown': 4940, 'senescence': 897, 'starvation': 1237}
+ deaths of N by cause: {'failed_prophecy': 2557, 'meltdown': 6558, 'senescence': 498, 'starvation': 1801}

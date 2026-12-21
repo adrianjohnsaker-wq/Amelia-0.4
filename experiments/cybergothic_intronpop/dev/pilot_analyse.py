@@ -1,0 +1,23 @@
+import json, os, sys, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+rows = json.load(open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else 'pilot_results.json')))
+rng = np.random.default_rng(5); n = len(rows)
+def col(k, f): return np.array([f(r['shares'][str(k)]['240']) for r in rows], float)
+def ci(x, B=4000):
+    m = [x[rng.integers(0, n, n)].mean() for _ in range(B)]; return x.mean(), np.percentile(m, 2.5), np.percentile(m, 97.5)
+print('n', n)
+print('total living at 240 by silent founders per zone (0..4):')
+for k in range(5): print(' ', k, '%.1f [%.1f, %.1f]' % ci(col(k, lambda r: r['living'])))
+print('active-lineage descendants per active founder:')
+for k in range(4): print(' ', k, '%.2f [%.2f, %.2f]' % ci(col(k, lambda r: r['active_lineage']) / (36 - 9 * k)))
+print('silent-lineage descendants per silent founder:')
+for k in range(1, 5): print(' ', k, '%.2f [%.2f, %.2f]' % ci(col(k, lambda r: r['silent_lineage']) / (9 * k)))
+def diff(a, b, B=4000):
+    d = a - b; m = [d[rng.integers(0, n, n)].mean() for _ in range(B)]; return d.mean(), np.percentile(m, 2.5), np.percentile(m, 97.5)
+print('spillover onto active lineages, per founder: share3 - share0: %.2f [%.2f, %.2f]' % diff(col(3, lambda r: r['active_lineage']) / 9, col(0, lambda r: r['active_lineage']) / 36))
+print('share2 - share0: %.2f [%.2f, %.2f]' % diff(col(2, lambda r: r['active_lineage']) / 18, col(0, lambda r: r['active_lineage']) / 36))
+print('share1 - share0: %.2f [%.2f, %.2f]' % diff(col(1, lambda r: r['active_lineage']) / 27, col(0, lambda r: r['active_lineage']) / 36))
+print('free-riding: active founder minus silent founder within the mosaic (per founder):')
+for k in (1, 2, 3): print(' ', k, '%.2f [%.2f, %.2f]' % diff(col(k, lambda r: r['active_lineage']) / (36 - 9 * k), col(k, lambda r: r['silent_lineage']) / (9 * k)))
+print('convexity of total: living(2) - (living(0)+living(4))/2: %.1f [%.1f, %.1f]' % diff(col(2, lambda r: r['living']), (col(0, lambda r: r['living']) + col(4, lambda r: r['living'])) / 2))
+print('total living share3 - share0: %.1f [%.1f, %.1f]; share4 - share0: %.1f [%.1f, %.1f]' % (*diff(col(3, lambda r: r['living']), col(0, lambda r: r['living'])), *diff(col(4, lambda r: r['living']), col(0, lambda r: r['living']))))

@@ -1,0 +1,6 @@
+n 160
+silent founders  0/36: living 65.3 | silent lineages 0.0 (nan per silent founder) | active lineages 65.3 (1.81 per active founder) | births 172.7 | meltdowns 59.8 | failed prophecy 26.3
+silent founders  9/36: living 74.3 | silent lineages 19.3 (2.14 per silent founder) | active lineages 55.0 (2.04 per active founder) | births 180.5 | meltdowns 60.5 | failed prophecy 24.4
+silent founders 18/36: living 79.2 | silent lineages 38.9 (2.16 per silent founder) | active lineages 40.3 (2.24 per active founder) | births 181.3 | meltdowns 57.4 | failed prophecy 24.0
+silent founders 27/36: living 91.4 | silent lineages 64.1 (2.37 per silent founder) | active lineages 27.3 (3.04 per active founder) | births 187.7 | meltdowns 54.5 | failed prophecy 21.1
+silent founders 36/36: living 96.7 | silent lineages 96.7 (2.69 per silent founder) | active lineages 0.0 (nan per active founder) | births 190.8 | meltdowns 54.6 | failed prophecy 19.8

@@ -1,0 +1,126 @@
+{
+ "active": {
+  "counts": {
+   "C_energy": 2859736.516798,
+   "C_exec": 723282,
+   "C_heat": 414050.0427390004,
+   "C_occ": 7948731,
+   "N_energy": 2697516.850663002,
+   "N_exec": 781395,
+   "N_heat": 508085.5268920007,
+   "N_occ": 9345535,
+   "birth_C_child_C": 10802,
+   "birth_C_child_N": 3016,
+   "birth_N_child_N": 13014,
+   "death_C_failed_prophecy": 2573,
+   "death_C_meltdown": 4940,
+   "death_C_senescence": 897,
+   "death_C_starvation": 1237,
+   "death_N_failed_prophecy": 2557,
+   "death_N_meltdown": 6558,
+   "death_N_senescence": 498,
+   "death_N_starvation": 1801,
+   "inf_C_to_C": 26289,
+   "inf_C_to_N": 20957,
+   "inf_N_to_C": 21085,
+   "inf_N_to_N": 30316,
+   "inf_breaks_tail": 2225,
+   "inf_payload_from_tail_to_C": 6115,
+   "inf_payload_from_tail_to_N": 4412,
+   "ps_C": 9381,
+   "ps_N": 9510,
+   "ps_donors_C": 107342,
+   "ps_donors_N": 107414,
+   "ps_energy_C": 66767.13145100001,
+   "ps_energy_N": 66668.01000299997,
+   "shr_C_at_C": 196004,
+   "shr_C_at_N": 181884,
+   "shr_N_at_C": 200478,
+   "shr_N_at_N": 316371
+  },
+  "living_by_status": {
+   "60": [
+    5505,
+    6451,
+    2276
+   ],
+   "120": [
+    5878,
+    7933,
+    1291
+   ],
+   "180": [
+    6008,
+    7839,
+    901
+   ],
+   "240": [
+    5614,
+    7551,
+    637
+   ]
+  }
+ },
+ "silent": {
+  "counts": {
+   "C_energy": 2446104.7993940013,
+   "C_exec": 583523,
+   "C_heat": 272226.35947700014,
+   "C_occ": 7208307,
+   "N_energy": 4071048.0156060006,
+   "N_exec": 1125942,
+   "N_heat": 655653.8327300003,
+   "N_occ": 15958579,
+   "birth_C_child_C": 9224,
+   "birth_C_child_N": 2049,
+   "birth_N_child_N": 19323,
+   "death_C_failed_prophecy": 1373,
+   "death_C_meltdown": 2864,
+   "death_C_senescence": 441,
+   "death_C_starvation": 659,
+   "death_N_failed_prophecy": 2713,
+   "death_N_meltdown": 8351,
+   "death_N_senescence": 776,
+   "death_N_starvation": 2350,
+   "inf_C_to_C": 16688,
+   "inf_C_to_N": 21532,
+   "inf_N_to_C": 21697,
+   "inf_N_to_N": 53183,
+   "inf_breaks_tail": 2743,
+   "inf_payload_from_tail_to_C": 4691,
+   "inf_payload_from_tail_to_N": 4774,
+   "ps_C": 5075,
+   "ps_N": 11676,
+   "ps_donors_C": 78670,
+   "ps_donors_N": 152131,
+   "ps_energy_C": 42724.250706999985,
+   "ps_energy_N": 101367.670437,
+   "shr_C_at_C": 107676,
+   "shr_C_at_N": 159741,
+   "shr_N_at_C": 210067,
+   "shr_N_at_N": 556930
+  },
+  "living_by_status": {
+   "60": [
+    5319,
+    8466,
+    2553
+   ],
+   "120": [
+    4808,
+    12265,
+    1351
+   ],
+   "180": [
+    4622,
+    14061,
+    883
+   ],
+   "240": [
+    4161,
+    14134,
+    637
+   ]
+  }
+ }
+}

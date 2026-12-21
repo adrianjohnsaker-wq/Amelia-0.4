@@ -1,0 +1,5 @@
+silent founders  0/36: SC 0.0 | SI 0.0 | SP 0.0 | AC 11.7 | AI 17.8 | AP 34.1
+silent founders  9/36: SC 5.5 | SI 6.3 | SP 6.2 | AC 9.5 | AI 15.4 | AP 25.6
+silent founders 18/36: SC 9.6 | SI 12.9 | SP 13.9 | AC 7.6 | AI 11.6 | AP 20.3
+silent founders 27/36: SC 16.6 | SI 21.7 | SP 24.8 | AC 5.2 | AI 8.8 | AP 15.5
+silent founders 36/36: SC 22.5 | SI 31.9 | SP 38.6 | AC 0.0 | AI 0.0 | AP 0.1

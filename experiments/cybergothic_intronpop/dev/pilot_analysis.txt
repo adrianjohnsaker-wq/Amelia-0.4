@@ -1,0 +1,26 @@
+n 160
+total living at 240 by silent founders per zone (0..4):
+  0 65.3 [58.3, 72.0]
+  1 74.3 [66.9, 81.4]
+  2 79.2 [72.3, 86.0]
+  3 91.4 [84.7, 98.3]
+  4 96.7 [90.4, 102.7]
+active-lineage descendants per active founder:
+  0 1.81 [1.62, 2.01]
+  1 2.04 [1.82, 2.25]
+  2 2.24 [2.01, 2.47]
+  3 3.04 [2.70, 3.40]
+silent-lineage descendants per silent founder:
+  1 2.14 [1.91, 2.37]
+  2 2.16 [1.96, 2.37]
+  3 2.37 [2.20, 2.55]
+  4 2.69 [2.51, 2.85]
+spillover onto active lineages, per founder: share3 - share0: 1.22 [0.85, 1.62]
+share2 - share0: 0.42 [0.16, 0.69]
+share1 - share0: 0.22 [-0.03, 0.49]
+free-riding: active founder minus silent founder within the mosaic (per founder):
+  1 -0.10 [-0.31, 0.11]
+  2 0.07 [-0.13, 0.27]
+  3 0.66 [0.36, 0.97]
+convexity of total: living(2) - (living(0)+living(4))/2: -1.8 [-8.8, 5.1]
+total living share3 - share0: 26.1 [17.0, 36.1]; share4 - share0: 31.4 [22.5, 40.1]
