@@ -1,0 +1,524 @@
+{
+ "canonical": {
+  "arm_totals": {
+   "intact_D": {
+    "births": 474,
+    "failed_prophecy_deaths": 50,
+    "forecast_failures": 47,
+    "forecasts": 175,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 721,
+    "survived": 2521
+   },
+   "intact_DNK": {
+    "births": 478,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 49,
+    "forecasts": 179,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 742,
+    "survived": 2571
+   },
+   "intact_N": {
+    "births": 444,
+    "failed_prophecy_deaths": 43,
+    "forecast_failures": 40,
+    "forecasts": 162,
+    "meltdown_deaths": 161,
+    "prophecy_executed": 762,
+    "survived": 2358
+   },
+   "intact_NK": {
+    "births": 448,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 42,
+    "forecasts": 168,
+    "meltdown_deaths": 166,
+    "prophecy_executed": 777,
+    "survived": 2396
+   },
+   "ruptured_CAPD": {
+    "births": 690,
+    "failed_prophecy_deaths": 27,
+    "forecast_failures": 24,
+    "forecasts": 95,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 443,
+    "survived": 2551
+   },
+   "ruptured_CAPN": {
+    "births": 579,
+    "failed_prophecy_deaths": 27,
+    "forecast_failures": 24,
+    "forecasts": 85,
+    "meltdown_deaths": 448,
+    "prophecy_executed": 396,
+    "survived": 2076
+   },
+   "ruptured_D": {
+    "births": 735,
+    "failed_prophecy_deaths": 99,
+    "forecast_failures": 96,
+    "forecasts": 367,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1586,
+    "survived": 2478
+   },
+   "ruptured_DNK": {
+    "births": 751,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 100,
+    "forecasts": 381,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1645,
+    "survived": 2577
+   },
+   "ruptured_N": {
+    "births": 649,
+    "failed_prophecy_deaths": 94,
+    "forecast_failures": 91,
+    "forecasts": 358,
+    "meltdown_deaths": 436,
+    "prophecy_executed": 1557,
+    "survived": 2021
+   },
+   "ruptured_NK": {
+    "births": 661,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 92,
+    "forecasts": 367,
+    "meltdown_deaths": 447,
+    "prophecy_executed": 1597,
+    "survived": 2104
+   }
+  },
+  "cap_bound_populations": {
+   "CAPD": 705,
+   "CAPN": 716
+  },
+  "contrasts": {
+   "G1_gap_N_minus_gap_NK": {
+    "ci": [
+     1.0061919504643964,
+     2.5154798761609904
+    ],
+    "estimate": 1.741486068111455,
+    "p": 9.99950002499875e-05
+   },
+   "G2_gap_N_minus_gap_D": {
+    "ci": [
+     9.674922600619196,
+     13.119195046439627
+    ],
+    "estimate": 11.377708978328172,
+    "p": 9.99950002499875e-05
+   },
+   "G3_ruptured_capN_minus_N": {
+    "ci": [
+     1.1996904024767803,
+     3.0572755417956654
+    ],
+    "estimate": 2.128482972136223,
+    "p": 9.99950002499875e-05
+   },
+   "G3b_ruptured_capD_minus_D": {
+    "ci": [
+     2.2058823529411766,
+     3.48297213622291
+    ],
+    "estimate": 2.825077399380805,
+    "p": 9.99950002499875e-05
+   },
+   "G4_gap_DNK": {
+    "ci": [
+     -0.46439628482972134,
+     -0.03869969040247678
+    ],
+    "estimate": -0.23219814241486067,
+    "met_within_margin": true,
+    "p": 0.034498275086245686
+   },
+   "account_D_failed_prophecy_deaths_ruptured_minus_intact": {
+    "ci": [
+     1.08359133126935,
+     2.7476780185758516
+    ],
+    "estimate": 1.8962848297213624,
+    "p": 9.99950002499875e-05
+   },
+   "account_D_meltdown_deaths_ruptured_minus_intact": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0,
+    "p": 1.0
+   },
+   "account_D_other_deaths_ruptured_minus_intact": {
+    "ci": [
+     -0.46439628482972134,
+     -0.03869969040247678
+    ],
+    "estimate": -0.23219814241486067,
+    "p": 0.034498275086245686
+   },
+   "account_N_failed_prophecy_deaths_ruptured_minus_intact": {
+    "ci": [
+     1.1996904024767803,
+     2.786377708978328
+    ],
+    "estimate": 1.9736842105263157,
+    "p": 9.99950002499875e-05
+   },
+   "account_N_meltdown_deaths_ruptured_minus_intact": {
+    "ci": [
+     9.13312693498452,
+     12.190402476780186
+    ],
+    "estimate": 10.642414860681114,
+    "p": 9.99950002499875e-05
+   },
+   "account_N_other_deaths_ruptured_minus_intact": {
+    "ci": [
+     0.0,
+     0.890092879256966
+    ],
+    "estimate": 0.42569659442724456,
+    "p": 0.06689665516724164
+   },
+   "gap_CAPD_intact_D_minus_capped_ruptured_D": {
+    "ci": [
+     -1.7027863777089782,
+     -0.6191950464396285
+    ],
+    "estimate": -1.1609907120743035,
+    "p": 0.000199990000499975
+   },
+   "gap_CAPN_intact_N_minus_capped_ruptured_N": {
+    "ci": [
+     9.287925696594428,
+     12.538699690402478
+    ],
+    "estimate": 10.913312693498451,
+    "p": 9.99950002499875e-05
+   },
+   "gap_D": {
+    "ci": [
+     0.8126934984520124,
+     2.5154798761609904
+    ],
+    "estimate": 1.6640866873065017,
+    "p": 0.0002999850007499625
+   },
+   "gap_N": {
+    "ci": [
+     11.339009287925697,
+     14.744582043343653
+    ],
+    "estimate": 13.041795665634675,
+    "p": 9.99950002499875e-05
+   },
+   "gap_NK": {
+    "ci": [
+     9.713622291021672,
+     12.925696594427244
+    ],
+    "estimate": 11.30030959752322,
+    "p": 9.99950002499875e-05
+   },
+   "interaction_N_minus_D_minus_NK_plus_DNK": {
+    "ci": [
+     -1.044891640866873,
+     0.696594427244582
+    ],
+    "estimate": -0.15479876160990713,
+    "p": 0.7549622518874056
+   }
+  },
+  "eligible": 2584,
+  "unexplained_share_gap_DNK_over_gap_N": {
+   "ci": [
+    -0.03611194779116466,
+    -0.0028328611898017
+   ],
+   "estimate": -0.01780415430267062
+  }
+ },
+ "holm": {
+  "G1_gap_N_minus_gap_NK_canonical": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.016666666666666666
+  },
+  "G1_gap_N_minus_gap_NK_hybrid": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.008333333333333333
+  },
+  "G2_gap_N_minus_gap_D_canonical": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.025
+  },
+  "G2_gap_N_minus_gap_D_hybrid": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.01
+  },
+  "G3_ruptured_capN_minus_N_canonical": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.05
+  },
+  "G3_ruptured_capN_minus_N_hybrid": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0125
+  }
+ },
+ "hybrid": {
+  "arm_totals": {
+   "intact_D": {
+    "births": 490,
+    "failed_prophecy_deaths": 71,
+    "forecast_failures": 64,
+    "forecasts": 250,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1001,
+    "survived": 2424
+   },
+   "intact_DNK": {
+    "births": 499,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 67,
+    "forecasts": 262,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 1042,
+    "survived": 2495
+   },
+   "intact_N": {
+    "births": 474,
+    "failed_prophecy_deaths": 76,
+    "forecast_failures": 69,
+    "forecasts": 266,
+    "meltdown_deaths": 100,
+    "prophecy_executed": 983,
+    "survived": 2313
+   },
+   "intact_NK": {
+    "births": 489,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 71,
+    "forecasts": 276,
+    "meltdown_deaths": 105,
+    "prophecy_executed": 1023,
+    "survived": 2384
+   },
+   "ruptured_CAPD": {
+    "births": 673,
+    "failed_prophecy_deaths": 52,
+    "forecast_failures": 47,
+    "forecasts": 159,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 644,
+    "survived": 2445
+   },
+   "ruptured_CAPN": {
+    "births": 618,
+    "failed_prophecy_deaths": 45,
+    "forecast_failures": 40,
+    "forecasts": 162,
+    "meltdown_deaths": 311,
+    "prophecy_executed": 578,
+    "survived": 2109
+   },
+   "ruptured_D": {
+    "births": 741,
+    "failed_prophecy_deaths": 152,
+    "forecast_failures": 147,
+    "forecasts": 536,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 2209,
+    "survived": 2347
+   },
+   "ruptured_DNK": {
+    "births": 771,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 155,
+    "forecasts": 562,
+    "meltdown_deaths": 0,
+    "prophecy_executed": 2307,
+    "survived": 2498
+   },
+   "ruptured_N": {
+    "births": 681,
+    "failed_prophecy_deaths": 143,
+    "forecast_failures": 138,
+    "forecasts": 524,
+    "meltdown_deaths": 283,
+    "prophecy_executed": 2189,
+    "survived": 2031
+   },
+   "ruptured_NK": {
+    "births": 718,
+    "failed_prophecy_deaths": 0,
+    "forecast_failures": 144,
+    "forecasts": 557,
+    "meltdown_deaths": 293,
+    "prophecy_executed": 2293,
+    "survived": 2163
+   }
+  },
+  "cap_bound_populations": {
+   "CAPD": 927,
+   "CAPN": 920
+  },
+  "contrasts": {
+   "G1_gap_N_minus_gap_NK": {
+    "ci": [
+     1.4676715589051963,
+     3.371677905593019
+    ],
+    "estimate": 2.4196747322491077,
+    "p": 9.99950002499875e-05
+   },
+   "G2_gap_N_minus_gap_D": {
+    "ci": [
+     6.544030146767157,
+     9.75803252677509
+    ],
+    "estimate": 8.131693772312575,
+    "p": 9.99950002499875e-05
+   },
+   "G3_ruptured_capN_minus_N": {
+    "ci": [
+     2.0626735422451405,
+     4.125347084490281
+    ],
+    "estimate": 3.0940103133677113,
+    "p": 9.99950002499875e-05
+   },
+   "G3b_ruptured_capD_minus_D": {
+    "ci": [
+     3.133677112257041,
+     4.680682268940896
+    ],
+    "estimate": 3.887346291154304,
+    "p": 9.99950002499875e-05
+   },
+   "G4_gap_DNK": {
+    "ci": [
+     -0.5156683855612851,
+     0.2776675922253074
+    ],
+    "estimate": -0.1190003966679889,
+    "met_within_margin": true,
+    "p": 0.6217689115544223
+   },
+   "account_D_failed_prophecy_deaths_ruptured_minus_intact": {
+    "ci": [
+     2.221340737802459,
+     4.204680682268941
+    ],
+    "estimate": 3.2130107100356997,
+    "p": 9.99950002499875e-05
+   },
+   "account_D_meltdown_deaths_ruptured_minus_intact": {
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "estimate": 0.0,
+    "p": 1.0
+   },
+   "account_D_other_deaths_ruptured_minus_intact": {
+    "ci": [
+     -0.5553351844506148,
+     0.2380007933359778
+    ],
+    "estimate": -0.15866719555731854,
+    "p": 0.4903754812259387
+   },
+   "account_N_failed_prophecy_deaths_ruptured_minus_intact": {
+    "ci": [
+     1.6660055533518445,
+     3.649345497818326
+    ],
+    "estimate": 2.657675525585085,
+    "p": 9.99950002499875e-05
+   },
+   "account_N_meltdown_deaths_ruptured_minus_intact": {
+    "ci": [
+     5.989686632288774,
+     8.52836176120587
+    ],
+    "estimate": 7.259024196747323,
+    "p": 9.99950002499875e-05
+   },
+   "account_N_other_deaths_ruptured_minus_intact": {
+    "ci": [
+     0.6743355811186037,
+     1.8643395477984925
+    ],
+    "estimate": 1.2693375644585483,
+    "p": 9.99950002499875e-05
+   },
+   "gap_CAPD_intact_D_minus_capped_ruptured_D": {
+    "ci": [
+     -1.586671955573185,
+     -0.07933359777865927
+    ],
+    "estimate": -0.8330027766759223,
+    "p": 0.03509824508774561
+   },
+   "gap_CAPN_intact_N_minus_capped_ruptured_N": {
+    "ci": [
+     6.545021816739389,
+     9.600357001189918
+    ],
+    "estimate": 8.092026973423245,
+    "p": 9.99950002499875e-05
+   },
+   "gap_D": {
+    "ci": [
+     1.9833399444664817,
+     4.125347084490281
+    ],
+    "estimate": 3.054343514478382,
+    "p": 9.99950002499875e-05
+   },
+   "gap_N": {
+    "ci": [
+     9.55969853232844,
+     12.81237604125347
+    ],
+    "estimate": 11.186037286790956,
+    "p": 9.99950002499875e-05
+   },
+   "gap_NK": {
+    "ci": [
+     7.3780245934153115,
+     10.194367314557715
+    ],
+    "estimate": 8.766362554541848,
+    "p": 9.99950002499875e-05
+   },
+   "interaction_N_minus_D_minus_NK_plus_DNK": {
+    "ci": [
+     -1.7850059500198336,
+     0.2776675922253074
+    ],
+    "estimate": -0.753669178897263,
+    "p": 0.16139193040347982
+   }
+  },
+  "eligible": 2521,
+  "unexplained_share_gap_DNK_over_gap_N": {
+   "ci": [
+    -0.047619047619047616,
+    0.023648648648648646
+   ],
+   "estimate": -0.010638297872340425
+  }
+ }
+}
