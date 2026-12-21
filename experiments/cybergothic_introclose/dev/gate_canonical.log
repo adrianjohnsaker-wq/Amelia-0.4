@@ -1,0 +1,33 @@
+214090001 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090002 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090003 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090004 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090005 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090006 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 1 n_D 1
+214090007 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 3 n_D 3
+214090008 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090009 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090010 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 1 n_D 1
+214090011 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 1 n_D 1
+214090012 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 1 n_D 2
+214090013 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090014 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 1
+214090015 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090017 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090018 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090019 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090020 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 2 n_D 2
+214090021 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 2 n_D 1
+214090022 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090023 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090024 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 1 n_D 1
+214090026 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090027 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090028 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 1 n_D 0
+214090029 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090030 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090031 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+214090032 anchors True | suppression sets True | no failed-prophecy death under NK True | huge cap = uncapped True | cap 0 none True | capped <= n True | stop digits True | n_N 0 n_D 0
+binding: {'NK_intact': 3, 'NK_ruptured': 1, 'DNK_intact': 1, 'DNK_ruptured': 1, 'capN': 10, 'capD': 13}
+topology canonical
+GATE PASS
