@@ -1,0 +1,22 @@
+anchor: keep_full equals committed POP-1 hashes in 16 of 16
+215099901 code switch True | traceless True | sizes True | cap and repeat True
+215099902 code switch True | traceless True | sizes True | cap and repeat True
+215099903 code switch True | traceless True | sizes True | cap and repeat True
+215099904 code switch True | traceless True | sizes True | cap and repeat True
+215099905 code switch True | traceless True | sizes True | cap and repeat True
+215099906 code switch True | traceless True | sizes True | cap and repeat True
+215099907 code switch True | traceless True | sizes True | cap and repeat True
+215099908 code switch True | traceless True | sizes True | cap and repeat True
+silent intron instructions before the switch: 10839
+GATE PASS
+50 seeds 337 s
+100 seeds 686 s
+150 seeds 1043 s
+200 seeds 1404 s
+250 seeds 1561 s
+300 seeds 1706 s
+350 seeds 1859 s
+400 seeds 1995 s
+450 seeds 2129 s
+500 seeds 2262 s
+550 seeds 2386 s
