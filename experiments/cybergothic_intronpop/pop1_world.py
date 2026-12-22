@@ -1,4 +1,4 @@
-"""INTRON-POP-1 harness: where does a silent lineage's help to an active lineage travel?  Imports pop_world (mosaic founders) and sel_world (INTRON-SEL-1) unchanged.
+"""INTRON-POP-1 harness: where does a silent lineage's help to an active lineage travel?  Imports pop_world (mosaic founders) and sel_world (INTRON-SEL-1) unchanged.  Topology from CG_TOPOLOGY (hybrid | canonical).
 Arms (same seed, same founders, same random stream until an intervention bites):
   s0 .. s4          natural ecology; 0, 9, 18, 27, 36 of the 36 founders carry the closed tail (silent), the others the ruptured tail (active); the first k founders of each zone are silent
   peer3             s3 with peer-directed actions (infection, shrapnel, ampy corruption and the other targets chosen among the actor's zone-mates) confined to agents of the actor's own lineage type
@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.join(HERE, '..', 'cybergothic_intronsel'))
 import pop_world as P
 import sel_world as S
 from sel_world import Counter, digest, signature
-from legacy_engine import Agent  # noqa: F401  (documentation: the engine's agent record)
+try: import topology as T   # the CAN-2/R7 engine's zone sets (canonical runs); the viral-stop engine has none
+except ImportError: T = None
 
 ARMS = ('s0', 's1', 's2', 's3', 's4', 'peer3', 'cap3', 'capA3', 'capS3', 'part3', 'd0', 'd3', 'partd3')
 SHARE = {'peer0': 0, 'cap0': 0, 's0': 0, 's1': 1, 's2': 2, 's3': 3, 's4': 4, 'peer3': 3, 'cap3': 3, 'capA3': 3, 'capS3': 3, 'part3': 3, 'd0': 0, 'd3': 3, 'partd3': 3}
@@ -26,9 +27,10 @@ TIMES = P.TIMES
 def install(w, silent_ids, arm, counts, confine=True):
     typ = lambda ag: ag.lineage in silent_ids
     if arm in DENS:
+        furnace, slow = (T.FURNACE, T.SLOW) if T is not None else ((7, 8, 9), (0,))
         def rate(agent):
             if not w.cfg.local_clocks: return 1.0
-            base = 2.8 if agent.zone in (7, 8, 9) else (0.8 if agent.zone == 0 else 1.0)
+            base = 2.8 if agent.zone in furnace else (0.8 if agent.zone in slow else 1.0)
             return min(8.0, base * (1 + 0.15 * agent.heat) / (1 + 0.10 * FOUNDING_OCCUPANCY))
         w.rate = rate
     if arm in PEER and confine:

@@ -1,0 +1,836 @@
+{
+ "arm_means": {
+  "cap3": {
+   "120": {
+    "actions": 4127.675,
+    "active_lineage": 12.95,
+    "births": 114.425,
+    "failed_prophecy": 9.675,
+    "living": 67.5,
+    "meltdowns": 35.9,
+    "silent_lineage": 54.55
+   },
+   "180": {
+    "actions": 6105.575,
+    "active_lineage": 11.75,
+    "births": 139.325,
+    "failed_prophecy": 14.575,
+    "living": 70.325,
+    "meltdowns": 50.2,
+    "silent_lineage": 58.575
+   },
+   "240": {
+    "actions": 7956.375,
+    "active_lineage": 9.95,
+    "births": 160.175,
+    "failed_prophecy": 19.125,
+    "living": 65.7,
+    "meltdowns": 60.875,
+    "silent_lineage": 55.75
+   },
+   "60": {
+    "actions": 2142.0,
+    "active_lineage": 12.875,
+    "births": 87.4,
+    "failed_prophecy": 5.475,
+    "living": 59.025,
+    "meltdowns": 22.25,
+    "silent_lineage": 46.15
+   },
+   "extinct_by_240": 0
+  },
+  "capA3": {
+   "120": {
+    "actions": 4219.5,
+    "active_lineage": 10.05,
+    "births": 117.025,
+    "failed_prophecy": 9.5,
+    "living": 69.4,
+    "meltdowns": 36.025,
+    "silent_lineage": 59.35
+   },
+   "180": {
+    "actions": 6258.025,
+    "active_lineage": 8.075,
+    "births": 142.275,
+    "failed_prophecy": 14.8,
+    "living": 71.85,
+    "meltdowns": 49.95,
+    "silent_lineage": 63.775
+   },
+   "240": {
+    "actions": 8187.825,
+    "active_lineage": 5.15,
+    "births": 164.325,
+    "failed_prophecy": 19.075,
+    "living": 68.175,
+    "meltdowns": 60.575,
+    "silent_lineage": 63.025
+   },
+   "60": {
+    "actions": 2169.15,
+    "active_lineage": 11.55,
+    "births": 89.725,
+    "failed_prophecy": 5.325,
+    "living": 61.85,
+    "meltdowns": 21.925,
+    "silent_lineage": 50.3
+   },
+   "extinct_by_240": 0
+  },
+  "capS3": {
+   "120": {
+    "actions": 4083.5,
+    "active_lineage": 18.05,
+    "births": 111.875,
+    "failed_prophecy": 10.5,
+    "living": 63.75,
+    "meltdowns": 35.575,
+    "silent_lineage": 45.7
+   },
+   "180": {
+    "actions": 5993.2,
+    "active_lineage": 19.825,
+    "births": 135.175,
+    "failed_prophecy": 15.475,
+    "living": 64.6,
+    "meltdowns": 49.95,
+    "silent_lineage": 44.775
+   },
+   "240": {
+    "actions": 7720.7,
+    "active_lineage": 20.325,
+    "births": 154.75,
+    "failed_prophecy": 20.55,
+    "living": 57.625,
+    "meltdowns": 60.6,
+    "silent_lineage": 37.3
+   },
+   "60": {
+    "actions": 2124.05,
+    "active_lineage": 15.75,
+    "births": 88.3,
+    "failed_prophecy": 5.35,
+    "living": 59.95,
+    "meltdowns": 22.375,
+    "silent_lineage": 44.2
+   },
+   "extinct_by_240": 0
+  },
+  "d0": {
+   "120": {
+    "actions": 5167.425,
+    "active_lineage": 55.9,
+    "births": 122.675,
+    "failed_prophecy": 8.1,
+    "living": 55.9,
+    "meltdowns": 51.925,
+    "silent_lineage": 0.0
+   },
+   "180": {
+    "actions": 7508.95,
+    "active_lineage": 44.95,
+    "births": 148.925,
+    "failed_prophecy": 10.8,
+    "living": 44.95,
+    "meltdowns": 66.675,
+    "silent_lineage": 0.0
+   },
+   "240": {
+    "actions": 9327.6,
+    "active_lineage": 37.25,
+    "births": 171.75,
+    "failed_prophecy": 14.2,
+    "living": 37.25,
+    "meltdowns": 78.775,
+    "silent_lineage": 0.0
+   },
+   "60": {
+    "actions": 2565.95,
+    "active_lineage": 55.875,
+    "births": 95.0,
+    "failed_prophecy": 4.625,
+    "living": 55.875,
+    "meltdowns": 32.425,
+    "silent_lineage": 0.0
+   },
+   "extinct_by_240": 0
+  },
+  "d3": {
+   "120": {
+    "actions": 5948.0,
+    "active_lineage": 18.7,
+    "births": 138.475,
+    "failed_prophecy": 8.95,
+    "living": 77.8,
+    "meltdowns": 46.75,
+    "silent_lineage": 59.1
+   },
+   "180": {
+    "actions": 9379.175,
+    "active_lineage": 15.45,
+    "births": 178.725,
+    "failed_prophecy": 11.825,
+    "living": 66.1,
+    "meltdowns": 69.425,
+    "silent_lineage": 50.65
+   },
+   "240": {
+    "actions": 12144.85,
+    "active_lineage": 13.7,
+    "births": 210.95,
+    "failed_prophecy": 14.8,
+    "living": 55.5,
+    "meltdowns": 86.85,
+    "silent_lineage": 41.8
+   },
+   "60": {
+    "actions": 2717.175,
+    "active_lineage": 15.85,
+    "births": 98.125,
+    "failed_prophecy": 5.1,
+    "living": 64.175,
+    "meltdowns": 27.175,
+    "silent_lineage": 48.325
+   },
+   "extinct_by_240": 0
+  },
+  "part3": {
+   "120": {
+    "actions": 4228.425,
+    "active_lineage": 14.275,
+    "births": 117.1,
+    "failed_prophecy": 10.225,
+    "living": 69.175,
+    "meltdowns": 36.575,
+    "silent_lineage": 54.9
+   },
+   "180": {
+    "actions": 6236.975,
+    "active_lineage": 13.15,
+    "births": 140.125,
+    "failed_prophecy": 14.775,
+    "living": 70.6,
+    "meltdowns": 50.5,
+    "silent_lineage": 57.45
+   },
+   "240": {
+    "actions": 8143.575,
+    "active_lineage": 10.975,
+    "births": 162.725,
+    "failed_prophecy": 19.075,
+    "living": 65.4,
+    "meltdowns": 63.3,
+    "silent_lineage": 54.425
+   },
+   "60": {
+    "actions": 2162.0,
+    "active_lineage": 13.8,
+    "births": 89.925,
+    "failed_prophecy": 5.3,
+    "living": 61.3,
+    "meltdowns": 22.825,
+    "silent_lineage": 47.5
+   },
+   "extinct_by_240": 0
+  },
+  "partd3": {
+   "120": {
+    "actions": 5905.05,
+    "active_lineage": 12.95,
+    "births": 134.925,
+    "failed_prophecy": 8.75,
+    "living": 70.15,
+    "meltdowns": 51.15,
+    "silent_lineage": 57.2
+   },
+   "180": {
+    "actions": 8968.2,
+    "active_lineage": 7.975,
+    "births": 167.4,
+    "failed_prophecy": 12.125,
+    "living": 56.9,
+    "meltdowns": 71.3,
+    "silent_lineage": 48.925
+   },
+   "240": {
+    "actions": 11217.55,
+    "active_lineage": 5.025,
+    "births": 190.15,
+    "failed_prophecy": 15.15,
+    "living": 42.3,
+    "meltdowns": 86.025,
+    "silent_lineage": 37.275
+   },
+   "60": {
+    "actions": 2769.8,
+    "active_lineage": 13.5,
+    "births": 97.65,
+    "failed_prophecy": 4.875,
+    "living": 65.1,
+    "meltdowns": 26.575,
+    "silent_lineage": 51.6
+   },
+   "extinct_by_240": 0
+  },
+  "peer3": {
+   "120": {
+    "actions": 4157.725,
+    "active_lineage": 15.125,
+    "births": 114.85,
+    "failed_prophecy": 9.475,
+    "living": 65.175,
+    "meltdowns": 37.125,
+    "silent_lineage": 50.05
+   },
+   "180": {
+    "actions": 6180.1,
+    "active_lineage": 17.075,
+    "births": 143.45,
+    "failed_prophecy": 14.4,
+    "living": 72.025,
+    "meltdowns": 49.3,
+    "silent_lineage": 54.95
+   },
+   "240": {
+    "actions": 8188.1,
+    "active_lineage": 16.8,
+    "births": 169.35,
+    "failed_prophecy": 18.175,
+    "living": 67.3,
+    "meltdowns": 64.375,
+    "silent_lineage": 50.5
+   },
+   "60": {
+    "actions": 2155.975,
+    "active_lineage": 14.4,
+    "births": 87.45,
+    "failed_prophecy": 5.225,
+    "living": 58.975,
+    "meltdowns": 22.5,
+    "silent_lineage": 44.575
+   },
+   "extinct_by_240": 0
+  },
+  "s0": {
+   "120": {
+    "actions": 3869.875,
+    "active_lineage": 52.125,
+    "births": 111.7,
+    "failed_prophecy": 10.675,
+    "living": 52.125,
+    "meltdowns": 44.85,
+    "silent_lineage": 0.0
+   },
+   "180": {
+    "actions": 5510.95,
+    "active_lineage": 48.95,
+    "births": 130.575,
+    "failed_prophecy": 15.525,
+    "living": 48.95,
+    "meltdowns": 57.375,
+    "silent_lineage": 0.0
+   },
+   "240": {
+    "actions": 6976.675,
+    "active_lineage": 44.1,
+    "births": 149.9,
+    "failed_prophecy": 20.15,
+    "living": 44.1,
+    "meltdowns": 66.725,
+    "silent_lineage": 0.0
+   },
+   "60": {
+    "actions": 2096.3,
+    "active_lineage": 53.225,
+    "births": 89.675,
+    "failed_prophecy": 5.65,
+    "living": 53.225,
+    "meltdowns": 28.9,
+    "silent_lineage": 0.0
+   },
+   "extinct_by_240": 0
+  },
+  "s1": {
+   "120": {
+    "actions": 3754.675,
+    "active_lineage": 31.15,
+    "births": 111.375,
+    "failed_prophecy": 11.65,
+    "living": 46.95,
+    "meltdowns": 50.025,
+    "silent_lineage": 15.8
+   },
+   "180": {
+    "actions": 5366.925,
+    "active_lineage": 28.75,
+    "births": 130.9,
+    "failed_prophecy": 16.475,
+    "living": 45.225,
+    "meltdowns": 62.925,
+    "silent_lineage": 16.475
+   },
+   "240": {
+    "actions": 6848.95,
+    "active_lineage": 23.15,
+    "births": 149.05,
+    "failed_prophecy": 20.125,
+    "living": 37.725,
+    "meltdowns": 73.725,
+    "silent_lineage": 14.575
+   },
+   "60": {
+    "actions": 2050.225,
+    "active_lineage": 35.325,
+    "births": 90.975,
+    "failed_prophecy": 6.05,
+    "living": 50.15,
+    "meltdowns": 33.125,
+    "silent_lineage": 14.825
+   },
+   "extinct_by_240": 0
+  },
+  "s2": {
+   "120": {
+    "actions": 4104.25,
+    "active_lineage": 29.425,
+    "births": 116.65,
+    "failed_prophecy": 10.15,
+    "living": 66.775,
+    "meltdowns": 35.775,
+    "silent_lineage": 37.35
+   },
+   "180": {
+    "actions": 6075.65,
+    "active_lineage": 30.525,
+    "births": 141.25,
+    "failed_prophecy": 14.825,
+    "living": 71.75,
+    "meltdowns": 46.8,
+    "silent_lineage": 41.225
+   },
+   "240": {
+    "actions": 8029.725,
+    "active_lineage": 30.15,
+    "births": 166.125,
+    "failed_prophecy": 19.275,
+    "living": 69.45,
+    "meltdowns": 57.075,
+    "silent_lineage": 39.3
+   },
+   "60": {
+    "actions": 2100.625,
+    "active_lineage": 27.875,
+    "births": 89.1,
+    "failed_prophecy": 5.6,
+    "living": 58.75,
+    "meltdowns": 23.325,
+    "silent_lineage": 30.875
+   },
+   "extinct_by_240": 0
+  },
+  "s3": {
+   "120": {
+    "actions": 4150.85,
+    "active_lineage": 13.075,
+    "births": 116.275,
+    "failed_prophecy": 10.475,
+    "living": 64.6,
+    "meltdowns": 38.225,
+    "silent_lineage": 51.525
+   },
+   "180": {
+    "actions": 6121.35,
+    "active_lineage": 13.25,
+    "births": 142.875,
+    "failed_prophecy": 14.925,
+    "living": 68.05,
+    "meltdowns": 53.2,
+    "silent_lineage": 54.8
+   },
+   "240": {
+    "actions": 7955.75,
+    "active_lineage": 11.775,
+    "births": 166.125,
+    "failed_prophecy": 19.4,
+    "living": 61.775,
+    "meltdowns": 67.425,
+    "silent_lineage": 50.0
+   },
+   "60": {
+    "actions": 2142.25,
+    "active_lineage": 12.95,
+    "births": 89.25,
+    "failed_prophecy": 6.125,
+    "living": 60.05,
+    "meltdowns": 22.175,
+    "silent_lineage": 47.1
+   },
+   "extinct_by_240": 0
+  },
+  "s4": {
+   "120": {
+    "actions": 4229.65,
+    "active_lineage": 0.0,
+    "births": 119.75,
+    "failed_prophecy": 9.45,
+    "living": 75.925,
+    "meltdowns": 30.575,
+    "silent_lineage": 75.925
+   },
+   "180": {
+    "actions": 6402.2,
+    "active_lineage": 0.0,
+    "births": 148.275,
+    "failed_prophecy": 13.65,
+    "living": 83.125,
+    "meltdowns": 43.425,
+    "silent_lineage": 83.125
+   },
+   "240": {
+    "actions": 8481.375,
+    "active_lineage": 0.0,
+    "births": 174.425,
+    "failed_prophecy": 18.575,
+    "living": 76.85,
+    "meltdowns": 57.95,
+    "silent_lineage": 76.85
+   },
+   "60": {
+    "actions": 2123.025,
+    "active_lineage": 0.0,
+    "births": 88.4,
+    "failed_prophecy": 4.875,
+    "living": 63.875,
+    "meltdowns": 18.625,
+    "silent_lineage": 63.875
+   },
+   "extinct_by_240": 0
+  }
+ },
+ "contrasts": {
+  "I1_linearity_living": {
+   "ci": [
+    -3.3625,
+    21.475
+   ],
+   "estimate": 8.975,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 0.1583920803959802
+  },
+  "P10_silent_owners": {
+   "ci": [
+    -1.6305555555555558,
+    -0.3388888888888889
+   ],
+   "estimate": -0.95,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.0014999250037498126
+  },
+  "P1_spillover": {
+   "ci": [
+    -0.33402777777777776,
+    0.5145833333333334
+   ],
+   "estimate": 0.08333333333333333,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.6978651067446627
+  },
+  "P2_dose": {
+   "ci": [
+    0.08888888888888889,
+    0.8388888888888889
+   ],
+   "estimate": 0.45092592592592595,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.01239938003099845
+  },
+  "P3_freeriding": {
+   "ci": [
+    -0.787037037037037,
+    -0.3
+   ],
+   "estimate": -0.5435185185185185,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.000199990000499975
+  },
+  "P4_peer": {
+   "ci": [
+    -1.2139583333333335,
+    0.08888888888888884
+   ],
+   "estimate": -0.5583333333333333,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.08949552522373881
+  },
+  "P5_capture": {
+   "ci": [
+    -0.16944444444444445,
+    0.575
+   ],
+   "estimate": 0.20277777777777778,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.2848857557122144
+  },
+  "P6_both": {
+   "ci": [
+    -0.39166666666666666,
+    0.5666666666666667
+   ],
+   "estimate": 0.08888888888888889,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.711664416779161
+  },
+  "P7_density": {
+   "ci": [
+    -1.0875,
+    0.28682291666666526
+   ],
+   "estimate": -0.4041666666666667,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.25018749062546874
+  },
+  "P8_all": {
+   "ci": [
+    0.0020833333333333025,
+    1.1819444444444442
+   ],
+   "estimate": 0.5597222222222222,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.049297535123243835
+  },
+  "P9_active_owners": {
+   "ci": [
+    0.4222222222222222,
+    1.0638888888888889
+   ],
+   "estimate": 0.736111111111111,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 9.99950002499875e-05
+  },
+  "S_cap3": {
+   "ci": [
+    -0.45555555555555555,
+    0.21319444444444446
+   ],
+   "estimate": -0.11944444444444442,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.48997550122493877
+  },
+  "S_capA3": {
+   "ci": [
+    -0.945138888888889,
+    -0.36458333333333337
+   ],
+   "estimate": -0.6527777777777778,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 9.99950002499875e-05
+  },
+  "S_capS3": {
+   "ci": [
+    0.39095486111111105,
+    1.738211805555554
+   ],
+   "estimate": 1.0333333333333332,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.000999950002499875
+  },
+  "S_d3_d0": {
+   "ci": [
+    -0.011822916666666685,
+    1.008350694444443
+   ],
+   "estimate": 0.4875,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.056297185140742965
+  },
+  "S_part3": {
+   "ci": [
+    -0.32569444444444445,
+    0.3243055555555555
+   ],
+   "estimate": -0.00555555555555558,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.9699515024248787
+  },
+  "S_partd3_d0": {
+   "ci": [
+    -0.8180555555555555,
+    -0.18125
+   ],
+   "estimate": -0.4763888888888889,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.0006999650017499125
+  },
+  "S_peer3": {
+   "ci": [
+    0.15763888888888894,
+    1.167378472222221
+   ],
+   "estimate": 0.6416666666666668,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.008199590020498975
+  },
+  "S_s3_s0_120": {
+   "ci": [
+    -0.2965277777777778,
+    0.30138888888888893
+   ],
+   "estimate": 0.004861111111111116,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.975851207439628
+  },
+  "S_s3_s0_60": {
+   "ci": [
+    -0.23611111111111108,
+    0.15555555555555556
+   ],
+   "estimate": -0.03958333333333331,
+   "inside_pm025": true,
+   "inside_pm5": true,
+   "p": 0.6906654667266636
+  },
+  "births_s3_minus_s0": {
+   "ci": [
+    5.375,
+    27.0
+   ],
+   "estimate": 16.225,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 0.0039998000099995
+  },
+  "failed_prophecy_s3_minus_s0": {
+   "ci": [
+    -4.500624999999999,
+    3.025
+   ],
+   "estimate": -0.75,
+   "inside_pm025": false,
+   "inside_pm5": true,
+   "p": 0.696265186740663
+  },
+  "living_d0_minus_s0": {
+   "ci": [
+    -20.925,
+    8.3
+   ],
+   "estimate": -6.85,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 0.3589820508974551
+  },
+  "living_partd3_minus_s3": {
+   "ci": [
+    -34.375625,
+    -3.4993750000000547
+   ],
+   "estimate": -19.475,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 0.01749912504374781
+  },
+  "living_s3_minus_s0": {
+   "ci": [
+    4.275,
+    30.8
+   ],
+   "estimate": 17.675,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 0.008999550022498875
+  },
+  "living_s4_minus_s0": {
+   "ci": [
+    19.025,
+    47.325
+   ],
+   "estimate": 32.75,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 9.99950002499875e-05
+  },
+  "meltdowns_s3_minus_s0": {
+   "ci": [
+    -6.95,
+    8.65
+   ],
+   "estimate": 0.7,
+   "inside_pm025": false,
+   "inside_pm5": false,
+   "p": 0.8807559622018899
+  }
+ },
+ "holm": {
+  "P1": {
+   "p": 0.6978651067446627,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "P10": {
+   "p": 0.0014999250037498126,
+   "supported": true,
+   "threshold": 0.00625
+  },
+  "P2": {
+   "p": 0.01239938003099845,
+   "supported": false,
+   "threshold": 0.0071428571428571435
+  },
+  "P3": {
+   "p": 0.000199990000499975,
+   "supported": true,
+   "threshold": 0.005555555555555556
+  },
+  "P4": {
+   "p": 0.08949552522373881,
+   "supported": false,
+   "threshold": 0.01
+  },
+  "P5": {
+   "p": 0.2848857557122144,
+   "supported": false,
+   "threshold": 0.016666666666666666
+  },
+  "P6": {
+   "p": 0.711664416779161,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "P7": {
+   "p": 0.25018749062546874,
+   "supported": false,
+   "threshold": 0.0125
+  },
+  "P8": {
+   "p": 0.049297535123243835,
+   "supported": false,
+   "threshold": 0.008333333333333333
+  },
+  "P9": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.005
+  }
+ },
+ "seeds": 40
+}

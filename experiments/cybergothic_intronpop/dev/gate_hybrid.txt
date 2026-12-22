@@ -1,0 +1,11 @@
+214090001 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090002 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090003 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090004 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090005 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090006 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090007 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+214090008 mosaic = pilot True | inert when off True | cross-type infections or hits 0 | rates True | arms distinct True | cap True
+peer-directed list entries confined across the eight seeds: 2062413 | donors spared: 12513
+one-direction confinements spared donors: capA3 1115 | capS3 1522
+GATE PASS

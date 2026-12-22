@@ -1,4 +1,4 @@
-"""INTRON-POP harness (development draft, not sealed): mosaic populations.  The SEL-1 world (cybergothic_intronsel/sel_world, imported unchanged) with one intervention at time 0: every founder
+"""INTRON-POP harness: mosaic populations.  Topology from the environment (CG_TOPOLOGY = hybrid | canonical; hybrid is the viral-stop engine exactly as in INTRON-SEL-1, canonical the CAN-2/R7 engine).  The SEL-1 world (cybergothic_intronsel/sel_world, imported unchanged) with one intervention at time 0: every founder
 receives the 7-digit tail, closed (60 111 09, silent) or ruptured (60 111 00, active), and the SHARE of silent founders is the factor.  The same digits, the same signatures, the same random stream;
 which founders get which version is fixed by founder rank within the zone it starts in (zones hold four founders each, ranked by ident), never drawn.
   share 0, 1/4, 1/2, 3/4, 1 : the first 0, 1, 2, 3, 4 founders of each zone are silent
@@ -6,6 +6,10 @@ Because lineage labels are inherited at fission, every living agent can be trace
 that stays with the lineage that holds it from one that is shared with its neighbours."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+if os.environ.get('CG_TOPOLOGY', 'hybrid') == 'canonical':
+    # canonical Numogram: the CAN-2/R7 engine (topology-aware, ../cybergothic_intronmech_r7/engine) is imported first; sel_world's own imports then resolve to these cached modules.
+    sys.path.insert(0, os.path.join(HERE, '..', 'cybergothic_intronmech_r7', 'engine'))
+    import topology, legacy_engine, digit_world, reactor, pilot_stop_screen  # noqa: F401
 sys.path.insert(0, os.path.join(HERE, '..', 'cybergothic_intronsel'))
 import sel_world as S
 from collections import Counter

@@ -1,6 +1,6 @@
 # INTRON-POP-1: does a silent lineage help its neighbours, and by which route?
 
-**Status: DRAFT. Sealed only when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file pins the SHA-256 of every frozen file, imported ones included.** The record is a public GitHub commit, not an RFC 3161 timestamp. Sealing and running need the author's explicit go-ahead, which has not been given at the time of drafting (21 December 2026).
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists; that file pins the SHA-256 of every frozen file, imported ones included.** The record is a public GitHub commit, not an RFC 3161 timestamp. The author authorised sealing and running on 22 December 2026 ("Seal and run. Added canonical topology."), after the development runs in DEV_DISCLOSURE.md.
 
 ## 1. Question
 
@@ -9,12 +9,13 @@ INTRON-SEL-1 found that founders carrying a closed intron leave about 30 more li
 
 ## 2. What is frozen
 
-* `../cybergothic_intronsel/sel_world.py` (imported unchanged), `pop_world.py` (the mosaic founders, written 21 December, imported unchanged by `pop1_world.py`), the viral-stop engine files (`../cybergothic_intronmech/engine/`) and `../cybergothic_solar/analyse.py`. This seal pins each of them.
+* `../cybergothic_intronsel/sel_world.py` (imported unchanged), `pop_world.py` (the mosaic founders, imported unchanged by `pop1_world.py`), the viral-stop engine files (`../cybergothic_intronmech/engine/`, used in the hybrid topology), the CAN-2/R7 engine files (`../cybergothic_intronmech_r7/engine/`, used in the canonical topology) and `../cybergothic_solar/analyse.py`. This seal pins each of them.
 * Added here: `pop1_world.py`, `run_pop1.py`, `regress_pop1.py`, `replay_pop1.py`, `analyse_pop1.py`, `run_cohort.sh`, this file, `DEV_DISCLOSURE.md`, `DEV_NOTES.md`, `dev/`.
 
 ## 3. Design
 
-* **Ecology and tails:** as SEL-1 (36 founders, cap 180, native rules, hybrid engine). Every founder carries the 7-digit tail, closed `6011109` (silent) or ruptured `6011100` (active); the digits and every founder signature are the same in all arms. The first k founders (by ident) of each of the nine zones are silent, k = 0 to 4 of 4. Each living agent belongs to the lineage of one founder (the label is inherited at fission), so it is a silent-lineage or an active-lineage agent whether or not it still carries its tail.
+* **Topologies:** two, run on the same seeds: **hybrid** (the viral-stop engine exactly as in SEL-1) and **canonical** (the CAN-2/R7 engine with the CCRU Numogram sets: furnace = Warp {3, 6}, time-circuit recycling zones {1, 2, 4, 5, 7, 8}; `CG_TOPOLOGY=canonical`). The fixed congestion value is four zone-mates in both (the founding occupancy of zones 1 to 9). Every claim is evaluated separately in each topology.
+* **Ecology and tails:** as SEL-1 (36 founders, cap 180, native rules). Every founder carries the 7-digit tail, closed `6011109` (silent) or ruptured `6011100` (active); the digits and every founder signature are the same in all arms. The first k founders (by ident) of each of the nine zones are silent, k = 0 to 4 of 4. Each living agent belongs to the lineage of one founder (the label is inherited at fission), so it is a silent-lineage or an active-lineage agent whether or not it still carries its tail.
 * **Arms (same seed, founders and random stream until an intervention bites; thirteen arms):**
   `s0 s1 s2 s3 s4` natural, 0, 9, 18, 27, 36 silent founders of 36;
   `peer3` s3 with peer-directed actions confined to the actor's own lineage type (the list of zone-mates a random choice is drawn from is filtered);
@@ -24,12 +25,12 @@ INTRON-SEL-1 found that founders carrying a closed intron leave about 30 more li
   `d0`, `d3` s0 and s3 with the congestion term of the clock rate fixed at its founding value (four zone-mates) instead of the zone's current occupancy;
   `partd3` s3 with both confinements and fixed congestion.
   A confinement in an all-active population has nothing to confine (the gate checks `peer0` and `cap0` equal `s0`).
-* **Seeds:** 1,000 new seeds 214000001 to 214001000. Excluded: development seeds 214099901 to 214099940 and every earlier range.
+* **Seeds:** 1,000 new seeds 214000001 to 214001000 in each topology. Excluded: development seeds 214099901 to 214099940 and every earlier range.
 * **Outcomes at 60, 120, 180, 240 units:** living agents; living agents of silent-founder and of active-founder lineages; births; meltdown and failed-forecast deaths; actions.
 
 ## 4. Registered claims
 
-All at 240 units. A_k(arm) is the number of living active-lineage agents divided by the number of active founders (36 - 9k); Sil_k(arm) the same for silent lineages. Spillover S(arm3, arm0) = A_3(arm3) - A_0(arm0), in descendants per active founder. 20,000 seed-cluster bootstrap resamples (one resampling of seeds shared by all contrasts), RNG seeded from the SHA-256 of `intron-pop-1-v1`, p = `min(1, 2*(min(#<=0, #>=0)+1)/(n+1))`. **Holm step-down at 0.05 over ten, two-sided:**
+All at 240 units. A_k(arm) is the number of living active-lineage agents divided by the number of active founders (36 - 9k); Sil_k(arm) the same for silent lineages. Spillover S(arm3, arm0) = A_3(arm3) - A_0(arm0), in descendants per active founder. 20,000 seed-cluster bootstrap resamples (one resampling of seeds shared by all contrasts), RNG seeded from the SHA-256 of `intron-pop-1-v1-hybrid` and `intron-pop-1-v1-canonical` (one analysis per topology), p = `min(1, 2*(min(#<=0, #>=0)+1)/(n+1))`. **Holm step-down at 0.05 over ten, two-sided, within each topology:**
 
 * **P1 spillover** A_3(s3) - A_0(s0). Does an active founder leave more descendants among silent neighbours than among active ones?
 * **P2 dose** A_3(s3) - A_1(s1). Is the benefit larger at 27 silent founders than at 9?
@@ -47,8 +48,9 @@ All at 240 units. A_k(arm) is the number of living active-lineage agents divided
 * **P4 supported:** peer-directed actions carry part of it; **P4 not supported:** they do not.
 * **P7 or P8 supported (either sign):** the congestion term shapes the spillover (a positive contrast says density supplies it; a negative one says density damps it). Neither supported with S(partd3, d0) outside +-0.25: the benefit runs through a channel none of the interventions removed (the shared resource pools, births, or an interaction of the interventions).
 * **I1 met:** the population is linear in the silent share, so there is no threshold or superadditive feedback at this size; not met: a nonlinearity is reported in its own right.
+* **Topologies:** a claim is reported as supported in a topology only where it passes that topology's Holm test; the two topologies are not pooled. If P1 is not supported in a topology, the spillover is absent there, the channel contrasts P4 to P8 are read as descriptive (there is nothing to carry), and P9 and P10 are read as the effect of each direction of capture on the active lineage. A topology in which the silent lineage out-yields the active (P3 negative) is reported as such.
 * None of these is a claim about prophecy capture or density in the wild; each confinement is one way of removing one route, and a confinement that changes the list a draw is made from also changes the random stream from that point.
 
 ## 6. Limits (stated before running)
 
-One engine (the hybrid), 36 founders, one tail and one body; lineage labels follow descent, not genome, so a silent lineage can lose its tail and an active lineage can acquire one; the spillover contrast is per founder and mixes births and deaths; per-action and per-unit-time hazards differ in a crowded zone; the confinements are artificial organisms-world interventions, and the capture confinements change total energy flows for both lineages; the canonical topology is untested; the direction of several contrasts was seen in the development run (DEV_DISCLOSURE.md).
+Two topologies of one engine family, 36 founders, one tail and one body; lineage labels follow descent, not genome, so a silent lineage can lose its tail and an active lineage can acquire one; the spillover contrast is per founder and mixes births and deaths; per-action and per-unit-time hazards differ in a crowded zone; the confinements are artificial organisms-world interventions, and the capture confinements change total energy flows for both lineages; the engine is the same in both topologies, but nothing is claimed beyond the two Numogram wirings; the direction of several contrasts was seen in the development run (DEV_DISCLOSURE.md).

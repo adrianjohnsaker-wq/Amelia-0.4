@@ -1,4 +1,4 @@
-"""Analysis for INTRON-POP-1 (see REGISTRATION.md).  Seed-cluster bootstrap, 20,000 resamples (one resampling of seeds shared by all contrasts); label intron-pop-1-v1.  All at 240 units.
+"""Analysis for INTRON-POP-1 (see REGISTRATION.md).  Seed-cluster bootstrap, 20,000 resamples (one resampling of seeds shared by all contrasts); labels intron-pop-1-v1-hybrid and intron-pop-1-v1-canonical (one analysis per topology, the label passed on the command line).  All at 240 units.
 A_k(arm)   = living agents of active-founder lineages / number of active founders (36 - 9k);   Sil_k(arm) = living agents of silent-founder lineages / (9k);   L(arm) = living agents.
 Spillover S(arm3, arm0) = A_3(arm3) - A_0(arm0), in descendants per active founder.
 Holm step-down at 0.05 over ten, two-sided:
