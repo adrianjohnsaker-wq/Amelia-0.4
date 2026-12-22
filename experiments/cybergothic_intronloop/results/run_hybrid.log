@@ -1,0 +1,44 @@
+anchor: keep_full equals committed POP-1 hashes in 16 of 16
+215099901 code switch True | traceless True | sizes True | cap and repeat True
+215099902 code switch True | traceless True | sizes True | cap and repeat True
+215099903 code switch True | traceless True | sizes True | cap and repeat True
+215099904 code switch True | traceless True | sizes True | cap and repeat True
+215099905 code switch True | traceless True | sizes True | cap and repeat True
+215099906 code switch True | traceless True | sizes True | cap and repeat True
+215099907 code switch True | traceless True | sizes True | cap and repeat True
+215099908 code switch True | traceless True | sizes True | cap and repeat True
+silent intron instructions before the switch: 10525
+GATE PASS
+50 seeds 560 s
+100 seeds 963 s
+150 seeds 1359 s
+200 seeds 1736 s
+250 seeds 1911 s
+300 seeds 2082 s
+350 seeds 2240 s
+400 seeds 2409 s
+450 seeds 2578 s
+500 seeds 2753 s
+550 seeds 2917 s
+600 seeds 3080 s
+650 seeds 3230 s
+700 seeds 3408 s
+750 seeds 3573 s
+800 seeds 3751 s
+850 seeds 3926 s
+900 seeds 4078 s
+950 seeds 4231 s
+1000 seeds 4398 s
+done 1000 4400 s
+anchor: keep_full equals committed POP-1 hashes in 16 of 16
+215099901 code switch True | traceless True | sizes True | cap and repeat True
+215099902 code switch True | traceless True | sizes True | cap and repeat True
+215099903 code switch True | traceless True | sizes True | cap and repeat True
+215099904 code switch True | traceless True | sizes True | cap and repeat True
+215099905 code switch True | traceless True | sizes True | cap and repeat True
+215099906 code switch True | traceless True | sizes True | cap and repeat True
+215099907 code switch True | traceless True | sizes True | cap and repeat True
+215099908 code switch True | traceless True | sizes True | cap and repeat True
+silent intron instructions before the switch: 10525
+GATE PASS
+replay 24 of 24 identical
