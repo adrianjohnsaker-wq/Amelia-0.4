@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Amelia Live</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Amelia <span>Live</span></h1>
+  <div id="status" role="status">Not signed in</div>
+</header>
+
+<section id="signin">
+  <p>Sign in with your Amelia Supabase account. This app reads her cloud record and never writes to it.</p>
+  <form id="signin-form">
+    <label>Email <input id="email" type="email" autocomplete="username" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button>Sign in</button>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <nav>
+    <button data-tab="talk" class="on">Talk</button>
+    <button data-tab="state">Her state</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <section id="talk" class="tab">
+    <div id="memory-banner"></div>
+    <div id="log" aria-live="polite"></div>
+    <form id="chat-form">
+      <textarea id="message" rows="2" maxlength="4000" placeholder="Say something to Amelia"></textarea>
+      <button id="send">Send</button>
+    </form>
+  </section>
+
+  <section id="state" class="tab" hidden>
+    <div id="metrics"></div>
+    <svg id="numogram" viewBox="0 0 360 440" role="img" aria-label="Numogram showing her current zone"></svg>
+    <h2>Latest transitions</h2>
+    <ol id="transitions"></ol>
+    <button id="refresh">Refresh now</button>
+  </section>
+
+  <section id="settings" class="tab" hidden>
+    <h2>Language relay</h2>
+    <p>Your existing Amelia relay writes her replies. Enter the same address and token as in the old app.</p>
+    <label>Relay address <input id="relay-url" type="url" placeholder="https://…/api/amelia-language"></label>
+    <label>Relay access token <input id="relay-token" type="password"></label>
+    <button id="save-relay">Save relay</button>
+
+    <h2>Memory</h2>
+    <label class="switch"><input id="memory" type="checkbox"> She remembers what I say</label>
+    <p>Off: your words inform her replies only. On: each message you send also enters her Outside stream as a numeric
+      trace (ten zone weights and a digest, not your words). Her Governor decides whether to attend to it.
+      This changes her permanently and cannot be undone by switching it off.</p>
+
+    <h2>Your data</h2>
+    <p>The conversation is stored on this tablet only.</p>
+    <button id="export">Export conversation and state</button>
+    <button id="signout">Sign out</button>
+  </section>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
