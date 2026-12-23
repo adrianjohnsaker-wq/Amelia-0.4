@@ -99,7 +99,9 @@
 
   const relay = () => {
     const r = load('al.relay', { url: '', token: '' });
-    return { url: r.url || window.AMELIA_RELAY_URL || '', token: r.token };
+    let url = r.url || window.AMELIA_RELAY_URL || '';
+    try { const u = new URL(url); if (u.pathname === '/') url = u.origin + '/api/amelia-language'; } catch (e) { /* not an address yet */ }
+    return { url, token: r.token };
   };
   function drawLog() {
     $('log').replaceChildren(...dialogue.map(m => {
@@ -143,7 +145,7 @@
       const reply = await call(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.token },
         body: JSON.stringify({ message: text, substrateReadout: AmeliaCore.readout(s), recentDialogue: before }) });
       if (!reply || typeof reply.text !== 'string' || !reply.text.trim()) throw new Error('The relay returned no text.');
-      add('amelia', reply.text.trim(), 'step ' + s.step + ' · zone ' + s.zone + (reply.model ? ' · ' + reply.model : ''));
+      add('amelia', AmeliaCore.plain(reply.text), 'step ' + s.step + ' · zone ' + s.zone + (reply.model ? ' · ' + reply.model : ''));
     } catch (e) {
       add('note', 'No reply: ' + e.message);
     } finally {

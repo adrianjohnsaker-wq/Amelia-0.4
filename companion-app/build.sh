@@ -11,11 +11,11 @@ cp -r web build/web
 if [ -n "${RELAY_URL:-}" ]; then printf "window.AMELIA_RELAY_URL = '%s';\n" "$RELAY_URL" > build/web/config.js; fi
 aapt2 compile --dir android/res -o build/res.zip
 aapt2 link -o build/unsigned.apk -I "$ANDROID_JAR" --manifest android/AndroidManifest.xml -A build/web \
-  --min-sdk-version 26 --target-sdk-version 34 --version-code 3 --version-name 1.0.2 build/res.zip
+  --min-sdk-version 26 --target-sdk-version 34 --version-code 4 --version-name 1.0.3 build/res.zip
 javac -nowarn -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d build/classes android/java/org/amelia/live/MainActivity.java
 dalvik-exchange --dex --min-sdk-version=26 --output=build/classes.dex build/classes
 (cd build && zip -q unsigned.apk classes.dex)
 zipalign -f 4 build/unsigned.apk build/aligned.apk
-apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --out build/AmeliaLive-1.0.2.apk build/aligned.apk
-apksigner verify build/AmeliaLive-1.0.2.apk
-echo "built build/AmeliaLive-1.0.2.apk"
+apksigner sign --ks "$KEYSTORE" --ks-pass env:KEYSTORE_PASS --out build/AmeliaLive-1.0.3.apk build/aligned.apk
+apksigner verify build/AmeliaLive-1.0.3.apk
+echo "built build/AmeliaLive-1.0.3.apk"

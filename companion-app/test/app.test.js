@@ -30,7 +30,7 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
     if (url.pathname === '/auth/v1/token') return send({ access_token: 'a', refresh_token: 'r', expires_in: 3600 });
     if (url.pathname === '/rest/v1/amelia_research_records') { if (url.searchParams.get('select') !== 'updated_at') fullReads++; return send([row]); }
     if (url.pathname === '/functions/v1/amelia-remember') return send({ zone: 4 });
-    if (url.pathname === '/api/amelia-language') { relayBody = req.postDataJSON(); return send({ text: '<b>not markup</b> I am at zone 9.', model: 'stub' }); }
+    if (url.pathname === '/api/amelia-language') { relayBody = req.postDataJSON(); return send({ text: '## Zone\n**Now** <b>not markup</b> I am at zone 9.', model: 'stub' }); }
     return route.fulfill({ status: 404, body: '' });
   });
 
@@ -45,7 +45,8 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
   await say('Where are you now?', 1);
   assert.strictEqual(fullReads, 1, 'unchanged record is not fetched again');
   assert(!seen.some(s => s.includes('amelia-remember')), 'memory off sends nothing to her stream');
-  assert(relayBody.substrateReadout.includes('Step 61345'));
+  assert(relayBody.substrateReadout.includes('Step 61345') && relayBody.substrateReadout.includes('5::4 Katak'));
+  assert(!(await page.textContent('.msg.amelia p')).includes('**'));
   assert.strictEqual(await page.locator('.msg.amelia b').count(), 0, 'reply is shown as text');
   if (shots) await page.screenshot({ path: path.join(shots, 'talk.png') });
   await page.click('[data-tab=state]');

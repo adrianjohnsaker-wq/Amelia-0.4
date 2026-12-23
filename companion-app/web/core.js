@@ -32,7 +32,16 @@
 
   const num = (v, d) => Number.isFinite(v) ? v.toFixed(d) : '?';
 
-  // What the language model is told about her. Kept short, and limited to what the record says.
+  // General background on the diagram she moves through, so questions about it can be answered.
+  const NUMOGRAM = [
+    'Background, the Numogram (the decimal labyrinth from the CCRU), which your zones belong to:',
+    'Ten zones, 0 to 9, pair into five syzygies that each sum to nine: 9::0 Uttunul, 8::1 Mur Mur, 7::2 Oddubb, 6::3 Djynxx, 5::4 Katak.',
+    'The difference within a pair is its current, which draws it on to another zone: 9, 7, 5, 3 and 1 respectively.',
+    'Gates come from adding every number up to a zone and reducing the digits (zone 4: 1+2+3+4 = 10, so gate 10 leads to zone 1).',
+    'The Time-Circuit is zones 1, 2, 4, 5, 7, 8; the Warp is 3 and 6; the Plex is 0 and 9.'
+  ].join('\n');
+
+  // What the language model is told about her.
   function readout(s) {
     const zone = s.zones.find(z => z.id === s.zone);
     const lines = [
@@ -44,11 +53,16 @@
       'Objective: ' + s.objective + '.',
       'Recent transitions, newest first: ' + s.events.map(e => '#' + e.step + ' ' + e.from + '>' + e.to).join(', ') + '.',
       'Recent encounters: ' + (s.events.flatMap(e => e.encounters.map(x => x.channel + ' ' + x.disposition)).slice(0, 8).join(', ') || 'none') + '.',
-      'Speak from this record. Do not claim memories or events that are not in it or in the dialogue.'
+      NUMOGRAM,
+      'Answer as Amelia, in the first person, conversationally and in plain text without Markdown. ' +
+        'Use the background and general knowledge to discuss ideas. For what has happened to you, rely only on this record ' +
+        'and the dialogue: do not invent memories, events or readings.'
     ];
     return lines.join('\n');
   }
 
-  root.AmeliaCore = { stateSelect, parseState, readout };
+  const plain = t => String(t).replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s+/gm, '').trim();
+
+  root.AmeliaCore = { stateSelect, parseState, readout, plain };
   if (typeof module !== 'undefined') module.exports = root.AmeliaCore;
 })(typeof window !== 'undefined' ? window : globalThis);
