@@ -97,7 +97,10 @@
     $('numogram').replaceChildren(...nodes);
   }
 
-  const relay = () => load('al.relay', { url: '', token: '' });
+  const relay = () => {
+    const r = load('al.relay', { url: '', token: '' });
+    return { url: r.url || window.AMELIA_RELAY_URL || '', token: r.token };
+  };
   function drawLog() {
     $('log').replaceChildren(...dialogue.map(m => {
       const d = el('div', undefined, 'msg ' + m.role);
@@ -129,6 +132,7 @@
     busy = true; $('send').disabled = true;
     const before = dialogue.filter(m => m.role === 'user' || m.role === 'amelia').slice(-8).map(m => ({ role: m.role, text: m.text }));
     $('message').value = '';
+    save('al.draft', '');
     add('user', text);
     try {
       if (load('al.memory', false) === true) {
@@ -167,6 +171,7 @@
     $('signin').hidden = signedIn; $('app').hidden = !signedIn;
     clearInterval(timer);
     if (!signedIn) { $('status').textContent = 'Not signed in'; return; }
+    $('status').textContent = 'Reading her record…';
     drawLog(); banner(); refresh();
     timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
   }
@@ -176,13 +181,20 @@
     try { keep(await auth('password', { email: $('email').value.trim(), password: $('password').value })); $('password').value = ''; show(true); }
     catch (err) { $('status').textContent = 'Sign-in failed: ' + err.message; }
   });
-  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-    document.querySelectorAll('.tab').forEach(t => { t.hidden = t.id !== b.dataset.tab; });
-  }));
+  function openTab(name) {
+    document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
+    document.querySelectorAll('.tab').forEach(t => { t.hidden = t.id !== name; });
+    save('al.tab', name);
+  }
+  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
   $('chat-form').addEventListener('submit', send);
   $('refresh').addEventListener('click', refresh);
   $('export').addEventListener('click', exportData);
+  // Android may restart the app while you are off copying something, so keep what is typed as it is typed.
+  const keepRelay = () => save('al.relay', { url: $('relay-url').value.trim(), token: $('relay-token').value.trim() });
+  $('relay-url').addEventListener('input', keepRelay);
+  $('relay-token').addEventListener('input', keepRelay);
+  $('message').addEventListener('input', () => save('al.draft', $('message').value));
   $('save-relay').addEventListener('click', () => {
     const url = $('relay-url').value.trim();
     if (url && !url.startsWith('https://')) { $('status').textContent = 'The relay address must start with https://'; return; }
@@ -197,5 +209,7 @@
   $('signout').addEventListener('click', () => { session = null; state = null; localStorage.removeItem('al.session'); save('al.memory', false); show(false); });
 
   $('relay-url').value = relay().url; $('relay-token').value = relay().token;
+  $('message').value = load('al.draft', '');
+  openTab(['talk', 'state', 'settings'].includes(load('al.tab', 'talk')) ? load('al.tab', 'talk') : 'talk');
   show(!!session);
 })();

@@ -59,6 +59,10 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
   assert(JSON.parse(fs.readFileSync(await download.path())).dialogue.length >= 4);
   assert(seen.filter(s => s.includes('amelia_research_records')).every(s => s.startsWith('GET ')), 'her record is only read');
   await page.reload(); await page.waitForSelector('.msg.amelia', { state: 'attached' });
+  // What is typed, and the tab, survive the app being restarted.
+  await page.click('[data-tab=settings]'); await page.fill('#relay-token', 'typed-not-saved'); await page.reload();
+  assert(await page.isVisible('#relay-token'), 'reopens on the same tab');
+  assert.strictEqual(await page.inputValue('#relay-token'), 'typed-not-saved');
   assert.deepStrictEqual(errors, []);
   await browser.close();
   console.log('all app checks passed');
