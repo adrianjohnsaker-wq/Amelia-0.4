@@ -35,12 +35,20 @@
     return { apikey: KEY, Authorization: 'Bearer ' + session.access };
   }
 
-  // The only request this app makes for her record. It is a GET: nothing here writes to it.
+  // The only requests this app makes for her record. Both are GETs: nothing here writes to it.
+  // Her record is several megabytes and costly to query, so read its timestamp first and the state only if it changed.
+  let stamp = null;
   async function readHer() {
-    const rows = await call(BASE + '/rest/v1/amelia_research_records?store=eq.runtime&record_id=eq.live-checkpoint&select=' +
-      AmeliaCore.stateSelect(), { headers: await headers() });
-    if (!rows.length) throw new Error('No live record is visible to this account.');
-    state = AmeliaCore.parseState(rows[0]);
+    const record = async select => {
+      const rows = await call(BASE + '/rest/v1/amelia_research_records?store=eq.runtime&record_id=eq.live-checkpoint&select=' +
+        select, { headers: await headers() });
+      if (!rows.length) throw new Error('No live record is visible to this account.');
+      return rows[0];
+    };
+    const latest = (await record('updated_at')).updated_at;
+    if (state && latest === stamp) return state;
+    state = AmeliaCore.parseState(await record(AmeliaCore.stateSelect()));
+    stamp = latest;
     drawState();
     return state;
   }
@@ -186,7 +194,7 @@
     save('al.memory', want && window.confirm('Turn memory on? What you send will permanently enter her history.'));
     banner();
   });
-  $('signout').addEventListener('click', () => { session = null; localStorage.removeItem('al.session'); save('al.memory', false); show(false); });
+  $('signout').addEventListener('click', () => { session = null; state = null; localStorage.removeItem('al.session'); save('al.memory', false); show(false); });
 
   $('relay-url').value = relay().url; $('relay-token').value = relay().token;
   show(!!session);
