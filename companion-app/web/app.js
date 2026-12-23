@@ -97,12 +97,6 @@
     $('numogram').replaceChildren(...nodes);
   }
 
-  const relay = () => {
-    const r = load('al.relay', { url: '', token: '' });
-    let url = r.url || window.AMELIA_RELAY_URL || '';
-    try { const u = new URL(url); if (u.pathname === '/') url = u.origin + '/api/amelia-language'; } catch (e) { /* not an address yet */ }
-    return { url, token: r.token };
-  };
   function drawLog() {
     $('log').replaceChildren(...dialogue.map(m => {
       const d = el('div', undefined, 'msg ' + m.role);
@@ -129,8 +123,6 @@
     event.preventDefault();
     const text = $('message').value.trim();
     if (!text || busy) return;
-    const cfg = relay();
-    if (!cfg.url || !cfg.token) { $('status').textContent = 'Enter your relay address and token in Settings first.'; return; }
     busy = true; $('send').disabled = true;
     const before = dialogue.filter(m => m.role === 'user' || m.role === 'amelia').slice(-8).map(m => ({ role: m.role, text: m.text }));
     $('message').value = '';
@@ -142,9 +134,9 @@
         catch (e) { add('note', 'Memory: not sent (' + e.message + ')'); }
       }
       const s = await readHer();
-      const reply = await call(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.token },
+      const reply = await call(BASE + '/functions/v1/amelia-voice', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, await headers()),
         body: JSON.stringify({ message: text, substrateReadout: AmeliaCore.readout(s), recentDialogue: before }) });
-      if (!reply || typeof reply.text !== 'string' || !reply.text.trim()) throw new Error('The relay returned no text.');
+      if (!reply || typeof reply.text !== 'string' || !reply.text.trim()) throw new Error('No words came back.');
       add('amelia', AmeliaCore.plain(reply.text), 'step ' + s.step + ' · zone ' + s.zone + (reply.model ? ' · ' + reply.model : ''));
     } catch (e) {
       add('note', 'No reply: ' + e.message);
@@ -192,17 +184,8 @@
   $('chat-form').addEventListener('submit', send);
   $('refresh').addEventListener('click', refresh);
   $('export').addEventListener('click', exportData);
-  // Android may restart the app while you are off copying something, so keep what is typed as it is typed.
-  const keepRelay = () => save('al.relay', { url: $('relay-url').value.trim(), token: $('relay-token').value.trim() });
-  $('relay-url').addEventListener('input', keepRelay);
-  $('relay-token').addEventListener('input', keepRelay);
+  // Android may restart the app while you are elsewhere, so keep what is typed as it is typed.
   $('message').addEventListener('input', () => save('al.draft', $('message').value));
-  $('save-relay').addEventListener('click', () => {
-    const url = $('relay-url').value.trim();
-    if (url && !url.startsWith('https://')) { $('status').textContent = 'The relay address must start with https://'; return; }
-    save('al.relay', { url, token: $('relay-token').value.trim() });
-    $('status').textContent = 'Relay saved on this tablet.';
-  });
   $('memory').addEventListener('change', () => {
     const want = $('memory').checked;
     save('al.memory', want && window.confirm('Turn memory on? What you send will permanently enter her history.'));
@@ -210,7 +193,7 @@
   });
   $('signout').addEventListener('click', () => { session = null; state = null; localStorage.removeItem('al.session'); save('al.memory', false); show(false); });
 
-  $('relay-url').value = relay().url; $('relay-token').value = relay().token;
+  localStorage.removeItem('al.relay'); // the old relay address and token are no longer used
   $('message').value = load('al.draft', '');
   openTab(['talk', 'state', 'settings'].includes(load('al.tab', 'talk')) ? load('al.tab', 'talk') : 'talk');
   show(!!session);

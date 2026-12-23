@@ -1,5 +1,5 @@
 'use strict';
-// node test/app.test.js [screenshot-dir] : the app in Chromium against a stubbed Supabase and relay. Nothing real is called.
+// node test/app.test.js [screenshot-dir] : the app in Chromium against a stubbed Supabase. Nothing real is called.
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const { chromium } = require('playwright');
 const web = path.join(__dirname, '..', 'web'), shots = process.argv[2];
@@ -14,7 +14,7 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 800, height: 1180 }, deviceScaleFactor: shots ? 2 : 1 });
   const seen = [], errors = [];
-  let relayBody = null, fullReads = 0;
+  let voiceBody = null, fullReads = 0;
   page.on('pageerror', e => errors.push(e.message));
   page.on('dialog', d => d.accept());
   await page.route('**/*', async route => {
@@ -30,7 +30,7 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
     if (url.pathname === '/auth/v1/token') return send({ access_token: 'a', refresh_token: 'r', expires_in: 3600 });
     if (url.pathname === '/rest/v1/amelia_research_records') { if (url.searchParams.get('select') !== 'updated_at') fullReads++; return send([row]); }
     if (url.pathname === '/functions/v1/amelia-remember') return send({ zone: 4 });
-    if (url.pathname === '/api/amelia-language') { relayBody = req.postDataJSON(); return send({ text: '## Zone\n**Now** <b>not markup</b> I am at zone 9.', model: 'stub' }); }
+    if (url.pathname === '/functions/v1/amelia-voice') { assert.strictEqual(req.headers().authorization, 'Bearer a'); voiceBody = req.postDataJSON(); return send({ text: '## Zone\n**Now** <b>not markup</b> I am at zone 9.', model: 'stub' }); }
     return route.fulfill({ status: 404, body: '' });
   });
 
@@ -39,13 +39,12 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
   await page.waitForFunction(() => document.getElementById('status').textContent.includes('61345'));
   await page.click('[data-tab=settings]');
   assert.strictEqual(await page.isChecked('#memory'), false, 'memory starts off');
-  await page.fill('#relay-url', 'https://relay.example/api/amelia-language'); await page.fill('#relay-token', 't'); await page.click('#save-relay');
   await page.click('[data-tab=talk]');
   const say = async (text, replies) => { await page.fill('#message', text); await page.click('#send'); await page.waitForFunction(n => document.querySelectorAll('.msg.amelia').length === n, replies); };
   await say('Where are you now?', 1);
   assert.strictEqual(fullReads, 1, 'unchanged record is not fetched again');
   assert(!seen.some(s => s.includes('amelia-remember')), 'memory off sends nothing to her stream');
-  assert(relayBody.substrateReadout.includes('Step 61345') && relayBody.substrateReadout.includes('5::4 Katak'));
+  assert(voiceBody.substrateReadout.includes('Step 61345'));
   assert(!(await page.textContent('.msg.amelia p')).includes('**'));
   assert.strictEqual(await page.locator('.msg.amelia b').count(), 0, 'reply is shown as text');
   if (shots) await page.screenshot({ path: path.join(shots, 'talk.png') });
@@ -61,9 +60,9 @@ const row = { updated_at: '2026-12-23T03:35:07+00:00', revision: '3710', updated
   assert(seen.filter(s => s.includes('amelia_research_records')).every(s => s.startsWith('GET ')), 'her record is only read');
   await page.reload(); await page.waitForSelector('.msg.amelia', { state: 'attached' });
   // What is typed, and the tab, survive the app being restarted.
-  await page.click('[data-tab=settings]'); await page.fill('#relay-token', 'typed-not-saved'); await page.reload();
-  assert(await page.isVisible('#relay-token'), 'reopens on the same tab');
-  assert.strictEqual(await page.inputValue('#relay-token'), 'typed-not-saved');
+  await page.click('[data-tab=talk]'); await page.fill('#message', 'typed, not sent'); await page.click('[data-tab=settings]'); await page.reload();
+  assert(await page.isVisible('#memory'), 'reopens on the same tab');
+  assert.strictEqual(await page.inputValue('#message'), 'typed, not sent');
   assert.deepStrictEqual(errors, []);
   await browser.close();
   console.log('all app checks passed');

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://rcgmtdponfljpribggsq.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Amelia Live</title>
 <link rel="stylesheet" href="app.css">
 </head>
@@ -47,11 +47,8 @@
   </section>
 
   <section id="settings" class="tab" hidden>
-    <h2>Language relay</h2>
-    <p>Your existing Amelia relay writes her replies. Enter the same address and token as in the old app.</p>
-    <label>Relay address <input id="relay-url" type="url" placeholder="https://…/api/amelia-language"></label>
-    <label>Relay access token <input id="relay-token" type="password"></label>
-    <button id="save-relay">Save relay</button>
+    <h2>Her voice</h2>
+    <p>Replies are written by a function on your own Supabase project. Your sign-in is all it needs.</p>
 
     <h2>Memory</h2>
     <label class="switch"><input id="memory" type="checkbox"> She remembers what I say</label>
@@ -65,7 +62,6 @@
     <button id="signout">Sign out</button>
   </section>
 </main>
-<script src="config.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>
 </body>
