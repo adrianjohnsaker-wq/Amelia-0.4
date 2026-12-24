@@ -1,0 +1,10 @@
+topology hybrid n 40
+living natural 52.05 | cut 38.35 | inert 49.55 | cut-nat -13.70 [-26.98, -0.05] | inert-nat -2.50 [-15.68, 10.75]
+lineages natural 12.40 | cut 9.85 | inert 12.90 | cut-nat -2.55 [-5.00, 0.07] | inert-nat 0.50 [-2.08, 3.08]
+entropy natural 2.06 | cut 1.53 | inert 2.11 | cut-nat -0.53 [-0.84, -0.24] | inert-nat 0.05 [-0.14, 0.24]
+genomes natural 52.05 | cut 38.05 | inert 49.42 | cut-nat -14.00 [-27.23, -0.35] | inert-nat -2.62 [-16.10, 10.90]
+births natural 158.78 | cut 152.75 | inert 163.03 | cut-nat -6.03 [-18.83, 6.23] | inert-nat 4.25 [-7.45, 15.45]
+meltdowns natural 62.75 | cut 73.30 | inert 73.33 | cut-nat 10.55 [1.70, 19.32] | inert-nat 10.57 [2.97, 19.10]
+failed_prophecy natural 25.73 | cut 23.70 | inert 22.98 | cut-nat -2.02 [-5.80, 1.80] | inert-nat -2.75 [-6.22, 0.72]
+reinjected natural 432.85 | cut 0.00 | inert 449.98 | cut-nat -432.85 [-470.98, -395.27] | inert-nat 17.12 [-38.52, 73.63]
+extinct {'natural': 0, 'cut': 6, 'inert': 0}
