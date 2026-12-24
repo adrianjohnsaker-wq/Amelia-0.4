@@ -1,5 +1,5 @@
 #!/bin/sh
-# BASE-1 confirmatory cohort.  Run only after the seal commit.  1,000 seeds in each topology, three arms each.
+# BASE-1 confirmatory cohort.  Run only after the seal commit.  1,000 seeds in each topology, five arms each.
 set -e
 cd "$(dirname "$0")"
 mkdir -p results

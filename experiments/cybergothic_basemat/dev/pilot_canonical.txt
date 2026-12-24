@@ -1,10 +1,11 @@
 topology canonical n 40
-living natural 29.70 | cut 24.12 | inert 36.80 | cut-nat -5.58 [-15.48, 4.33] | inert-nat 7.10 [-2.25, 16.88]
-lineages natural 10.75 | cut 7.22 | inert 10.75 | cut-nat -3.52 [-5.73, -1.15] | inert-nat 0.00 [-2.08, 1.95]
-entropy natural 2.01 | cut 1.34 | inert 1.95 | cut-nat -0.67 [-0.97, -0.37] | inert-nat -0.05 [-0.25, 0.13]
-genomes natural 29.70 | cut 24.05 | inert 36.80 | cut-nat -5.65 [-15.78, 4.63] | inert-nat 7.10 [-2.10, 17.05]
-births natural 143.38 | cut 133.97 | inert 144.65 | cut-nat -9.40 [-18.65, 0.68] | inert-nat 1.27 [-6.43, 9.70]
-meltdowns natural 79.40 | cut 78.67 | inert 75.53 | cut-nat -0.72 [-8.48, 7.38] | inert-nat -3.88 [-12.30, 4.35]
-failed_prophecy natural 21.00 | cut 19.10 | inert 20.20 | cut-nat -1.90 [-5.90, 2.23] | inert-nat -0.80 [-4.85, 3.20]
-reinjected natural 413.05 | cut 0.00 | inert 390.50 | cut-nat -413.05 [-457.40, -367.27] | inert-nat -22.55 [-76.73, 34.00]
-extinct {'natural': 0, 'cut': 9, 'inert': 0}
+living natural 29.70 | cut 24.12 | inert 36.80 | nosalvage 26.62 | cutboth 22.52 | cut-nat -5.58 [-15.48, 4.33] | inert-nat 7.10 [-2.25, 16.88] | nosalvage-nat -3.08 [-7.33, 1.25] | cutboth-cut -1.60 [-5.13, 1.57]
+lineages natural 10.75 | cut 7.22 | inert 10.75 | nosalvage 8.95 | cutboth 6.58 | cut-nat -3.52 [-5.73, -1.25] | inert-nat 0.00 [-2.02, 1.95] | nosalvage-nat -1.80 [-2.90, -0.88] | cutboth-cut -0.65 [-1.43, -0.05]
+entropy natural 2.01 | cut 1.34 | inert 1.95 | nosalvage 1.67 | cutboth 1.22 | cut-nat -0.67 [-0.96, -0.37] | inert-nat -0.05 [-0.26, 0.13] | nosalvage-nat -0.34 [-0.51, -0.17] | cutboth-cut -0.12 [-0.29, 0.01]
+genomes natural 29.70 | cut 24.05 | inert 36.80 | nosalvage 26.60 | cutboth 22.48 | cut-nat -5.65 [-15.55, 4.55] | inert-nat 7.10 [-2.23, 16.58] | nosalvage-nat -3.10 [-7.40, 1.18] | cutboth-cut -1.57 [-4.98, 1.35]
+births natural 143.38 | cut 133.97 | inert 144.65 | nosalvage 139.65 | cutboth 132.50 | cut-nat -9.40 [-18.75, 0.30] | inert-nat 1.27 [-6.70, 9.60] | nosalvage-nat -3.73 [-7.35, 0.10] | cutboth-cut -1.48 [-6.35, 3.15]
+meltdowns natural 79.40 | cut 78.67 | inert 75.53 | nosalvage 79.75 | cutboth 78.58 | cut-nat -0.72 [-8.28, 7.33] | inert-nat -3.88 [-12.35, 4.33] | nosalvage-nat 0.35 [-2.78, 4.08] | cutboth-cut -0.10 [-2.12, 1.55]
+failed_prophecy natural 21.00 | cut 19.10 | inert 20.20 | nosalvage 19.85 | cutboth 18.98 | cut-nat -1.90 [-6.05, 2.17] | inert-nat -0.80 [-4.70, 3.17] | nosalvage-nat -1.15 [-2.98, 0.30] | cutboth-cut -0.12 [-1.10, 1.00]
+reinjected natural 413.05 | cut 0.00 | inert 390.50 | nosalvage 409.38 | cutboth 0.00 | cut-nat -413.05 [-458.17, -369.62] | inert-nat -22.55 [-78.85, 34.00] | nosalvage-nat -3.67 [-23.35, 16.68] | cutboth-cut 0.00 [0.00, 0.00]
+salvaged natural 79.40 | cut 78.67 | inert 75.53 | nosalvage 0.00 | cutboth 0.00 | cut-nat -0.72 [-8.30, 6.88] | inert-nat -3.88 [-12.38, 4.30] | nosalvage-nat -79.40 [-85.98, -72.90] | cutboth-cut -78.67 [-84.92, -72.62]
+extinct {'natural': 0, 'cut': 9, 'inert': 0, 'nosalvage': 2, 'cutboth': 10}
