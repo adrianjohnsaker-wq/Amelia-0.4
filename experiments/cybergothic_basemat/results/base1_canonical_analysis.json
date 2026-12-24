@@ -1,0 +1,554 @@
+{
+ "arm_means": {
+  "cut": {
+   "120": {
+    "births": 111.429,
+    "corpses": 282.258,
+    "entropy": 2.4309561963885917,
+    "failed_prophecy": 11.58,
+    "genomes": 44.297,
+    "lineages": 16.578,
+    "living": 44.395,
+    "meltdowns": 52.114,
+    "reinjected": 0.0,
+    "salvaged": 52.114
+   },
+   "180": {
+    "births": 129.346,
+    "corpses": 373.43,
+    "entropy": 2.0527067393367213,
+    "failed_prophecy": 16.13,
+    "genomes": 41.23,
+    "lineages": 13.019,
+    "living": 41.326,
+    "meltdowns": 65.049,
+    "reinjected": 0.0,
+    "salvaged": 65.049
+   },
+   "240": {
+    "births": 143.699,
+    "corpses": 426.276,
+    "entropy": 1.6334875893845464,
+    "failed_prophecy": 20.255,
+    "genomes": 33.067,
+    "lineages": 9.392,
+    "living": 33.158,
+    "meltdowns": 75.756,
+    "reinjected": 0.0,
+    "salvaged": 75.756
+   },
+   "60": {
+    "births": 89.225,
+    "corpses": 157.633,
+    "entropy": 2.883379385886984,
+    "failed_prophecy": 6.191,
+    "genomes": 47.207,
+    "lineages": 21.841,
+    "living": 47.37,
+    "meltdowns": 34.429,
+    "reinjected": 0.0,
+    "salvaged": 34.429
+   },
+   "extinct_by_240": 121
+  },
+  "cutboth": {
+   "120": {
+    "births": 111.424,
+    "corpses": 282.869,
+    "entropy": 2.437718424549895,
+    "failed_prophecy": 11.547,
+    "genomes": 44.003,
+    "lineages": 16.546,
+    "living": 44.113,
+    "meltdowns": 52.362,
+    "reinjected": 0.0,
+    "salvaged": 0.0
+   },
+   "180": {
+    "births": 129.114,
+    "corpses": 373.923,
+    "entropy": 2.0402448872291905,
+    "failed_prophecy": 16.093,
+    "genomes": 40.694,
+    "lineages": 12.895,
+    "living": 40.781,
+    "meltdowns": 65.389,
+    "reinjected": 0.0,
+    "salvaged": 0.0
+   },
+   "240": {
+    "births": 143.489,
+    "corpses": 426.087,
+    "entropy": 1.6116864441323364,
+    "failed_prophecy": 20.254,
+    "genomes": 32.384,
+    "lineages": 9.199,
+    "living": 32.479,
+    "meltdowns": 76.343,
+    "reinjected": 0.0,
+    "salvaged": 0.0
+   },
+   "60": {
+    "births": 89.144,
+    "corpses": 157.721,
+    "entropy": 2.8831559613427915,
+    "failed_prophecy": 6.186,
+    "genomes": 46.983,
+    "lineages": 21.832,
+    "living": 47.143,
+    "meltdowns": 34.562,
+    "reinjected": 0.0,
+    "salvaged": 0.0
+   },
+   "extinct_by_240": 125
+  },
+  "inert": {
+   "120": {
+    "births": 110.794,
+    "corpses": 6.407,
+    "entropy": 2.5620127890110163,
+    "failed_prophecy": 10.985,
+    "genomes": 45.484,
+    "lineages": 17.317,
+    "living": 45.547,
+    "meltdowns": 51.331,
+    "reinjected": 231.51,
+    "salvaged": 51.331
+   },
+   "180": {
+    "births": 129.777,
+    "corpses": 5.966,
+    "entropy": 2.3061892848596095,
+    "failed_prophecy": 15.832,
+    "genomes": 43.2,
+    "lineages": 14.254,
+    "living": 43.252,
+    "meltdowns": 64.205,
+    "reinjected": 328.025,
+    "salvaged": 64.205
+   },
+   "240": {
+    "births": 147.081,
+    "corpses": 5.33,
+    "entropy": 2.0296513996952688,
+    "failed_prophecy": 20.362,
+    "genomes": 36.989,
+    "lineages": 11.081,
+    "living": 37.045,
+    "meltdowns": 75.133,
+    "reinjected": 417.399,
+    "salvaged": 75.133
+   },
+   "60": {
+    "births": 88.345,
+    "corpses": 7.873,
+    "entropy": 2.9048450762958047,
+    "failed_prophecy": 5.72,
+    "genomes": 47.4,
+    "lineages": 22.143,
+    "living": 47.483,
+    "meltdowns": 34.011,
+    "reinjected": 122.853,
+    "salvaged": 34.011
+   },
+   "extinct_by_240": 0
+  },
+  "natural": {
+   "120": {
+    "births": 110.788,
+    "corpses": 6.429,
+    "entropy": 2.568066595209384,
+    "failed_prophecy": 10.752,
+    "genomes": 45.386,
+    "lineages": 17.39,
+    "living": 45.457,
+    "meltdowns": 51.638,
+    "reinjected": 232.12,
+    "salvaged": 51.638
+   },
+   "180": {
+    "births": 130.026,
+    "corpses": 5.865,
+    "entropy": 2.3003739922746362,
+    "failed_prophecy": 15.338,
+    "genomes": 42.7,
+    "lineages": 14.196,
+    "living": 42.76,
+    "meltdowns": 65.453,
+    "reinjected": 329.841,
+    "salvaged": 65.453
+   },
+   "240": {
+    "births": 147.412,
+    "corpses": 5.24,
+    "entropy": 2.0273572901537964,
+    "failed_prophecy": 19.698,
+    "genomes": 36.354,
+    "lineages": 11.021,
+    "living": 36.413,
+    "meltdowns": 76.781,
+    "reinjected": 419.14,
+    "salvaged": 76.781
+   },
+   "60": {
+    "births": 88.331,
+    "corpses": 7.871,
+    "entropy": 2.9148539102676185,
+    "failed_prophecy": 5.734,
+    "genomes": 47.516,
+    "lineages": 22.331,
+    "living": 47.569,
+    "meltdowns": 33.98,
+    "reinjected": 121.859,
+    "salvaged": 33.98
+   },
+   "extinct_by_240": 0
+  },
+  "nosalvage": {
+   "120": {
+    "births": 110.053,
+    "corpses": 6.472,
+    "entropy": 2.5305200984708662,
+    "failed_prophecy": 10.782,
+    "genomes": 44.211,
+    "lineages": 17.081,
+    "living": 44.276,
+    "meltdowns": 51.96,
+    "reinjected": 232.329,
+    "salvaged": 0.0
+   },
+   "180": {
+    "births": 128.514,
+    "corpses": 5.81,
+    "entropy": 2.234550736482195,
+    "failed_prophecy": 15.328,
+    "genomes": 41.359,
+    "lineages": 13.731,
+    "living": 41.416,
+    "meltdowns": 65.221,
+    "reinjected": 327.563,
+    "salvaged": 0.0
+   },
+   "240": {
+    "births": 144.996,
+    "corpses": 5.106,
+    "entropy": 1.9065909300097905,
+    "failed_prophecy": 19.563,
+    "genomes": 34.943,
+    "lineages": 10.409,
+    "living": 35.007,
+    "meltdowns": 75.897,
+    "reinjected": 413.98,
+    "salvaged": 0.0
+   },
+   "60": {
+    "births": 88.139,
+    "corpses": 8.009,
+    "entropy": 2.9070147242142395,
+    "failed_prophecy": 5.718,
+    "genomes": 47.157,
+    "lineages": 22.215,
+    "living": 47.219,
+    "meltdowns": 34.109,
+    "reinjected": 121.989,
+    "salvaged": 0.0
+   },
+   "extinct_by_240": 0
+  }
+ },
+ "contrasts": {
+  "F1_cut_living": {
+   "ci": [
+    -5.72005,
+    -0.7839750000000022
+   ],
+   "estimate": -3.255,
+   "p": 0.010599470026498675
+  },
+  "F2_cut_entropy": {
+   "ci": [
+    -0.4563869658797411,
+    -0.33208642400781657
+   ],
+   "estimate": -0.39386970076925026,
+   "p": 9.99950002499875e-05
+  },
+  "F3_cut_extinct": {
+   "ci": [
+    0.101,
+    0.141
+   ],
+   "estimate": 0.121,
+   "p": 9.99950002499875e-05
+  },
+  "F4_inert_living": {
+   "ci": [
+    -1.846075,
+    3.112
+   ],
+   "estimate": 0.632,
+   "inside_pm5": true,
+   "p": 0.6305684715764212
+  },
+  "F5_inert_entropy": {
+   "ci": [
+    -0.03861620500287693,
+    0.04301742806758979
+   ],
+   "estimate": 0.0022941095414721227,
+   "inside_pm015": true,
+   "p": 0.9247537623118844
+  },
+  "F6_nosalvage_living": {
+   "ci": [
+    -2.3120249999999998,
+    -0.505
+   ],
+   "estimate": -1.406,
+   "p": 0.0020998950052497373
+  },
+  "F7_nosalvage_entropy": {
+   "ci": [
+    -0.14448329186283795,
+    -0.09790219769067986
+   ],
+   "estimate": -0.1207663601440061,
+   "p": 9.99950002499875e-05
+  },
+  "F8_cutboth_vs_cut_living": {
+   "ci": [
+    -1.559,
+    0.192
+   ],
+   "estimate": -0.679,
+   "p": 0.12499375031248437
+  },
+  "cut_births": {
+   "ci": [
+    -6.076099999999999,
+    -1.3359500000000044
+   ],
+   "estimate": -3.713,
+   "p": 0.0023998800059997
+  },
+  "cut_entropy_120": {
+   "ci": [
+    -0.1821673051890801,
+    -0.09298648764751975
+   ],
+   "estimate": -0.1371103988207924,
+   "p": 9.99950002499875e-05
+  },
+  "cut_failed_prophecy": {
+   "ci": [
+    -0.164,
+    1.279
+   ],
+   "estimate": 0.557,
+   "p": 0.1328933553322334
+  },
+  "cut_genomes": {
+   "ci": [
+    -5.740025,
+    -0.82
+   ],
+   "estimate": -3.287,
+   "p": 0.009399530023498826
+  },
+  "cut_lineages": {
+   "ci": [
+    -2.159,
+    -1.107
+   ],
+   "estimate": -1.629,
+   "p": 9.99950002499875e-05
+  },
+  "cut_living_120": {
+   "ci": [
+    -3.031,
+    0.9020249999999979
+   ],
+   "estimate": -1.062,
+   "p": 0.2911854407279636
+  },
+  "cut_meltdowns": {
+   "ci": [
+    -2.718,
+    0.6750249999999979
+   ],
+   "estimate": -1.025,
+   "p": 0.24118794060296986
+  },
+  "cut_reinjected": {
+   "ci": [
+    -427.582075,
+    -410.62495
+   ],
+   "estimate": -419.14,
+   "p": 9.99950002499875e-05
+  },
+  "cut_salvaged": {
+   "ci": [
+    -2.718,
+    0.6750249999999979
+   ],
+   "estimate": -1.025,
+   "p": 0.24118794060296986
+  },
+  "inert_births": {
+   "ci": [
+    -2.4370249999999998,
+    1.7740249999999977
+   ],
+   "estimate": -0.331,
+   "p": 0.7484625768711565
+  },
+  "inert_failed_prophecy": {
+   "ci": [
+    -0.026,
+    1.349
+   ],
+   "estimate": 0.664,
+   "p": 0.05859707014649267
+  },
+  "inert_genomes": {
+   "ci": [
+    -1.837025,
+    3.113
+   ],
+   "estimate": 0.635,
+   "p": 0.6272686365681716
+  },
+  "inert_lineages": {
+   "ci": [
+    -0.431,
+    0.55
+   ],
+   "estimate": 0.06,
+   "p": 0.8189590520473976
+  },
+  "inert_meltdowns": {
+   "ci": [
+    -3.37305,
+    0.09
+   ],
+   "estimate": -1.648,
+   "p": 0.0631968401579921
+  },
+  "inert_reinjected": {
+   "ci": [
+    -12.82705,
+    9.441024999999998
+   ],
+   "estimate": -1.741,
+   "p": 0.7702614869256538
+  },
+  "inert_salvaged": {
+   "ci": [
+    -3.37305,
+    0.09
+   ],
+   "estimate": -1.648,
+   "p": 0.0631968401579921
+  },
+  "nosalvage_births": {
+   "ci": [
+    -3.243,
+    -1.6009750000000023
+   ],
+   "estimate": -2.416,
+   "p": 9.99950002499875e-05
+  },
+  "nosalvage_failed_prophecy": {
+   "ci": [
+    -0.409,
+    0.142
+   ],
+   "estimate": -0.135,
+   "p": 0.34138293085345733
+  },
+  "nosalvage_genomes": {
+   "ci": [
+    -2.315,
+    -0.512
+   ],
+   "estimate": -1.411,
+   "p": 0.0018999050047497626
+  },
+  "nosalvage_lineages": {
+   "ci": [
+    -0.803,
+    -0.423
+   ],
+   "estimate": -0.612,
+   "p": 9.99950002499875e-05
+  },
+  "nosalvage_meltdowns": {
+   "ci": [
+    -1.572,
+    -0.2119750000000022
+   ],
+   "estimate": -0.884,
+   "p": 0.010499475026248688
+  },
+  "nosalvage_reinjected": {
+   "ci": [
+    -8.898075,
+    -1.4008250000000153
+   ],
+   "estimate": -5.16,
+   "p": 0.006999650017499125
+  },
+  "nosalvage_salvaged": {
+   "ci": [
+    -78.143025,
+    -75.442
+   ],
+   "estimate": -76.781,
+   "p": 9.99950002499875e-05
+  }
+ },
+ "holm": {
+  "F1": {
+   "p": 0.010599470026498675,
+   "supported": true,
+   "threshold": 0.0125
+  },
+  "F2": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.00625
+  },
+  "F3": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0071428571428571435
+  },
+  "F4": {
+   "p": 0.6305684715764212,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "F5": {
+   "p": 0.9247537623118844,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "F6": {
+   "p": 0.0020998950052497373,
+   "supported": true,
+   "threshold": 0.01
+  },
+  "F7": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.008333333333333333
+  },
+  "F8": {
+   "p": 0.12499375031248437,
+   "supported": false,
+   "threshold": 0.016666666666666666
+  }
+ },
+ "seeds": 1000
+}

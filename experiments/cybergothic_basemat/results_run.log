@@ -1,0 +1,66 @@
+215090001 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090002 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090003 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090004 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090005 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090006 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090007 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090008 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+reinjections across the eight seeds: natural 3872 | inert 3621
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 f45d4e0e0c2eff16acadc405a2c4d404922b48e6f1a2de988dcf416523887927
+215090001 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090002 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090003 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090004 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090005 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090006 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090007 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090008 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+reinjections across the eight seeds: natural 3872 | inert 3621
+GATE PASS
+replayed 48 seeds, 0 mismatches
+215090001 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090002 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090003 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090004 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090005 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090006 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090007 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090008 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+reinjections across the eight seeds: natural 3395 | inert 4030
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 074c8971470cd4f86a48f53049f58ec8592f5bf4857261ba0c46d7b25a3915f6
+215090001 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090002 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090003 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090004 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090005 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090006 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090007 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+215090008 natural = SEL-1 bare True | cut inert of the dead True | inert has no mutation True | arms distinct True | cap True
+reinjections across the eight seeds: natural 3395 | inert 4030
+GATE PASS
+replayed 48 seeds, 0 mismatches
