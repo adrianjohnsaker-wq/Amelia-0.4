@@ -1,0 +1,7 @@
+# BASE-2 development run (disclosed, not confirmatory)
+Written 25 December 2026, before any seal. Seeds 216099901 to 216099940 (40) in each topology, six arms (`dev/pilot.py`; outputs `dev/pilot_hybrid.txt`, `dev/pilot_canonical.txt`). **Direction and rough size were seen.**
+* **Bug found and fixed before the final development run:** the first homed arm let corpses that had already been mutated fall back to the engine's natural host choice (a corpse that had waited once). The gate caught it (homed hosts did not share the dead agent's lineage). Fixed; the final pilot and gate use the fix. The first homed pilot figures are discarded.
+* Hybrid (living at 240; entropy), minus natural: homed +12.8 [-2.3, +28.3], +0.19 [-0.03, +0.40]; pooled +3.8, +0.07; wide +9.4 [-5.8, +23.5], +0.20 [+0.03, +0.38]; fast +3.5, +0.06; slow -1.4, +0.07. Canonical: homed +2.5, +0.02; pooled -2.1, -0.04; wide +5.3, +0.13 [-0.06, +0.34]; fast -4.9, -0.12; slow +0.6, -0.15 [-0.33, +0.05]. No extinction in any arm in either topology (BASE-1's extinctions were in the cut arm).
+* Manipulation checks: distinct hosts per 100 reinjections pooled 2.6 and 3.5 against natural 28.4 and 25.3; homed 45.9 and 44.7; median dwell natural 4.1, fast 0.22, slow 17 to 18.
+* Choices not tuned on the data: the arms, the claims, the horizon and the seed count; the 5% and 400% dwell factors were set before the run.
+* Running time: 40 seeds, six arms, about 4 minutes per topology on four workers; 1,000 seeds about 100 minutes per topology.

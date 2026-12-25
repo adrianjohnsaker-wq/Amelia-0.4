@@ -1,0 +1,24 @@
+topology hybrid n 40
+living natural 44.25 | homed 57.00 | pooled 48.05 | wide 53.67 | fast 47.70 | slow 42.85
+   homed  - natural 12.75 [-2.30, 28.25]
+   pooled - natural 3.80 [-13.25, 20.30]
+   wide   - natural 9.43 [-5.75, 23.53]
+   fast   - natural 3.45 [-11.65, 18.85]
+   slow   - natural -1.40 [-15.15, 12.10]
+lineages natural 11.97 | homed 13.97 | pooled 12.43 | wide 13.68 | fast 12.53 | slow 11.55
+   homed  - natural 2.00 [-0.72, 4.85]
+   pooled - natural 0.45 [-2.48, 3.35]
+   wide   - natural 1.70 [-0.88, 4.12]
+   fast   - natural 0.55 [-2.38, 3.60]
+   slow   - natural -0.42 [-2.58, 1.77]
+entropy natural 2.00 | homed 2.19 | pooled 2.07 | wide 2.20 | fast 2.06 | slow 2.07
+   homed  - natural 0.19 [-0.03, 0.40]
+   pooled - natural 0.07 [-0.17, 0.30]
+   wide   - natural 0.20 [0.03, 0.38]
+   fast   - natural 0.06 [-0.16, 0.29]
+   slow   - natural 0.07 [-0.11, 0.24]
+extinct {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 0, 'fast': 0, 'slow': 0}
+reinjections natural 445.52 | homed 162.78 | pooled 421.93 | wide 458.40 | fast 510.73 | slow 396.73
+hosts_per100 natural 28.40 | homed 45.92 | pooled 2.64 | wide 28.87 | fast 25.30 | slow 28.95
+zones_per100 natural 1.55 | homed 3.99 | pooled 1.55 | wide 2.38 | fast 1.24 | slow 1.67
+median_dwell natural 4.12 | homed 4.42 | pooled 4.35 | wide 4.28 | fast 0.22 | slow 17.10
