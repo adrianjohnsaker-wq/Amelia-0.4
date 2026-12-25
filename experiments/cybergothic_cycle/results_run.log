@@ -1,0 +1,70 @@
+216090001 natural = SEL-1 bare True | arms distinct and capped True
+216090002 natural = SEL-1 bare True | arms distinct and capped True
+216090003 natural = SEL-1 bare True | arms distinct and capped True
+216090004 natural = SEL-1 bare True | arms distinct and capped True
+216090005 natural = SEL-1 bare True | arms distinct and capped True
+216090006 natural = SEL-1 bare True | arms distinct and capped True
+216090007 natural = SEL-1 bare True | arms distinct and capped True
+216090008 natural = SEL-1 bare True | arms distinct and capped True
+homed hosts share the dead agent's lineage: True | hosts per 100:  {'natural': 31.0, 'homed': 42.5, 'pooled': 2.4, 'wide': 31.1, 'fast': 24.1, 'slow': 24.8, 'heatnone': 31.0, 'heatwide': 31.5} | outside-zone reinjections: {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 1119, 'fast': 0, 'slow': 0, 'heatnone': 0, 'heatwide': 0} | median dwell: {'natural': 4.5, 'homed': 4.5, 'pooled': 4.5, 'wide': 4.5, 'fast': 0.22, 'slow': 18.0, 'heatnone': 4.5, 'heatwide': 4.5}
+energy flows (salvaged, dispersed, meltdown deaths): {'natural': [625.0, 0.0, 650], 'heatnone': [0.0, 0.0, 650], 'heatwide': [0.0, 893.8, 722]}
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 2af57b8658f96a7cc1c5c8d75649581e50bc0fce2cdffc3c3703aefd897acb30
+216090001 natural = SEL-1 bare True | arms distinct and capped True
+216090002 natural = SEL-1 bare True | arms distinct and capped True
+216090003 natural = SEL-1 bare True | arms distinct and capped True
+216090004 natural = SEL-1 bare True | arms distinct and capped True
+216090005 natural = SEL-1 bare True | arms distinct and capped True
+216090006 natural = SEL-1 bare True | arms distinct and capped True
+216090007 natural = SEL-1 bare True | arms distinct and capped True
+216090008 natural = SEL-1 bare True | arms distinct and capped True
+homed hosts share the dead agent's lineage: True | hosts per 100:  {'natural': 31.0, 'homed': 42.5, 'pooled': 2.4, 'wide': 31.1, 'fast': 24.1, 'slow': 24.8, 'heatnone': 31.0, 'heatwide': 31.5} | outside-zone reinjections: {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 1119, 'fast': 0, 'slow': 0, 'heatnone': 0, 'heatwide': 0} | median dwell: {'natural': 4.5, 'homed': 4.5, 'pooled': 4.5, 'wide': 4.5, 'fast': 0.22, 'slow': 18.0, 'heatnone': 4.5, 'heatwide': 4.5}
+energy flows (salvaged, dispersed, meltdown deaths): {'natural': [625.0, 0.0, 650], 'heatnone': [0.0, 0.0, 650], 'heatwide': [0.0, 893.8, 722]}
+GATE PASS
+replayed 48 seeds, 0 mismatches
+216090001 natural = SEL-1 bare True | arms distinct and capped True
+216090002 natural = SEL-1 bare True | arms distinct and capped True
+216090003 natural = SEL-1 bare True | arms distinct and capped True
+216090004 natural = SEL-1 bare True | arms distinct and capped True
+216090005 natural = SEL-1 bare True | arms distinct and capped True
+216090006 natural = SEL-1 bare True | arms distinct and capped True
+216090007 natural = SEL-1 bare True | arms distinct and capped True
+216090008 natural = SEL-1 bare True | arms distinct and capped True
+homed hosts share the dead agent's lineage: True | hosts per 100:  {'natural': 24.4, 'homed': 45.3, 'pooled': 2.6, 'wide': 26.3, 'fast': 19.9, 'slow': 26.9, 'heatnone': 23.2, 'heatwide': 22.4} | outside-zone reinjections: {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 1414, 'fast': 0, 'slow': 0, 'heatnone': 0, 'heatwide': 0} | median dwell: {'natural': 4.5, 'homed': 4.5, 'pooled': 4.5, 'wide': 4.5, 'fast': 0.22, 'slow': 18.0, 'heatnone': 4.5, 'heatwide': 4.5}
+energy flows (salvaged, dispersed, meltdown deaths): {'natural': [664.0, 0.0, 620], 'heatnone': [0.0, 0.0, 587], 'heatwide': [0.0, 738.5, 589]}
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 f1491b4f4f26abb2d09c0c1d100f8956aeaf0f6f5ce2b3270f0e0839ce77bc81
+216090001 natural = SEL-1 bare True | arms distinct and capped True
+216090002 natural = SEL-1 bare True | arms distinct and capped True
+216090003 natural = SEL-1 bare True | arms distinct and capped True
+216090004 natural = SEL-1 bare True | arms distinct and capped True
+216090005 natural = SEL-1 bare True | arms distinct and capped True
+216090006 natural = SEL-1 bare True | arms distinct and capped True
+216090007 natural = SEL-1 bare True | arms distinct and capped True
+216090008 natural = SEL-1 bare True | arms distinct and capped True
+homed hosts share the dead agent's lineage: True | hosts per 100:  {'natural': 24.4, 'homed': 45.3, 'pooled': 2.6, 'wide': 26.3, 'fast': 19.9, 'slow': 26.9, 'heatnone': 23.2, 'heatwide': 22.4} | outside-zone reinjections: {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 1414, 'fast': 0, 'slow': 0, 'heatnone': 0, 'heatwide': 0} | median dwell: {'natural': 4.5, 'homed': 4.5, 'pooled': 4.5, 'wide': 4.5, 'fast': 0.22, 'slow': 18.0, 'heatnone': 4.5, 'heatwide': 4.5}
+energy flows (salvaged, dispersed, meltdown deaths): {'natural': [664.0, 0.0, 620], 'heatnone': [0.0, 0.0, 587], 'heatwide': [0.0, 738.5, 589]}
+GATE PASS
+replayed 48 seeds, 0 mismatches
