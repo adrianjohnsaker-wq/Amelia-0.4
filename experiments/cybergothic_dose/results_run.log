@@ -1,0 +1,66 @@
+217090001 natural = SEL-1 bare True | arms distinct and capped True
+217090002 natural = SEL-1 bare True | arms distinct and capped True
+217090003 natural = SEL-1 bare True | arms distinct and capped True
+217090004 natural = SEL-1 bare True | arms distinct and capped True
+217090005 natural = SEL-1 bare True | arms distinct and capped True
+217090006 natural = SEL-1 bare True | arms distinct and capped True
+217090007 natural = SEL-1 bare True | arms distinct and capped True
+217090008 natural = SEL-1 bare True | arms distinct and capped True
+doses {'natural': 0.0, 'heatnone': 0.0, 'wide50': 327.9, 'wide100': 622.7, 'wide200': 1303.4, 'local100': 528.7, 'one100': 423.2} | mean recipients {'wide50': 55.2, 'wide100': 65.0, 'wide200': 74.0, 'local100': 6.4, 'one100': 1.0}
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 63461373cc3a2a2a499497fe3c86ae626ef5d49a8adcb3a633a4c69b585fa4de
+217090001 natural = SEL-1 bare True | arms distinct and capped True
+217090002 natural = SEL-1 bare True | arms distinct and capped True
+217090003 natural = SEL-1 bare True | arms distinct and capped True
+217090004 natural = SEL-1 bare True | arms distinct and capped True
+217090005 natural = SEL-1 bare True | arms distinct and capped True
+217090006 natural = SEL-1 bare True | arms distinct and capped True
+217090007 natural = SEL-1 bare True | arms distinct and capped True
+217090008 natural = SEL-1 bare True | arms distinct and capped True
+doses {'natural': 0.0, 'heatnone': 0.0, 'wide50': 327.9, 'wide100': 622.7, 'wide200': 1303.4, 'local100': 528.7, 'one100': 423.2} | mean recipients {'wide50': 55.2, 'wide100': 65.0, 'wide200': 74.0, 'local100': 6.4, 'one100': 1.0}
+GATE PASS
+replayed 48 seeds, 0 mismatches
+217090001 natural = SEL-1 bare True | arms distinct and capped True
+217090002 natural = SEL-1 bare True | arms distinct and capped True
+217090003 natural = SEL-1 bare True | arms distinct and capped True
+217090004 natural = SEL-1 bare True | arms distinct and capped True
+217090005 natural = SEL-1 bare True | arms distinct and capped True
+217090006 natural = SEL-1 bare True | arms distinct and capped True
+217090007 natural = SEL-1 bare True | arms distinct and capped True
+217090008 natural = SEL-1 bare True | arms distinct and capped True
+doses {'natural': 0.0, 'heatnone': 0.0, 'wide50': 368.8, 'wide100': 756.6, 'wide200': 1914.5, 'local100': 679.4, 'one100': 736.5} | mean recipients {'wide50': 47.7, 'wide100': 49.0, 'wide200': 56.1, 'local100': 5.4, 'one100': 1.0}
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 e8ac5d31fd448864629361c6ac88e1618b8b204667cecc75d830d0f85096d56b
+217090001 natural = SEL-1 bare True | arms distinct and capped True
+217090002 natural = SEL-1 bare True | arms distinct and capped True
+217090003 natural = SEL-1 bare True | arms distinct and capped True
+217090004 natural = SEL-1 bare True | arms distinct and capped True
+217090005 natural = SEL-1 bare True | arms distinct and capped True
+217090006 natural = SEL-1 bare True | arms distinct and capped True
+217090007 natural = SEL-1 bare True | arms distinct and capped True
+217090008 natural = SEL-1 bare True | arms distinct and capped True
+doses {'natural': 0.0, 'heatnone': 0.0, 'wide50': 368.8, 'wide100': 756.6, 'wide200': 1914.5, 'local100': 679.4, 'one100': 736.5} | mean recipients {'wide50': 47.7, 'wide100': 49.0, 'wide200': 56.1, 'local100': 5.4, 'one100': 1.0}
+GATE PASS
+replayed 48 seeds, 0 mismatches
