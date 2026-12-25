@@ -53,3 +53,4 @@ Create and push from a machine that can: `git tag <name> <commit> && git push or
 | base-1-sealed-v1 | f7db6d28f9fda2860c492fff14c137a40bc43c78 |
 | base-1-results-v1 | 8335bed074ab0a294d1e035d49e27d5bfde396bb |
 | base-2-sealed-v1 | 9a02b87132dea722588d4eb6edc91a469a0b17f7 |
+| base-2-results-v1 | 13133c0ec24283f1f20931f9711425f13f8f8f02 |
