@@ -1,6 +1,6 @@
 # BASE-3: dispersal or dose? What does the work in BASE-2's heat-wide arm
 
-**Status: DRAFT (25 December 2026). Sealed only when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists. Sealing and running need the author's explicit go-ahead, which has not been given.** The record is a public GitHub commit, not an RFC 3161 timestamp.
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists. The author authorised sealing and running on 25 December 2026, after the development run in DEV_DISCLOSURE.md.** The record is a public GitHub commit, not an RFC 3161 timestamp.
 
 ## 1. Question
 BASE-2 found that sharing the energy of meltdowns at once among every living host (heat wide) raised living hosts by +14.7 (hybrid) and +10.7 (canonical) over the engine's vault route and by about +15 and +12 over no return. It also handed hosts about twice the energy the vault route releases (about 89 to 100 units a world against 47). **So was it the dispersal over the plane that did the work, or only the larger dose?** A third alternative is that the route (immediate and direct, against stored and released into the Plex pool) is what matters.
