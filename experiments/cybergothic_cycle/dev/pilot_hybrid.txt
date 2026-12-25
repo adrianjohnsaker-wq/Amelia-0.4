@@ -1,24 +1,38 @@
 topology hybrid n 40
-living natural 44.25 | homed 57.00 | pooled 48.05 | wide 53.67 | fast 47.70 | slow 42.85
+living natural 44.25 | homed 57.00 | pooled 48.05 | wide 53.67 | fast 47.70 | slow 42.85 | heatnone 43.55 | heatwide 64.17
    homed  - natural 12.75 [-2.30, 28.25]
    pooled - natural 3.80 [-13.25, 20.30]
    wide   - natural 9.43 [-5.75, 23.53]
    fast   - natural 3.45 [-11.65, 18.85]
    slow   - natural -1.40 [-15.15, 12.10]
-lineages natural 11.97 | homed 13.97 | pooled 12.43 | wide 13.68 | fast 12.53 | slow 11.55
-   homed  - natural 2.00 [-0.72, 4.85]
-   pooled - natural 0.45 [-2.48, 3.35]
-   wide   - natural 1.70 [-0.88, 4.12]
-   fast   - natural 0.55 [-2.38, 3.60]
-   slow   - natural -0.42 [-2.58, 1.77]
-entropy natural 2.00 | homed 2.19 | pooled 2.07 | wide 2.20 | fast 2.06 | slow 2.07
-   homed  - natural 0.19 [-0.03, 0.40]
-   pooled - natural 0.07 [-0.17, 0.30]
-   wide   - natural 0.20 [0.03, 0.38]
-   fast   - natural 0.06 [-0.16, 0.29]
-   slow   - natural 0.07 [-0.11, 0.24]
-extinct {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 0, 'fast': 0, 'slow': 0}
-reinjections natural 445.52 | homed 162.78 | pooled 421.93 | wide 458.40 | fast 510.73 | slow 396.73
-hosts_per100 natural 28.40 | homed 45.92 | pooled 2.64 | wide 28.87 | fast 25.30 | slow 28.95
-zones_per100 natural 1.55 | homed 3.99 | pooled 1.55 | wide 2.38 | fast 1.24 | slow 1.67
-median_dwell natural 4.12 | homed 4.42 | pooled 4.35 | wide 4.28 | fast 0.22 | slow 17.10
+   heatnone - natural -0.70 [-8.47, 7.23]
+   heatwide - natural 19.93 [5.80, 34.40]
+lineages natural 11.97 | homed 13.97 | pooled 12.43 | wide 13.68 | fast 12.53 | slow 11.55 | heatnone 11.35 | heatwide 14.43
+   homed  - natural 2.00 [-0.60, 4.70]
+   pooled - natural 0.45 [-2.65, 3.28]
+   wide   - natural 1.70 [-0.75, 4.22]
+   fast   - natural 0.55 [-2.33, 3.60]
+   slow   - natural -0.42 [-2.63, 1.77]
+   heatnone - natural -0.62 [-2.15, 0.98]
+   heatwide - natural 2.45 [-0.28, 5.13]
+entropy natural 2.00 | homed 2.19 | pooled 2.07 | wide 2.20 | fast 2.06 | slow 2.07 | heatnone 1.93 | heatwide 2.18
+   homed  - natural 0.19 [-0.04, 0.40]
+   pooled - natural 0.07 [-0.16, 0.30]
+   wide   - natural 0.20 [0.02, 0.39]
+   fast   - natural 0.06 [-0.16, 0.30]
+   slow   - natural 0.07 [-0.10, 0.25]
+   heatnone - natural -0.07 [-0.23, 0.08]
+   heatwide - natural 0.18 [-0.05, 0.41]
+extinct {'natural': 0, 'homed': 0, 'pooled': 0, 'wide': 0, 'fast': 0, 'slow': 0, 'heatnone': 0, 'heatwide': 0}
+reinjections natural 445.52 | homed 162.78 | pooled 421.93 | wide 458.40 | fast 510.73 | slow 396.73 | heatnone 440.45 | heatwide 462.48
+hosts_per100 natural 28.40 | homed 45.92 | pooled 2.64 | wide 28.87 | fast 25.30 | slow 28.95 | heatnone 28.60 | heatwide 30.47
+zones_per100 natural 1.55 | homed 3.99 | pooled 1.55 | wide 2.38 | fast 1.24 | slow 1.67 | heatnone 1.58 | heatwide 1.41
+median_dwell natural 4.12 | homed 4.42 | pooled 4.35 | wide 4.28 | fast 0.22 | slow 17.10 | heatnone 4.20 | heatwide 4.20
+salvaged natural 78.7 | homed 73.1 | pooled 75.8 | wide 74.1 | fast 74.0 | slow 75.3 | heatnone 0.0 | heatwide 0.0
+released natural 48.6 | homed 47.8 | pooled 50.2 | wide 49.1 | fast 44.7 | slow 46.7 | heatnone 0.0 | heatwide 0.0
+dispersed natural 0.0 | homed 0.0 | pooled 0.0 | wide 0.0 | fast 0.0 | slow 0.0 | heatnone 0.0 | heatwide 99.4
+reconstituted natural 2.0 | homed 1.0 | pooled 2.1 | wide 1.7 | fast 0.5 | slow 1.1 | heatnone 1.2 | heatwide 0.4
+meltdown_deaths natural 76.8 | homed 71.8 | pooled 74.2 | wide 71.3 | fast 70.9 | slow 71.8 | heatnone 76.3 | heatwide 79.8
+energy@240 natural 126.53 | homed 173.55 | pooled 141.34 | wide 154.83 | fast 137.91 | slow 125.77 | heatnone 126.38 | heatwide 196.38
+heat@240 natural 26.07 | homed 31.74 | pooled 23.21 | wide 30.48 | fast 24.85 | slow 25.40 | heatnone 24.69 | heatwide 37.25
+pool@240 natural 7.32 | homed 7.95 | pooled 7.59 | wide 7.49 | fast 7.74 | slow 7.86 | heatnone 6.40 | heatwide 7.06

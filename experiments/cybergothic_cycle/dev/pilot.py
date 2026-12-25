@@ -14,3 +14,8 @@ for k in ('living', 'lineages', 'entropy'):
 print('extinct', {a: sum(r['arms'][a]['240']['living'] == 0 for r in rows) for a in C.ARMS})
 for k in ('reinjections', 'hosts_per100', 'zones_per100', 'median_dwell'):
     print(k, ' | '.join('%s %.2f' % (a, np.mean([r['arms'][a]['disp'][k] for r in rows])) for a in C.ARMS))
+
+for k in ('salvaged', 'released', 'dispersed', 'reconstituted', 'meltdown_deaths'):
+    print(k, ' | '.join('%s %.1f' % (a, np.mean([r['arms'][a]['flow'][k] for r in rows])) for a in C.ARMS))
+for k in ('energy', 'heat', 'pool'):
+    print(k + '@240', ' | '.join('%s %.2f' % (a, np.mean([r['arms'][a]['240'][k] for r in rows])) for a in C.ARMS))
