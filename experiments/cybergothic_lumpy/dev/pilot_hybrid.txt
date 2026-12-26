@@ -1,0 +1,22 @@
+topology hybrid n 40
+living natural 46.75 | heatnone 47.12 | smooth 64.50 | rand1 62.00 | poor1 67.25 | rich1 65.03 | burst_all 62.92 | burst_one 61.58
+   smooth    - rand1   2.500 [-12.401, 17.707]
+   burst_all - smooth  -1.575 [-16.450, 14.378]
+   burst_one - rand1   -0.425 [-13.826, 13.626]
+   poor1     - rand1   5.250 [-8.751, 20.025]
+   rich1     - rand1   3.025 [-12.775, 18.377]
+   poor1     - rich1   2.225 [-11.401, 16.301]
+entropy natural 2.04 | heatnone 2.00 | smooth 2.19 | rand1 2.24 | poor1 2.23 | rich1 2.07 | burst_all 2.18 | burst_one 2.07
+   smooth    - rand1   -0.056 [-0.269, 0.161]
+   burst_all - smooth  -0.002 [-0.194, 0.186]
+   burst_one - rand1   -0.171 [-0.371, 0.032]
+   poor1     - rand1   -0.009 [-0.180, 0.161]
+   rich1     - rand1   -0.174 [-0.360, 0.001]
+   poor1     - rich1   0.165 [-0.005, 0.352]
+energy_sd natural 2.20 | heatnone 2.26 | smooth 2.99 | rand1 2.78 | poor1 2.59 | rich1 3.57 | burst_all 2.60 | burst_one 3.06
+energy_max natural 12.33 | heatnone 12.27 | smooth 18.65 | rand1 16.27 | poor1 15.33 | rich1 22.69 | burst_all 15.14 | burst_one 19.12
+dispersed natural 0.0 | heatnone 0.0 | smooth 88.5 | rand1 92.6 | poor1 92.9 | rich1 83.9 | burst_all 78.5 | burst_one 85.8
+events natural 0.0 | heatnone 0.0 | smooth 75.4 | rand1 79.6 | poor1 76.4 | rich1 69.8 | burst_all 10.0 | burst_one 10.1
+largest_event natural 0.0 | heatnone 0.0 | smooth 6.9 | rand1 7.1 | poor1 7.0 | rich1 8.3 | burst_all 19.5 | burst_one 21.3
+meltdown_deaths natural 72.9 | heatnone 73.7 | smooth 75.8 | rand1 80.5 | poor1 76.8 | rich1 70.3 | burst_all 70.6 | burst_one 77.0
+extinct {'natural': 0, 'heatnone': 0, 'smooth': 0, 'rand1': 0, 'poor1': 0, 'rich1': 0, 'burst_all': 0, 'burst_one': 0}
