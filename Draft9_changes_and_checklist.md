@@ -26,3 +26,8 @@
 * New section 5.5 "Two economies, one ecology (interpretation)": restricted economy (host withholds), general economy (population returns), base matter as lowered residue returned (virulence not supported), repetition that produces difference (with the dose confound and unmutated = mutated stated), intensity and BASE-4, and what the model does not say (vault-route caveat, no novelty). Pointer added in 5.1.
 * Abstract: BASE-1's extinction result is now the headline sentence; "six findings" corrected to eight; finding 8 extended with BASE-4. Vault-route caveat added in 4.13. Conclusion, Table 1, concept table, appendix (seeds, amendments, audits) and data section updated.
 * Section numbering: the "two economies" reading is 5.5 (5.3 and 5.4 were already taken), not 6.3.
+
+## v37 (26 December 2026): BASE-4 moved to the supplement
+* At the author's direction BASE-4 is out of the main text (no 4.14, no Table 1 or concept-table row, no finding-8 sentence, no 8.5 or conclusion mention). It is reported in `experiments/SUPPLEMENTARY_ADDITIONS.md` (S1) with seal, results, hashes and the result figures; the paper's data section names it and points there.
+* Kept from v36: the abstract headline for BASE-1's extinction result, "eight findings", and section 5.5 (two economies), with the "intensive magnitude" paragraph replaced by "Dose, not site", which claims a quantity and nothing about intensity.
+* Policy recorded in the supplement: a study enters the main paper only if it strengthens the philosophical basis or shows something interesting and original.
