@@ -15,3 +15,8 @@
 * BASE-3 results: dose carries the effect (half, full, double share: +5.8, +14.7, +33.6 hybrid; +8.3, +14.9, +36.5 canonical living hosts over no return); one recipient as good as all (wide minus one -2.1 and -0.5 hosts, entropy within +-0.15); vault route about nothing (+0.3, -0.5). BASE-2's tentative dispersal reading is withdrawn (stated in 4.13, 8.5, finding 8, appendix).
 * Section 8.5 rewritten, abstract finding 8 rewritten, conclusion updated, Table 1 BASE-3 row, concept-table row, appendix (seeds, gate-tolerance note, audits, hashes).
 * Topology stance unchanged (neutral).
+
+## v35 (26 December 2026): the cycle reframed as repetition that produces difference
+* At the author's direction: energy dispersing through breakdown, and the move from form to the formless, are taken as standard and not argued against. The null results on placement, dwell and spread are stated as results about this engine's return routes only (sections 4.13, 7.2, 8.5, finding 8, conclusion, concept table).
+* The reading is now Deleuze's Difference and Repetition (Deleuze 1994), not eternal recurrence as the return of the same: the dead returned to their own lineage did no better than random (lower in canonical; fewer corpses returned, a stated caveat), and the effect of the return is on persistence and the number of lineages (difference). Marked as interpretation; the model does not test the text.
+* No experiment changed; no new results.
