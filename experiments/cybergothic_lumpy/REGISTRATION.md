@@ -1,6 +1,6 @@
 # BASE-4: intensity or sum? How the heat's energy arrives
 
-**Status: DRAFT (26 December 2026). Sealed only when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists. Sealing and running need the author's explicit go-ahead, which has not been given.** The record is a public GitHub commit, not an RFC 3161 timestamp.
+**Status: sealed when the git commit adding `SEALED_REGISTRATION_SHA.txt` exists. The author authorised sealing and running on 26 December 2026, after the development run in DEV_DISCLOSURE.md.** The record is a public GitHub commit, not an RFC 3161 timestamp.
 
 ## 1. Question
 BASE-3 found that the effect of the heat's energy scales with how much arrives and that giving it to one host did as well as sharing it among all. The paper reads that dose-response as an intensive magnitude (interpretation): in Deleuze intensity is what drives difference, and extension is derivative. That reading goes beyond the data, because BASE-3 varied how much energy arrived and to how many hosts, but not how it arrived in time or how it stood against the differences of energy between hosts. **Does the engine respond to the intensity and distribution of what arrives, or only to its sum?**
