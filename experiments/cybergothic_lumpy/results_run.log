@@ -1,0 +1,66 @@
+218090001 natural = SEL-1 bare True | arms distinct and capped True
+218090002 natural = SEL-1 bare True | arms distinct and capped True
+218090003 natural = SEL-1 bare True | arms distinct and capped True
+218090004 natural = SEL-1 bare True | arms distinct and capped True
+218090005 natural = SEL-1 bare True | arms distinct and capped True
+218090006 natural = SEL-1 bare True | arms distinct and capped True
+218090007 natural = SEL-1 bare True | arms distinct and capped True
+218090008 natural = SEL-1 bare True | arms distinct and capped True
+delivered {'natural': 0.0, 'heatnone': 0.0, 'smooth': 800.6, 'rand1': 752.2, 'poor1': 734.7, 'rich1': 611.2, 'burst_all': 573.5, 'burst_one': 649.5} | mean largest event {'smooth': 7.1, 'rand1': 5.9, 'poor1': 6.2, 'rich1': 8.5, 'burst_all': 18.4, 'burst_one': 22.1} | poorest/richest recipient checks True True
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 a5bfe0772e7e76b2f605b58df36b96ec8c0fd3b35908787019b8a28ce81e0785
+218090001 natural = SEL-1 bare True | arms distinct and capped True
+218090002 natural = SEL-1 bare True | arms distinct and capped True
+218090003 natural = SEL-1 bare True | arms distinct and capped True
+218090004 natural = SEL-1 bare True | arms distinct and capped True
+218090005 natural = SEL-1 bare True | arms distinct and capped True
+218090006 natural = SEL-1 bare True | arms distinct and capped True
+218090007 natural = SEL-1 bare True | arms distinct and capped True
+218090008 natural = SEL-1 bare True | arms distinct and capped True
+delivered {'natural': 0.0, 'heatnone': 0.0, 'smooth': 800.6, 'rand1': 752.2, 'poor1': 734.7, 'rich1': 611.2, 'burst_all': 573.5, 'burst_one': 649.5} | mean largest event {'smooth': 7.1, 'rand1': 5.9, 'poor1': 6.2, 'rich1': 8.5, 'burst_all': 18.4, 'burst_one': 22.1} | poorest/richest recipient checks True True
+GATE PASS
+replayed 48 seeds, 0 mismatches
+218090001 natural = SEL-1 bare True | arms distinct and capped True
+218090002 natural = SEL-1 bare True | arms distinct and capped True
+218090003 natural = SEL-1 bare True | arms distinct and capped True
+218090004 natural = SEL-1 bare True | arms distinct and capped True
+218090005 natural = SEL-1 bare True | arms distinct and capped True
+218090006 natural = SEL-1 bare True | arms distinct and capped True
+218090007 natural = SEL-1 bare True | arms distinct and capped True
+218090008 natural = SEL-1 bare True | arms distinct and capped True
+delivered {'natural': 0.0, 'heatnone': 0.0, 'smooth': 754.4, 'rand1': 785.9, 'poor1': 637.1, 'rich1': 783.8, 'burst_all': 784.6, 'burst_one': 666.3} | mean largest event {'smooth': 5.3, 'rand1': 5.8, 'poor1': 4.1, 'rich1': 9.6, 'burst_all': 23.3, 'burst_one': 20.8} | poorest/richest recipient checks True True
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 c77e23021c78a7e814e5e1e6b6699087153c485d8bab6b1a89ac2adf12ebdf89
+218090001 natural = SEL-1 bare True | arms distinct and capped True
+218090002 natural = SEL-1 bare True | arms distinct and capped True
+218090003 natural = SEL-1 bare True | arms distinct and capped True
+218090004 natural = SEL-1 bare True | arms distinct and capped True
+218090005 natural = SEL-1 bare True | arms distinct and capped True
+218090006 natural = SEL-1 bare True | arms distinct and capped True
+218090007 natural = SEL-1 bare True | arms distinct and capped True
+218090008 natural = SEL-1 bare True | arms distinct and capped True
+delivered {'natural': 0.0, 'heatnone': 0.0, 'smooth': 754.4, 'rand1': 785.9, 'poor1': 637.1, 'rich1': 783.8, 'burst_all': 784.6, 'burst_one': 666.3} | mean largest event {'smooth': 5.3, 'rand1': 5.8, 'poor1': 4.1, 'rich1': 9.6, 'burst_all': 23.3, 'burst_one': 20.8} | poorest/richest recipient checks True True
+GATE PASS
+replayed 48 seeds, 0 mismatches
