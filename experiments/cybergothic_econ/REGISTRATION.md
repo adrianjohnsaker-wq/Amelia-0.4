@@ -1,6 +1,6 @@
-# ECON-RET: do the two economies interact, and is the returned code a residue or noise? (DRAFT, not sealed)
+# ECON-RET: do the two economies interact, and is the returned code a residue or noise?
 
-Status: draft. Nothing in this wing has been sealed or run as a cohort. Seal and run only after the user's explicit go-ahead.
+Status: sealed 2026-12-28 on the user's go-ahead; the cohort is run after the seal commit.
 
 ## Questions
 **A. Interaction.** The paper has a restricted economy (a host withholds code: silent tails, INTRON-SEL-1) and a general economy (a population takes its dead back: BASE-1). Section 6.3 currently sets the two side by side. Does the effect of the return of the dead depend on whether the founders are silent or active?
