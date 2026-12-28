@@ -19,3 +19,7 @@ Registered and sealed by public commit 86097b83b4d24b7db736a0d7f2f5f05e52369302 
 **Limits.** Delivered totals differ across arms (burst arms about 0.9 of smooth's). The development run overstated the lump effect in canonical (+12.1 hosts against +1.0 in the cohort). One engine family, 36 founders, no tail, one horizon.
 
 **Why it is here.** It refines a reading the main paper does not rest on, and it adds no support to the philosophical basis. It is kept as a sealed, replayed study and is listed in the paper's data section.
+
+## S2. ECON-RET (silence x return; residue or noise)
+Sealed 5899244b99a4c9bc5127a7616f95abcc874724f0; 1,000 seeds per mode (219000001 to 219001000); results SHA-256 hybrid 88436c21...98d7, canonical 26d83987...b8d63 (full hashes in `experiments/cybergothic_econ/results_run.log`). Gate passed before and after in both modes; replay audit 48 seeds, 0 mismatches each.
+Summary at 240 units (hybrid / canonical; Holm over 22 per mode): see `experiments/cybergothic_econ/RESULTS.md`.

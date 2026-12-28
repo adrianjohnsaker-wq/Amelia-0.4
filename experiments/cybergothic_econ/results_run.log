@@ -1,0 +1,66 @@
+219090001 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090002 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090003 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090004 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090005 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090006 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090007 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090008 tails and natural = SEL-1 arms True | arms distinct and capped True
+reinjections {'sil_on': 2903, 'sil_cut': 0, 'act_on': 3505, 'act_cut': 0, 'natural': 4349, 'cut': 0, 'random': 3556, 'scramble': 3600, 'living': 3671, 'same_fb': 3856, 'foreign_fb': 3745} | same-lineage share {'natural': 0.018, 'same_fb': 0.246, 'foreign_fb': 0.0} | checks cut True payloads True dose True lineage True
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 88436c2170d2ef46d4c1b7e02d60f0e8afb4edcbb448da7a5cf2d4b65e1098d7
+219090001 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090002 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090003 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090004 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090005 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090006 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090007 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090008 tails and natural = SEL-1 arms True | arms distinct and capped True
+reinjections {'sil_on': 2903, 'sil_cut': 0, 'act_on': 3505, 'act_cut': 0, 'natural': 4349, 'cut': 0, 'random': 3556, 'scramble': 3600, 'living': 3671, 'same_fb': 3856, 'foreign_fb': 3745} | same-lineage share {'natural': 0.018, 'same_fb': 0.246, 'foreign_fb': 0.0} | checks cut True payloads True dose True lineage True
+GATE PASS
+replayed 48 seeds, 0 mismatches
+219090001 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090002 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090003 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090004 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090005 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090006 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090007 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090008 tails and natural = SEL-1 arms True | arms distinct and capped True
+reinjections {'sil_on': 3946, 'sil_cut': 0, 'act_on': 3095, 'act_cut': 0, 'natural': 3408, 'cut': 0, 'random': 2887, 'scramble': 3345, 'living': 3229, 'same_fb': 4010, 'foreign_fb': 2802} | same-lineage share {'natural': 0.018, 'same_fb': 0.177, 'foreign_fb': 0.0} | checks cut True payloads True dose True lineage True
+GATE PASS
+100 / 1000
+200 / 1000
+300 / 1000
+400 / 1000
+500 / 1000
+600 / 1000
+700 / 1000
+800 / 1000
+900 / 1000
+1000 / 1000
+seeds 1000
+sha256 26d83987ca3140a4b46675875060ec0fd21a0b798bc1b391dccdd6be286e8eb3
+219090001 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090002 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090003 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090004 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090005 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090006 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090007 tails and natural = SEL-1 arms True | arms distinct and capped True
+219090008 tails and natural = SEL-1 arms True | arms distinct and capped True
+reinjections {'sil_on': 3946, 'sil_cut': 0, 'act_on': 3095, 'act_cut': 0, 'natural': 3408, 'cut': 0, 'random': 2887, 'scramble': 3345, 'living': 3229, 'same_fb': 4010, 'foreign_fb': 2802} | same-lineage share {'natural': 0.018, 'same_fb': 0.177, 'foreign_fb': 0.0} | checks cut True payloads True dose True lineage True
+GATE PASS
+replayed 48 seeds, 0 mismatches
