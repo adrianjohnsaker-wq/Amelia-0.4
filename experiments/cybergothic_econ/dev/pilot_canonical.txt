@@ -1,0 +1,26 @@
+topology canonical n 40
+living sil_on 75.62 | sil_cut 69.38 | act_on 50.75 | act_cut 43.05 | natural 46.58 | cut 38.20 | random 39.25 | scramble 39.42 | living 40.02 | same_fb 43.70 | foreign_fb 34.98
+entropy sil_on 2.59 | sil_cut 2.66 | act_on 2.26 | act_cut 1.90 | natural 2.30 | cut 1.50 | random 2.05 | scramble 2.10 | living 2.16 | same_fb 2.10 | foreign_fb 2.06
+extinct {'sil_on': 0, 'sil_cut': 0, 'act_on': 0, 'act_cut': 2, 'natural': 0, 'cut': 7, 'random': 0, 'scramble': 0, 'living': 0, 'same_fb': 0, 'foreign_fb': 0}
+reinjections sil_on 412 | sil_cut 0 | act_on 368 | act_cut 0 | natural 467 | cut 0 | random 419 | scramble 453 | living 405 | same_fb 420 | foreign_fb 442
+same_share {'natural': np.float64(0.02), 'random': np.float64(0.027), 'scramble': np.float64(0.022), 'living': np.float64(0.027), 'same_fb': np.float64(0.208), 'foreign_fb': np.float64(0.0)}
+living return effect silent 6.25 [-9.63,21.78] | active 7.70 [-10.35,25.18] | INTERACTION -1.45 [-24.90,21.73]
+  silence with return 24.88 [7.45,41.45] | without 26.32 [11.95,40.98]
+  random     - natural    -7.325 [-18.276, 3.552]
+  scramble   - natural    -7.150 [-19.450, 5.150]
+  living     - natural    -6.550 [-18.100, 5.125]
+  same_fb    - foreign_fb 8.725 [-6.625, 25.101]
+  same_fb    - natural    -2.875 [-16.851, 11.600]
+  foreign_fb - natural    -11.600 [-23.776, 0.276]
+  random     - cut        1.050 [-12.900, 13.950]
+  cut        - natural    -8.375 [-22.301, 4.975]
+entropy return effect silent -0.07 [-0.24,0.08] | active 0.36 [0.04,0.69] | INTERACTION -0.44 [-0.82,-0.05]
+  silence with return 0.33 [0.14,0.51] | without 0.77 [0.48,1.07]
+  random     - natural    -0.248 [-0.447, -0.062]
+  scramble   - natural    -0.204 [-0.396, -0.009]
+  living     - natural    -0.145 [-0.293, 0.006]
+  same_fb    - foreign_fb 0.035 [-0.146, 0.208]
+  same_fb    - natural    -0.206 [-0.396, -0.028]
+  foreign_fb - natural    -0.241 [-0.399, -0.089]
+  random     - cut        0.554 [0.210, 0.914]
+  cut        - natural    -0.801 [-1.149, -0.457]

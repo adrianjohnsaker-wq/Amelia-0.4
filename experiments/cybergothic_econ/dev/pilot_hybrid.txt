@@ -1,0 +1,26 @@
+topology hybrid n 40
+living sil_on 102.17 | sil_cut 106.55 | act_on 71.85 | act_cut 65.08 | natural 46.85 | cut 40.70 | random 50.23 | scramble 53.98 | living 54.38 | same_fb 54.65 | foreign_fb 57.73
+entropy sil_on 2.64 | sil_cut 2.70 | act_on 2.31 | act_cut 2.21 | natural 2.14 | cut 1.75 | random 2.13 | scramble 2.16 | living 2.18 | same_fb 2.15 | foreign_fb 2.23
+extinct {'sil_on': 0, 'sil_cut': 0, 'act_on': 0, 'act_cut': 1, 'natural': 0, 'cut': 5, 'random': 0, 'scramble': 0, 'living': 0, 'same_fb': 0, 'foreign_fb': 0}
+reinjections sil_on 417 | sil_cut 0 | act_on 424 | act_cut 0 | natural 410 | cut 0 | random 439 | scramble 460 | living 433 | same_fb 450 | foreign_fb 427
+same_share {'natural': np.float64(0.023), 'random': np.float64(0.028), 'scramble': np.float64(0.024), 'living': np.float64(0.025), 'same_fb': np.float64(0.281), 'foreign_fb': np.float64(0.0)}
+living return effect silent -4.38 [-20.65,11.60] | active 6.78 [-11.20,23.75] | INTERACTION -11.15 [-32.35,9.38]
+  silence with return 30.32 [16.57,45.10] | without 41.48 [23.75,59.15]
+  random     - natural    3.375 [-12.829, 18.051]
+  scramble   - natural    7.125 [-8.201, 21.677]
+  living     - natural    7.525 [-9.103, 23.550]
+  same_fb    - foreign_fb -3.075 [-18.027, 11.578]
+  same_fb    - natural    7.800 [-5.676, 20.276]
+  foreign_fb - natural    10.875 [-4.952, 27.376]
+  random     - cut        9.525 [-5.076, 24.579]
+  cut        - natural    -6.150 [-22.126, 9.827]
+entropy return effect silent -0.06 [-0.22,0.10] | active 0.10 [-0.15,0.34] | INTERACTION -0.16 [-0.42,0.11]
+  silence with return 0.33 [0.15,0.52] | without 0.49 [0.28,0.72]
+  random     - natural    -0.008 [-0.183, 0.155]
+  scramble   - natural    0.013 [-0.189, 0.207]
+  living     - natural    0.039 [-0.132, 0.212]
+  same_fb    - foreign_fb -0.081 [-0.283, 0.102]
+  same_fb    - natural    0.011 [-0.168, 0.168]
+  foreign_fb - natural    0.092 [-0.099, 0.285]
+  random     - cut        0.385 [0.105, 0.688]
+  cut        - natural    -0.393 [-0.668, -0.149]
