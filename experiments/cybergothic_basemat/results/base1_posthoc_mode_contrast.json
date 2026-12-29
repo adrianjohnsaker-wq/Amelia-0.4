@@ -1,0 +1,23 @@
+{
+ "extinct_cut_canonical_minus_hybrid": {
+  "estimate": 0.041,
+  "ci": [
+   0.016,
+   0.067
+  ]
+ },
+ "entropy_effect_canonical_minus_hybrid": {
+  "estimate": -0.10526188620871384,
+  "ci": [
+   -0.18876071103452663,
+   -0.02184734060931575
+  ]
+ },
+ "living_effect_canonical_minus_hybrid": {
+  "estimate": -0.904,
+  "ci": [
+   -4.9451,
+   3.124
+  ]
+ }
+}
