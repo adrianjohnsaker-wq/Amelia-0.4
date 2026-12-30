@@ -1,0 +1,447 @@
+{
+ "cybergothic_introresid6": [
+  [
+   "RESID-6 diff",
+   13.83,
+   true
+  ],
+  [
+   "RESID-6 lo",
+   12.14,
+   true
+  ],
+  [
+   "RESID-6 hi",
+   15.52,
+   true
+  ],
+  [
+   "eligible",
+   2603,
+   true
+  ],
+  [
+   "intact survivors",
+   2371,
+   true
+  ],
+  [
+   "ruptured survivors",
+   2011,
+   true
+  ]
+ ],
+ "cybergothic_introresid5": [
+  [
+   "RESID-5 chrono only",
+   3.26,
+   true
+  ],
+  [
+   "lo",
+   2.37,
+   true
+  ],
+  [
+   "hi",
+   4.18,
+   true
+  ],
+  [
+   "nonfatal",
+   -0.16,
+   true
+  ],
+  [
+   "reduction",
+   3.42,
+   true
+  ],
+  [
+   "count cap",
+   3.72,
+   true
+  ],
+  [
+   "remaining",
+   -0.46,
+   true
+  ],
+  [
+   "eligible",
+   3040,
+   true
+  ]
+ ],
+ "cybergothic_intronmech": [
+  [
+   "R4-REP slide adv suppressed",
+   6.0,
+   true
+  ],
+  [
+   "R4-REP interaction",
+   11.7,
+   true
+  ],
+  [
+   "lo",
+   6.3,
+   false
+  ],
+  [
+   "hi",
+   17.0,
+   false
+  ]
+ ],
+ "cybergothic_intronmech_r7": [
+  [
+   "MECH-2 hybrid inter",
+   6.3,
+   true
+  ],
+  [
+   "lo",
+   0.5,
+   true
+  ],
+  [
+   "hi",
+   12.0,
+   true
+  ],
+  [
+   "canonical inter",
+   7.6,
+   true
+  ],
+  [
+   "lo",
+   2.1,
+   true
+  ],
+  [
+   "hi",
+   12.8,
+   true
+  ],
+  [
+   "total hyb",
+   10.0,
+   true
+  ],
+  [
+   "total can",
+   9.5,
+   true
+  ],
+  [
+   "n hyb",
+   410,
+   true
+  ],
+  [
+   "n can",
+   423,
+   true
+  ]
+ ],
+ "cybergothic_intronmech4": [
+  [
+   "MECH-4 residual",
+   3.24,
+   true
+  ],
+  [
+   "lo",
+   1.39,
+   true
+  ],
+  [
+   "hi",
+   5.09,
+   true
+  ],
+  [
+   "reduction",
+   3.08,
+   true
+  ],
+  [
+   "n",
+   1297,
+   true
+  ]
+ ],
+ "cybergothic_introclose": [
+  [
+   "CLOSE hyb free",
+   11.2,
+   true
+  ],
+  [
+   "lo",
+   9.6,
+   true
+  ],
+  [
+   "hi",
+   12.8,
+   true
+  ],
+  [
+   "CLOSE can free",
+   13.0,
+   true
+  ],
+  [
+   "lo",
+   11.3,
+   true
+  ],
+  [
+   "hi",
+   14.7,
+   true
+  ],
+  [
+   "closed hyb",
+   -0.1,
+   true
+  ],
+  [
+   "closed can",
+   -0.2,
+   true
+  ],
+  [
+   "n hyb",
+   2521,
+   true
+  ],
+  [
+   "n can",
+   2584,
+   true
+  ]
+ ],
+ "cybergothic_intronsel": [
+  [
+   "SEL-1 silent-active",
+   30.42,
+   true
+  ],
+  [
+   "lo",
+   27.4,
+   true
+  ],
+  [
+   "hi",
+   33.45,
+   true
+  ],
+  [
+   "silent-bare",
+   43.28,
+   true
+  ],
+  [
+   "silent mean",
+   97.6,
+   true
+  ],
+  [
+   "active mean",
+   67.2,
+   true
+  ],
+  [
+   "bare mean",
+   54.3,
+   true
+  ],
+  [
+   "120u",
+   17.76,
+   true
+  ],
+  [
+   "second tail",
+   37.18,
+   true
+  ]
+ ],
+ "cybergothic_intronsel2": [
+  [
+   "SEL-2 barred",
+   34.07,
+   true
+  ],
+  [
+   "lo",
+   30.95,
+   true
+  ],
+  [
+   "hi",
+   37.14,
+   true
+  ],
+  [
+   "unbarred",
+   29.89,
+   true
+  ]
+ ],
+ "cybergothic_intronpop": [
+  [
+   "POP all silent hyb",
+   30.6,
+   true
+  ],
+  [
+   "POP can",
+   27.5,
+   true
+  ],
+  [
+   "free-riding hyb",
+   0.36,
+   true
+  ],
+  [
+   "free-riding can",
+   -0.49,
+   true
+  ]
+ ],
+ "cybergothic_intronchance": [
+  [
+   "CHANCE observed",
+   807,
+   true
+  ],
+  [
+   "expected",
+   797,
+   true
+  ],
+  [
+   "per pop",
+   0.04,
+   true
+  ]
+ ],
+ "cybergothic_intronret": [
+  [
+   "RET 120",
+   1.96,
+   true
+  ],
+  [
+   "RET 240",
+   6.52,
+   true
+  ]
+ ],
+ "cybergothic_wire": [
+  [
+   "WIRE random-canon",
+   0.054,
+   true
+  ],
+  [
+   "lo",
+   0.034,
+   true
+  ],
+  [
+   "hi",
+   0.08,
+   true
+  ],
+  [
+   "retained syzygy",
+   0.032,
+   true
+  ],
+  [
+   "broken-retained",
+   0.012,
+   true
+  ]
+ ],
+ "cybergothic_solar2": [
+  [
+   "SOLAR-2 closed-open",
+   0.096,
+   true
+  ],
+  [
+   "canon-random",
+   -0.085,
+   true
+  ],
+  [
+   "S50 canon",
+   1.021,
+   true
+  ],
+  [
+   "S50 random",
+   1.107,
+   true
+  ],
+  [
+   "S50 open",
+   1.011,
+   true
+  ]
+ ],
+ "cybergothic_basemat": [
+  [
+   "BASE-1 extinct hyb",
+   0.08,
+   true
+  ],
+  [
+   "extinct can",
+   0.121,
+   true
+  ],
+  [
+   "entropy hyb",
+   -0.289,
+   true
+  ],
+  [
+   "entropy can",
+   -0.394,
+   true
+  ]
+ ],
+ "cybergothic_econ": [
+  [
+   "ECON A2 E hyb",
+   0.269,
+   true
+  ],
+  [
+   "ECON A2 E can",
+   0.43,
+   true
+  ],
+  [
+   "ECON A3 E hyb",
+   -0.222,
+   true
+  ],
+  [
+   "ECON B7 E can",
+   0.433,
+   true
+  ]
+ ]
+}

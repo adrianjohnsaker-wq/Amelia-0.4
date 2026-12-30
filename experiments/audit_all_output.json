@@ -1,0 +1,550 @@
+{
+ "experiments/cybergothic_basemat": {
+  "seal_commit": "f7db6d28f9fda2860c492fff14c137a40bc43c78",
+  "seal_files": 65,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "0db834707ae94d2182775824bb44709fda1a60de",
+  "raw_files": 2,
+  "raw_sha256": {
+   "base1_canonical.json.xz": "074c8971470cd4f86a48f53049f58ec8592f5bf4857261ba0c46d7b25a3915f6",
+   "base1_hybrid.json.xz": "f45d4e0e0c2eff16acadc405a2c4d404922b48e6f1a2de988dcf416523887927"
+  },
+  "raw_bytes": 929348,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": [
+   [
+    "base1_hybrid_analysis.json",
+    true
+   ],
+   [
+    "base1_canonical_analysis.json",
+    true
+   ]
+  ]
+ },
+ "experiments/cybergothic_cycle": {
+  "seal_commit": "9a02b87132dea722588d4eb6edc91a469a0b17f7",
+  "seal_files": 66,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "13133c0ec24283f1f20931f9711425f13f8f8f02",
+  "raw_files": 2,
+  "raw_sha256": {
+   "base2_canonical.json.xz": "f1491b4f4f26abb2d09c0c1d100f8956aeaf0f6f5ce2b3270f0e0839ce77bc81",
+   "base2_hybrid.json.xz": "2af57b8658f96a7cc1c5c8d75649581e50bc0fce2cdffc3c3703aefd897acb30"
+  },
+  "raw_bytes": 3264808,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": [
+   [
+    "base2_hybrid_analysis.json",
+    true
+   ],
+   [
+    "base2_canonical_analysis.json",
+    true
+   ]
+  ]
+ },
+ "experiments/cybergothic_dose": {
+  "seal_commit": "b6f0290b5cf422d1270e15a79536ccb1332ba045",
+  "seal_files": 67,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "df1b4d4e3d697be2f308d606683773781ab3565a",
+  "raw_files": 2,
+  "raw_sha256": {
+   "base3_canonical.json.xz": "e8ac5d31fd448864629361c6ac88e1618b8b204667cecc75d830d0f85096d56b",
+   "base3_hybrid.json.xz": "63461373cc3a2a2a499497fe3c86ae626ef5d49a8adcb3a633a4c69b585fa4de"
+  },
+  "raw_bytes": 2615148,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": [
+   [
+    "base3_hybrid_analysis.json",
+    true
+   ],
+   [
+    "base3_canonical_analysis.json",
+    true
+   ]
+  ]
+ },
+ "experiments/cybergothic_econ": {
+  "seal_commit": "5899244b99a4c9bc5127a7616f95abcc874724f0",
+  "seal_files": 66,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "50b87955fa5c07808432341925f9894c790166d3",
+  "raw_files": 2,
+  "raw_sha256": {
+   "econ_canonical.json.xz": "26d83987ca3140a4b46675875060ec0fd21a0b798bc1b391dccdd6be286e8eb3",
+   "econ_hybrid.json.xz": "88436c2170d2ef46d4c1b7e02d60f0e8afb4edcbb448da7a5cf2d4b65e1098d7"
+  },
+  "raw_bytes": 2336388,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": [
+   [
+    "econ_hybrid_analysis.json",
+    true
+   ],
+   [
+    "econ_canonical_analysis.json",
+    true
+   ]
+  ]
+ },
+ "experiments/cybergothic_introclose": {
+  "seal_commit": "d1bf6dfca07c2daa47c21ccebdc10517488f2eb8",
+  "seal_files": 57,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "d9bdb4ca5d6d7218f9bd618d1bf708817df44a16",
+  "raw_files": 2,
+  "raw_sha256": {
+   "introclose_canonical.json.xz": "ce921dbb36728f6be44d8d1d59820b16b4530475cf4d6c292efe89b57c98b1d8",
+   "introclose_hybrid.json.xz": "0ac5e19519db53629b125937cd297098b7eb2bc33a0ed2fc216263424f40023e"
+  },
+  "raw_bytes": 1216132,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronchance": {
+  "seal_commit": "d26f207b4ef8700674af2444d30af6569708e38b",
+  "seal_files": 17,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "dfc2f8fc60d7abb59d85eaf5e021549b226cdb7c",
+  "raw_files": 1,
+  "raw_sha256": {
+   "intronchance1.json.xz": "da3ace398ad759e1478e9a891ace9c9b45f6a69266ffa11dba7bc039fef75096"
+  },
+  "raw_bytes": 66744,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronmech": {
+  "seal_commit": "ce7ae7c6d06695b714dd8ae2584b57ee16fd9c7b",
+  "seal_files": 19,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "7be451d81dbeea7a19723b251552dde982a53df4",
+  "raw_files": 1,
+  "raw_sha256": {
+   "intronmech1.json.xz": "6fe2ad5d167586a54c8db23d694ec1a2b7d60a7993f205fca328fbef2dbade0c"
+  },
+  "raw_bytes": 106396,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronmech3": {
+  "seal_commit": "c33cd447d7db0b18f098ecb1353d2e7c46199f84",
+  "seal_files": 57,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "0dad2e74187579b6ff304c73a71e7a1d6391471f",
+  "raw_files": 2,
+  "raw_sha256": {
+   "intronmech3_canonical.json.xz": "a65f7b482222531f4be36b67f754f4d3d3416eacfe5648452fedce85ffbac695",
+   "intronmech3_hybrid.json.xz": "346277d5cfac22671bddcf2bcb6694c13efe0ce281509fe508a162adda9ac90f"
+  },
+  "raw_bytes": 658476,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 24 seeds, 0 mismatches",
+   "replayed 24 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronmech4": {
+  "seal_commit": "b54695f94178ae271f5b0e2c0c6a11ba5e1052ce",
+  "seal_files": 57,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "fa2e844432eb98d4471f59c797e214b099401c01",
+  "raw_files": 2,
+  "raw_sha256": {
+   "intronmech4_canonical.json.xz": "23b229b49fd0eb3f8b83bbe54f4457639ee305412754c2e5015a635e4a36b0f1",
+   "intronmech4_hybrid.json.xz": "beb8d8814733575cad7557b341c0fde2b85ff2b6299e33f1e389fc19761855c5"
+  },
+  "raw_bytes": 298004,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 24 seeds, 0 mismatches",
+   "replayed 24 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronmech5": {
+  "seal_commit": "0b130b4f35f3f842956f4b506bfdb2aff9deee51",
+  "seal_files": 57,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "4868a258692908b74c30a863f1a4ec29bd0c1137",
+  "raw_files": 2,
+  "raw_sha256": {
+   "intronmech5_canonical.json.xz": "ad9ea4d1251c5df8b262cef39e27edd7979f81c0d8ae45df19f6104dce116f75",
+   "intronmech5_hybrid.json.xz": "f4845e2686799e9b5deefdf0dd2f784a09aad3ebb70e8a2de83583ce296792df"
+  },
+  "raw_bytes": 331180,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 24 seeds, 0 mismatches",
+   "replayed 24 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronmech_r7": {
+  "seal_commit": "c681bb54423eb1a506f2b2a567bbfe9c3f5de6b7",
+  "seal_files": 51,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "c0e0ed8b7f98d3518ffe8ab0aed8e0432a2e51f1",
+  "raw_files": 2,
+  "raw_sha256": {
+   "intronmech2_canonical.json.xz": "b689f9253d9501083a55a2fcef2524a3f71106da16e393c2977b17ab0d8fb0ea",
+   "intronmech2_hybrid.json.xz": "29d4eabf034ac58b56530f6ce55f417a4fce5c2a15f8f087d916346b49e06791"
+  },
+  "raw_bytes": 130472,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 24 seeds, 0 mismatches",
+   "replayed 24 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronpop": {
+  "seal_commit": "bc603fd0f102ea5384fd28602ef4badef233b7a9",
+  "seal_files": 81,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "5ba66ad031d7d5a9d02aa5c3ea5da69708c87393",
+  "raw_files": 2,
+  "raw_sha256": {
+   "intropop1_canonical.json.xz": "a9c2f72d6d731dadc51a2fa4647233f1551f05cb65b21e01708d526b4620713d",
+   "intropop1_hybrid.json.xz": "b40844c8a6364c1f32e62038c0d6742071aa4203dde12666759650c0b7f19a46"
+  },
+  "raw_bytes": 2125440,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": [
+   [
+    "intropop1_hybrid_analysis.json",
+    true
+   ],
+   [
+    "intropop1_canonical_analysis.json",
+    true
+   ]
+  ]
+ },
+ "experiments/cybergothic_intronret": {
+  "seal_commit": "e00b4860c163c911c212a856522488865e24f824",
+  "seal_files": 20,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "e8d855793acc4e8100f7227f1975284af741e8cb",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introret1.json.xz": "f07a4bdb9de2fe719b39005d0c504e1fe15cd403b2f3ee28fbc6a426ddca4535"
+  },
+  "raw_bytes": 383300,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronsel": {
+  "seal_commit": "7487712ee4c401cfa883668a8b3d7a37ec6832d9",
+  "seal_files": 20,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "4d4eedf2bfaa984ac717ca09339ad229e6f22433",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introsel1.json.xz": "8a0ab744d956ea1d75c31ce7222af768fd9f53271f4feca8740b3290e56e11bb"
+  },
+  "raw_bytes": 491224,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_intronsel2": {
+  "seal_commit": "28f1499098dbadb25f245fa7515fd9ba2ecfa37e",
+  "seal_files": 20,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "a14e2e409f168dbc233595581e59e697a69ae819",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introsel2.json.xz": "79b22e1cb0ce6b78ee955f9e4efce2ecce03c684b6447a9de188ad75c3948390"
+  },
+  "raw_bytes": 409716,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid": {
+  "seal_commit": "c03c9c0bb080bee1e281e42f6bb7089810117c14",
+  "seal_files": 20,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "92b1267ecac1e8436a13bcad2404f4751d355906",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid1.json.xz": "0cd17021feba971557b587aee2e93378c492b9f4beafd55ac2ef9a12e3c03786"
+  },
+  "raw_bytes": 331708,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid2": {
+  "seal_commit": "9855d42c649992bc6ad4872327bb2a02f0ed35c5",
+  "seal_files": 22,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "c0f78f196586464a6227df996fed37053a341bbb",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid2.json.xz": "febf041bb8864a538360dd07d80d844d79bf39fc2f4c3a8a3e654674594cbbf6"
+  },
+  "raw_bytes": 564392,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid3": {
+  "seal_commit": "53db2d1e91a11edd3f418aea237b4f33988ad62d",
+  "seal_files": 22,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "b45ab35d685e910579c5068d18efddcb905b0aa3",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid3.json.xz": "ffb4b341699b012a12d2695dc646b8c6390287d477924abe38e43e7fce620ed5"
+  },
+  "raw_bytes": 908292,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid4": {
+  "seal_commit": "53db2d1e91a11edd3f418aea237b4f33988ad62d",
+  "seal_files": 22,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "6bf8279da4e6d9c47f3cb8edbaff64825554a674",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid4.json.xz": "12a8d589e664767d89068c433211f327ad1a1cfd3cf3b109f2eda63b0528583d"
+  },
+  "raw_bytes": 286656,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid5": {
+  "seal_commit": "083b0bd13710bff161ce6dde230e73e2b1535981",
+  "seal_files": 22,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "68dddd857b30c9f1d7851c7ca3286b2c26f2ec76",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid5.json.xz": "54f8142f60ef5b06f8fd514084e56baf425d52822a55e4543004cc925ec0ba23"
+  },
+  "raw_bytes": 548756,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid6": {
+  "seal_commit": "b25267cf6e1b6c815529cfa74725bc79a337993e",
+  "seal_files": 54,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "dc8e9749c67ea1b32a347e6946e06e53c0ce9a42",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid6.json.xz": "3e88f5a0b7becf4ec9260fa91d11d4abe9cec7689bd12469ddfb3a8b2376acb8"
+  },
+  "raw_bytes": 835252,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 24 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_introresid7": {
+  "seal_commit": "6529cee82aba5ba1f357ccfda0fada679de8040a",
+  "seal_files": 55,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "d9b4a086fd631cefb3af84e1a19c91c2ea292d67",
+  "raw_files": 1,
+  "raw_sha256": {
+   "introresid7.json.xz": "4c07e7f26d738a422aa91cea733f8662d50521787f59d493ec2e2c4a90011297"
+  },
+  "raw_bytes": 553872,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_longloop": {
+  "seal_commit": "755dca0f04a0b199f2fc585752d0c217bb7523ed",
+  "seal_files": 13,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "8b7eddd5ed84f2f3d49c18f5e6294ff02d2c95c2",
+  "raw_files": 1,
+  "raw_sha256": {
+   "loop1_cohort.json.xz": "5d3e3f52f505a5a3addab43bea9106625bc614de1381e34c79c99c55472b81a3"
+  },
+  "raw_bytes": 792256,
+  "raw_sha_logged_and_matching": null,
+  "replay_lines": [],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_lumpy": {
+  "seal_commit": "86097b83b4d24b7db736a0d7f2f5f05e52369302",
+  "seal_files": 67,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "44bf50caa1a3f49953872ee3d2ccef80337855cc",
+  "raw_files": 2,
+  "raw_sha256": {
+   "base4_canonical.json.xz": "c77e23021c78a7e814e5e1e6b6699087153c485d8bab6b1a89ac2adf12ebdf89",
+   "base4_hybrid.json.xz": "a5bfe0772e7e76b2f605b58df36b96ec8c0fd3b35908787019b8a28ce81e0785"
+  },
+  "raw_bytes": 3565188,
+  "raw_sha_logged_and_matching": 2,
+  "replay_lines": [
+   "replayed 48 seeds, 0 mismatches",
+   "replayed 48 seeds, 0 mismatches"
+  ],
+  "analysis_rerun": [
+   [
+    "base4_hybrid_analysis.json",
+    true
+   ],
+   [
+    "base4_canonical_analysis.json",
+    true
+   ]
+  ]
+ },
+ "experiments/cybergothic_mut1": {
+  "seal_commit": "e30e1b95700ced642c5062778b42900ccf026ccf",
+  "seal_files": 14,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "5252db51126b5959752c61ef2d4fd338beb7f496",
+  "raw_files": 1,
+  "raw_sha256": {
+   "mut1_cohort.json.xz": "23b344234747d9e2305708c549365789042422ef9da1be739f8b86236d789655"
+  },
+  "raw_bytes": 5556612,
+  "raw_sha_logged_and_matching": null,
+  "replay_lines": [],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_solar": {
+  "seal_commit": "03dc310351ef1871888d9f67a4791ab1f9598b70",
+  "seal_files": 9,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "86b051234b6a3509d1e666dd4a4f5480ec19374e",
+  "raw_files": 2,
+  "raw_sha256": {
+   "solar1_cap1500.json.xz": "29bfe3e801bbd1173650bca1347a5c139eb1bd597c4c51f7b6128225cd738328",
+   "solar1_cap180.json.xz": "2125aa162220eabf52c2fe67a3c6449e2f3a60b8b68bbdbd2ca4bada084a4986"
+  },
+  "raw_bytes": 554016,
+  "raw_sha_logged_and_matching": null,
+  "replay_lines": [],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_solar2": {
+  "seal_commit": "c681bb54423eb1a506f2b2a567bbfe9c3f5de6b7",
+  "seal_files": 14,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "cb4ce9c407d89ebc6f92791336b8d8a7d49a6dc9",
+  "raw_files": 8,
+  "raw_sha256": {
+   "solar2_blockA.json.xz": "278d0a20b6df2e931055857b97bf29bbbe18c8a2743f74e83c5932b94c278497",
+   "solar2_blockB_fg1.0.json.xz": "da3889fb14bb81ba43717d5ee61fa41f8f7ca38468e8fdb018b38114b2b9e6c2",
+   "solar2_blockB_fg1.8.json.xz": "9fc908846b946df5aa3883b50edf216087ad54131a3a71d1f34a349b63007634",
+   "solar2_blockB_fg2.5.json.xz": "8feaa456d3d8a50b35a9f68486dd461223a6b8acb262645daf03e3ba01e78909",
+   "solar2_blockB_g0.5.json.xz": "1d1e48490740c40814fd4026ddf6dbbed7ceb218441c7572de123adabb230ae3",
+   "solar2_blockB_g0.json.xz": "472ab37abd66fcb92a9bc88fe3d2a4fd0697edc40837c095e5abc17fbcce6876",
+   "solar2_blockB_g1.5.json.xz": "04b86c46caf0ae5765ebe0265463d3eddc590cb53d195bb1fc3dfc1268f19a57",
+   "solar2_blockB_g4.json.xz": "5dd1532a2ccf4bf26ced12ec8b3b2ba67811090cebcb35c57acfcb508393a575"
+  },
+  "raw_bytes": 635452,
+  "raw_sha_logged_and_matching": 8,
+  "replay_lines": [],
+  "analysis_rerun": []
+ },
+ "experiments/cybergothic_wire": {
+  "seal_commit": "c03c9c0bb080bee1e281e42f6bb7089810117c14",
+  "seal_files": 17,
+  "seal_mismatch": [],
+  "registration_unchanged": true,
+  "last_results_commit": "22d4ba09bd963e753641b1ba8d4939d885e90825",
+  "raw_files": 1,
+  "raw_sha256": {
+   "wire1.json.xz": "97a42cfbcf47358d548187b0086c2c0b980e598b4f5da05d9a70c11881d6d215"
+  },
+  "raw_bytes": 620536,
+  "raw_sha_logged_and_matching": 1,
+  "replay_lines": [],
+  "analysis_rerun": []
+ }
+}
