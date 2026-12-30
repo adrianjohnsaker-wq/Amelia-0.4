@@ -51,3 +51,6 @@ d5f93af716595743951ae590465d6c61e2741236  79f0fb2fb900660834657f25869ef2100b85f8
 90acf81d729bdde788182c2c86e984f6adf1434a  979a844ee79d0a82e02ec1b5acb7c4c358751aeb62584a98fc76480e64cae514  topology.py
 f3606d41af883c9236e454d60952a3bfd959d830  863450224bb9308b23a88c6891267f8f6c656f0119229f6ca8e00d56037cbc4a  verify_rehearsals.py
 ```
+
+
+Addendum, 30 December 2026: the author states that GitHub gave no explanation of any specific violation and advanced no evidence for disabling `Amelia---Orange`, that an appeal was lodged, and that a reminder has since been sent. This supersedes the characterisation of the reason in the first paragraph above, which should not be read as an explanation given to the author. The file hashes listed here are unchanged.
