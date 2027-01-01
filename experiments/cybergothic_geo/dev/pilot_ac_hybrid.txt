@@ -1,0 +1,42 @@
+topology hybrid frac 0.5 n 40
+PART A  mean living / entropy by time
+ noshock    60:52.5/3.02 61:52.5/3.02 120:50.6/2.54 180:48.2/2.23 240:40.2/2.02 300:33.9/1.79 360:33.1/1.68 420:29.0/1.50
+ shock      60:52.5/3.02 61:26.2/2.69 120:24.2/2.09 180:21.0/1.79 240:18.2/1.66 300:16.2/1.50 360:15.6/1.41 420:17.0/1.42
+ shock_cut  60:52.5/3.02 61:26.2/2.69 120:24.0/1.82 180:21.5/1.28 240:16.2/0.90 300:13.6/0.62 360:13.5/0.43 420:10.5/0.32
+  shock - noshock living   t=240 -22.025 [-32.451, -12.974]
+  shock - noshock living   t=360 -17.500 [-28.001, -8.299]
+  shock - noshock living   t=420 -11.950 [-22.701, -3.299]
+  shock - noshock entropy  t=240 -0.365 [-0.515, -0.210]
+  shock - noshock entropy  t=360 -0.269 [-0.417, -0.122]
+  shock - noshock entropy  t=420 -0.083 [-0.264, 0.088]
+  shock - noshock genomes  t=240 -22.075 [-32.600, -12.275]
+  shock - noshock genomes  t=360 -17.425 [-28.301, -7.999]
+  shock - noshock genomes  t=420 -11.950 [-22.350, -3.374]
+  shock - noshock mean_len t=240 -13.784 [-28.774, 1.536]
+  shock - noshock mean_len t=360 -2.406 [-20.895, 17.610]
+  shock - noshock mean_len t=420 -18.319 [-38.192, 1.877]
+  extinct@420 {'noshock': 0, 'shock': 0, 'shock_cut': 19}
+  zone share t=420 noshock [0.283 0.157 0.083 0.214 0.027 0.055 0.077 0.026 0.024 0.055]
+  zone share t=420 shock   [0.23  0.198 0.055 0.224 0.045 0.063 0.085 0.027 0.041 0.033]
+PART C  eligible (class>=2) n, class size, killed
+ plex     eligible 40  class 16.8 killed 8.38
+    plex minus r_plex  living   t=120 0.500 [-4.400, 5.250]
+    plex minus r_plex  living   t=240 4.150 [-3.851, 12.126]
+    plex minus r_plex  living   t=420 2.900 [-4.876, 11.402]
+    plex minus r_plex  entropy  t=120 -0.061 [-0.150, 0.036]
+    plex minus r_plex  entropy  t=240 -0.046 [-0.193, 0.101]
+    plex minus r_plex  entropy  t=420 -0.101 [-0.277, 0.064]
+ warp     eligible 40  class 22.4 killed 11.10
+    warp minus r_warp  living   t=120 4.300 [-1.500, 10.026]
+    warp minus r_warp  living   t=240 9.525 [-0.701, 19.025]
+    warp minus r_warp  living   t=420 2.175 [-8.001, 12.377]
+    warp minus r_warp  entropy  t=120 0.003 [-0.104, 0.102]
+    warp minus r_warp  entropy  t=240 0.109 [-0.106, 0.319]
+    warp minus r_warp  entropy  t=420 -0.046 [-0.213, 0.137]
+ circuit  eligible 39  class 13.4 killed 6.87
+    circuit minus r_circuit  living   t=120 3.590 [-0.949, 8.103]
+    circuit minus r_circuit  living   t=240 10.256 [1.306, 19.052]
+    circuit minus r_circuit  living   t=420 12.385 [2.462, 23.770]
+    circuit minus r_circuit  entropy  t=120 0.044 [-0.042, 0.141]
+    circuit minus r_circuit  entropy  t=240 0.140 [-0.009, 0.287]
+    circuit minus r_circuit  entropy  t=420 0.161 [0.022, 0.307]
