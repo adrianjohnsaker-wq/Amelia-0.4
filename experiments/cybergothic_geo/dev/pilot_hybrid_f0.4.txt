@@ -1,0 +1,27 @@
+topology hybrid frac 0.4 n 40
+pre1 living noshock 52.5 | natural 52.5 | cut 52.5 | random 52.5 | shockdead 52.5 | shocksurv 52.5 | held 52.5
+post1 living noshock 52.5 | natural 31.5 | cut 31.5 | random 31.5 | shockdead 31.5 | shocksurv 31.5 | held 31.5
+pre2 living noshock 49.1 | natural 29.6 | cut 29.7 | random 29.1 | shockdead 28.5 | shocksurv 29.8 | held 30.7
+post2 living noshock 49.1 | natural 17.8 | cut 17.9 | random 17.4 | shockdead 17.1 | shocksurv 17.9 | held 18.4
+180 living noshock 48.2 | natural 18.4 | cut 16.2 | random 16.5 | shockdead 16.1 | shocksurv 19.4 | held 17.8
+240 living noshock 40.2 | natural 15.2 | cut 12.5 | random 16.2 | shockdead 13.3 | shocksurv 18.1 | held 15.3
+240 living noshock 40.25 | natural 15.25 | cut 12.53 | random 16.18 | shockdead 13.35 | shocksurv 18.10 | held 15.32
+240 entropy noshock 2.02 | natural 1.51 | cut 0.86 | random 1.53 | shockdead 1.60 | shocksurv 1.63 | held 1.56
+extinct@240 {'noshock': 0, 'natural': 0, 'cut': 13, 'random': 0, 'shockdead': 0, 'shocksurv': 0, 'held': 0}
+extinct@post2 {'noshock': 0, 'natural': 0, 'cut': 2, 'random': 0, 'shockdead': 0, 'shocksurv': 0, 'held': 0}
+  living natural    - noshock    -25.000 [-35.651, -15.724]
+  living natural    - cut        2.725 [-2.225, 7.275]
+  living random     - natural    0.925 [-2.826, 4.926]
+  living shockdead  - random     -2.825 [-6.675, 0.851]
+  living shockdead  - natural    -1.900 [-5.601, 1.475]
+  living shocksurv  - random     1.925 [-1.650, 5.800]
+  living held       - natural    0.075 [-3.175, 3.375]
+  living held       - random     -0.850 [-6.000, 3.976]
+  entropy natural    - noshock    -0.518 [-0.681, -0.349]
+  entropy natural    - cut        0.646 [0.372, 0.896]
+  entropy random     - natural    0.026 [-0.087, 0.142]
+  entropy shockdead  - random     0.067 [-0.066, 0.202]
+  entropy shockdead  - natural    0.093 [-0.055, 0.237]
+  entropy shocksurv  - random     0.094 [-0.039, 0.233]
+  entropy held       - natural    0.053 [-0.080, 0.182]
+  entropy held       - random     0.026 [-0.117, 0.169]

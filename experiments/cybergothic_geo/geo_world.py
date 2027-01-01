@@ -5,7 +5,7 @@ Here the ecology is struck twice (a shock kills a fixed fraction of the living, 
 Arms (same seed, same founders, same shock times and fractions; the engine's own rules outside the window):
   noshock     natural return, no shocks (reference)
   natural     natural return, two shocks
-  cut         two shocks, return off from the start (cfg.recycling False)
+  cut         two shocks, return switched off at t=60 just after the first shock (cfg.recycling False); identical to natural until then
   random      two shocks; within the window the payload is four uniform random digits (same host, timing and splice count)
   shockdead   two shocks; within the window the payload is the first four digits of a randomly chosen shock-1 corpse (the shock's own dead, returned at the engine's dose)
   shocksurv   two shocks; within the window the payload is the first four digits of a randomly chosen survivor of shock 1 (code that passed the shock)
@@ -33,7 +33,6 @@ def shock(w, rg, frac):
 
 def build(seed, arm):
     w = S.create_world(seed)
-    if arm == 'cut': w.cfg.recycling = False
     w.pool_dead = []; w.pool_surv = []
     nrg = random.Random(seed * 7919 + 13)
     def ferment(ident):
@@ -85,6 +84,7 @@ def run_arm(seed, arm):
         w.pool_dead = [c.genome for c in w.corpses.values() if c.cause == 'shock']
         w.pool_surv = [a.genome for a in sorted(w.agents.values(), key=lambda a: a.ident)]
         out['killed1'] = n1
+        if arm == 'cut': w.cfg.recycling = False
     out['post1'] = snap(w)
     w.advance(until_time=T2); out['pre2'] = snap(w)
     if arm != 'noshock': out['killed2'] = shock(w, rg, FRAC)

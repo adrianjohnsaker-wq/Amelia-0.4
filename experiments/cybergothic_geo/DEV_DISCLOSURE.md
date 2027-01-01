@@ -3,8 +3,10 @@ Status: DRAFT HARNESS AND PILOT ONLY. Nothing is registered, sealed or run as a 
 
 Harness: `geo_world.py` (two random shocks killing a fixed fraction, 0.6, of the living at t=60 and t=150; arms differ only in what is returned between the shocks). Pilot: `dev/pilot.py`, seeds 219199901-219199940 (40), both topology modes, outputs `dev/pilot_hybrid.txt`, `dev/pilot_canonical.txt`. Development seeds are not to be reused in a cohort.
 
-Pilot readings (n=40, intervals are 95% bootstrap over seeds, not corrected; used only for design):
-- Content does not matter: shock-1 dead against random digits, living hosts at t=240: -0.05 [-2.9, 2.5] hybrid, -1.6 [-4.3, 1.1] canonical; entropy +0.10 [-0.01, 0.22] and -0.07 [-0.18, 0.04]. Survivor code, and shock-1 dead held and released at t=145, are likewise indistinguishable from natural return. ECON-RET's result (return works, content does not) carries over to a struck ecology in this pilot.
-- The return itself matters a great deal under shock: natural minus cut +4.9 [1.3, 8.4] hosts hybrid, +6.8 [3.8, 9.7] canonical; extinctions by t=240 without return 15/40 and 23/40, with return 0/40 in both modes.
-- Design flaw to fix before registration: the `cut` arm is cut from t=0, so it differs from the others before the first shock (57.5 vs 52.5 living at t=60 hybrid). A cut applied at t=60 is the clean contrast.
-- The 0.6 kill fraction leaves about 8 living after shock 2; a milder fraction may give more information about content. Unchosen.
+Second pilot (1 January 2027): `cut` now switches the return off at t=60, just after shock 1, so all arms are identical to t=60 (52.5 living hybrid, 43.5 canonical). Kill fractions 0.4 and 0.6, 40 seeds (219199901-219199940), both modes: `dev/pilot_{hybrid,canonical}_f{0.4,0.6}.txt`. The first pilot's files (cut from t=0) were removed; their readings are superseded. Intervals are uncorrected bootstrap over seeds, design use only.
+
+Content arms at t=240 (living hosts / entropy, each against random digits): at 0.4 shock-1 dead -2.8 [-6.7, 0.9] / +0.07 and -0.9 [-4.0, 2.0] / -0.10 (hybrid, canonical); survivor code +1.9 and +2.4 hosts; at 0.6 shock-1 dead -0.05 and -1.6 hosts, entropy +0.10 and -0.07. Every content interval spans zero; no arm beats random digits. Held-then-released dead against natural return: hosts +0.1 and +0.9 at 0.4, -0.1 and +1.4 at 0.6; entropy intervals span zero.
+
+Return against cut at t=240: hosts +2.7 [-2.2, 7.3] and +3.7 [-1.4, 9.2] at 0.4; +5.7 [2.1, 8.9] and +3.8 [0.9, 6.6] at 0.6; entropy +0.65 [0.37, 0.90] and +0.66 [0.42, 0.88] at 0.4, +1.00 [0.83, 1.17] and +0.84 [0.60, 1.06] at 0.6. Extinctions by t=240 without return: 13/40 and 7/40 at 0.4, 18/40 and 13/40 at 0.6; with natural return 0/40 in every cell.
+No-shock reference: natural minus noshock living hosts -25 to -29, entropy -0.5 to -0.6 at t=240, so the ecology has not recovered its unshocked state by t=240 (a question for part A).
+Choice of fraction is not made here.

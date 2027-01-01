@@ -1,0 +1,27 @@
+topology canonical frac 0.6 n 40
+pre1 living noshock 43.5 | natural 43.5 | cut 43.5 | random 43.5 | shockdead 43.5 | shocksurv 43.5 | held 43.5
+post1 living noshock 43.5 | natural 17.4 | cut 17.4 | random 17.4 | shockdead 17.4 | shocksurv 17.4 | held 17.4
+pre2 living noshock 40.7 | natural 18.4 | cut 19.4 | random 17.7 | shockdead 17.2 | shocksurv 18.3 | held 16.3
+post2 living noshock 40.7 | natural 7.2 | cut 7.7 | random 7.0 | shockdead 6.8 | shocksurv 7.3 | held 6.5
+180 living noshock 41.0 | natural 9.9 | cut 7.5 | random 10.4 | shockdead 9.4 | shocksurv 10.0 | held 10.4
+240 living noshock 37.2 | natural 11.8 | cut 8.0 | random 12.8 | shockdead 11.2 | shocksurv 12.8 | held 13.2
+240 living noshock 37.17 | natural 11.75 | cut 8.00 | random 12.85 | shockdead 11.25 | shocksurv 12.80 | held 13.18
+240 entropy noshock 2.03 | natural 1.42 | cut 0.59 | random 1.50 | shockdead 1.44 | shocksurv 1.59 | held 1.42
+extinct@240 {'noshock': 0, 'natural': 0, 'cut': 13, 'random': 0, 'shockdead': 0, 'shocksurv': 0, 'held': 0}
+extinct@post2 {'noshock': 0, 'natural': 0, 'cut': 4, 'random': 0, 'shockdead': 0, 'shocksurv': 0, 'held': 0}
+  living natural    - noshock    -25.425 [-35.101, -16.050]
+  living natural    - cut        3.750 [0.924, 6.551]
+  living random     - natural    1.100 [-0.850, 3.425]
+  living shockdead  - random     -1.600 [-4.325, 1.050]
+  living shockdead  - natural    -0.500 [-2.800, 1.725]
+  living shocksurv  - random     -0.050 [-2.650, 2.425]
+  living held       - natural    1.425 [-1.300, 4.500]
+  living held       - random     0.325 [-2.475, 3.175]
+  entropy natural    - noshock    -0.607 [-0.783, -0.425]
+  entropy natural    - cut        0.837 [0.597, 1.057]
+  entropy random     - natural    0.080 [-0.050, 0.204]
+  entropy shockdead  - random     -0.066 [-0.179, 0.041]
+  entropy shockdead  - natural    0.014 [-0.101, 0.130]
+  entropy shocksurv  - random     0.082 [-0.035, 0.194]
+  entropy held       - natural    -0.004 [-0.161, 0.149]
+  entropy held       - random     -0.084 [-0.233, 0.063]
