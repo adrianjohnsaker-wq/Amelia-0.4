@@ -43,6 +43,5 @@ compare their agreement with chance.
 ## In Amelia 0.4
 - `FullNumogram.py`: the only closed set is {3,6}, as WARP-T1 already records.
   Its extra base gates (4->7, 7->8, among others) permit 4 -> 7 -> 8 -> 9.
-- `numogram_engine_compact_core.py` pairs 1-6, 2-8 and 3-7, which are not the
-  nine-sum syzygies. `module_affinity_orchestrator.py` and
-  `response_orchestrator.py` import it. Not changed here.
+- `numogram_engine_compact_core.py` paired 1-6, 2-8 and 3-7 when this audit was
+  first run. Since fixed to the nine-sum twins; see `experiments/syzygy_fix/`.

@@ -14,7 +14,7 @@ class NumogramEngine:
 
     def _build_syzygy_matrix(self) -> List[List[float]]:
         S = [[0.0]*10 for _ in range(10)]
-        links = [(0,9),(9,0),(1,6),(6,1),(2,8),(8,2),(3,7),(7,3),(4,5),(5,4)]
+        links = [(0,9),(9,0),(1,8),(8,1),(2,7),(7,2),(3,6),(6,3),(4,5),(5,4)]
         for i,j in links:
             S[i][j]=S[j][i]=1.0
         for i in range(10):
