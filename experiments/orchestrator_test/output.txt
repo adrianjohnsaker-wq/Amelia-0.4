@@ -1,0 +1,23 @@
+## 1. As shipped
+  module_affinity  {"status": "error", "message": "Numogram error: 'NoneType' object has no attribute 'tick'"}
+  response         ModuleNotFoundError: No module named 'symbolic_memory_evolution'
+
+## 2. Harness-supported, 200 seeds x 200 turns
+
+response_orchestrator
+  measure                  before    after   after - before (95% CI)
+  success                  1.0000   1.0000   +0.0000 +/- 0.0000
+  twin                     0.2135   0.3583   +0.1448 +/- 0.0045
+  reply_twin               0.2133   0.3582   +0.1449 +/- 0.0045
+  stay                     0.0968   0.1009   +0.0041 +/- 0.0022
+  temperature              0.8721   0.8716   -0.0005 +/- 0.0006
+  largest zone-share shift: 0.0074
+
+module_affinity_orchestrator
+  measure                  before    after   after - before (95% CI)
+  success                  1.0000   1.0000   +0.0000 +/- 0.0000
+  twin                     0.2230   0.3642   +0.1412 +/- 0.0033
+  stay                     0.1112   0.1137   +0.0026 +/- 0.0017
+  match_pick               0.4732   0.4719   -0.0013 +/- 0.0036
+  chance                   0.4545   0.4545   +0.0000 +/- 0.0000
+  largest zone-share shift: 0.0085
