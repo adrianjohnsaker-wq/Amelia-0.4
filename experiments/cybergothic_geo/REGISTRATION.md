@@ -1,6 +1,6 @@
 # GEO-1: geotraumatics in the digit ecology. Does the Plex remember a shock, does a shock leave a scar, does depth matter?
 
-Status: DRAFT, not sealed. Sealing and the cohort run wait for the user's explicit go-ahead.
+Status: sealed 2027-01-02 on the user's go-ahead; the cohort is run after the seal commit.
 
 ## Background and what is tested
 CCRU's theory-fiction ("Barker Speaks", Ccru: Writings 1997-2003; Moynihan, *Spinal Catastrophism*, 2019) treats the lower strata of the Earth as an unconscious memory bank of shocks (geotraumatics) and the body as a frozen record of shock (spinal catastrophism). The Numogram mapping of strata to zones circulating in secondary summaries is an interpretation, not CCRU canon; it is used here only as a way to name three structural questions that the digit ecology can answer. Nothing about anatomy, posture or geology is tested.
