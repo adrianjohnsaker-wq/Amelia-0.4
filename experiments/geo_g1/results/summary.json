@@ -1,0 +1,32 @@
+{
+ "pass": false,
+ "mean_fidelity": {
+  "own": 0.605078125,
+  "shuffled": 0.482666015625,
+  "other": 0.6037109375,
+  "blank": 0.6216796875,
+  "mem_own": 0.759765625,
+  "mem_shuffled": 0.6715901692708334,
+  "warp": 0.984375
+ },
+ "tests": {
+  "own_minus_shuffled": {
+   "mean": 0.122412109375,
+   "lo": 0.10985514322916666,
+   "hi": 0.1352294921875
+  },
+  "own_minus_other": {
+   "mean": 0.0013671875,
+   "lo": -0.011263020833333333,
+   "hi": 0.0142578125
+  },
+  "memory_own_minus_shuffled": {
+   "mean": 0.08817545572916667,
+   "lo": 0.07633463541666667,
+   "hi": 0.09961751302083334
+  }
+ },
+ "distinct_own_paths": 34,
+ "lineages": 240,
+ "inner_gate_scar_share": 0.8254362179824254
+}
