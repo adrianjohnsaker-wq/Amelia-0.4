@@ -1,6 +1,6 @@
 import sys, os, numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-import geo_ac as G
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pilot_world_ac as G
 from concurrent.futures import ProcessPoolExecutor
 n = int(sys.argv[1])
 with ProcessPoolExecutor(4) as ex: rows = list(ex.map(G.run_seed, range(219199901, 219199901 + n), chunksize=2))

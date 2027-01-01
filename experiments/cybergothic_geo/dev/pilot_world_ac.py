@@ -7,7 +7,7 @@ Natural return throughout (the engine's rules), identical founders and pre-shock
 Outcomes at 60 (pre), 61 (post), 120, 180, 240, 300, 360, 420, 480, 540, 600: living, lineages, founder-lineage entropy, births, meltdowns, corpses held, distinct genomes, mean genome length, living per zone."""
 import os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '..', 'cybergothic_basemat'))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'cybergothic_basemat'))
 import bm_world as B
 import sel_world as S
 from collections import Counter
