@@ -1,0 +1,725 @@
+{
+ "source": "http://ccru.net/digithype/pandemonium.htm",
+ "demons": [
+  {
+   "mesh": 0,
+   "name": "Lurgo",
+   "net_span": [
+    1,
+    0
+   ],
+   "pitch": "Ana-1",
+   "class": "Amphidemon",
+   "gates": {
+    "click": [
+     0
+    ],
+    "cipher": [
+     1,
+     10
+    ]
+   },
+   "rites": [
+    "1890"
+   ]
+  },
+  {
+   "mesh": 1,
+   "name": "Duoddod",
+   "net_span": [
+    2,
+    0
+   ],
+   "pitch": "Ana-2",
+   "class": "Amphidemon",
+   "gates": {
+    "click": [
+     1
+    ]
+   },
+   "rites": [
+    "271890",
+    "27541890"
+   ]
+  },
+  {
+   "mesh": 2,
+   "name": "Doogu",
+   "net_span": [
+    2,
+    1
+   ],
+   "pitch": "Ana-3",
+   "class": "Chronodemon",
+   "gates": {
+    "cipher": [
+     21
+    ]
+   },
+   "rites": [
+    "1872",
+    "271",
+    "27541"
+   ]
+  },
+  {
+   "mesh": 3,
+   "name": "Ixix",
+   "net_span": [
+    3,
+    0
+   ],
+   "pitch": "Ana-3",
+   "class": "Xenodemon",
+   "gates": {
+    "click": [
+     3
+    ],
+    "cipher": [
+     3
+    ]
+   },
+   "rites": []
+  },
+  {
+   "mesh": 4,
+   "name": "Ixigool",
+   "net_span": [
+    3,
+    1
+   ],
+   "pitch": "Ana-4",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "18723",
+    "1872563"
+   ]
+  },
+  {
+   "mesh": 5,
+   "name": "Ixidod",
+   "net_span": [
+    3,
+    2
+   ],
+   "pitch": "Ana-5",
+   "class": "Amphidemon",
+   "gates": {
+    "haunt": [
+     3
+    ]
+   },
+   "rites": [
+    "23",
+    "27563"
+   ]
+  },
+  {
+   "mesh": 6,
+   "name": "Krako",
+   "net_span": [
+    4,
+    0
+   ],
+   "pitch": "Ana-4",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "41890"
+   ]
+  },
+  {
+   "mesh": 7,
+   "name": "Sukugool",
+   "net_span": [
+    4,
+    1
+   ],
+   "pitch": "Ana-5",
+   "class": "Chronodemon",
+   "gates": {
+    "haunt": [
+     10
+    ]
+   },
+   "rites": [
+    "187254",
+    "41"
+   ]
+  },
+  {
+   "mesh": 8,
+   "name": "Skoodu",
+   "net_span": [
+    4,
+    2
+   ],
+   "pitch": "Ana-6",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "2754",
+    "41872",
+    "451872"
+   ]
+  },
+  {
+   "mesh": 9,
+   "name": "Skarkix",
+   "net_span": [
+    4,
+    3
+   ],
+   "pitch": "Ana-7",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "418723",
+    "4518723",
+    "4563"
+   ]
+  },
+  {
+   "mesh": 10,
+   "name": "Tokhatto",
+   "net_span": [
+    5,
+    0
+   ],
+   "pitch": "Cth-4",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "541890"
+   ]
+  },
+  {
+   "mesh": 11,
+   "name": "Tukkamu",
+   "net_span": [
+    5,
+    1
+   ],
+   "pitch": "Cth-3",
+   "class": "Chronodemon",
+   "gates": {
+    "cipher": [
+     15
+    ]
+   },
+   "rites": [
+    "18725",
+    "541"
+   ]
+  },
+  {
+   "mesh": 12,
+   "name": "Kuttadid",
+   "net_span": [
+    5,
+    2
+   ],
+   "pitch": "Cth-2",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "275",
+    "541872"
+   ]
+  },
+  {
+   "mesh": 13,
+   "name": "Tikkitix",
+   "net_span": [
+    5,
+    3
+   ],
+   "pitch": "Cth-1",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "5418723",
+    "563"
+   ]
+  },
+  {
+   "mesh": 14,
+   "name": "Katak",
+   "net_span": [
+    5,
+    4
+   ],
+   "pitch": "Null",
+   "class": "Chronodemon",
+   "gates": {
+    "cipher": [
+     45
+    ]
+   },
+   "rites": [
+    "418725"
+   ]
+  },
+  {
+   "mesh": 15,
+   "name": "Tchu",
+   "net_span": [
+    6,
+    0
+   ],
+   "pitch": "Cth-3",
+   "class": "Xenodemon",
+   "gates": {},
+   "rites": []
+  },
+  {
+   "mesh": 16,
+   "name": "Djungo",
+   "net_span": [
+    6,
+    1
+   ],
+   "pitch": "Cth-2",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "187236",
+    "187256"
+   ]
+  },
+  {
+   "mesh": 17,
+   "name": "Djuddha",
+   "net_span": [
+    6,
+    2
+   ],
+   "pitch": "Cth-2",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "236",
+    "256"
+   ]
+  },
+  {
+   "mesh": 18,
+   "name": "Djynxx",
+   "net_span": [
+    6,
+    3
+   ],
+   "pitch": "Null",
+   "class": "Xenodemon",
+   "gates": {
+    "cipher": [
+     36
+    ],
+    "haunt": [
+     6,
+     21
+    ]
+   },
+   "rites": []
+  },
+  {
+   "mesh": 19,
+   "name": "Tchakki",
+   "net_span": [
+    6,
+    4
+   ],
+   "pitch": "Ana-1",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "4187236",
+    "45187236",
+    "456"
+   ]
+  },
+  {
+   "mesh": 20,
+   "name": "Tchattuk",
+   "net_span": [
+    6,
+    5
+   ],
+   "pitch": "Cth-7",
+   "class": "Amphidemon",
+   "gates": {
+    "haunt": [
+     15
+    ]
+   },
+   "rites": [
+    "54187236",
+    "56"
+   ]
+  },
+  {
+   "mesh": 21,
+   "name": "Puppo",
+   "net_span": [
+    7,
+    0
+   ],
+   "pitch": "Cth-2",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "71890",
+    "72541890"
+   ]
+  },
+  {
+   "mesh": 22,
+   "name": "Bubbamu",
+   "net_span": [
+    7,
+    1
+   ],
+   "pitch": "Cth-1",
+   "class": "Chronodemon",
+   "gates": {
+    "haunt": [
+     28
+    ]
+   },
+   "rites": [
+    "187",
+    "71",
+    "72541"
+   ]
+  },
+  {
+   "mesh": 23,
+   "name": "Oddubb",
+   "net_span": [
+    7,
+    2
+   ],
+   "pitch": "Null",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": []
+  },
+  {
+   "mesh": 24,
+   "name": "Pabbakis",
+   "net_span": [
+    7,
+    3
+   ],
+   "pitch": "Ana-1",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "723",
+    "72563"
+   ]
+  },
+  {
+   "mesh": 25,
+   "name": "Ababbatok",
+   "net_span": [
+    7,
+    4
+   ],
+   "pitch": "Ana-2",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "4187",
+    "45187",
+    "7254"
+   ]
+  },
+  {
+   "mesh": 26,
+   "name": "Papatakoo",
+   "net_span": [
+    7,
+    5
+   ],
+   "pitch": "Cth-6",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "54187",
+    "725"
+   ]
+  },
+  {
+   "mesh": 27,
+   "name": "Bobobja",
+   "net_span": [
+    7,
+    6
+   ],
+   "pitch": "Cth-5",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "7236",
+    "7256"
+   ]
+  },
+  {
+   "mesh": 28,
+   "name": "Minommo",
+   "net_span": [
+    8,
+    0
+   ],
+   "pitch": "Cth-1",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "890"
+   ]
+  },
+  {
+   "mesh": 29,
+   "name": "Mur Mur",
+   "net_span": [
+    8,
+    1
+   ],
+   "pitch": "Null",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": []
+  },
+  {
+   "mesh": 30,
+   "name": "Nammamad",
+   "net_span": [
+    8,
+    2
+   ],
+   "pitch": "Ana-1",
+   "class": "Chronodemon",
+   "gates": {
+    "cipher": [
+     28
+    ]
+   },
+   "rites": [
+    "2718",
+    "275418",
+    "8172"
+   ]
+  },
+  {
+   "mesh": 31,
+   "name": "Mummumix",
+   "net_span": [
+    8,
+    3
+   ],
+   "pitch": "Ana-2",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "81723",
+    "8172563"
+   ]
+  },
+  {
+   "mesh": 32,
+   "name": "Numko",
+   "net_span": [
+    8,
+    4
+   ],
+   "pitch": "Ana-3",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "418",
+    "4518",
+    "817254"
+   ]
+  },
+  {
+   "mesh": 33,
+   "name": "Muntuk",
+   "net_span": [
+    8,
+    5
+   ],
+   "pitch": "Cth-5",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "5418",
+    "81725"
+   ]
+  },
+  {
+   "mesh": 34,
+   "name": "Mommoljo",
+   "net_span": [
+    8,
+    6
+   ],
+   "pitch": "Cth-4",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "817236",
+    "817256"
+   ]
+  },
+  {
+   "mesh": 35,
+   "name": "Mombbo",
+   "net_span": [
+    8,
+    7
+   ],
+   "pitch": "Cth-3",
+   "class": "Chronodemon",
+   "gates": {},
+   "rites": [
+    "718",
+    "725418",
+    "817"
+   ]
+  },
+  {
+   "mesh": 36,
+   "name": "Uttunul",
+   "net_span": [
+    9,
+    0
+   ],
+   "pitch": "Null",
+   "class": "Xenodemon",
+   "gates": {
+    "click": [
+     36
+    ],
+    "haunt": [
+     45
+    ]
+   },
+   "rites": []
+  },
+  {
+   "mesh": 37,
+   "name": "Tutagool",
+   "net_span": [
+    9,
+    1
+   ],
+   "pitch": "Ana-1",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "189"
+   ]
+  },
+  {
+   "mesh": 38,
+   "name": "Unnunddo",
+   "net_span": [
+    9,
+    2
+   ],
+   "pitch": "Ana-2",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "27189",
+    "2754189"
+   ]
+  },
+  {
+   "mesh": 39,
+   "name": "Ununuttix",
+   "net_span": [
+    9,
+    3
+   ],
+   "pitch": "Ana-3",
+   "class": "Xenodemon",
+   "gates": {},
+   "rites": []
+  },
+  {
+   "mesh": 40,
+   "name": "Ununak",
+   "net_span": [
+    9,
+    4
+   ],
+   "pitch": "Ana-4",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "4189",
+    "45189"
+   ]
+  },
+  {
+   "mesh": 41,
+   "name": "Tukutu",
+   "net_span": [
+    9,
+    5
+   ],
+   "pitch": "Cth-4",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "54189"
+   ]
+  },
+  {
+   "mesh": 42,
+   "name": "Unnutchi",
+   "net_span": [
+    9,
+    6
+   ],
+   "pitch": "Cth-3",
+   "class": "Xenodemon",
+   "gates": {},
+   "rites": []
+  },
+  {
+   "mesh": 43,
+   "name": "Nuttubab",
+   "net_span": [
+    9,
+    7
+   ],
+   "pitch": "Cth-2",
+   "class": "Amphidemon",
+   "gates": {},
+   "rites": [
+    "7189",
+    "7254189"
+   ]
+  },
+  {
+   "mesh": 44,
+   "name": "Ummnu",
+   "net_span": [
+    9,
+    8
+   ],
+   "pitch": "Cth-1",
+   "class": "Amphidemon",
+   "gates": {
+    "haunt": [
+     36
+    ]
+   },
+   "rites": []
+  }
+ ]
+}

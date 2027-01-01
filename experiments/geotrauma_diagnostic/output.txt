@@ -1,0 +1,57 @@
+
+## 1. Matrix structure
+PASS 45 demons; mesh = hi(hi-1)/2 + lo; Null pitch exactly on the 5 syzygies
+PASS classes: {'Amphidemon': 24, 'Chronodemon': 15, 'Xenodemon': 6}
+
+## 2. Gates: n -> digital root of 1+...+n
+  zone 0  Gt-0  -> 0
+  zone 1  Gt-1  -> 1
+  zone 2  Gt-3  -> 3
+  zone 3  Gt-6  -> 6
+  zone 4  Gt-10 -> 1
+  zone 5  Gt-15 -> 6
+  zone 6  Gt-21 -> 3
+  zone 7  Gt-28 -> 1
+  zone 8  Gt-36 -> 9
+  zone 9  Gt-45 -> 9
+  attractor (0,)  basin [0]
+  attractor (1,)  basin [1, 4, 7]
+  attractor (3, 6)  basin [2, 3, 5, 6]
+  attractor (9,)  basin [8, 9]
+
+## 3. Demon -> gate table supplied, against the CCRU Matrix
+  Lurgo     1::0  supplied Gt-1   source {'click': [0], 'cipher': [1, 10]} MATCH
+  Katak     5::4  supplied Gt-15  source {'cipher': [45]}                 NOT IN SOURCE
+  Djynxx    6::3  supplied Gt-21  source {'cipher': [36], 'haunt': [6, 21]} MATCH
+  Oddubb    7::2  supplied Gt-28  source no gate                          NOT IN SOURCE
+  Mur Mur   8::1  supplied Gt-36  source no gate                          NOT IN SOURCE
+  Uttunul   9::0  supplied Gt-45  source {'click': [36], 'haunt': [45]}   MATCH
+
+## 4. The moves the CCRU rites actually use
+  steps: {'syzygy': 145, 'gate': 50, 'current': 85}
+  unexplained: none
+
+## 5. The supplied Ballard trace, step by step
+  5 -> 6  Gate 15 breaches the Warp  LEGAL (gate)
+  6 -> 7  drop from Warp to 7        NO SUCH CHANNEL
+  7 -> 8  7 via Gate 28, then 8      NO SUCH CHANNEL
+  8 -> 9  Gate 36 to Cthelll         LEGAL (gate)
+  Gt-28 from zone 7 in fact leads to zone 1
+
+## 6. Legal routes to zone 9 from the symptom zones
+  from 4, gates only:           NO ROUTE
+  from 4, gate/current/twin:    4 -[gate]-> 1 -[twin]-> 8 -[gate]-> 9
+  from 1, gates only:           NO ROUTE
+  from 1, gate/current/twin:    1 -[twin]-> 8 -[gate]-> 9
+  from 5, gates only:           NO ROUTE
+  from 5, gate/current/twin:    5 -[current]-> 1 -[twin]-> 8 -[gate]-> 9
+  from 6, gates only:           NO ROUTE
+  from 6, gate/current/twin:    NO ROUTE
+  CCRU rite from zone 4 to 9: Mesh-06 Krako 4::0 [41890]
+  CCRU rite from zone 4 to 9: Mesh-40 Ununak 9::4 [4189]
+  CCRU rite from zone 4 to 9: Mesh-40 Ununak 9::4 [45189]
+
+## 7. Amelia 0.4 directed graph (FullNumogram.py, 29 gates)
+  closed sets: [(3, 6)]
+  reachable from 4: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  reachable from 6: [3, 6]
