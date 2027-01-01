@@ -1,0 +1,108 @@
+{
+ "rupture": {
+  "mean_fidelity": {
+   "own": 0.27190958658854164,
+   "shuffled": 0.20401814778645833,
+   "other": 0.21072794596354166,
+   "blank": 0.158489990234375,
+   "passages_only": 0.23712565104166666
+  },
+  "own_minus_shuffled": {
+   "mean": 0.06789143880208333,
+   "lo": 0.06016209920247396,
+   "hi": 0.07604217529296875,
+   "probe_min": 0.028515625,
+   "probe_max": 0.11519368489583333,
+   "probes_above_zero": 32,
+   "probes_at_least_005": 27
+  },
+  "own_minus_other": {
+   "mean": 0.061181640625,
+   "lo": 0.05453898111979167,
+   "hi": 0.067999267578125,
+   "probe_min": 0.029557291666666666,
+   "probe_max": 0.09095052083333334,
+   "probes_above_zero": 32,
+   "probes_at_least_005": 26
+  },
+  "own_minus_blank": {
+   "mean": 0.11341959635416667,
+   "lo": 0.09886474609375,
+   "hi": 0.12862345377604167,
+   "probe_min": 0.0498046875,
+   "probe_max": 0.20859375,
+   "probes_above_zero": 32,
+   "probes_at_least_005": 31
+  },
+  "own_minus_passages_only": {
+   "mean": 0.034783935546875,
+   "lo": 0.027695719401041666,
+   "hi": 0.04186808268229167,
+   "probe_min": -0.007486979166666667,
+   "probe_max": 0.06861979166666667,
+   "probes_above_zero": 31,
+   "probes_at_least_005": 7
+  }
+ },
+ "canonical": {
+  "mean_fidelity": {
+   "own": 0.44159138997395836,
+   "shuffled": 0.37348175048828125,
+   "other": 0.44142049153645835,
+   "blank": 0.4468770345052083,
+   "passages_only": 0.4468770345052083
+  },
+  "own_minus_shuffled": {
+   "mean": 0.06810963948567708,
+   "lo": 0.04970677693684896,
+   "hi": 0.0865460713704427,
+   "probe_min": -0.04193522135416667,
+   "probe_max": 0.1708740234375,
+   "probes_above_zero": 29,
+   "probes_at_least_005": 20
+  },
+  "own_minus_other": {
+   "mean": 0.0001708984375,
+   "lo": -0.0067789713541666664,
+   "hi": 0.0066874186197916664,
+   "probe_min": -0.05651041666666667,
+   "probe_max": 0.027018229166666668,
+   "probes_above_zero": 20,
+   "probes_at_least_005": 0
+  },
+  "own_minus_blank": {
+   "mean": -0.00528564453125,
+   "lo": -0.021590169270833334,
+   "hi": 0.011244710286458333,
+   "probe_min": -0.10481770833333333,
+   "probe_max": 0.09459635416666666,
+   "probes_above_zero": 14,
+   "probes_at_least_005": 4
+  },
+  "own_minus_passages_only": {
+   "mean": -0.00528564453125,
+   "lo": -0.021590169270833334,
+   "hi": 0.011244710286458333,
+   "probe_min": -0.10481770833333333,
+   "probe_max": 0.09459635416666666,
+   "probes_above_zero": 14,
+   "probes_at_least_005": 4
+  }
+ },
+ "memory": {
+  "mean_fidelity": {
+   "own": 0.48088175455729165,
+   "shuffled": 0.4622845967610677
+  },
+  "own_minus_shuffled": {
+   "mean": 0.018597157796223958,
+   "lo": -0.006336720784505209,
+   "hi": 0.04600194295247396,
+   "probe_min": -0.11614583333333334,
+   "probe_max": 0.24401041666666667,
+   "probes_above_zero": 18,
+   "probes_at_least_005": 7
+  }
+ },
+ "pass": true
+}
