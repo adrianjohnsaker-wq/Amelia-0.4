@@ -41,6 +41,7 @@ The repository documents the location for two groups only. The engine and CAN-2 
 | Interpreter agreement on 273,637 decisions | independent interpreter check | B | ZIP assembled from the three public parts, SHA-256 matches its README | covers genotype interpretation only; same analyst |
 | BASE-1 extinction 80 and 121 of 1,000; BASE-1 to 4 values in sections 6.2 and 6.3 | BASE-1 to BASE-4 | A | `AUDIT_BASE_ECON.md`: hashes, re-analysis, fresh replays | commit-only record |
 | ECON-RET values in section 6.2 and Table 3 | ECON-RET | A | Same audit; values found; gate before and after | commit-only record |
+| GEO-1 memory, scar and depth: shock's dead vs random digits +0.19 [-0.59, 0.97] and +0.23 [-0.44, 0.88] hosts; return cut 252 and 293 of 1,000 extinct by 240; scar gap -7.7 and -4.6 hosts at 480-600 | GEO-1 | A | Seal 30279f7b (77 of 77 file digests match), results 76a328b5, result digests match the log, reanalysis identical, 48-seed replay 0 mismatches, both modes (`cybergothic_geo/`) | commit-only record |
 | Mode contrast, canonical minus hybrid (post hoc) | BASE-1 stored results | A | `cybergothic_basemat/posthoc_mode_contrast.py` and its saved output | unregistered |
 
 ## Tier A studies: seal and result records
