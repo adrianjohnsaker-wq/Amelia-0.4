@@ -1,0 +1,2031 @@
+{
+ "arm_means": {
+  "circuit": {
+   "120": {
+    "births": 117.98084677419355,
+    "corpses": 7.686491935483871,
+    "entropy": 2.6669218044789753,
+    "failed_prophecy": 15.391129032258064,
+    "lineages": 20.087701612903224,
+    "living": 59.55040322580645,
+    "meltdowns": 35.921370967741936,
+    "reinjected": 210.67741935483872
+   },
+   "180": {
+    "births": 142.5483870967742,
+    "corpses": 7.180443548387097,
+    "entropy": 2.3825526709147518,
+    "failed_prophecy": 20.68548387096774,
+    "lineages": 16.293346774193548,
+    "living": 57.79838709677419,
+    "meltdowns": 51.974798387096776,
+    "reinjected": 327.53326612903226
+   },
+   "240": {
+    "births": 163.67137096774192,
+    "corpses": 6.388104838709677,
+    "entropy": 2.104755429515512,
+    "failed_prophecy": 25.527217741935484,
+    "lineages": 12.682459677419354,
+    "living": 50.546370967741936,
+    "meltdowns": 66.12298387096774,
+    "reinjected": 435.6602822580645
+   },
+   "300": {
+    "births": 182.27116935483872,
+    "corpses": 5.512096774193548,
+    "entropy": 1.8620067792693686,
+    "failed_prophecy": 30.142137096774192,
+    "lineages": 9.733870967741936,
+    "living": 41.88911290322581,
+    "meltdowns": 78.47278225806451,
+    "reinjected": 531.3225806451613
+   },
+   "360": {
+    "births": 198.97177419354838,
+    "corpses": 5.100806451612903,
+    "entropy": 1.6692427625873092,
+    "failed_prophecy": 34.57258064516129,
+    "lineages": 7.806451612903226,
+    "living": 35.70161290322581,
+    "meltdowns": 88.48185483870968,
+    "reinjected": 612.8245967741935
+   },
+   "420": {
+    "births": 215.0201612903226,
+    "corpses": 4.536290322580645,
+    "entropy": 1.519707084990138,
+    "failed_prophecy": 38.922379032258064,
+    "lineages": 6.587701612903226,
+    "living": 31.02923387096774,
+    "meltdowns": 97.82862903225806,
+    "reinjected": 690.3860887096774
+   },
+   "480": {
+    "births": 230.23790322580646,
+    "corpses": 4.266129032258065,
+    "entropy": 1.4150725029772102,
+    "failed_prophecy": 43.32258064516129,
+    "lineages": 5.725806451612903,
+    "living": 27.21673387096774,
+    "meltdowns": 106.46572580645162,
+    "reinjected": 762.8639112903226
+   },
+   "540": {
+    "births": 245.33366935483872,
+    "corpses": 3.997983870967742,
+    "entropy": 1.3356007416659312,
+    "failed_prophecy": 47.74193548387097,
+    "lineages": 5.112903225806452,
+    "living": 24.306451612903224,
+    "meltdowns": 114.7570564516129,
+    "reinjected": 830.5211693548387
+   },
+   "60": {
+    "births": 86.43850806451613,
+    "corpses": 7.055443548387097,
+    "entropy": 3.061496572754242,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 26.14516129032258,
+    "living": 57.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "600": {
+    "births": 260.0221774193548,
+    "corpses": 3.933467741935484,
+    "entropy": 1.284588611686838,
+    "failed_prophecy": 52.08165322580645,
+    "lineages": 4.727822580645161,
+    "living": 22.096774193548388,
+    "meltdowns": 122.70564516129032,
+    "reinjected": 895.1280241935484
+   },
+   "61": {
+    "births": 86.43850806451613,
+    "corpses": 10.055443548387096,
+    "entropy": 3.0358182455821066,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 25.47782258064516,
+    "living": 54.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "n": 992
+  },
+  "cut": {
+   "120": {
+    "births": 105.847,
+    "corpses": 125.982,
+    "entropy": 2.1127276098317034,
+    "failed_prophecy": 15.755,
+    "lineages": 11.869,
+    "living": 29.094,
+    "meltdowns": 30.593,
+    "reinjected": 96.641
+   },
+   "150": {
+    "births": 113.88,
+    "corpses": 170.838,
+    "entropy": 1.862813072502049,
+    "failed_prophecy": 18.633,
+    "lineages": 10.032,
+    "living": 28.383,
+    "meltdowns": 35.786,
+    "reinjected": 96.641
+   },
+   "151": {
+    "births": 113.88,
+    "corpses": 184.984,
+    "entropy": 1.6188000179603936,
+    "failed_prophecy": 18.633,
+    "lineages": 7.323,
+    "living": 14.202,
+    "meltdowns": 35.786,
+    "reinjected": 96.641
+   },
+   "180": {
+    "births": 118.11,
+    "corpses": 210.711,
+    "entropy": 1.3006116222351976,
+    "failed_prophecy": 20.573,
+    "lineages": 5.659,
+    "living": 12.942,
+    "meltdowns": 38.437,
+    "reinjected": 96.641
+   },
+   "240": {
+    "births": 126.081,
+    "corpses": 253.394,
+    "entropy": 0.81666898275132,
+    "failed_prophecy": 23.987,
+    "lineages": 3.296,
+    "living": 10.369,
+    "meltdowns": 42.794,
+    "reinjected": 96.641
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "held": {
+   "120": {
+    "births": 106.304,
+    "corpses": 21.705,
+    "entropy": 2.248767696319628,
+    "failed_prophecy": 15.46,
+    "lineages": 12.623,
+    "living": 30.14,
+    "meltdowns": 30.297,
+    "reinjected": 179.887
+   },
+   "150": {
+    "births": 115.473,
+    "corpses": 4.902,
+    "entropy": 2.105155229022505,
+    "failed_prophecy": 18.278,
+    "lineages": 11.182,
+    "living": 30.71,
+    "meltdowns": 35.474,
+    "reinjected": 234.025
+   },
+   "151": {
+    "births": 115.473,
+    "corpses": 20.251,
+    "entropy": 1.835177202098729,
+    "failed_prophecy": 18.278,
+    "lineages": 8.143,
+    "living": 15.361,
+    "meltdowns": 35.474,
+    "reinjected": 234.025
+   },
+   "180": {
+    "births": 122.66,
+    "corpses": 3.56,
+    "entropy": 1.7904568770931597,
+    "failed_prophecy": 20.532,
+    "lineages": 7.561,
+    "living": 16.299,
+    "meltdowns": 38.441,
+    "reinjected": 276.886
+   },
+   "240": {
+    "births": 136.532,
+    "corpses": 3.274,
+    "entropy": 1.5441118921381842,
+    "failed_prophecy": 25.4,
+    "lineages": 5.876,
+    "living": 15.729,
+    "meltdowns": 44.811,
+    "reinjected": 332.644
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "natural": {
+   "120": {
+    "births": 106.826,
+    "corpses": 5.237,
+    "entropy": 2.2386651183742603,
+    "failed_prophecy": 15.642,
+    "lineages": 12.577,
+    "living": 30.637,
+    "meltdowns": 30.15,
+    "reinjected": 204.885
+   },
+   "150": {
+    "births": 116.143,
+    "corpses": 5.279,
+    "entropy": 2.094374015242789,
+    "failed_prophecy": 18.419,
+    "lineages": 11.115,
+    "living": 30.832,
+    "meltdowns": 35.797,
+    "reinjected": 245.902
+   },
+   "151": {
+    "births": 116.143,
+    "corpses": 20.704,
+    "entropy": 1.8201071387903784,
+    "failed_prophecy": 18.419,
+    "lineages": 8.053,
+    "living": 15.407,
+    "meltdowns": 35.797,
+    "reinjected": 245.902
+   },
+   "180": {
+    "births": 123.359,
+    "corpses": 3.587,
+    "entropy": 1.7925963947633987,
+    "failed_prophecy": 20.796,
+    "lineages": 7.507,
+    "living": 15.953,
+    "meltdowns": 39.102,
+    "reinjected": 290.165
+   },
+   "240": {
+    "births": 136.943,
+    "corpses": 3.502,
+    "entropy": 1.5368464824548986,
+    "failed_prophecy": 25.487,
+    "lineages": 5.777,
+    "living": 15.139,
+    "meltdowns": 45.848,
+    "reinjected": 346.056
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "noshock": {
+   "120": {
+    "births": 119.135,
+    "corpses": 7.699,
+    "entropy": 2.6892069634118845,
+    "failed_prophecy": 15.486,
+    "lineages": 20.564,
+    "living": 62.405,
+    "meltdowns": 36.942,
+    "reinjected": 213.903
+   },
+   "180": {
+    "births": 144.516,
+    "corpses": 7.254,
+    "entropy": 2.415242684929671,
+    "failed_prophecy": 20.614,
+    "lineages": 16.681,
+    "living": 59.805,
+    "meltdowns": 54.397,
+    "reinjected": 332.044
+   },
+   "240": {
+    "births": 165.961,
+    "corpses": 6.599,
+    "entropy": 2.1238672412292416,
+    "failed_prophecy": 25.277,
+    "lineages": 12.978,
+    "living": 52.381,
+    "meltdowns": 68.984,
+    "reinjected": 440.288
+   },
+   "300": {
+    "births": 184.921,
+    "corpses": 5.622,
+    "entropy": 1.8789395223658554,
+    "failed_prophecy": 29.677,
+    "lineages": 10.016,
+    "living": 43.87,
+    "meltdowns": 81.529,
+    "reinjected": 537.49
+   },
+   "360": {
+    "births": 202.366,
+    "corpses": 4.894,
+    "entropy": 1.689493539041228,
+    "failed_prophecy": 34.093,
+    "lineages": 7.994,
+    "living": 37.128,
+    "meltdowns": 92.498,
+    "reinjected": 621.862
+   },
+   "420": {
+    "births": 218.822,
+    "corpses": 4.634,
+    "entropy": 1.542466855805095,
+    "failed_prophecy": 38.417,
+    "lineages": 6.678,
+    "living": 32.16,
+    "meltdowns": 102.282,
+    "reinjected": 697.169
+   },
+   "480": {
+    "births": 234.521,
+    "corpses": 4.225,
+    "entropy": 1.431828788046546,
+    "failed_prophecy": 42.916,
+    "lineages": 5.816,
+    "living": 28.353,
+    "meltdowns": 111.118,
+    "reinjected": 768.247
+   },
+   "540": {
+    "births": 249.591,
+    "corpses": 4.045,
+    "entropy": 1.3426341695491946,
+    "failed_prophecy": 47.458,
+    "lineages": 5.197,
+    "living": 25.125,
+    "meltdowns": 119.586,
+    "reinjected": 835.798
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "600": {
+    "births": 263.935,
+    "corpses": 3.817,
+    "entropy": 1.2938719513278887,
+    "failed_prophecy": 51.826,
+    "lineages": 4.807,
+    "living": 22.778,
+    "meltdowns": 127.03,
+    "reinjected": 900.092
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "plex": {
+   "120": {
+    "births": 118.0100806451613,
+    "corpses": 7.323588709677419,
+    "entropy": 2.6518006673012624,
+    "failed_prophecy": 15.682459677419354,
+    "lineages": 19.880040322580644,
+    "living": 59.10383064516129,
+    "meltdowns": 36.233870967741936,
+    "reinjected": 212.00504032258064
+   },
+   "180": {
+    "births": 143.08165322580646,
+    "corpses": 7.22883064516129,
+    "entropy": 2.3775160579625854,
+    "failed_prophecy": 20.981854838709676,
+    "lineages": 16.173387096774192,
+    "living": 57.92338709677419,
+    "meltdowns": 52.372983870967744,
+    "reinjected": 328.18548387096774
+   },
+   "240": {
+    "births": 164.20665322580646,
+    "corpses": 6.400201612903226,
+    "entropy": 2.099864836109111,
+    "failed_prophecy": 25.789314516129032,
+    "lineages": 12.651209677419354,
+    "living": 51.28225806451613,
+    "meltdowns": 66.23891129032258,
+    "reinjected": 433.98891129032256
+   },
+   "300": {
+    "births": 182.73387096774192,
+    "corpses": 5.694556451612903,
+    "entropy": 1.8689431133337329,
+    "failed_prophecy": 30.42842741935484,
+    "lineages": 9.830645161290322,
+    "living": 42.66431451612903,
+    "meltdowns": 78.4304435483871,
+    "reinjected": 528.476814516129
+   },
+   "360": {
+    "births": 199.65322580645162,
+    "corpses": 5.111895161290323,
+    "entropy": 1.6894133545382033,
+    "failed_prophecy": 34.82157258064516,
+    "lineages": 7.933467741935484,
+    "living": 36.03024193548387,
+    "meltdowns": 88.87903225806451,
+    "reinjected": 615.53125
+   },
+   "420": {
+    "births": 215.51612903225808,
+    "corpses": 4.674395161290323,
+    "entropy": 1.5441589435451712,
+    "failed_prophecy": 39.11995967741935,
+    "lineages": 6.67741935483871,
+    "living": 30.86592741935484,
+    "meltdowns": 98.23891129032258,
+    "reinjected": 693.9909274193549
+   },
+   "480": {
+    "births": 230.9233870967742,
+    "corpses": 4.311491935483871,
+    "entropy": 1.4168363130801402,
+    "failed_prophecy": 43.471774193548384,
+    "lineages": 5.717741935483871,
+    "living": 27.329637096774192,
+    "meltdowns": 106.77822580645162,
+    "reinjected": 766.3891129032259
+   },
+   "540": {
+    "births": 246.01310483870967,
+    "corpses": 4.150201612903226,
+    "entropy": 1.3388824500900856,
+    "failed_prophecy": 47.75806451612903,
+    "lineages": 5.127016129032258,
+    "living": 25.036290322580644,
+    "meltdowns": 114.55846774193549,
+    "reinjected": 833.84375
+   },
+   "60": {
+    "births": 86.43850806451613,
+    "corpses": 7.055443548387097,
+    "entropy": 3.061496572754242,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 26.14516129032258,
+    "living": 57.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "600": {
+    "births": 260.8961693548387,
+    "corpses": 3.912298387096774,
+    "entropy": 1.290138221613695,
+    "failed_prophecy": 51.93245967741935,
+    "lineages": 4.73991935483871,
+    "living": 23.486895161290324,
+    "meltdowns": 122.03326612903226,
+    "reinjected": 898.3860887096774
+   },
+   "61": {
+    "births": 86.43850806451613,
+    "corpses": 10.055443548387096,
+    "entropy": 3.029199472716974,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 25.330645161290324,
+    "living": 54.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "n": 992
+  },
+  "rand3": {
+   "120": {
+    "births": 117.50302419354838,
+    "corpses": 7.565524193548387,
+    "entropy": 2.6541388295846904,
+    "failed_prophecy": 15.569556451612904,
+    "lineages": 19.84576612903226,
+    "living": 58.444556451612904,
+    "meltdowns": 36.363911290322584,
+    "reinjected": 211.19254032258064
+   },
+   "180": {
+    "births": 141.86895161290323,
+    "corpses": 6.981854838709677,
+    "entropy": 2.3698733716958755,
+    "failed_prophecy": 20.774193548387096,
+    "lineages": 15.975806451612904,
+    "living": 55.628024193548384,
+    "meltdowns": 53.34778225806452,
+    "reinjected": 325.054435483871
+   },
+   "240": {
+    "births": 163.01814516129033,
+    "corpses": 6.378024193548387,
+    "entropy": 2.0943090858481717,
+    "failed_prophecy": 25.527217741935484,
+    "lineages": 12.480846774193548,
+    "living": 49.29939516129032,
+    "meltdowns": 67.15322580645162,
+    "reinjected": 427.86391129032256
+   },
+   "300": {
+    "births": 181.3820564516129,
+    "corpses": 5.53125,
+    "entropy": 1.8417352410028103,
+    "failed_prophecy": 30.130040322580644,
+    "lineages": 9.515120967741936,
+    "living": 40.95161290322581,
+    "meltdowns": 79.19959677419355,
+    "reinjected": 522.8296370967741
+   },
+   "360": {
+    "births": 197.91129032258064,
+    "corpses": 4.846774193548387,
+    "entropy": 1.6398296537210446,
+    "failed_prophecy": 34.604838709677416,
+    "lineages": 7.542338709677419,
+    "living": 34.38709677419355,
+    "meltdowns": 89.65625,
+    "reinjected": 606.476814516129
+   },
+   "420": {
+    "births": 213.97379032258064,
+    "corpses": 4.602822580645161,
+    "entropy": 1.5168340359633505,
+    "failed_prophecy": 38.988911290322584,
+    "lineages": 6.446572580645161,
+    "living": 30.399193548387096,
+    "meltdowns": 98.62600806451613,
+    "reinjected": 682.4203629032259
+   },
+   "480": {
+    "births": 229.76512096774192,
+    "corpses": 4.395161290322581,
+    "entropy": 1.4245196874709465,
+    "failed_prophecy": 43.34778225806452,
+    "lineages": 5.671370967741935,
+    "living": 27.183467741935484,
+    "meltdowns": 107.18346774193549,
+    "reinjected": 754.679435483871
+   },
+   "540": {
+    "births": 244.76310483870967,
+    "corpses": 4.054435483870968,
+    "entropy": 1.3483358130705776,
+    "failed_prophecy": 47.72883064516129,
+    "lineages": 5.126008064516129,
+    "living": 24.413306451612904,
+    "meltdowns": 115.28326612903226,
+    "reinjected": 822.773185483871
+   },
+   "60": {
+    "births": 86.43850806451613,
+    "corpses": 7.055443548387097,
+    "entropy": 3.061496572754242,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 26.14516129032258,
+    "living": 57.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "600": {
+    "births": 259.55141129032256,
+    "corpses": 3.8921370967741935,
+    "entropy": 1.287792422134061,
+    "failed_prophecy": 52.12600806451613,
+    "lineages": 4.757056451612903,
+    "living": 22.53125,
+    "meltdowns": 122.99395161290323,
+    "reinjected": 886.8114919354839
+   },
+   "61": {
+    "births": 86.43850806451613,
+    "corpses": 10.055443548387096,
+    "entropy": 3.0377876266682464,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 25.492943548387096,
+    "living": 54.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "n": 992
+  },
+  "random": {
+   "120": {
+    "births": 107.035,
+    "corpses": 4.86,
+    "entropy": 2.237880217072569,
+    "failed_prophecy": 15.768,
+    "lineages": 12.631,
+    "living": 30.629,
+    "meltdowns": 30.196,
+    "reinjected": 200.936
+   },
+   "150": {
+    "births": 116.258,
+    "corpses": 4.65,
+    "entropy": 2.0851947317515442,
+    "failed_prophecy": 18.801,
+    "lineages": 11.126,
+    "living": 30.764,
+    "meltdowns": 35.609,
+    "reinjected": 239.266
+   },
+   "151": {
+    "births": 116.258,
+    "corpses": 20.017,
+    "entropy": 1.8114935410019535,
+    "failed_prophecy": 18.801,
+    "lineages": 8.014,
+    "living": 15.397,
+    "meltdowns": 35.609,
+    "reinjected": 239.266
+   },
+   "180": {
+    "births": 123.396,
+    "corpses": 3.641,
+    "entropy": 1.7851534285452317,
+    "failed_prophecy": 21.218,
+    "lineages": 7.457,
+    "living": 15.875,
+    "meltdowns": 38.82,
+    "reinjected": 281.775
+   },
+   "240": {
+    "births": 137.126,
+    "corpses": 3.517,
+    "entropy": 1.5417277110950784,
+    "failed_prophecy": 26.027,
+    "lineages": 5.813,
+    "living": 15.295,
+    "meltdowns": 45.235,
+    "reinjected": 338.34
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "shock1": {
+   "120": {
+    "births": 106.826,
+    "corpses": 5.237,
+    "entropy": 2.2386651183742603,
+    "failed_prophecy": 15.642,
+    "lineages": 12.577,
+    "living": 30.637,
+    "meltdowns": 30.15,
+    "reinjected": 204.885
+   },
+   "180": {
+    "births": 124.942,
+    "corpses": 5.073,
+    "entropy": 1.9463622880346496,
+    "failed_prophecy": 20.94,
+    "lineages": 9.755,
+    "living": 29.959,
+    "meltdowns": 41.162,
+    "reinjected": 286.99
+   },
+   "240": {
+    "births": 140.769,
+    "corpses": 4.512,
+    "entropy": 1.7099101342390395,
+    "failed_prophecy": 25.92,
+    "lineages": 7.544,
+    "living": 25.497,
+    "meltdowns": 50.81,
+    "reinjected": 364.364
+   },
+   "300": {
+    "births": 155.498,
+    "corpses": 4.063,
+    "entropy": 1.533061505434407,
+    "failed_prophecy": 30.755,
+    "lineages": 6.177,
+    "living": 22.047,
+    "meltdowns": 59.185,
+    "reinjected": 432.148
+   },
+   "360": {
+    "births": 170.024,
+    "corpses": 3.726,
+    "entropy": 1.42217758333318,
+    "failed_prophecy": 35.312,
+    "lineages": 5.405,
+    "living": 20.272,
+    "meltdowns": 66.78,
+    "reinjected": 496.027
+   },
+   "420": {
+    "births": 184.216,
+    "corpses": 3.875,
+    "entropy": 1.3465718744624526,
+    "failed_prophecy": 39.778,
+    "lineages": 4.917,
+    "living": 19.102,
+    "meltdowns": 73.927,
+    "reinjected": 557.421
+   },
+   "480": {
+    "births": 198.318,
+    "corpses": 3.695,
+    "entropy": 1.2909585999167952,
+    "failed_prophecy": 44.214,
+    "lineages": 4.588,
+    "living": 18.107,
+    "meltdowns": 81.117,
+    "reinjected": 618.202
+   },
+   "540": {
+    "births": 212.387,
+    "corpses": 3.757,
+    "entropy": 1.2471873988492355,
+    "failed_prophecy": 48.68,
+    "lineages": 4.338,
+    "living": 17.801,
+    "meltdowns": 87.837,
+    "reinjected": 677.079
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "600": {
+    "births": 226.04,
+    "corpses": 3.533,
+    "entropy": 1.2152063428476876,
+    "failed_prophecy": 53.092,
+    "lineages": 4.202,
+    "living": 17.28,
+    "meltdowns": 94.459,
+    "reinjected": 737.21
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "shock1_cut": {
+   "120": {
+    "births": 105.847,
+    "corpses": 125.982,
+    "entropy": 2.1127276098317034,
+    "failed_prophecy": 15.755,
+    "lineages": 11.869,
+    "living": 29.094,
+    "meltdowns": 30.593,
+    "reinjected": 96.641
+   },
+   "180": {
+    "births": 120.949,
+    "corpses": 213.339,
+    "entropy": 1.6269278519056096,
+    "failed_prophecy": 21.025,
+    "lineages": 8.429,
+    "living": 26.82,
+    "meltdowns": 40.317,
+    "reinjected": 96.641
+   },
+   "240": {
+    "births": 132.678,
+    "corpses": 283.538,
+    "entropy": 1.1896951483322686,
+    "failed_prophecy": 25.172,
+    "lineages": 5.605,
+    "living": 21.394,
+    "meltdowns": 48.153,
+    "reinjected": 96.641
+   },
+   "300": {
+    "births": 142.201,
+    "corpses": 327.649,
+    "entropy": 0.8724531683946638,
+    "failed_prophecy": 28.567,
+    "lineages": 3.898,
+    "living": 16.844,
+    "meltdowns": 54.492,
+    "reinjected": 96.641
+   },
+   "360": {
+    "births": 149.94,
+    "corpses": 352.857,
+    "entropy": 0.6488659233179576,
+    "failed_prophecy": 31.511,
+    "lineages": 2.798,
+    "living": 13.49,
+    "meltdowns": 59.27,
+    "reinjected": 96.641
+   },
+   "420": {
+    "births": 156.815,
+    "corpses": 368.418,
+    "entropy": 0.4840592786010901,
+    "failed_prophecy": 33.964,
+    "lineages": 2.044,
+    "living": 11.175,
+    "meltdowns": 63.313,
+    "reinjected": 96.641
+   },
+   "480": {
+    "births": 162.897,
+    "corpses": 378.588,
+    "entropy": 0.3629615336620816,
+    "failed_prophecy": 36.022,
+    "lineages": 1.558,
+    "living": 9.556,
+    "meltdowns": 66.796,
+    "reinjected": 96.641
+   },
+   "540": {
+    "births": 168.202,
+    "corpses": 385.215,
+    "entropy": 0.27655699445210236,
+    "failed_prophecy": 37.886,
+    "lineages": 1.217,
+    "living": 8.465,
+    "meltdowns": 69.585,
+    "reinjected": 96.641
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "600": {
+    "births": 172.729,
+    "corpses": 388.79,
+    "entropy": 0.2116299136083839,
+    "failed_prophecy": 39.574,
+    "lineages": 0.948,
+    "living": 7.202,
+    "meltdowns": 72.021,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "shockdead": {
+   "120": {
+    "births": 106.735,
+    "corpses": 4.807,
+    "entropy": 2.223742561466661,
+    "failed_prophecy": 15.553,
+    "lineages": 12.495,
+    "living": 30.431,
+    "meltdowns": 30.339,
+    "reinjected": 201.744
+   },
+   "150": {
+    "births": 116.076,
+    "corpses": 4.939,
+    "entropy": 2.072737494549784,
+    "failed_prophecy": 18.569,
+    "lineages": 10.999,
+    "living": 30.783,
+    "meltdowns": 35.661,
+    "reinjected": 239.901
+   },
+   "151": {
+    "births": 116.076,
+    "corpses": 20.329,
+    "entropy": 1.799083116085094,
+    "failed_prophecy": 18.569,
+    "lineages": 7.958,
+    "living": 15.393,
+    "meltdowns": 35.661,
+    "reinjected": 239.901
+   },
+   "180": {
+    "births": 123.334,
+    "corpses": 3.485,
+    "entropy": 1.7794549980733039,
+    "failed_prophecy": 21.041,
+    "lineages": 7.478,
+    "living": 16.135,
+    "meltdowns": 38.763,
+    "reinjected": 281.992
+   },
+   "240": {
+    "births": 137.046,
+    "corpses": 3.252,
+    "entropy": 1.532130256792586,
+    "failed_prophecy": 25.877,
+    "lineages": 5.759,
+    "living": 15.483,
+    "meltdowns": 45.212,
+    "reinjected": 336.9
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "shocksurv": {
+   "120": {
+    "births": 106.713,
+    "corpses": 4.798,
+    "entropy": 2.2449304777877215,
+    "failed_prophecy": 15.841,
+    "lineages": 12.601,
+    "living": 30.538,
+    "meltdowns": 29.926,
+    "reinjected": 201.271
+   },
+   "150": {
+    "births": 116.073,
+    "corpses": 4.743,
+    "entropy": 2.0941778523232473,
+    "failed_prophecy": 18.943,
+    "lineages": 11.124,
+    "living": 31.04,
+    "meltdowns": 35.066,
+    "reinjected": 238.456
+   },
+   "151": {
+    "births": 116.073,
+    "corpses": 20.25,
+    "entropy": 1.8182814675096255,
+    "failed_prophecy": 18.943,
+    "lineages": 8.057,
+    "living": 15.533,
+    "meltdowns": 35.066,
+    "reinjected": 238.456
+   },
+   "180": {
+    "births": 123.175,
+    "corpses": 3.471,
+    "entropy": 1.777167231906663,
+    "failed_prophecy": 21.429,
+    "lineages": 7.456,
+    "living": 16.073,
+    "meltdowns": 38.111,
+    "reinjected": 281.221
+   },
+   "240": {
+    "births": 136.623,
+    "corpses": 3.458,
+    "entropy": 1.533912738950226,
+    "failed_prophecy": 26.282,
+    "lineages": 5.795,
+    "living": 15.329,
+    "meltdowns": 44.407,
+    "reinjected": 337.398
+   },
+   "60": {
+    "births": 86.353,
+    "corpses": 7.058,
+    "entropy": 3.0581787172915775,
+    "failed_prophecy": 9.088,
+    "lineages": 26.071,
+    "living": 57.594,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "61": {
+    "births": 86.353,
+    "corpses": 35.835,
+    "entropy": 2.7447619846840943,
+    "failed_prophecy": 9.088,
+    "lineages": 18.147,
+    "living": 28.817,
+    "meltdowns": 18.835,
+    "reinjected": 96.641
+   },
+   "n": 1000
+  },
+  "warp": {
+   "120": {
+    "births": 118.02520161290323,
+    "corpses": 7.518145161290323,
+    "entropy": 2.6744348405804264,
+    "failed_prophecy": 15.60483870967742,
+    "lineages": 20.191532258064516,
+    "living": 59.22681451612903,
+    "meltdowns": 36.118951612903224,
+    "reinjected": 212.76612903225808
+   },
+   "180": {
+    "births": 142.82459677419354,
+    "corpses": 7.049395161290323,
+    "entropy": 2.390298651434494,
+    "failed_prophecy": 20.943548387096776,
+    "lineages": 16.223790322580644,
+    "living": 57.10584677419355,
+    "meltdowns": 52.79435483870968,
+    "reinjected": 328.35987903225805
+   },
+   "240": {
+    "births": 163.88004032258064,
+    "corpses": 6.303427419354839,
+    "entropy": 2.094111614745143,
+    "failed_prophecy": 25.628024193548388,
+    "lineages": 12.523185483870968,
+    "living": 50.01713709677419,
+    "meltdowns": 67.17943548387096,
+    "reinjected": 433.92237903225805
+   },
+   "300": {
+    "births": 183.0110887096774,
+    "corpses": 5.846774193548387,
+    "entropy": 1.857081511585965,
+    "failed_prophecy": 30.202620967741936,
+    "lineages": 9.725806451612904,
+    "living": 42.346774193548384,
+    "meltdowns": 79.47076612903226,
+    "reinjected": 528.7137096774194
+   },
+   "360": {
+    "births": 199.8508064516129,
+    "corpses": 5.246975806451613,
+    "entropy": 1.6762070970756537,
+    "failed_prophecy": 34.62096774193548,
+    "lineages": 7.892137096774194,
+    "living": 35.86189516129032,
+    "meltdowns": 89.86995967741936,
+    "reinjected": 614.6592741935484
+   },
+   "420": {
+    "births": 215.69758064516128,
+    "corpses": 4.661290322580645,
+    "entropy": 1.5479708169572546,
+    "failed_prophecy": 39.020161290322584,
+    "lineages": 6.675403225806452,
+    "living": 31.246975806451612,
+    "meltdowns": 98.89112903225806,
+    "reinjected": 693.84375
+   },
+   "480": {
+    "births": 230.7389112903226,
+    "corpses": 4.237903225806452,
+    "entropy": 1.441981146311058,
+    "failed_prophecy": 43.332661290322584,
+    "lineages": 5.860887096774194,
+    "living": 27.392137096774192,
+    "meltdowns": 107.40524193548387,
+    "reinjected": 765.4254032258065
+   },
+   "540": {
+    "births": 245.61693548387098,
+    "corpses": 4.101814516129032,
+    "entropy": 1.3495583271716485,
+    "failed_prophecy": 47.618951612903224,
+    "lineages": 5.20866935483871,
+    "living": 24.799395161290324,
+    "meltdowns": 115.34072580645162,
+    "reinjected": 831.9203629032259
+   },
+   "60": {
+    "births": 86.43850806451613,
+    "corpses": 7.055443548387097,
+    "entropy": 3.061496572754242,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 26.14516129032258,
+    "living": 57.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "600": {
+    "births": 260.19959677419354,
+    "corpses": 3.777217741935484,
+    "entropy": 1.2971445662465892,
+    "failed_prophecy": 51.899193548387096,
+    "lineages": 4.845766129032258,
+    "living": 22.719758064516128,
+    "meltdowns": 122.94959677419355,
+    "reinjected": 897.3548387096774
+   },
+   "61": {
+    "births": 86.43850806451613,
+    "corpses": 10.055443548387096,
+    "entropy": 3.050137316983893,
+    "failed_prophecy": 9.090725806451612,
+    "lineages": 25.681451612903224,
+    "living": 54.81754032258065,
+    "meltdowns": 18.690524193548388,
+    "reinjected": 96.37903225806451
+   },
+   "n": 992
+  }
+ },
+ "contrasts": {
+  "A1_scar_window_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.1358531932256406,
+    -0.07445850638918984
+   ],
+   "estimate": -0.10499418910330345,
+   "inside_margin": true,
+   "p": 9.99950002499875e-05
+  },
+  "A1_scar_window_L": {
+   "beyond_negative_margin": true,
+   "beyond_positive_margin": false,
+   "ci": [
+    -9.528008333333334,
+    -5.910916666666673
+   ],
+   "estimate": -7.689333333333334,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "A2_trend_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": true,
+   "ci": [
+    0.305125247912058,
+    0.3731695034404133
+   ],
+   "estimate": 0.33946559387097924,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "A2_trend_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": true,
+   "ci": [
+    19.95498333333333,
+    23.635366666666666
+   ],
+   "estimate": 21.81,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "A3_return_dependence_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": true,
+   "ci": [
+    0.9328833595089793,
+    1.0011661922281125
+   ],
+   "estimate": 0.967401299963717,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "A3_return_dependence_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": true,
+   "ci": [
+    8.045,
+    10.595
+   ],
+   "estimate": 9.321666666666665,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "B1_shockdead_random_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.03897631155667918,
+    0.02002791715109981
+   ],
+   "estimate": -0.009597454302492313,
+   "inside_margin": true,
+   "p": 0.5217739113044347
+  },
+  "B1_shockdead_random_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.587,
+    0.9690249999999978
+   ],
+   "estimate": 0.188,
+   "inside_margin": true,
+   "p": 0.6358682065896705
+  },
+  "B2_shocksurv_random_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.03722558444554141,
+    0.021756327390430076
+   ],
+   "estimate": -0.007814972144852344,
+   "inside_margin": true,
+   "p": 0.6033698315084246
+  },
+  "B2_shocksurv_random_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.72,
+    0.784
+   ],
+   "estimate": 0.034,
+   "inside_margin": true,
+   "p": 0.9375531223438828
+  },
+  "B3_held_natural_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.022762399213085167,
+    0.037371878158077194
+   ],
+   "estimate": 0.00726540968328548,
+   "inside_margin": true,
+   "p": 0.6227688615569221
+  },
+  "B3_held_natural_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.19,
+    1.3750249999999977
+   ],
+   "estimate": 0.59,
+   "inside_margin": true,
+   "p": 0.1423928803559822
+  },
+  "B4_random_natural_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.024668785388431785,
+    0.03421112230153475
+   ],
+   "estimate": 0.004881228640179641,
+   "inside_margin": true,
+   "p": 0.7452627368631568
+  },
+  "B4_random_natural_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.6030249999999999,
+    0.9050249999999979
+   ],
+   "estimate": 0.156,
+   "inside_margin": true,
+   "p": 0.6806659667016649
+  },
+  "B5_shockdead_natural_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.034736895802645266,
+    0.025112312350585482
+   ],
+   "estimate": -0.0047162256623126736,
+   "inside_margin": true,
+   "p": 0.760061996900155
+  },
+  "B5_shockdead_natural_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.427,
+    1.1150249999999977
+   ],
+   "estimate": 0.344,
+   "inside_margin": true,
+   "p": 0.3794810259487026
+  },
+  "B6_natural_cut_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": true,
+   "ci": [
+    0.6726220915221295,
+    0.7680597006374736
+   ],
+   "estimate": 0.7201774997035786,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "B6_natural_cut_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    3.929,
+    5.602
+   ],
+   "estimate": 4.77,
+   "inside_margin": false,
+   "p": 9.99950002499875e-05
+  },
+  "C1_plex_rand3_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.03573492794211099,
+    0.025867114943799962
+   ],
+   "estimate": -0.004930312630554658,
+   "inside_margin": true,
+   "p": 0.7532623368831558
+  },
+  "C1_plex_rand3_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -1.3766264252179743,
+    2.492785397170437
+   ],
+   "estimate": 0.5749327956989251,
+   "inside_margin": true,
+   "p": 0.5687715614219289
+  },
+  "C2_warp_rand3_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.022339062459541502,
+    0.041435770371758204
+   ],
+   "estimate": 0.00934537235123697,
+   "inside_margin": true,
+   "p": 0.568271586420679
+  },
+  "C2_warp_rand3_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -1.819095732728684,
+    2.3256282142907896
+   ],
+   "estimate": 0.2610887096774194,
+   "inside_margin": true,
+   "p": 0.8173591320433978
+  },
+  "C3_circuit_rand3_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.03824915925366065,
+    0.02156341616754437
+   ],
+   "estimate": -0.0084620221152017,
+   "inside_margin": true,
+   "p": 0.5904704764761762
+  },
+  "C3_circuit_rand3_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -2.2438804753534503,
+    1.8827343935927383
+   ],
+   "estimate": -0.16935483870967724,
+   "inside_margin": true,
+   "p": 0.8651567421628918
+  },
+  "C4_plex_circuit_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.027098104906754055,
+    0.03405725366883734
+   ],
+   "estimate": 0.003531709484647044,
+   "inside_margin": true,
+   "p": 0.8277586120693965
+  },
+  "C4_plex_circuit_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -1.3471625529488431,
+    2.8294181588863743
+   ],
+   "estimate": 0.7442876344086022,
+   "inside_margin": true,
+   "p": 0.49227538623068845
+  },
+  "C5_warp_circuit_E": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -0.0133212717842026,
+    0.048729511438620546
+   ],
+   "estimate": 0.017807394466438673,
+   "inside_margin": true,
+   "p": 0.2672866356682166
+  },
+  "C5_warp_circuit_L": {
+   "beyond_negative_margin": false,
+   "beyond_positive_margin": false,
+   "ci": [
+    -1.5542424242424242,
+    2.382267178419679
+   ],
+   "estimate": 0.43044354838709664,
+   "inside_margin": true,
+   "p": 0.6808659567021649
+  },
+  "circuit_extinct": {
+   "ci": [
+    0.0,
+    0.003
+   ],
+   "estimate": 0.001,
+   "p": 0.7449627518624069
+  },
+  "circuit_reinjections": {
+   "ci": [
+    878.1459,
+    909.54135
+   ],
+   "estimate": 893.788,
+   "p": 9.99950002499875e-05
+  },
+  "cut_extinct": {
+   "ci": [
+    0.225,
+    0.279
+   ],
+   "estimate": 0.252,
+   "p": 9.99950002499875e-05
+  },
+  "cut_reinjections": {
+   "ci": [
+    94.4259,
+    98.855
+   ],
+   "estimate": 96.641,
+   "p": 9.99950002499875e-05
+  },
+  "cut_window_reinjections": {
+   "ci": [
+    0.0,
+    0.003
+   ],
+   "estimate": 0.001,
+   "p": 0.7355632218389081
+  },
+  "eligible": {
+   "ci": [
+    0.986,
+    0.997
+   ],
+   "estimate": 0.992,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_E_t120": {
+   "ci": [
+    -0.46981206500648404,
+    -0.43098735864319393
+   ],
+   "estimate": -0.4505418450376245,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_E_t240": {
+   "ci": [
+    -0.4447468083768142,
+    -0.38276127331590326
+   ],
+   "estimate": -0.4139571069902022,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_E_t360": {
+   "ci": [
+    -0.3012150118077622,
+    -0.2327370130198024
+   ],
+   "estimate": -0.26731595570804767,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_E_t480": {
+   "ci": [
+    -0.17573746910718469,
+    -0.10616922788846633
+   ],
+   "estimate": -0.14087018812975044,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_E_t600": {
+   "ci": [
+    -0.11511862330598105,
+    -0.04275881517264336
+   ],
+   "estimate": -0.07866560848020096,
+   "p": 0.000199990000499975
+  },
+  "gap_shock1_noshock_L_t120": {
+   "ci": [
+    -32.976,
+    -30.574975000000002
+   ],
+   "estimate": -31.768,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_L_t240": {
+   "ci": [
+    -29.145075,
+    -24.647925000000008
+   ],
+   "estimate": -26.884,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_L_t360": {
+   "ci": [
+    -19.114,
+    -14.622
+   ],
+   "estimate": -16.856,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_L_t480": {
+   "ci": [
+    -12.275025000000001,
+    -8.253
+   ],
+   "estimate": -10.246,
+   "p": 9.99950002499875e-05
+  },
+  "gap_shock1_noshock_L_t600": {
+   "ci": [
+    -7.358025,
+    -3.726
+   ],
+   "estimate": -5.498,
+   "p": 9.99950002499875e-05
+  },
+  "held_extinct": {
+   "ci": [
+    0.0,
+    0.003
+   ],
+   "estimate": 0.001,
+   "p": 0.7316634168291586
+  },
+  "held_reinjections": {
+   "ci": [
+    326.35992500000003,
+    339.10409999999996
+   ],
+   "estimate": 332.644,
+   "p": 9.99950002499875e-05
+  },
+  "held_window_reinjections": {
+   "ci": [
+    133.58785,
+    141.216025
+   ],
+   "estimate": 137.385,
+   "p": 9.99950002499875e-05
+  },
+  "natural_extinct": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "natural_reinjections": {
+   "ci": [
+    339.626975,
+    352.67005
+   ],
+   "estimate": 346.056,
+   "p": 9.99950002499875e-05
+  },
+  "natural_window_reinjections": {
+   "ci": [
+    145.513,
+    153.14602499999998
+   ],
+   "estimate": 149.262,
+   "p": 9.99950002499875e-05
+  },
+  "noshock_extinct": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "noshock_reinjections": {
+   "ci": [
+    883.53595,
+    916.6205
+   ],
+   "estimate": 900.092,
+   "p": 9.99950002499875e-05
+  },
+  "plex_extinct": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "plex_reinjections": {
+   "ci": [
+    880.9028500000001,
+    913.2330499999999
+   ],
+   "estimate": 897.02,
+   "p": 9.99950002499875e-05
+  },
+  "rand3_extinct": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "rand3_reinjections": {
+   "ci": [
+    869.6459249999999,
+    901.8891
+   ],
+   "estimate": 885.538,
+   "p": 9.99950002499875e-05
+  },
+  "random_extinct": {
+   "ci": [
+    0.0,
+    0.003
+   ],
+   "estimate": 0.001,
+   "p": 0.7331633418329083
+  },
+  "random_reinjections": {
+   "ci": [
+    332.227,
+    344.267075
+   ],
+   "estimate": 338.34,
+   "p": 9.99950002499875e-05
+  },
+  "random_window_reinjections": {
+   "ci": [
+    139.12697500000002,
+    146.05904999999998
+   ],
+   "estimate": 142.626,
+   "p": 9.99950002499875e-05
+  },
+  "shock1_cut_extinct": {
+   "ci": [
+    0.586,
+    0.646
+   ],
+   "estimate": 0.616,
+   "p": 9.99950002499875e-05
+  },
+  "shock1_cut_reinjections": {
+   "ci": [
+    94.4259,
+    98.855
+   ],
+   "estimate": 96.641,
+   "p": 9.99950002499875e-05
+  },
+  "shock1_extinct": {
+   "ci": [
+    0.0,
+    0.005
+   ],
+   "estimate": 0.002,
+   "p": 0.27088645567721614
+  },
+  "shock1_reinjections": {
+   "ci": [
+    724.721825,
+    750.0792749999999
+   ],
+   "estimate": 737.21,
+   "p": 9.99950002499875e-05
+  },
+  "shockdead_extinct": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "shockdead_reinjections": {
+   "ci": [
+    331.004925,
+    342.91605
+   ],
+   "estimate": 336.9,
+   "p": 9.99950002499875e-05
+  },
+  "shockdead_window_reinjections": {
+   "ci": [
+    139.813975,
+    146.728025
+   ],
+   "estimate": 143.261,
+   "p": 9.99950002499875e-05
+  },
+  "shocksurv_extinct": {
+   "ci": [
+    0.0,
+    0.003
+   ],
+   "estimate": 0.001,
+   "p": 0.735663216839158
+  },
+  "shocksurv_reinjections": {
+   "ci": [
+    331.281,
+    343.55717500000003
+   ],
+   "estimate": 337.398,
+   "p": 9.99950002499875e-05
+  },
+  "shocksurv_window_reinjections": {
+   "ci": [
+    138.317925,
+    145.35315
+   ],
+   "estimate": 141.816,
+   "p": 9.99950002499875e-05
+  },
+  "warp_extinct": {
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "estimate": 0.0,
+   "p": 1.0
+  },
+  "warp_reinjections": {
+   "ci": [
+    879.615825,
+    912.60415
+   ],
+   "estimate": 895.997,
+   "p": 9.99950002499875e-05
+  }
+ },
+ "eligible_worlds": 992,
+ "holm": {
+  "A1_scar_window_E": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.002173913043478261
+  },
+  "A1_scar_window_L": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.001851851851851852
+  },
+  "A2_trend_E": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.002272727272727273
+  },
+  "A2_trend_L": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0019230769230769232
+  },
+  "A3_return_dependence_E": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.002380952380952381
+  },
+  "A3_return_dependence_L": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.002
+  },
+  "B1_shockdead_random_E": {
+   "p": 0.5217739113044347,
+   "supported": false,
+   "threshold": 0.003125
+  },
+  "B1_shockdead_random_L": {
+   "p": 0.6358682065896705,
+   "supported": false,
+   "threshold": 0.005
+  },
+  "B2_shocksurv_random_E": {
+   "p": 0.6033698315084246,
+   "supported": false,
+   "threshold": 0.004166666666666667
+  },
+  "B2_shocksurv_random_L": {
+   "p": 0.9375531223438828,
+   "supported": false,
+   "threshold": 0.05
+  },
+  "B3_held_natural_E": {
+   "p": 0.6227688615569221,
+   "supported": false,
+   "threshold": 0.004545454545454546
+  },
+  "B3_held_natural_L": {
+   "p": 0.1423928803559822,
+   "supported": false,
+   "threshold": 0.0025
+  },
+  "B4_random_natural_E": {
+   "p": 0.7452627368631568,
+   "supported": false,
+   "threshold": 0.0071428571428571435
+  },
+  "B4_random_natural_L": {
+   "p": 0.6806659667016649,
+   "supported": false,
+   "threshold": 0.005555555555555556
+  },
+  "B5_shockdead_natural_E": {
+   "p": 0.760061996900155,
+   "supported": false,
+   "threshold": 0.01
+  },
+  "B5_shockdead_natural_L": {
+   "p": 0.3794810259487026,
+   "supported": false,
+   "threshold": 0.002777777777777778
+  },
+  "B6_natural_cut_E": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0020833333333333333
+  },
+  "B6_natural_cut_L": {
+   "p": 9.99950002499875e-05,
+   "supported": true,
+   "threshold": 0.0017857142857142859
+  },
+  "C1_plex_rand3_E": {
+   "p": 0.7532623368831558,
+   "supported": false,
+   "threshold": 0.008333333333333333
+  },
+  "C1_plex_rand3_L": {
+   "p": 0.5687715614219289,
+   "supported": false,
+   "threshold": 0.0035714285714285718
+  },
+  "C2_warp_rand3_E": {
+   "p": 0.568271586420679,
+   "supported": false,
+   "threshold": 0.0033333333333333335
+  },
+  "C2_warp_rand3_L": {
+   "p": 0.8173591320433978,
+   "supported": false,
+   "threshold": 0.0125
+  },
+  "C3_circuit_rand3_E": {
+   "p": 0.5904704764761762,
+   "supported": false,
+   "threshold": 0.0038461538461538464
+  },
+  "C3_circuit_rand3_L": {
+   "p": 0.8651567421628918,
+   "supported": false,
+   "threshold": 0.025
+  },
+  "C4_plex_circuit_E": {
+   "p": 0.8277586120693965,
+   "supported": false,
+   "threshold": 0.016666666666666666
+  },
+  "C4_plex_circuit_L": {
+   "p": 0.49227538623068845,
+   "supported": false,
+   "threshold": 0.0029411764705882353
+  },
+  "C5_warp_circuit_E": {
+   "p": 0.2672866356682166,
+   "supported": false,
+   "threshold": 0.002631578947368421
+  },
+  "C5_warp_circuit_L": {
+   "p": 0.6808659567021649,
+   "supported": false,
+   "threshold": 0.00625
+  }
+ },
+ "seeds": 1000
+}
