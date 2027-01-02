@@ -1,0 +1,80 @@
+{
+ "apart_late": {
+  "marked_vs_ignores": {
+   "ground": 0.9661458333333334,
+   "plain": 0.15885416666666669,
+   "ground_minus_plain": {
+    "mean": 0.8072916666666669,
+    "lo": 0.6822916666666669,
+    "hi": 0.9105902777777777,
+    "positive": 23,
+    "n": 24
+   }
+  },
+  "marked_vs_yoked": {
+   "ground": 0.9583333333333334,
+   "plain": 0.22916666666666666,
+   "ground_minus_plain": {
+    "mean": 0.7291666666666666,
+    "lo": 0.5980902777777778,
+    "hi": 0.8480902777777777,
+    "positive": 24,
+    "n": 24
+   }
+  }
+ },
+ "return_after": {
+  "marked_minus_ignores": {
+   "mean": 0.007450182522283462,
+   "lo": -0.003393731661530921,
+   "hi": 0.01941031624599968,
+   "positive": 13,
+   "n": 24
+  },
+  "marked_minus_yoked": {
+   "mean": 0.0023902910967086716,
+   "lo": -0.00921740880315057,
+   "hi": 0.014597913459649656,
+   "positive": 11,
+   "n": 24
+  }
+ },
+ "day_two": {
+  "locked_ground_minus_plain": {
+   "mean": -0.0015914351851851853,
+   "lo": -0.00535300925925926,
+   "hi": 0.0018807870370370367,
+   "positive": 8,
+   "n": 24
+  },
+  "entropy_ground_minus_plain": {
+   "mean": 0.6646976016303111,
+   "lo": 0.6122072815087723,
+   "hi": 0.7038517607584939,
+   "positive": 24,
+   "n": 24
+  },
+  "return_by_arm": {
+   "marked": {
+    "ground": 0.2816743869642255,
+    "plain": 0.23675178411979036
+   },
+   "ignores": {
+    "ground": 0.27422420444194195,
+    "plain": 0.23188342098243112
+   },
+   "yoked": {
+    "ground": 0.27928409586751685,
+    "plain": 0.2342482792313051
+   }
+  }
+ },
+ "ground": {
+  "worn": 41.291666666666664,
+  "passages": 3.625,
+  "touched": 46.041666666666664
+ },
+ "holds_apart": true,
+ "of_the_relation": false,
+ "still_herself": true
+}
