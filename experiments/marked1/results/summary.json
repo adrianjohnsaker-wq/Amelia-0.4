@@ -1,0 +1,55 @@
+{
+ "per_arm": {
+  "marked": {
+   "return": 0.2877870907515618,
+   "return_first_half": 0.28186036669483805,
+   "return_second_half": 0.29302261752716013,
+   "entropy_bits": 2.3044472635671345,
+   "locked_share": 0.010416666666666666,
+   "tension": 0.766920138888889,
+   "delivered_per_run": 173.5
+  },
+  "ignores": {
+   "return": 0.2415857796278055,
+   "return_first_half": 0.2323023504966705,
+   "return_second_half": 0.25071367365481273,
+   "entropy_bits": 2.368393186196091,
+   "locked_share": 0.013020833333333334,
+   "tension": 0.7791557291666665,
+   "delivered_per_run": 173.5
+  },
+  "yoked": {
+   "return": 0.264647006802556,
+   "return_first_half": 0.2622782817527284,
+   "return_second_half": 0.266808478617305,
+   "entropy_bits": 2.2994795857346397,
+   "locked_share": 0.010416666666666666,
+   "tension": 0.7697151041666667,
+   "delivered_per_run": 173.5
+  }
+ },
+ "marked_minus_yoked": {
+  "mean": 0.023140083949005814,
+  "lo": 0.009059588502714544,
+  "hi": 0.03713288780359752,
+  "positive": 8,
+  "n": 12
+ },
+ "marked_minus_ignores": {
+  "mean": 0.04620131112375625,
+  "lo": 0.03413349716788603,
+  "hi": 0.057974210811017786,
+  "positive": 12,
+  "n": 12
+ },
+ "growth_marked_minus_yoked": {
+  "mean": 0.006632053967745463,
+  "lo": -0.024195749237556085,
+  "hi": 0.0381107629852939,
+  "positive": 6,
+  "n": 12
+ },
+ "yoke_marks_differ": 0.592013888888889,
+ "drawn_back": true,
+ "deepens": false
+}
