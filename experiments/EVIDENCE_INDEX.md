@@ -79,7 +79,7 @@ The repository documents the location for two groups only. The engine and CAN-2 
 ## Common limits of tier A
 - Seals and results are public GitHub commits with SHA-256 digests of frozen files, not RFC 3161 or similar third-party timestamps. Nothing in the repository supports the paper's former statement that several earlier confirmatory studies carry third-party timestamps; those timestamp files, if they exist, are not in this repository, so the paper now says they are not in the public archive.
 - Three tier A studies (LOOP-1, MUT-1, SOLAR-1) list no logged result hash; their raw files are covered by the commit history and by the SHA-256 values recorded in `audit_all_output.json`.
-- Replay: 22 of the 28 tier A studies have a replay line in `results_run.log` (INTRON-RESID-6 replayed 24 seeds, the others 48 per mode or per study). INTRON-CHANCE-1, LOOP-1, MUT-1, WIRE-1, SOLAR-1 and SOLAR-2 have no replay line in `results_run.log`; their replay scripts exist and were not re-run in this audit.
+- Replay: 22 of the 28 tier A studies have a replay line in `results_run.log`. SOLAR-1, LOOP-1 and MUT-1 record theirs in `results/replay_audit.txt` (48 cells, rows and worlds, 0 mismatches, at run time). SOLAR-2 Block A, WIRE-1 and INTRON-CHANCE-1 had none; fixed-rule samples of 48 were replayed on 2 January 2027 with 0 mismatches (`results/replay_audit_20270102.txt`; `replay_chance.py` was written for this audit and is outside that study's sealed file set).
 - Local git tags are listed in `TAGS_PENDING.md`; tag pushes were refused, so no tags exist remotely.
 - The same analyst developed registrations, pilots and analyses; replay shows reproducibility, not independent replication.
 

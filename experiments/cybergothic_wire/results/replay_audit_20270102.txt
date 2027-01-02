@@ -1,0 +1,2 @@
+replay audit run 2027-01-02 (fixed-rule sample of 48, stored results file wire1.json.xz)
+replayed 48 cells, 0 mismatches
